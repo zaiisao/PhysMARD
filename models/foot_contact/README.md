@@ -9,7 +9,7 @@ Input is a NumPy array with shape `[T, 22, 3]`, in HumanML3D joint order and wor
 Run from the repository root:
 
 ```bash
-python -m models.foot_contact_vae.predict \
+python -m models.foot_contact.predict \
   --input /disk4/jaehoon/HumanML3D/new_joints/005095.npy \
   --output /tmp/005095_contacts.npz \
   --device cuda:2
@@ -21,7 +21,7 @@ Python entry point:
 
 ```python
 import numpy as np
-from models.foot_contact_vae import load_model, predict_contacts
+from models.foot_contact import load_model, predict_contacts
 
 model = load_model(device="cuda:2")
 joints = np.load("/path/to/clip.npy")  # [T, 22, 3]
@@ -43,10 +43,10 @@ The checkpoint file is local and is not included in Git. The older, incompatible
 
 ## Training
 
-The canonical training entry point is `training/train.py`; its HumanML3D loader is `training/dataset.py`, and its settings are in `training/config.yaml`. It selects disjoint training and validation clips from the train split and saves each run under `models/foot_contact_vae/runs/` without overwriting the packaged checkpoint.
+The canonical training entry point is `training/train.py`; its HumanML3D loader is `training/dataset.py`, and its settings are in `training/config.yaml`. It selects disjoint training and validation clips from the train split and saves each run under `models/foot_contact/runs/` without overwriting the packaged checkpoint.
 
 ```bash
-python -m models.foot_contact_vae.training.train \
+python -m models.foot_contact.training.train \
   --dataset-root /disk4/jaehoon/HumanML3D \
   --device cuda:2
 ```

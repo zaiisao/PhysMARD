@@ -1,7 +1,7 @@
 """Train the HumanML3D VAE and save a self-contained run directory.
 
 Run from the repository root with:
-    python -m models.foot_contact_vae.training.train --dataset-root /path/to/HumanML3D
+    python -m models.foot_contact.training.train --dataset-root /path/to/HumanML3D
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ import numpy as np
 import torch
 import yaml
 
-from models.foot_contact_vae.source.model import GEOMETRY_DIM, StructuredFootVAE
+from models.foot_contact.source.model import GEOMETRY_DIM, FootContactModel
 from .dataset import (
     collate,
     encoder_input_statistics,
@@ -145,7 +145,7 @@ def main(argv=None):
     validation_rows = load_foot_sequences(validation_ids, args.dataset_root)
 
     input_mean, input_sd = encoder_input_statistics(train_rows)
-    model = StructuredFootVAE(
+    model = FootContactModel(
         input_mean, input_sd,
         hidden=config["model"]["hidden"],
     ).to(device)
