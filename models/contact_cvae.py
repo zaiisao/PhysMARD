@@ -12,6 +12,7 @@ class TextContactPrior(nn.Module):
     """Independent per-foot, text-conditioned seven-state first-order Markov prior."""
     def __init__(self, text_dim=512, hidden_dim=256):
         super().__init__()
+
         self.trunk = nn.Sequential(nn.Linear(text_dim, hidden_dim), nn.GELU())
         self.initial = nn.Linear(hidden_dim, NUM_FEET * NUM_STATES)
         self.transition = nn.Linear(hidden_dim, NUM_FEET * NUM_STATES * NUM_STATES)
@@ -27,27 +28,33 @@ class TextContactPrior(nn.Module):
         init, edge = self.log_probs(text_embedding)
         b, feet, states = init.shape
         tmax = int(lengths.max().item())
+        
         paths = torch.zeros((b, feet, tmax), dtype=torch.long, device=text_embedding.device)
         first = torch.multinomial(init.exp().reshape(-1, states), 1, generator=generator).reshape(b, feet)
         paths[:, :, 0] = first
+        
         for t in range(1, tmax):
             prev = paths[:, :, t - 1]
             probs = edge.exp().gather(-2, prev[..., None, None].expand(-1, -1, 1, states)).squeeze(-2)
             draw = torch.multinomial(probs.reshape(-1, states), 1, generator=generator).reshape(b, feet)
             paths[:, :, t] = torch.where((lengths > t)[:, None], draw, prev)
+        
         return paths
 
     def log_prob(self, states, text_embedding, lengths=None):
         init, edge = self.log_probs(text_embedding)
-        b, feet, frames = states.shape
+        b, _, frames = states.shape
+
         if lengths is None:
             lengths = torch.full((b,), frames, device=states.device, dtype=torch.long)
+
         first = init.gather(-1, states[..., :1]).squeeze(-1).sum(-1)
         total = first
         for t in range(1, frames):
             value = edge.gather(-2, states[..., t - 1, None, None].expand(-1, -1, 1, NUM_STATES)).squeeze(-2)
             value = value.gather(-1, states[..., t, None]).squeeze(-1).sum(-1)
             total = total + value * (lengths > t)
+
         return total
 
 
