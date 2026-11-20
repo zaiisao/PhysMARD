@@ -1,6 +1,10 @@
 """Physics-aware MARDM training with sequence-summed DDPM VLB accounting."""
 
 import torch
+from models.foot_contact.source.geometry import FOOT_JOINTS
+from models.foot_contact.source.model import (
+    GEOMETRY_DIM, flat_ankle_to_toe_angle, foot_frame, support_point_positions,
+)
 
 from models.MARDM import MARDM
 from utils.motion_process import recover_from_ric
@@ -10,18 +14,33 @@ from utils.physics_metrics import get_physics_metrics
 class PhysMARD(MARDM):
     """Reuse MARDM architecture and inference; extend its training objective."""
 
-    def __init__(self, *args, physics_ddim_steps=0, **kwargs):
+    def __init__(self, *args, physics_ddim_steps=0, use_penetration=False, c_pidm=0.0003890523122530724,
+                 nonflat_pitch='none', floor_threshold=0.03, **kwargs):
         super().__init__(*args, **kwargs)
         # PIDM sample estimation: intermediate DDIM jumps before the final x_1 -> x_0 call.
         self.physics_ddim_steps = physics_ddim_steps
+        # Optional floor-penetration term; off for the PDF-aligned baseline.
+        self.use_penetration = use_penetration
+        # Contact virtual observation: c_PIDM * R_contact / (2 Sigma_t), Sigma_t = posterior variance.
+        self.c_pidm = c_pidm
+        self.nonflat_pitch = nonflat_pitch
+        self.floor_threshold = floor_threshold
 
     def forward_loss(self, latents, y, m_lens, *, decoder=None,
                      reference_motion=None, mean=None, std=None,
-                     foot_height_bias=None, foot_height_sigma=None):
-        """Return the combined training loss and detached logging metrics."""
+                     foot_height_bias=None, foot_height_sigma=None,
+                     geometry=None, contact_states=None, support_heights=None):
+        """Return the combined training loss and detached logging metrics.
+
+        geometry [B, 12], contact_states [B, 2, 4L] and support_heights [B, 2, 4L] come from the
+        frozen B6 teacher; support_heights are required whenever contact states are given.
+        """
+        if contact_states is not None and support_heights is None:
+            raise ValueError('B6 training requires support_heights with contact_states')
         result = super().forward_loss(
             latents, y, m_lens,
             shared_timesteps=True, return_details=True,
+            geometry=geometry, contact_states=contact_states,
         )
         data_loss = result["loss"]
         sequence_t = result["sequence_t"]
@@ -58,6 +77,8 @@ class PhysMARD(MARDM):
             foot_height_bias=foot_height_bias,
             foot_height_sigma=foot_height_sigma,
             sequence_t=sequence_t,
+            geometry=geometry, contact_states=contact_states,
+            support_heights=support_heights,
         )
 
         loss = data_loss + physics_nll
@@ -67,6 +88,81 @@ class PhysMARD(MARDM):
         ).detach().norm(dim=-1).mean())
 
         return loss, physics_metrics
+
+    @staticmethod
+    def contact_sticking_residual(joints, geometry, states, lengths, *, support_heights,
+                                  ground_height=0.0, floor_threshold=0.03,
+                                  nonflat_pitch='none', sigma_height=0.02, sigma_pitch=0.20,
+                                  sigma_velocity=0.15, return_terms=False):
+        """PIDM contact height, foot pitch, and sticking-velocity residuals.
+
+        support_heights [B, 2, T]: teacher-sampled support level per frame (GT world y). Contact
+        height is penalized against the canonical floor only where |level| <= floor_threshold;
+        elevated contacts keep pitch and sticking-velocity terms. Required: there is no all-floor default.
+        Pitch: flat contact targets the geometry-implied flat angle. nonflat_pitch='none' leaves
+        forefoot/toe-tip pitch unpenalized; 'hinge' penalizes only pitch more nose-up than flat.
+        """
+        batch, frames = joints.shape[:2]
+        device, dtype = joints.device, joints.dtype
+        valid = torch.arange(frames, device=device)[None, None] < lengths[:, None, None]
+        ankle_ids = (FOOT_JOINTS['left'][0], FOOT_JOINTS['right'][0])
+        toe_ids = (FOOT_JOINTS['left'][1], FOOT_JOINTS['right'][1])
+        ankle = torch.stack((joints[:, :, ankle_ids[0]], joints[:, :, ankle_ids[1]]), dim=1)
+        toe = torch.stack((joints[:, :, toe_ids[0]], joints[:, :, toe_ids[1]]), dim=1)
+        ankle = torch.where(valid[..., None], ankle, torch.zeros_like(ankle))
+        unit_x = torch.zeros_like(ankle)
+        unit_x[..., 0] = 1.0
+        toe = torch.where(valid[..., None], toe, ankle + unit_x)
+        points = support_point_positions(
+            ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3),
+            geometry.reshape(batch * 2, GEOMETRY_DIM),
+        ).reshape(batch, 2, frames, 3, 3)
+
+        support = torch.tensor(
+            ((0, 0, 0), (1, 1, 0), (1, 1, 0), (0, 1, 0),
+             (0, 1, 0), (0, 0, 1), (0, 0, 1)), device=device, dtype=dtype,
+        )
+        floor = (support_heights.abs() <= floor_threshold).to(dtype)
+        active = support[states] * (valid.to(dtype) * floor)[..., None]
+        height_error = points[..., 1] - float(ground_height)
+        height_residual = ((active * height_error / sigma_height) ** 2).sum((1, 2, 3))
+
+        _, _, _, pitch = foot_frame(
+            ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3)
+        )
+        pitch = pitch.reshape(batch, 2, frames)
+        flat_angle = flat_ankle_to_toe_angle(geometry.reshape(batch * 2, GEOMETRY_DIM))
+        pitch_error = pitch - flat_angle.reshape(batch, 2, 1)
+        flat = (states == 1) | (states == 2)
+        if nonflat_pitch == 'none':
+            pitch_error = torch.where(flat, pitch_error, torch.zeros_like(pitch_error))
+        elif nonflat_pitch == 'hinge':
+            pitch_error = torch.where(flat, pitch_error, pitch_error.clamp_min(0.0))
+        else:
+            raise ValueError("nonflat_pitch must be 'none' or 'hinge'")
+        pitch_active = (states != 0) & valid
+        pitch_residual = ((pitch_error * pitch_active.to(dtype) / sigma_pitch) ** 2).sum((1, 2))
+
+        velocity_active = torch.zeros_like(active)
+        if frames > 1:
+            sticking = torch.tensor((1, 3, 5), device=device)
+            same_sticking = (
+                (states[:, :, 1:] == states[:, :, :-1])
+                & (states[:, :, 1:, None] == sticking).any(-1)
+                & valid[:, :, 1:] & valid[:, :, :-1]
+            )
+            velocity_active[:, :, 1:] = support[states[:, :, 1:]] * same_sticking[..., None].to(dtype)
+            horizontal = points[..., (0, 2)]
+            velocity = torch.zeros_like(horizontal)
+            velocity[:, :, 1:] = (horizontal[:, :, 1:] - horizontal[:, :, :-1]) / 0.05
+            velocity_residual = (
+                velocity_active * velocity.norm(dim=-1) / sigma_velocity
+            ).square().sum((1, 2, 3))
+        else:
+            velocity_residual = torch.zeros_like(height_residual)
+        if return_terms:
+            return dict(height=height_residual, pitch=pitch_residual, velocity=velocity_residual)
+        return height_residual + pitch_residual + velocity_residual
 
     # Added by JA: virtual-observation likelihood on predicted motion.
     def physics_nll(
@@ -79,6 +175,9 @@ class PhysMARD(MARDM):
         foot_height_bias=None,
         foot_height_sigma=None,
         sequence_t=None,
+        geometry=None,
+        contact_states=None,
+        support_heights=None,
     ):
         """Prepare physical motion once and sum the constraint likelihoods."""
         # reference_motion is reserved for future contact supervision.
@@ -111,14 +210,28 @@ class PhysMARD(MARDM):
         # p(o_ground=1 | x_hat) = Phi((foot_y - bias) / sigma).
         # L_ground = -mean_batch(sum_valid_frames_and_feet(log p)).
         # ELBO contribution: E_q[log p(O_ground | x)]; here evaluated at x_hat.
-        ground_penetration_nll = self.ground_penetration_nll(
-            joints, valid_frames, foot_height_bias, foot_height_sigma, sequence_t,
-        )
+        ground_penetration_nll = torch.zeros((), device=device)
+        if self.use_penetration:
+            ground_penetration_nll = self.ground_penetration_nll(
+                joints, valid_frames, foot_height_bias, foot_height_sigma, sequence_t,
+            )
 
-        # Contact likelihood p(O_contact | x_hat): formulation pending.
-        # L_contact = -mean_batch(log p(O_contact | x_hat)).
-        # ELBO contribution: E_q[log p(O_contact | x)]; disabled for now.
+        # Contact virtual observation (PDF Eq. 43): c_PIDM * R_contact / (2 Sigma_t), with
+        # Sigma_t the DDPM posterior variance at the sequence's shared timestep (t=0 -> t=1).
         contact_consistency_nll = 0.0
+        contact_terms = {}
+        if contact_states is not None:
+            contact_terms = self.contact_sticking_residual(
+                joints, geometry.reshape(b, 2, -1), contact_states[..., :frames], lengths,
+                support_heights=support_heights[..., :frames], ground_height=foot_height_bias,
+                floor_threshold=self.floor_threshold, nonflat_pitch=self.nonflat_pitch,
+                return_terms=True,
+            )
+            sigma_t = torch.as_tensor(
+                self.DiffMLPs.train_diffusion.posterior_variance, device=device, dtype=torch.float64,
+            )[sequence_t.to(device=device, dtype=torch.long).clamp_min(1)]
+            residual = sum(contact_terms.values())
+            contact_consistency_nll = (self.c_pidm * residual.double() / (2.0 * sigma_t)).mean().float()
 
         # Balance likelihood p(O_balance | x_hat): formulation pending.
         # L_balance = -mean_batch(log p(O_balance | x_hat)).
@@ -137,11 +250,18 @@ class PhysMARD(MARDM):
             + mechanical_energy_consistency_nll
         )
         physics_metrics = get_physics_metrics(joints, valid_frames)
+        if contact_terms:
+            physics_metrics['contact_nll'] = contact_consistency_nll.detach()
+            for name, value in contact_terms.items():
+                physics_metrics[f'contact_{name}_residual'] = value.mean().detach()
+        if self.use_penetration:
+            physics_metrics['penetration_nll'] = ground_penetration_nll.detach()
 
         return physics_nll, physics_metrics
 
     def ground_penetration_nll(
         self, joints, valid_frames, foot_height_bias, foot_height_sigma, sequence_t,
+        return_per_example=False,
     ):
         """Sum calibrated foot-ground NLLs, then average over the batch."""
         foot_y = joints[..., [7, 10, 8, 11], 1]
@@ -166,7 +286,7 @@ class PhysMARD(MARDM):
         ) / sigma_phys_t[:, None, None]
         point_nll = -torch.special.log_ndtr(standardized_height)
         sequence_nll = torch.where(valid, point_nll, torch.zeros_like(point_nll)).sum((1, 2))
-        return sequence_nll.mean()
+        return sequence_nll if return_per_example else sequence_nll.mean()
 
 
 def physmard_ddpm_xl(**kwargs):

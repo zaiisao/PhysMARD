@@ -19,6 +19,9 @@ from utils.train_utils import update_lr_warm_up, def_value, save, print_current_
 from utils.eval_utils import evaluation_mardm
 from utils.physics_calibration import calibrate_foot_height_error_seeded
 from utils.physics_metrics import make_generation_panel, evaluate_generation_penetration
+from utils.contact_teacher import ContactTeacher, TextOnlyContactSampler
+from models.contact_cvae import TextContactPrior
+from models.foot_contact.inference import DEFAULT_CHECKPOINT
 import argparse
 
 def main(args):
@@ -55,7 +58,7 @@ def main(args):
                                           args.unit_length, args.max_motion_length, 20, evaluation=False)
 
     calibration_loader = None
-    if args.physics:
+    if args.physmard:
         if args.dataset_name != "t2m":
             raise ValueError("Foot calibration currently supports HumanML3D only.")
 
@@ -106,14 +109,28 @@ def main(args):
     ae.eval()
 
     # Select physics-aware training only when requested.
-    model = physmard_ddpm_xl if args.physics else MARDM_models[args.model]
-    physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps) if args.physics else {}
+    model = physmard_ddpm_xl if args.physmard else MARDM_models[args.model]
+    physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
+                          c_pidm=args.c_pidm, nonflat_pitch=args.nonflat_pitch,
+                          contact_conditioning=True) if args.physmard else {}
     mardm = model(
         ae_dim=ae.output_emb_width, cond_mode='text', use_kl=args.use_kl,
         **physics_kwargs,
     )
-    if args.physics:
+
+    if args.physmard:
         print(f'Physics clean estimate: DDIM, reduced steps: {args.physics_ddim_steps}')
+
+        if not args.is_continue:
+            state = torch.load(args.init_mardm_checkpoint, map_location='cpu')['mardm']
+            missing, unexpected = mardm.load_state_dict(state, strict=False)
+            new_keys = sorted(k for k in missing if not k.startswith('clip_model.'))
+
+            if unexpected or any(not k.startswith('contact_adapter.') for k in new_keys):
+                raise RuntimeError(f'Checkpoint mismatch: unexpected={unexpected}, missing={new_keys}')
+
+            print(f'Initialized from {args.init_mardm_checkpoint}; new parameters: {new_keys}')
+
     ema_mardm = copy.deepcopy(mardm)
     ema_mardm.eval()
     for param in ema_mardm.parameters():
@@ -143,10 +160,19 @@ def main(args):
     foot_height_bias = None
     foot_height_sigma = None
 
-    if args.physics:
+    if args.physmard:
         foot_height_bias, foot_height_sigma = calibrate_foot_height_error_seeded(
             ae, calibration_loader, motion_mean, motion_std, seed=args.seed,
         )
+
+    # Added by JA: frozen B6 teacher supplies (g, s, support heights) for each recorded motion.
+    teacher = ContactTeacher(device, args.foot_contact_checkpoint) if args.physmard else None
+    if teacher is not None and os.path.exists(args.contact_prior_checkpoint):
+        prior = TextContactPrior().to(device)
+        prior_state = torch.load(args.contact_prior_checkpoint, map_location=device)['prior']
+        prior.load_state_dict(prior_state)
+        
+        ema_mardm.contact_sampler = TextOnlyContactSampler(prior, teacher.model, ema_mardm.encode_text)
 
     optimizer = optim.AdamW(mardm.parameters(), betas=(0.9, 0.99), lr=args.lr, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=args.milestones, gamma=args.lr_decay)
@@ -183,6 +209,10 @@ def main(args):
 
     def log_generated_penetration(current_epoch):
         if penetration_panel is None:
+            return
+        
+        if args.physmard and getattr(ema_mardm, 'contact_sampler', None) is None:
+            print(f'Skipping generated-penetration panel: no contact prior at {args.contact_prior_checkpoint}.')
             return
 
         metrics = evaluate_generation_penetration(
@@ -237,7 +267,12 @@ def main(args):
 
             conds = conds.to(device).float() if torch.is_tensor(conds) else conds
             
-            if args.physics:
+            contact = {}
+            if teacher is not None:
+                geometry, states, heights = teacher(motion, m_lens * 4, motion_mean, motion_std)
+                contact = dict(geometry=geometry, contact_states=states, support_heights=heights)
+
+            if args.physmard:
                 loss, training_metrics = mardm.forward_loss(
                     latent, conds, m_lens,
                     decoder=ae.decode,
@@ -246,6 +281,7 @@ def main(args):
                     std=motion_std,
                     foot_height_bias=foot_height_bias,
                     foot_height_sigma=foot_height_sigma,
+                    **contact,
                 )
             else:
                 loss = mardm.forward_loss(latent, conds, m_lens)
@@ -299,7 +335,11 @@ def main(args):
                 conds = conds.to(device).float() if torch.is_tensor(conds) else conds
 
                 # Validation reports the data objective without physical observations.
-                loss = MARDM.forward_loss(mardm, latent, conds, m_lens)
+                contact = {}
+                if teacher is not None:
+                    geometry, states, _ = teacher(motion, m_lens * 4, motion_mean, motion_std)
+                    contact = dict(geometry=geometry, contact_states=states)
+                loss = MARDM.forward_loss(mardm, latent, conds, m_lens, **contact)
                 val_loss.append(loss.item())
 
         print(f"Validation loss:{np.mean(val_loss):.3f}")
@@ -354,13 +394,28 @@ if __name__ == "__main__":
 
     # Added by JA: omit this flag for MSE; include it for continuous-latent ELBO.
     parser.add_argument('--use_kl', action='store_true', help='Use the DDPM continuous-latent RESCALED_KL objective.')
-    parser.add_argument("--physics", action="store_true", help="Enable the predicted-clean physics likelihood.")
+    parser.add_argument('--physmard', action='store_true',
+                        help='PhysMARD: frozen B6 teacher (g, s) conditioning plus the PIDM contact residual.')
     parser.add_argument("--physics_ddim_steps", type=int, default=0,
                         help="Intermediate DDIM jumps for the physics clean estimate; 0 maps x_t -> x_1 -> x_0.")
+    # Added by JA: PDF-aligned frozen-teacher contact conditioning and PIDM contact residual.
+    parser.add_argument('--init_mardm_checkpoint', type=str, default='./checkpoints/t2m/DDPM_MSE/model/latest.tar')
+    parser.add_argument('--foot_contact_checkpoint', type=str, default=str(DEFAULT_CHECKPOINT))
+    parser.add_argument('--contact_prior_checkpoint', type=str,
+                        default='./checkpoints/t2m/contact_prior/contact_prior_best.pt',
+                        help='Distilled text-contact prior for text-only generation during evaluation.')
+    parser.add_argument('--c_pidm', type=float, default=0.0003890523122530724)
+    parser.add_argument('--nonflat_pitch', choices=('none', 'hinge'), default='none')
+    parser.add_argument('--use_penetration', action='store_true', help='Add the optional floor-penetration term.')
 
     arg = parser.parse_args()
     if arg.eval_every < 1:
         parser.error('--eval_every must be positive')
     if arg.physics_ddim_steps < 0:
         parser.error('--physics_ddim_steps must be non-negative')
+    if arg.physmard and not arg.is_continue and not os.path.exists(arg.init_mardm_checkpoint):
+        parser.error(f'--physmard needs a pretrained MARDM checkpoint: {arg.init_mardm_checkpoint} not found')
+    if arg.physmard and arg.need_evaluation and not os.path.exists(arg.contact_prior_checkpoint):
+        parser.error(f'text-only evaluation needs the distilled contact prior: {arg.contact_prior_checkpoint} '
+                     'not found (run train_contact_prior.py)')
     main(arg)

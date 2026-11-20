@@ -17,7 +17,8 @@ class MARDM(nn.Module):
     def __init__(self, ae_dim, cond_mode, latent_dim=256, ff_size=1024, num_layers=8,
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, diffmlps_model='DDPM-XL', cond_drop_prob=0.1,
-                 clip_version='ViT-B/32', use_kl=False, **kargs):  # Added by JA: DDPM loss selection.
+                 clip_version='ViT-B/32', use_kl=False, contact_conditioning=False,
+                 **kargs):  # Added by JA: DDPM loss selection.
         super(MARDM, self).__init__()
 
         self.ae_dim = ae_dim
@@ -53,10 +54,15 @@ class MARDM(nn.Module):
 
         self.mask_latent = nn.Parameter(torch.zeros(1, 1, self.ae_dim))
 
+        # Added by JA: optional plantar-geometry / contact-path conditioning (PhysMARD).
+        self.contact_adapter = ContactConditioning(self.latent_dim) if contact_conditioning else None
+
         self.apply(self.__init_weights)
         for block in self.MARTransformer:
             nn.init.constant_(block.adaLN_modulation[-1].weight, 0)
             nn.init.constant_(block.adaLN_modulation[-1].bias, 0)
+        if self.contact_adapter is not None:
+            self.contact_adapter.zero_output()
 
         if self.cond_mode == 'text':
             print('Loading CLIP...')
@@ -112,11 +118,23 @@ class MARDM(nn.Module):
         else:
             return cond
 
-    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None):
+    def contact_tokens(self, geometry, contact_states, padding_mask):
+        """Encode (g, s) once: global [B, latent] and per-token [B, L, latent] conditions."""
+        if geometry is None and contact_states is None:
+            return None
+        if geometry is None or contact_states is None or self.contact_adapter is None:
+            raise ValueError('geometry and contact_states require contact_conditioning=True, together')
+        return self.contact_adapter(geometry, contact_states, padding_mask.shape[1], ~padding_mask)
+
+    def forward(self, latents, cond, padding_mask, force_mask=False, mask=None, contact=None):
         cond = self.mask_cond(cond, force_mask=force_mask)
         x = self.input_process(latents)
         cond = self.cond_emb(cond)
         x = self.position_enc(x)
+        if contact is not None:
+            # Contact conditions are kept in the text-null branch (only text is dropped).
+            cond = cond + contact[0]
+            x = x + contact[1].transpose(0, 1)
         x = x.permute(1, 0, 2)
         if mask is not None: # hard pseudo reorder, in practice, after pe, for transformer encoder architecture should be near same without hard because of bidirectional attention.
             sort_indices = torch.argsort(mask.to(torch.float), dim=1)
@@ -131,7 +149,7 @@ class MARDM(nn.Module):
         return x
 
     def forward_loss(self, latents, y, m_lens, *, shared_timesteps=False,
-                     return_details=False):
+                     return_details=False, geometry=None, contact_states=None):
         """Compute the base loss, optionally exposing tensors for subclass objectives."""
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
@@ -167,7 +185,8 @@ class MARDM(nn.Module):
         mask_mlatents = get_mask_subset_prob(mask & ~mask_rlatents, 0.88)
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
-        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask)
+        contact = self.contact_tokens(geometry, contact_states, ~non_pad_mask)
+        z = self.forward(input, cond_vector, ~non_pad_mask, force_mask, contact=contact)
         clean_sequence = target
         sequence_mask = mask
         num_selected = int(sequence_mask.sum().item())
@@ -257,17 +276,20 @@ class MARDM(nn.Module):
             }
         return loss
 
-    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False):
+    def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False,
+                         contact=None):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
             reorder_mask = None
         if force_mask:
-            return self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
+            return self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask,
+                                contact=contact)
 
-        logits = self.forward(latents, cond_vector, padding_mask, mask=reorder_mask)
+        logits = self.forward(latents, cond_vector, padding_mask, mask=reorder_mask, contact=contact)
         if cfg != 1:
-            aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
+            aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask,
+                                      contact=contact)
             mixed_logits = torch.cat([logits, aux_logits], dim=0)
         else:
             mixed_logits = logits
@@ -298,7 +320,9 @@ class MARDM(nn.Module):
                  cond_scale: int,
                  temperature=1,
                  force_mask=False,
-                 hard_pseudo_reorder=False
+                 hard_pseudo_reorder=False,
+                 geometry=None,
+                 contact_states=None,
                  ):
         device = next(self.parameters()).device
         l = max(m_lens)
@@ -315,6 +339,11 @@ class MARDM(nn.Module):
             raise NotImplementedError("Unsupported condition mode!!!")
 
         padding_mask = ~lengths_to_mask(m_lens, l)
+        # (g, s) are encoded once and kept fixed for the whole remasking trajectory. Text-only
+        # generation draws them from an attached sampler (g ~ p(g), s ~ p(s | text)).
+        if geometry is None and contact_states is None and getattr(self, 'contact_sampler', None):
+            geometry, contact_states = self.contact_sampler(conds, m_lens)
+        contact = self.contact_tokens(geometry, contact_states, padding_mask)
 
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(b, l, self.ae_dim).to(device),
                           self.mask_latent.repeat(b, l, 1))
@@ -329,7 +358,8 @@ class MARDM(nn.Module):
 
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
-                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder)
+                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder,
+                                                  contact=contact)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
@@ -437,6 +467,41 @@ class InputProcess(nn.Module):
         x = x.permute((1, 0, 2))
         x = self.poseEmbedding(x)
         return x
+
+
+
+class ContactConditioning(nn.Module):
+    """Added by JA: encode plantar geometry g [B,12] and contact path s [B,2,4L] for MARDM.
+
+    Global token: MLP(g) + mean of per-token state features (added to the text condition).
+    Per-token: mean of the four frame-state embeddings per latent token (added to the input).
+    Output layers are zero-initialized so the pretrained text-only function is unchanged at init.
+    """
+    def __init__(self, hidden_dim, state_dim=32, num_states=7):
+        super().__init__()
+        self.num_states = num_states
+        self.geometry = nn.Sequential(nn.Linear(12, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim))
+        self.state_embedding = nn.Embedding(2 * num_states, state_dim)   # separate ids per foot
+        self.state_projection = nn.Linear(state_dim, hidden_dim)
+
+    def zero_output(self):
+        for layer in (self.geometry[-1], self.state_projection):
+            nn.init.zeros_(layer.weight)
+            nn.init.zeros_(layer.bias)
+
+    def forward(self, geometry, states, token_count, valid_token_mask):
+        b = states.shape[0]
+        if states.dtype != torch.long or states.shape[1:] != (2, 4 * token_count):
+            raise ValueError('contact states must be int64 [B, 2, 4 * token_count]')
+        if geometry.shape != (b, 12):
+            raise ValueError('geometry must have shape [B, 12]')
+        sides = torch.arange(2, device=states.device)[None, :, None]
+        frame_features = self.state_embedding(states + sides * self.num_states).sum(1)   # [B, 4L, d]
+        token_features = self.state_projection(frame_features.view(b, token_count, 4, -1).mean(2))
+        weights = valid_token_mask.unsqueeze(-1).to(token_features.dtype)
+        token_features = token_features * weights
+        pooled = token_features.sum(1) / weights.sum(1).clamp_min(1.0)
+        return self.geometry(geometry) + pooled, token_features
 
 
 class PositionalEncoding(nn.Module):

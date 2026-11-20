@@ -11,9 +11,7 @@ A pretrained autoencoder maps motion into latent tokens. A masked transformer su
 - Shared diffusion timesteps within each sequence when physics is enabled.
 - A `physics_nll()` hook inside `MARDM.forward_loss()`.
 
-**Physics training is not implemented yet.** `--physics` currently raises `NotImplementedError`. Physical residuals, observation covariances, and consistent data/physics ELBO scaling remain to be implemented. The current scaffold does not establish an exact combined ELBO or guarantee physically valid generated motion.
-
-The intended physics formulation uses auxiliary observations of decoded clean predictions, informed by [Physics-Informed Diffusion Models](https://arxiv.org/abs/2403.14404). Generation currently uses the standard sampler without physics correction.
+`--physmard` enables the selected B6 contact-conditioned training path: it adds the learned text-conditioned contact prior and contact/sticking physics losses while training from a pretrained MARDM checkpoint. With the flag omitted, training uses the existing MARDM path. `--physmard_alpha` sets the CVAE/GSNN objective mixture. Generation uses the standard MARDM sampler.
 
 ## Setup
 

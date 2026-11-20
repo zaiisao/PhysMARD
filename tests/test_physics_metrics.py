@@ -45,6 +45,7 @@ def make_physics_model():
     model.DiffMLPs = types.SimpleNamespace(
         train_diffusion=types.SimpleNamespace(alphas_cumprod=np.ones(1)),
     )
+    model.use_penetration = True  # these tests exercise the optional penetration term
     return model
 
 
