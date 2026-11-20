@@ -152,7 +152,7 @@ def chain_log_partition(init, frame, edge, lengths):
 
 
 def chain_marginals(init, frame, edge, lengths):
-    """Return exact per-frame state probabilities for a batch of HMM chains."""
+    """Return exact per-frame state probabilities and the stacked forward log-messages."""
     frames = frame.shape[1]
     alpha = init + frame[:, 0]
     forward = [alpha]
@@ -171,7 +171,11 @@ def chain_marginals(init, frame, edge, lengths):
         backward.append(beta)
 
     backward.reverse()
-    return torch.softmax(torch.stack(forward, dim=1) + torch.stack(backward, dim=1), dim=-1)
+
+    forward_messages, backward_messages = torch.stack(forward, dim=1), torch.stack(backward, dim=1)
+    marginals = torch.softmax(forward_messages + backward_messages, dim=-1)
+
+    return marginals, forward_messages
 
 class FootContactEmission(nn.Module):
     """Gaussian observation factors for support height, angle, and horizontal motion."""
@@ -341,8 +345,8 @@ class GeometryPosterior(nn.Module):
         return geometry, geometry_kl
 
 
-class StructuredFootVAE(nn.Module):
-    """HumanML3D structured foot-contact VAE with normalized geometry encoder inputs."""
+class FootContactModel(nn.Module):
+    """Structured foot-contact model: amortized geometry posterior and a 7-state contact chain."""
 
     def __init__(self, input_mean, input_sd, hidden):
         super().__init__()
