@@ -1,6 +1,5 @@
 import os
 import json
-import hashlib
 from os.path import join as pjoin
 import torch
 import numpy as np
@@ -42,7 +41,7 @@ from utils.contact_teacher import (ContactTeacher, MicrobatchLoader, TeacherLabe
                                    TextOnlyContactSampler, GeometryConditionedContactSampler)
 from models.contact_cvae import GeometryContactPrior, TextContactPrior
 from models.foot_contact.inference import DEFAULT_CHECKPOINT
-from models.foot_contact.p3_conditioner import P3PosteriorConditioner
+from models.foot_contact.p3_conditioner import P3PosteriorConditioner, sha256_file
 import argparse
 
 def gradient_balance(model, data_loss, physics_nll):
@@ -227,7 +226,7 @@ def main(args):
     foot_height_bias = None
     foot_height_sigma = None
 
-    # Added by JA: frozen B6 teacher supplies (g, s, support heights) for each recorded motion.
+    # Frozen P3 posterior supplies one matched geometry sample and exact FFBS path per motion batch.
     p3_conditioner = P3PosteriorConditioner(
         args.posterior_checkpoint, args.posterior_config, device,
     ) if args.physmard else None
@@ -237,11 +236,13 @@ def main(args):
     if args.physmard and args.contact_prior_mode != 'geometry':
         raise ValueError('P3 Scheme 2 generation requires the geometry-conditioned deployment prior')
     if p3_conditioner is not None:
-        file_sha = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
+        file_sha = sha256_file
         initializer_sha = file_sha(args.init_mardm_checkpoint)
         decoder_path = pjoin(pretrained_root, args.dataset_name, args.ae_name, 'model', 'latest.tar')
         run_manifest = {
             'status': 'running', 'method': 'bounded teacher-conditioned Scheme 2 pilot',
+            'b6_teacher_loaded': False, 'deployment_prior_used': False,
+            'condition_source': 'frozen SHA-bound P3 posterior; reparameterized geometry plus exact FFBS path',
             'arm': args.name, 'posterior_identity': p3_conditioner.config['posterior_identity'],
             'posterior_checkpoint': args.posterior_checkpoint,
             'posterior_checkpoint_sha256': p3_conditioner.checkpoint_sha256,
@@ -541,7 +542,7 @@ if __name__ == "__main__":
                         help='P3-adaptation Scheme 2: frozen posterior (g, s) plus Eq. (51)/(111).')
     parser.add_argument("--physics_ddim_steps", type=int, default=0,
                         help="Intermediate DDIM jumps for the physics clean estimate; 0 maps x_t -> x_1 -> x_0.")
-    # Added by JA: PDF-aligned frozen-teacher contact conditioning and PIDM contact residual.
+    # Added by JA: P3 posterior-conditioned Eq. (51)/(111) objective.
     parser.add_argument('--init_mardm_checkpoint', type=str, default='./checkpoints/t2m/DDPM_MSE/model/latest.tar')
     parser.add_argument('--posterior_checkpoint', type=str, default=None,
                         help='Frozen P3 adaptation checkpoint; SHA-bound by --posterior_config.')
