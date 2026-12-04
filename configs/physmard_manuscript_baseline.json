@@ -44,7 +44,7 @@
     "frozen_parameters": true,
     "gradient_through_decoder": true
   },
-  "representation_limit": "HumanML3D 67D RIC joint-position proxy rather than manuscript 69D axis-angle/FK representation",
+  "representation": "Native 67D HumanML3D RIC with Y-up world-coordinate recovery, as specified by the authoritative 82-page manuscript",
   "training": "disabled for this preparation",
   "backbone_adaptation": {
     "checkpoint": "original 48k EMA checkpoint",

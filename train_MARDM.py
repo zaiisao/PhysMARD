@@ -1,11 +1,30 @@
 import os
 import json
+import hashlib
 from os.path import join as pjoin
 import torch
 import numpy as np
 import random
 from torch.utils.data import DataLoader, Subset
-from torch.utils.tensorboard import SummaryWriter
+try:
+    from torch.utils.tensorboard import SummaryWriter
+except ModuleNotFoundError:
+    class SummaryWriter:
+        """JSONL scalar logger for the project's environment without TensorBoard."""
+        def __init__(self, log_dir):
+            os.makedirs(log_dir, exist_ok=True)
+            self._handle = open(pjoin(log_dir, 'scalars.jsonl'), 'a', buffering=1)
+
+        def add_scalar(self, tag, scalar_value, global_step=None):
+            value = scalar_value.item() if torch.is_tensor(scalar_value) else float(scalar_value)
+            self._handle.write(json.dumps({'tag': tag, 'value': value,
+                                           'step': global_step}) + '\n')
+
+        def flush(self):
+            self._handle.flush()
+
+        def close(self):
+            self._handle.close()
 import torch.optim as optim
 from models.AE import AE_models
 from models.MARDM import MARDM, MARDM_models
@@ -23,6 +42,7 @@ from utils.contact_teacher import (ContactTeacher, MicrobatchLoader, TeacherLabe
                                    TextOnlyContactSampler, GeometryConditionedContactSampler)
 from models.contact_cvae import GeometryContactPrior, TextContactPrior
 from models.foot_contact.inference import DEFAULT_CHECKPOINT
+from models.foot_contact.p3_conditioner import P3PosteriorConditioner
 import argparse
 
 def gradient_balance(model, data_loss, physics_nll):
@@ -80,27 +100,10 @@ def main(args):
     val_dataset = Text2MotionDataset(mean, std, val_split_file, args.dataset_name, motion_dir, text_dir,
                                           args.unit_length, args.max_motion_length, 20, evaluation=False)
 
-    calibration_loader = None
-    if args.physmard:
-        if args.dataset_name != "t2m":
-            raise ValueError("Foot calibration currently supports HumanML3D only.")
+    if args.physmard and args.dataset_name != 't2m':
+        raise ValueError('The verified P3 adaptation is calibrated for HumanML3D only.')
 
-        generator = torch.Generator().manual_seed(args.seed)
-        count = min(512, len(train_dataset))
-        indices = torch.randperm(
-            len(train_dataset), generator=generator
-        )[:count].tolist()
-
-        calibration_loader = DataLoader(
-            Subset(train_dataset, indices),
-            batch_size=16,
-            shuffle=False,
-            drop_last=False,
-            num_workers=args.num_workers,
-            generator=generator,
-        )
-
-    # Added by JA: optionally label training items with the frozen teacher inside the loader workers.
+    # The P3 adaptation is sampled on GPU from the current recorded 67D RIC batch.
     labeled = args.physmard and args.teacher_workers
     train_items = TeacherLabeledDataset(
         train_dataset, args.foot_contact_checkpoint, mean, std, args.teacher_support_mode
@@ -141,9 +144,14 @@ def main(args):
     #################################################################################
     model_dir = pjoin(args.checkpoints_dir, args.dataset_name, args.name, 'model')
     os.makedirs(model_dir, exist_ok=True)
+    if args.physmard and not args.is_continue and any(
+        name.endswith('.tar') for name in os.listdir(model_dir)
+    ):
+        raise FileExistsError(f'Refusing to overwrite an existing P3 Scheme 2 run: {model_dir}')
 
     ae = AE_models[args.ae_model](input_width=dim_pose)
-    ckpt = torch.load(pjoin(args.checkpoints_dir, args.dataset_name, args.ae_name, 'model',
+    pretrained_root = args.pretrained_checkpoints_dir or args.checkpoints_dir
+    ckpt = torch.load(pjoin(pretrained_root, args.dataset_name, args.ae_name, 'model',
                             'latest.tar' if args.dataset_name == 't2m' else 'net_best_fid.tar'), map_location='cpu')
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
@@ -153,10 +161,9 @@ def main(args):
 
     # Select physics-aware training only when requested.
     model = physmard_manuscript if args.physmard else MARDM_models[args.model]
-        physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
-                          c_pidm=args.c_pidm,
-                          physics_weighting=args.physics_weighting, physics_mask=args.physics_mask,
-                          contact_conditioning=True) if args.physmard else {}
+    physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
+                          c_pidm=args.c_pidm, physics_weighting=args.physics_weighting,
+                          physics_mask=args.physics_mask, contact_conditioning=True) if args.physmard else {}
     mardm = model(
         ae_dim=ae.output_emb_width, cond_mode='text', use_kl=args.use_kl, prediction=args.prediction,
         **physics_kwargs,
@@ -166,8 +173,11 @@ def main(args):
         print(f'Physics clean estimate: DDIM, reduced steps: {args.physics_ddim_steps}')
 
         if not args.is_continue:
-            init_checkpoint = torch.load(args.init_mardm_checkpoint, map_location='cpu')
-            missing, unexpected = mardm.load_state_dict(init_checkpoint['mardm'], strict=False)
+            init_checkpoint = torch.load(args.init_mardm_checkpoint, map_location='cpu', weights_only=False)
+            init_state = init_checkpoint.get('ema_mardm', init_checkpoint.get('mardm'))
+            if init_state is None:
+                raise RuntimeError('Initialization checkpoint has neither ema_mardm nor mardm weights')
+            missing, unexpected = mardm.load_state_dict(init_state, strict=False)
             new_keys = sorted(k for k in missing if not k.startswith('clip_model.'))
 
             new_prefixes = ('contact_adapter.', '.geometry_cross_attn.', '.contact_cross_attn.')
@@ -180,7 +190,7 @@ def main(args):
 
             # An epsilon checkpoint's output head predicts noise, not clean latents.
             # Checkpoints saved before the prediction option existed are epsilon checkpoints.
-            init_prediction = init_checkpoint.get('prediction', 'epsilon')
+            init_prediction = init_checkpoint.get('prediction', 'xstart' if 'ema_mardm' in init_checkpoint else 'epsilon')
             if args.prediction == 'xstart' and init_prediction == 'epsilon':
                 mardm.DiffMLPs.reset_prediction_head()
                 print('Reset the DiffMLP output head for xstart prediction.')
@@ -217,25 +227,41 @@ def main(args):
     foot_height_bias = None
     foot_height_sigma = None
 
-    if args.physmard:
-        foot_height_bias, foot_height_sigma = calibrate_foot_height_error_seeded(
-            ae, calibration_loader, motion_mean, motion_std, seed=args.seed,
-        )
-
     # Added by JA: frozen B6 teacher supplies (g, s, support heights) for each recorded motion.
-    teacher = ContactTeacher(
-        device, args.foot_contact_checkpoint, support_mode=args.teacher_support_mode
+    p3_conditioner = P3PosteriorConditioner(
+        args.posterior_checkpoint, args.posterior_config, device,
     ) if args.physmard else None
-    if teacher is not None and os.path.exists(args.contact_prior_checkpoint):
-        prior_class = (GeometryContactPrior if args.contact_prior_mode == 'geometry'
-                       else TextContactPrior)
-        prior = prior_class().to(device)
-        prior_state = torch.load(args.contact_prior_checkpoint, map_location=device)['prior']
-        prior.load_state_dict(prior_state)
-        sampler_class = (GeometryConditionedContactSampler if args.contact_prior_mode == 'geometry'
-                         else TextOnlyContactSampler)
-        ema_mardm.contact_sampler = sampler_class(prior, teacher.model, ema_mardm.encode_text)
-
+    teacher = None
+    if args.physmard and args.teacher_workers:
+        raise ValueError('P3-adaptation training samples posterior conditions on GPU; --teacher_workers is not valid')
+    if args.physmard and args.contact_prior_mode != 'geometry':
+        raise ValueError('P3 Scheme 2 generation requires the geometry-conditioned deployment prior')
+    if p3_conditioner is not None:
+        file_sha = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
+        initializer_sha = file_sha(args.init_mardm_checkpoint)
+        decoder_path = pjoin(pretrained_root, args.dataset_name, args.ae_name, 'model', 'latest.tar')
+        run_manifest = {
+            'status': 'running', 'method': 'bounded teacher-conditioned Scheme 2 pilot',
+            'arm': args.name, 'posterior_identity': p3_conditioner.config['posterior_identity'],
+            'posterior_checkpoint': args.posterior_checkpoint,
+            'posterior_checkpoint_sha256': p3_conditioner.checkpoint_sha256,
+            'calibration_identity': p3_conditioner.calibration_identity,
+            'physical_calibration': p3_conditioner.calibration,
+            'initializer': args.init_mardm_checkpoint, 'initializer_sha256': initializer_sha,
+            'decoder_checkpoint': decoder_path, 'decoder_checkpoint_sha256': file_sha(decoder_path),
+            'train_split': os.path.join(data_root, 'train.txt'),
+            'train_split_sha256': file_sha(train_split_file),
+            'validation_split': os.path.join(data_root, 'val.txt'),
+            'validation_split_sha256': file_sha(val_split_file),
+            'test_partition_accessed': False, 'seed': args.seed,
+            'training_settings': vars(args), 'matched_arm_stream_policy':
+                'S2-A and S2-B use the same seed, dataset/order protocol, initial weights, optimizer, and always execute the full auxiliary draw path; only c_PIDM differs.',
+        }
+        manifest_path = pjoin(model_dir, 'scheme2_manifest.json')
+        if os.path.exists(manifest_path):
+            raise FileExistsError(f'Refusing to replace an existing run manifest: {manifest_path}')
+        with open(manifest_path, 'w') as handle:
+            json.dump(run_manifest, handle, indent=2)
     optimizer = optim.AdamW(mardm.parameters(), betas=(0.9, 0.99), lr=args.lr, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=args.milestones, gamma=args.lr_decay)
 
@@ -309,7 +335,10 @@ def main(args):
     checkpoint_metadata = dict(prediction=args.prediction,
                                physics_weighting=args.physics_weighting if args.physmard else None,
                                physics_mask=args.physics_mask if args.physmard else None,
-                               teacher_support_mode=args.teacher_support_mode if args.physmard else None,
+                               teacher_support_mode=None,
+                               posterior_identity=(p3_conditioner.config['posterior_identity'] if p3_conditioner else None),
+                               posterior_checkpoint_sha256=(p3_conditioner.checkpoint_sha256 if p3_conditioner else None),
+                               calibration_identity=(p3_conditioner.calibration_identity if p3_conditioner else None),
                                contact_prior_mode=args.contact_prior_mode if args.physmard else None,
                                c_pidm=args.c_pidm if args.physmard else None)
 
@@ -328,6 +357,7 @@ def main(args):
             conds, motion, m_lens = batch_data[:3]
             motion = motion.detach().float().to(device)
             m_lens = m_lens.detach().long().to(device)
+            frame_lengths = m_lens.clone()
 
             # Modified by JA: fixed latent targets need no encoder gradient graph.
             with torch.no_grad():
@@ -340,8 +370,11 @@ def main(args):
             if labeled:
                 geometry, states, heights = (value.to(device) for value in batch_data[3:])
                 contact = dict(geometry=geometry, contact_states=states)
-            elif teacher is not None:
-                geometry, states, heights = teacher(motion, m_lens * 4, motion_mean, motion_std)
+            elif p3_conditioner is not None:
+                text_embedding = mardm.encode_text(conds)
+                geometry, states = p3_conditioner.sample(
+                    motion, frame_lengths, text_embedding, motion_mean, motion_std,
+                )
                 contact = dict(geometry=geometry, contact_states=states)
 
             if args.physmard:
@@ -353,7 +386,7 @@ def main(args):
                     std=motion_std,
                     foot_height_bias=foot_height_bias,
                     foot_height_sigma=foot_height_sigma,
-                    contact_calibration=teacher.physical_calibration(),
+                    contact_calibration=p3_conditioner.calibration,
                     return_terms=True,
                     **contact,
                 )
@@ -426,6 +459,7 @@ def main(args):
                 conds, motion, m_lens = batch_data[:3]
                 motion = motion.detach().float().to(device)
                 m_lens = m_lens.detach().long().to(device)
+                frame_lengths = m_lens.clone()
 
                 latent = ae.encode(motion)
                 m_lens = m_lens // 4
@@ -436,8 +470,11 @@ def main(args):
                 contact = {}
                 if labeled:
                     contact = dict(geometry=batch_data[3].to(device), contact_states=batch_data[4].to(device))
-                elif teacher is not None:
-                    geometry, states, _ = teacher(motion, m_lens * 4, motion_mean, motion_std)
+                elif p3_conditioner is not None:
+                    text_embedding = mardm.encode_text(conds)
+                    geometry, states = p3_conditioner.sample(
+                        motion, frame_lengths, text_embedding, motion_mean, motion_std,
+                    )
                     contact = dict(geometry=geometry, contact_states=states)
                 loss = MARDM.forward_loss(mardm, latent, conds, m_lens, **contact)
                 val_loss.append(loss.item())
@@ -491,6 +528,8 @@ if __name__ == "__main__":
     parser.add_argument("--num_workers", type=int, default=4)
     parser.add_argument('--is_continue', action="store_true")
     parser.add_argument('--checkpoints_dir', type=str, default='./checkpoints')
+    parser.add_argument('--pretrained_checkpoints_dir', type=str, default=None,
+                        help='Separate root for the frozen AE checkpoint when --checkpoints_dir stores a new run.')
 
     parser.add_argument('--log_every', default=50, type=int)
 
@@ -499,11 +538,15 @@ if __name__ == "__main__":
     parser.add_argument('--prediction', choices=('epsilon', 'xstart'), default='epsilon',
                         help='DDPM DiffMLP target: noise (pretrained default) or the clean latent.')
     parser.add_argument('--physmard', action='store_true',
-                        help='PhysMARD: frozen B6 teacher (g, s) conditioning plus the PIDM contact residual.')
+                        help='P3-adaptation Scheme 2: frozen posterior (g, s) plus Eq. (51)/(111).')
     parser.add_argument("--physics_ddim_steps", type=int, default=0,
                         help="Intermediate DDIM jumps for the physics clean estimate; 0 maps x_t -> x_1 -> x_0.")
     # Added by JA: PDF-aligned frozen-teacher contact conditioning and PIDM contact residual.
     parser.add_argument('--init_mardm_checkpoint', type=str, default='./checkpoints/t2m/DDPM_MSE/model/latest.tar')
+    parser.add_argument('--posterior_checkpoint', type=str, default=None,
+                        help='Frozen P3 adaptation checkpoint; SHA-bound by --posterior_config.')
+    parser.add_argument('--posterior_config', type=str, default=None,
+                        help='Explicit identity and calibration record for a provisional P3 adaptation.')
     parser.add_argument('--foot_contact_checkpoint', type=str, default=str(DEFAULT_CHECKPOINT))
     parser.add_argument('--teacher_support_mode', choices=('fixed_floor', 'multilevel'),
                         default='fixed_floor',
@@ -542,12 +585,34 @@ if __name__ == "__main__":
         parser.error('--physics_ddim_steps must be non-negative')
     if arg.physmard and arg.c_pidm is None:
         parser.error('--physmard requires --c_pidm after the all-timestep gradient preflight has completed')
+    if arg.physmard and (not arg.posterior_checkpoint or not arg.posterior_config):
+        parser.error('--physmard requires both --posterior_checkpoint and --posterior_config')
     if arg.physmard and not arg.is_continue and not os.path.exists(arg.init_mardm_checkpoint):
         parser.error(f'--physmard needs a pretrained MARDM checkpoint: {arg.init_mardm_checkpoint} not found')
-    if arg.physmard and arg.need_evaluation and not os.path.exists(arg.contact_prior_checkpoint):
-        parser.error(f'{arg.contact_prior_mode} evaluation needs a matching distilled contact prior: '
-                     f'{arg.contact_prior_checkpoint} not found')
     if arg.physmard:
-        parser.error('--physmard is blocked: the recovered B6 teacher is not the authoritative Eq. (86) posterior, '
-                     'and no manuscript-compatible posterior/calibration checkpoint is available yet')
+        if not os.path.exists(arg.posterior_checkpoint):
+            parser.error(f'P3 posterior checkpoint not found: {arg.posterior_checkpoint}')
+        if not os.path.exists(arg.posterior_config):
+            parser.error(f'P3 adaptation config not found: {arg.posterior_config}')
+        try:
+            p3cfg = json.load(open(arg.posterior_config))
+            from models.foot_contact.p3_conditioner import sha256_file
+            if p3cfg.get('posterior_identity') != 'P3_label_free_anatomically_anchored_adaptation':
+                raise ValueError('posterior_identity is not the explicit P3 adaptation')
+            if p3cfg.get('weak_path_likelihood_weight') != 0.0:
+                raise ValueError('P3 must record weak_path_likelihood_weight=0')
+            if sha256_file(arg.posterior_checkpoint) != p3cfg.get('posterior_checkpoint_sha256'):
+                raise ValueError('posterior checkpoint SHA-256 mismatch')
+        except Exception as exc:
+            parser.error(f'P3 adaptation verification failed: {exc}')
+        if arg.teacher_workers:
+            parser.error('P3 posterior sampling is performed on GPU; --teacher_workers is incompatible')
+        if arg.need_evaluation:
+            parser.error('Use the dedicated saved-motion evaluation after training; this run is the teacher-conditioned pilot')
+        if arg.physics_weighting != 'inverse_variance' or arg.physics_mask != 'full':
+            parser.error('P3 Scheme 2 requires Eq. (110) inverse-variance weighting and a fully masked auxiliary pass')
+        if arg.use_kl or arg.prediction != 'xstart' or arg.use_penetration:
+            parser.error('P3 Scheme 2 requires direct-z0 MSE and the manuscript Eq. (51) residual only')
+        if arg.is_continue:
+            parser.error('Start each matched S2 arm from the same explicit 48k EMA initializer')
     main(arg)

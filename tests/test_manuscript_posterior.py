@@ -76,6 +76,33 @@ def test_manuscript_posterior_finite_shapes_and_positive_ordered_scales():
     assert model.geometry_encoder.mean_head.weight.grad is not None
 
 
+def test_weak_path_log_prob_pairs_paths_with_their_own_batch_potentials():
+    geo = load_support_geometry()
+    mean = torch.tensor([geo[s]['mean'] for s in ('left', 'right')])
+    covariance = torch.tensor([geo[s]['covariance'] for s in ('left', 'right')])
+    model = ManuscriptContactPosterior(torch.zeros(15), torch.ones(15), mean, covariance)
+    torch.manual_seed(91)
+    batch, frames, states = 3, 5, 7
+    init = torch.log_softmax(torch.randn(batch, states), -1)
+    frame = torch.randn(batch, frames, states)
+    edge = torch.log_softmax(torch.randn(batch, frames - 1, states, states), -1)
+    edge_ll = torch.randn(batch, frames - 1, states, states)
+    path = torch.randint(states, (batch, frames))
+    lengths = torch.tensor([5, 3, 2])
+
+    actual = model.path_log_prob(init, edge, frame, edge_ll, path, lengths)
+    assert actual.shape == (batch,)
+    expected = []
+    for b in range(batch):
+        score = init[b, path[b, 0]] + frame[b, 0, path[b, 0]]
+        for t in range(1, int(lengths[b])):
+            score = score + edge[b, t - 1, path[b, t - 1], path[b, t]]
+            score = score + edge_ll[b, t - 1, path[b, t - 1], path[b, t]]
+            score = score + frame[b, t, path[b, t]]
+        expected.append(score)
+    torch.testing.assert_close(actual, torch.stack(expected))
+
+
 def test_geometry_population_starts_at_anatomical_gaussians_and_is_text_conditioned():
     geo = load_support_geometry()
     mean = torch.tensor([geo[s]['mean'] for s in ('left', 'right')])

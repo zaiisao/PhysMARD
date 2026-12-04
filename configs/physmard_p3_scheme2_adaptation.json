@@ -1,0 +1,25 @@
+{
+  "posterior_identity": "P3_label_free_anatomically_anchored_adaptation",
+  "manuscript_status": "provisional adaptation; not an exact weak-supervised Eq. (86) checkpoint",
+  "weak_path_likelihood_weight": 0.0,
+  "weak_state_usage": "weak states initialize the contact Markov prior; no weak-path likelihood is used in P3 optimization",
+  "posterior_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+  "posterior_checkpoint_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "calibration_identity": "P3_update64_frozen_checkpoint_scales_no_Eq45_recalibration",
+  "physical_calibration": {
+    "air_height_mean": 0.1011781394481659,
+    "air_height_sd": 0.05969356745481491,
+    "contact_height_sd": 0.029524579644203186,
+    "flat_pitch_sd": 0.12564320862293243,
+    "other_pitch_mean": -0.31079715490341187,
+    "other_pitch_sd": 0.26590341329574585,
+    "stick_speed_sd": 0.048216287046670914,
+    "slide_speed_sd": 0.17668208479881287,
+    "free_speed_sd": 0.4932849705219269
+  },
+  "geometry_sampling": "reparameterized full-covariance q_phi(g|x)",
+  "contact_sampling": "exact FFBS from q_eta,sigma(s|x,g,m), conditioned on the same sampled geometry",
+  "support_semantics": "fixed-floor, Y-up HumanML3D 67D RIC",
+  "validation_derived_Eq45_recalibration": false,
+  "test_partition_accessed": false
+}

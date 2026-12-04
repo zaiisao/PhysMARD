@@ -5,6 +5,7 @@ from tqdm import tqdm
 from torch.utils.data._utils.collate import default_collate
 import random
 import codecs as cs
+from concurrent.futures import ThreadPoolExecutor
 from utils.glove import GloVe
 
 #################################################################################
@@ -79,15 +80,31 @@ class Text2MotionDataset(data.Dataset):
 
         new_name_list = []
         length_list = []
-        for name in tqdm(id_list):
+
+        def read_motion_and_text(name):
             try:
                 motion = np.load(pjoin(motion_dir, name + '.npy'))
-                if (len(motion)) < min_motion_len or (len(motion) >= 200):
-                    continue
-                text_data = []
-                flag = False
+                if len(motion) < min_motion_len or len(motion) >= 200:
+                    return None
                 with cs.open(pjoin(text_dir, name + '.txt')) as f:
-                    for line in f.readlines():
+                    text_lines = f.readlines()
+                return motion, text_lines
+            except Exception:
+                return None
+
+        # The corpus contains tens of thousands of small motion/text files. Read
+        # them concurrently, but consume results in split-file order so random
+        # caption-crop naming and downstream dataset ordering remain unchanged.
+        with ThreadPoolExecutor(max_workers=16) as workers:
+            loaded = workers.map(read_motion_and_text, id_list)
+            for name, loaded_item in tqdm(zip(id_list, loaded), total=len(id_list)):
+                try:
+                    if loaded_item is None:
+                        continue
+                    motion, text_lines = loaded_item
+                    text_data = []
+                    flag = False
+                    for line in text_lines:
                         text_dict = {}
                         line_split = line.strip().split('#')
                         caption = line_split[0]
@@ -119,14 +136,14 @@ class Text2MotionDataset(data.Dataset):
                                 print(line_split)
                                 print(line_split[2], line_split[3], f_tag, to_tag, name)
 
-                if flag:
-                    data_dict[name] = {'motion': motion,
-                                       'length': len(motion),
-                                       'text': text_data}
-                    new_name_list.append(name)
-                    length_list.append(len(motion))
-            except:
-                pass
+                    if flag:
+                        data_dict[name] = {'motion': motion,
+                                           'length': len(motion),
+                                           'text': text_data}
+                        new_name_list.append(name)
+                        length_list.append(len(motion))
+                except Exception:
+                    pass
         if self.evaluation:
             self.w_vectorizer = GloVe('./glove', 'our_vab')
             name_list, length_list = zip(*sorted(zip(new_name_list, length_list), key=lambda x: x[1]))

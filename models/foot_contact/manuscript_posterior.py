@@ -223,17 +223,25 @@ class ManuscriptContactPosterior(nn.Module):
 
     def path_log_prob(self, init, edge, frame, edge_ll, path, lengths):
         batch = len(path)
+        batch_index = torch.arange(batch, device=path.device)
         score = init.gather(-1, path[:, 0, None]).squeeze(-1) + frame[:, 0].gather(-1, path[:, 0, None]).squeeze(-1)
         for t in range(1, path.shape[1]):
             idx0, idx1 = path[:, t - 1], path[:, t]
-            add = edge[:, t - 1, idx0, idx1] + edge_ll[:, t - 1, idx0, idx1] + frame[:, t].gather(-1, idx1[:, None]).squeeze(-1)
+            # Three paired batch indices must stay paired. Mixing a leading
+            # slice with two advanced index vectors silently creates [B,B]
+            # cross-example scores and corrupts the weak-path likelihood.
+            add = (edge[batch_index, t - 1, idx0, idx1]
+                   + edge_ll[batch_index, t - 1, idx0, idx1]
+                   + frame[:, t].gather(-1, idx1[:, None]).squeeze(-1))
             score = score + add * (t < lengths)
         return score
 
-    def posterior_terms(self, ankle, toe, lengths, sides, text, weak_path, geometry_draws=4):
+    def posterior_terms(self, ankle, toe, lengths, sides, text, weak_path, geometry_draws=4,
+                        omega_weak=10.0, generator=None):
         q_mu, q_chol = self.geometry_encoder(ankle, toe, lengths, sides)
         p_mu, p_chol = self.geometry_population(text, sides)
-        noise = torch.randn(geometry_draws, len(lengths), 6, device=ankle.device, dtype=ankle.dtype)
+        noise = torch.randn(geometry_draws, len(lengths), 6, device=ankle.device, dtype=ankle.dtype,
+                            generator=generator)
         geometry = q_mu[None] + torch.einsum('bij,nbj->nbi', q_chol, noise)
         kl = full_covariance_kl(q_mu, q_chol, p_mu, p_chol)
         logz, weak_logq = [], []
@@ -245,9 +253,14 @@ class ManuscriptContactPosterior(nn.Module):
             logz.append(z); weak_logq.append(path_score - z)
         logz = torch.stack(logz).mean(0)
         weak_logq = torch.stack(weak_logq).mean(0)
-        loss = -logz + kl - 10.0 * weak_logq
-        return loss.mean(), {'neg_logz': -logz.mean(), 'geometry_kl': kl.mean(),
-                             'weak_nll': -weak_logq.mean(), 'q_mu': q_mu, 'q_chol': q_chol,
+        neg_logz = -logz
+        weak_nll = -weak_logq
+        weighted_weak_nll = float(omega_weak) * weak_nll
+        loss_terms = neg_logz + kl + weighted_weak_nll
+        return loss_terms.mean(), {'neg_logz': neg_logz, 'geometry_kl': kl,
+                             'weak_nll': weak_nll, 'weighted_weak_nll': weighted_weak_nll,
+                             'loss_per_foot': loss_terms, 'omega_weak': float(omega_weak),
+                             'q_mu': q_mu, 'q_chol': q_chol,
                              'p_mu': p_mu, 'p_chol': p_chol, 'geometry': geometry}
 
 

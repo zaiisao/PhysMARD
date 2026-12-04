@@ -156,7 +156,12 @@ def evaluate(model, rows, embeddings, batch_size, device, geometry_samples=4, we
             loss, details = model.posterior_terms(batch['ankle'], batch['toe'], batch['lengths'],
                                                   batch['sides'], batch['text'], weak_path, geometry_samples)
             for k in metric_sums:
-                metric_sums[k] += float(details[k].mean())
+                # Details are per-foot sequence vectors. Sum examples here and
+                # divide once by the total number of rows below. Averaging each
+                # mini-batch and dividing by the total count applies batch-size
+                # normalization twice (and used to under-report these metrics
+                # by a factor of 16 for the saved 16-foot batches).
+                metric_sums[k] += float(details[k].sum())
             gamma_total = torch.zeros(len(ix), batch['ankle'].shape[1], 7, device=device)
             xi_total = torch.zeros(len(ix), max(0, batch['ankle'].shape[1]-1), 7, 7, device=device)
             for n in range(geometry_samples):

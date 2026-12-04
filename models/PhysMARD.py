@@ -54,7 +54,9 @@ class PhysMARD(MARDM):
             raise ValueError('Eq. (51) requires fitted contact_calibration with contact_states')
         result = super().forward_loss(
             latents, y, m_lens,
-            shared_timesteps=True, return_details=True,
+            # Eq. (111) retains MARDM's own native mask/timestep/noise draws.
+            # The full-mask virtual-observation branch draws its own independent k and eps below.
+            shared_timesteps=(self.physics_mask != 'full'), return_details=True,
             geometry=geometry, contact_states=contact_states,
         )
         data_loss = result["loss"]
@@ -90,7 +92,7 @@ class PhysMARD(MARDM):
 
         # Decoder expects [batch, latent_channels, sequence_length].
         predicted_latents = predicted_sequence.reshape(b, l, d).permute(0, 2, 1)
-        predicted_motion = decoder(predicted_latents)
+        predicted_motion = self.decoder_time_major(decoder(predicted_latents))
 
         physics_nll, physics_metrics = self.physics_nll(
             predicted_motion, reference_motion,
@@ -115,6 +117,17 @@ class PhysMARD(MARDM):
         if return_terms:
             return loss, physics_metrics, data_loss, physics_nll
         return loss, physics_metrics
+
+    @staticmethod
+    def decoder_time_major(decoded):
+        """Normalize the frozen AE decoder's [B,C,F] result to HumanML3D [B,F,C]."""
+        if decoded.ndim != 3:
+            raise ValueError('The frozen motion decoder must return a rank-3 tensor')
+        if decoded.shape[-1] == 67:
+            return decoded
+        if decoded.shape[1] == 67:
+            return decoded.transpose(1, 2)
+        raise ValueError(f'Expected decoder output with 67 motion channels, got {tuple(decoded.shape)}')
 
     def full_mask_probe(self, clean_sequence, y, m_lens, sequence_t, geometry, contact_states):
         """All-masked Transformer pass; returns token indices, x_t, t and conditions for every valid token."""

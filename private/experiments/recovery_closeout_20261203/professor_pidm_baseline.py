@@ -1,4 +1,8 @@
-"""Isolated Eq. (9)/(43) RIC-proxy baseline; does not edit canonical model source."""
+"""Archived pre-authoritative-draft diagnostic; not used by the live training path.
+
+The canonical Scheme 2 path uses models.PhysMARD.PhysMARD and its Eq. (51)
+four-coordinate residual for native HumanML3D 67D RIC.
+"""
 from __future__ import annotations
 import torch
 from torch import nn
@@ -113,7 +117,7 @@ class ProfessorContactMARDM(MARDM):
         return {'z0_hat':z0_hat,'decoded_eval_normalized':eval_norm[...,:67],'joints':joints,'residual':residual,'sigma':sigma,'context_input':context_in}
 
 def eq9_contact_residual_ric(joints,geometry,states,frame_lengths,*,dt=.05,ground_height=0.,sigma_height=.02,sigma_pitch=.20,sigma_velocity=.15):
-    """Eq. (9) sums under the HumanML3D ankle/toe support-point proxy (not 69D FK)."""
+    """Archived residual from the superseded draft; not the active Scheme 2 objective."""
     b,t=joints.shape[:2];device=joints.device;dtype=joints.dtype
     valid=torch.arange(t,device=device)[None,None,:]<frame_lengths[:,None,None]
     an=torch.stack((joints[:,:,FOOT_JOINTS['left'][0]],joints[:,:,FOOT_JOINTS['right'][0]]),1)
