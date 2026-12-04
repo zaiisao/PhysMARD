@@ -1,0 +1,611 @@
+{
+  "model": "packaged original structured foot-contact VAE + current unrestricted B6 support-set inference",
+  "inference_seed": 95095,
+  "geometry_draws": 1,
+  "device": "cpu",
+  "results": [
+    {
+      "motion_id": "005285",
+      "frames": 110,
+      "device": "cpu",
+      "seed": 95095,
+      "checkpoint": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+      "candidate_support_levels_m": [
+        0.0,
+        -0.01647763140499592,
+        0.18969495594501495,
+        0.4112664461135864,
+        0.6161993741989136,
+        0.84832763671875
+      ],
+      "support_hypotheses": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          5
+        ],
+        [
+          0,
+          2,
+          4,
+          5
+        ],
+        [
+          0,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "support_hypothesis_posterior": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        5.813615358718466e-169,
+        0.0,
+        0.0,
+        0.0,
+        6.283326039868745e-165,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.3773567418595735e-103,
+        0.0,
+        4.773134592285059e-89,
+        1.7901597432824266e-104,
+        0.0,
+        0.0,
+        1.6641246043245258e-96,
+        0.0,
+        6.720184437501126e-83,
+        6.651320334750971e-100,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.281709364797463e-47,
+        4.464478100933275e-50,
+        2.888196991007305e-50,
+        9.65e-321,
+        4.1204257853011275e-40,
+        2.1999221646418317e-43,
+        3.793237763689499e-44,
+        0.0,
+        2.2629999881879718e-07,
+        0.9999997737000011
+      ],
+      "state_order": [
+        "airborne",
+        "flat_sticking",
+        "flat_sliding",
+        "forefoot_sticking",
+        "forefoot_sliding",
+        "toe_tip_sticking",
+        "toe_tip_sliding"
+      ],
+      "state_occupancy_all_frames": [
+        0.16692066868524613,
+        0.2702839979002508,
+        0.017973680201861707,
+        0.3070192258605617,
+        0.01429931288005008,
+        0.11740704354194646,
+        0.10609607093008311
+      ],
+      "state_occupancy_given_contact": [
+        0.2702932451474481,
+        0.018191835147259982,
+        0.31941330342116386,
+        0.07563518800544228,
+        0.11909733575102278,
+        0.1678392319457118
+      ],
+      "contact_probability_mean": 0.8330793313147538,
+      "sticking_probability_given_contact": 0.7088038843196347,
+      "sliding_probability_given_contact": 0.26166625509841407,
+      "contact_region_probability_given_contact": {
+        "flat": 0.2884850802947081,
+        "forefoot": 0.39504849142660614,
+        "toe_tip": 0.2869365676967346
+      },
+      "mean_max_support_level_probability_given_contact": 0.9999999234777761,
+      "historical_correct_level_accuracy": null,
+      "historical_correct_level_accuracy_note": "No independent framewise reference annotation was found for these two motions; posterior confidence is not accuracy.",
+      "support_level_switches_while_contact": 0,
+      "contact_region_switches_while_contact": 15,
+      "ankle_displacement_mean_m_per_frame": [
+        0.3928021192550659,
+        0.4302418529987335
+      ],
+      "toe_displacement_mean_m_per_frame": [
+        0.3345790207386017,
+        0.3551138639450073
+      ],
+      "ankle_speed_mean_m_s": [
+        0.3928021192550659,
+        0.4302418529987335
+      ],
+      "toe_speed_mean_m_s": [
+        0.3345790207386017,
+        0.3551138639450073
+      ],
+      "plantar_support_point_speed_mean_m_s": [
+        0.3651666898017144,
+        0.3758551371603313
+      ],
+      "persistent_sticking_support_point_speed_mean_m_s": 0.0271486982688894,
+      "persistent_sticking_support_point_speed_p95_m_s": 0.09787659091513229,
+      "persistent_sticking_pair_count": 140
+    },
+    {
+      "motion_id": "009035",
+      "frames": 123,
+      "device": "cpu",
+      "seed": 95095,
+      "checkpoint": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+      "candidate_support_levels_m": [
+        0.0,
+        0.1899208128452301,
+        0.3804168701171875,
+        0.5850216150283813,
+        0.7733704447746277
+      ],
+      "support_hypotheses": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "support_hypothesis_posterior": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.3751365916175927e-171,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.241883649887851e-101,
+        0.0,
+        2.904746206223928e-100,
+        2.567868900437828e-103,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        9.349955366246636e-49,
+        1.8456131433540399e-41,
+        1.0661023412262447e-52,
+        0.0,
+        1.0
+      ],
+      "state_order": [
+        "airborne",
+        "flat_sticking",
+        "flat_sliding",
+        "forefoot_sticking",
+        "forefoot_sliding",
+        "toe_tip_sticking",
+        "toe_tip_sliding"
+      ],
+      "state_occupancy_all_frames": [
+        0.15988054855381173,
+        0.677319726856451,
+        0.02321026113371131,
+        0.011836136156111114,
+        0.010257085869124593,
+        0.07860186415619827,
+        0.038894377274591836
+      ],
+      "state_occupancy_given_contact": [
+        0.6773592762888079,
+        0.028322297270922177,
+        0.01613557335166686,
+        0.047664301766724156,
+        0.07949158714828704,
+        0.14914927303517478
+      ],
+      "contact_probability_mean": 0.8401194514461883,
+      "sticking_probability_given_contact": 0.7729864367887618,
+      "sliding_probability_given_contact": 0.2251358720728211,
+      "contact_region_probability_given_contact": {
+        "flat": 0.70568157355973,
+        "forefoot": 0.06379987511839101,
+        "toe_tip": 0.2286408601834618
+      },
+      "mean_max_support_level_probability_given_contact": 1.0,
+      "historical_correct_level_accuracy": null,
+      "historical_correct_level_accuracy_note": "No independent framewise reference annotation was found for these two motions; posterior confidence is not accuracy.",
+      "support_level_switches_while_contact": 0,
+      "contact_region_switches_while_contact": 22,
+      "ankle_displacement_mean_m_per_frame": [
+        0.3395964205265045,
+        0.37263840436935425
+      ],
+      "toe_displacement_mean_m_per_frame": [
+        0.3233734965324402,
+        0.3485548496246338
+      ],
+      "ankle_speed_mean_m_s": [
+        0.3395964205265045,
+        0.37263840436935425
+      ],
+      "toe_speed_mean_m_s": [
+        0.3233734965324402,
+        0.3485548496246338
+      ],
+      "plantar_support_point_speed_mean_m_s": [
+        0.38799224577379954,
+        0.459369145812679
+      ],
+      "persistent_sticking_support_point_speed_mean_m_s": 0.031002176530875055,
+      "persistent_sticking_support_point_speed_p95_m_s": 0.09413207188948128,
+      "persistent_sticking_pair_count": 176
+    }
+  ]
+}

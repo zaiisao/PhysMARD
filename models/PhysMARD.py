@@ -7,6 +7,7 @@ from models.foot_contact.source.model import (
 )
 
 from models.MARDM import MARDM
+from utils.train_utils import lengths_to_mask
 from utils.motion_process import recover_from_ric
 from utils.physics_metrics import get_physics_metrics
 
@@ -15,22 +16,37 @@ class PhysMARD(MARDM):
     """Reuse MARDM architecture and inference; extend its training objective."""
 
     def __init__(self, *args, physics_ddim_steps=0, use_penetration=False, c_pidm=0.0003890523122530724,
-                 nonflat_pitch='none', floor_threshold=0.03, **kwargs):
+                 nonflat_pitch='none', floor_threshold=0.03, physics_weighting='uniform', physics_mask='partial',
+                 **kwargs):
+        if physics_weighting not in ('uniform', 'inverse_variance'):
+            raise ValueError("physics_weighting must be 'uniform' or 'inverse_variance'")
+        if physics_mask not in ('partial', 'full'):
+            raise ValueError("physics_mask must be 'partial' or 'full'")
         super().__init__(*args, **kwargs)
         # PIDM sample estimation: intermediate DDIM jumps before the final x_1 -> x_0 call.
         self.physics_ddim_steps = physics_ddim_steps
         # Optional floor-penetration term; off for the PDF-aligned baseline.
         self.use_penetration = use_penetration
-        # Contact virtual observation: c_PIDM * R_contact / (2 Sigma_t), Sigma_t = posterior variance.
+        # Contact virtual observation, scaled by c_PIDM. 'uniform' (default): c_PIDM * R_contact at every t.
+        # 'inverse_variance' (legacy, PDF Eq. 43): c_PIDM * R_contact / (2 Sigma_t), Sigma_t = posterior variance.
+        # Uniform is an experimental modification of the PDF objective, not an equivalent form: with direct-z0
+        # prediction, 1/(2 Sigma_t) made t=0 physics gradients ~3e4x the data gradient.
         self.c_pidm = c_pidm
+        self.physics_weighting = physics_weighting
+        # 'partial': reuse the native training mask; unselected tokens stay at their GT latents.
+        # 'full' (PDF Sec. 10.1): a separate Transformer pass with every valid token masked, and every
+        # valid token noised at the sequence's shared t and replaced by its clean estimate.
+        self.physics_mask = physics_mask
         self.nonflat_pitch = nonflat_pitch
         self.floor_threshold = floor_threshold
 
     def forward_loss(self, latents, y, m_lens, *, decoder=None,
                      reference_motion=None, mean=None, std=None,
                      foot_height_bias=None, foot_height_sigma=None,
-                     geometry=None, contact_states=None, support_heights=None):
+                     geometry=None, contact_states=None, support_heights=None, return_terms=False):
         """Return the combined training loss and detached logging metrics.
+
+        return_terms=True also returns the undetached data loss and physics NLL, for gradient diagnostics.
 
         geometry [B, 12], contact_states [B, 2, 4L] and support_heights [B, 2, 4L] come from the
         frozen B6 teacher; support_heights are required whenever contact states are given.
@@ -49,15 +65,19 @@ class PhysMARD(MARDM):
         b, l, d = clean_sequence.shape
 
         predicted_tokens = result["predicted_tokens"]
-        indices = sequence_mask.reshape(-1).nonzero(as_tuple=True)[0]
+        if self.physics_mask == 'full':
+            indices, noisy, token_t, token_cond = self.full_mask_probe(
+                clean_sequence, y, m_lens, sequence_t, geometry, contact_states)
+        else:
+            indices = sequence_mask.reshape(-1).nonzero(as_tuple=True)[0]
+            # First replica, whose rows follow the order of indices; the data loss keeps its own x_t.
+            noisy = result["noisy_tokens"][:indices.numel()]
+            token_t = result["token_t"][:indices.numel()]
+            token_cond = result["token_cond"][:indices.numel()]
         num_selected = indices.numel()
-        # PIDM sample estimation on the first replica, whose rows follow the order of indices.
-        # The data loss above keeps the original x_t and t; only the physics input changes.
+        # PIDM sample estimation; only the physics input changes, never the native data loss.
         physics_tokens = self.DiffMLPs.ddim_x0(
-            result["noisy_tokens"][:num_selected],
-            result["token_t"][:num_selected],
-            result["token_cond"][:num_selected],
-            reduced_steps=self.physics_ddim_steps,
+            noisy, token_t, token_cond, reduced_steps=self.physics_ddim_steps,
         )
         predicted_sequence = clean_sequence.reshape(b * l, d).index_copy(
             0,
@@ -83,11 +103,29 @@ class PhysMARD(MARDM):
 
         loss = data_loss + physics_nll
         physics_metrics.update(data_loss=data_loss.detach(), physics_nll=physics_nll.detach())
-        physics_metrics.update(ddim_x0_shift=(
-            physics_tokens - predicted_tokens[:num_selected]
-        ).detach().norm(dim=-1).mean())
+        if self.physics_mask == 'partial':
+            physics_metrics.update(ddim_x0_shift=(
+                physics_tokens - predicted_tokens[:num_selected]
+            ).detach().norm(dim=-1).mean())
 
+        if return_terms:
+            return loss, physics_metrics, data_loss, physics_nll
         return loss, physics_metrics
+
+    def full_mask_probe(self, clean_sequence, y, m_lens, sequence_t, geometry, contact_states):
+        """All-masked Transformer pass; returns token indices, x_t, t and conditions for every valid token."""
+        b, l, d = clean_sequence.shape
+        padding_mask = ~lengths_to_mask(m_lens, l)
+        with torch.no_grad():
+            cond_vector = self.encode_text(y)
+        masked = torch.where(padding_mask.unsqueeze(-1), torch.zeros_like(clean_sequence),
+                             self.mask_latent.repeat(b, l, 1))
+        contact = self.contact_tokens(geometry, contact_states, padding_mask)
+        hidden = self.forward(masked, cond_vector, padding_mask, contact=contact)
+        indices = (~padding_mask).reshape(-1).nonzero(as_tuple=True)[0]
+        token_t = sequence_t[:, None].expand(b, l).reshape(-1)[indices]
+        noisy = self.DiffMLPs.train_diffusion.q_sample(clean_sequence.reshape(b * l, d)[indices], token_t)
+        return indices, noisy, token_t, hidden.reshape(b * l, -1)[indices]
 
     @staticmethod
     def contact_sticking_residual(joints, geometry, states, lengths, *, support_heights,
@@ -216,8 +254,8 @@ class PhysMARD(MARDM):
                 joints, valid_frames, foot_height_bias, foot_height_sigma, sequence_t,
             )
 
-        # Contact virtual observation (PDF Eq. 43): c_PIDM * R_contact / (2 Sigma_t), with
-        # Sigma_t the DDPM posterior variance at the sequence's shared timestep (t=0 -> t=1).
+        # Contact virtual observation: c_PIDM * R_contact, or legacy (PDF Eq. 43) c_PIDM * R_contact / (2 Sigma_t)
+        # with Sigma_t the DDPM posterior variance at the sequence's shared timestep (t=0 -> t=1).
         contact_consistency_nll = 0.0
         contact_terms = {}
         if contact_states is not None:
@@ -227,11 +265,13 @@ class PhysMARD(MARDM):
                 floor_threshold=self.floor_threshold, nonflat_pitch=self.nonflat_pitch,
                 return_terms=True,
             )
-            sigma_t = torch.as_tensor(
-                self.DiffMLPs.train_diffusion.posterior_variance, device=device, dtype=torch.float64,
-            )[sequence_t.to(device=device, dtype=torch.long).clamp_min(1)]
-            residual = sum(contact_terms.values())
-            contact_consistency_nll = (self.c_pidm * residual.double() / (2.0 * sigma_t)).mean().float()
+            residual = sum(contact_terms.values()).double()
+            if self.physics_weighting == 'inverse_variance':
+                sigma_t = torch.as_tensor(
+                    self.DiffMLPs.train_diffusion.posterior_variance, device=device, dtype=torch.float64,
+                )[sequence_t.to(device=device, dtype=torch.long).clamp_min(1)]
+                residual = residual / (2.0 * sigma_t)
+            contact_consistency_nll = (self.c_pidm * residual).mean().float()
 
         # Balance likelihood p(O_balance | x_hat): formulation pending.
         # L_balance = -mean_batch(log p(O_balance | x_hat)).

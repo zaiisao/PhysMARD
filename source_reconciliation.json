@@ -1,0 +1,38 @@
+{
+  "s3_repository": {
+    "path": "/home/sogang/jaehoon/MARDM",
+    "branch": "main",
+    "head": "eb7980a",
+    "tracked_dirty": [
+      "diffusions/diffusion/gaussian_diffusion.py",
+      "evaluation_MARDM.py",
+      "models/DiffMLPs.py",
+      "models/MARDM.py",
+      "models/PhysMARD.py",
+      "models/foot_contact/inference.py",
+      "models/foot_contact/source/model.py",
+      "train_MARDM.py",
+      "utils/contact_teacher.py",
+      "utils/train_utils.py"
+    ],
+    "untracked": [
+      "tests/test_physics_weighting.py",
+      "tests/test_teacher_forward_partition.py",
+      "tests/test_xstart_prediction.py"
+    ]
+  },
+  "fatcat_repository": {
+    "host": "fatcat",
+    "path": "/home/jaehoon/PhysMARD",
+    "branch": "main",
+    "head": "eb7980a",
+    "working_tree": "clean",
+    "branches_match_s3": true,
+    "commit_graph_matches_s3": true,
+    "origin_main_matches_s3": true,
+    "fatcat_unique_commits": [],
+    "fatcat_unique_uncommitted_changes": [],
+    "fatcat_unique_untracked_files": []
+  },
+  "reconciliation": "Git source reconciliation completed by read-only inspection on 2026-12-04. S3 working changes retained; Fatcat had no unique Git changes to merge. External data/checkpoint artifact identity is recorded separately in manifests/physmard_research_artifacts_20261204.json."
+}

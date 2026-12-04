@@ -1,0 +1,13 @@
+{
+  "destination": "/disk2/jaehoon/physmard_fatcat_import_20261203/",
+  "bulk_transfer_executed": false,
+  "fatcat_inventory_status": "pending SSH recovery",
+  "estimated_total_bytes": null,
+  "categories": [
+    {"name": "essential", "paths": [], "size_bytes": null, "status": "populate after Fatcat inventory"},
+    {"name": "important_historical_archives", "paths": [], "size_bytes": null, "status": "populate after Fatcat inventory"},
+    {"name": "optional", "paths": [], "size_bytes": null, "status": "exclude by default"},
+    {"name": "redundant_or_excluded", "paths": ["credentials", "tokens", "whole home directories", "duplicate caches", "duplicate data", "temporary files", "symlink targets outside manifest"], "size_bytes": null, "status": "excluded"}
+  ],
+  "protocol": ["explicit NUL-delimited manifest", "source checks", "destination capacity check", "conflict refusal", "rsync dry run", "resumable rsync", "log", "count/byte verification", "SHA-256 for essential files", "preserve S3 originals", "retain Fatcat originals"]
+}

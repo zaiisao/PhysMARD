@@ -11,8 +11,12 @@ from models.pidm_ddim import ddim_sample_x0
 #                                     DiffMLPs                                  #
 #################################################################################
 class DiffMLPs_DDPM(nn.Module):
-    def __init__(self, target_channels, z_channels, depth, width, num_sampling_steps, learn_sigma=False, use_kl=False):  # Added by JA: selectable DDPM objective.
+    def __init__(self, target_channels, z_channels, depth, width, num_sampling_steps, learn_sigma=False, use_kl=False,
+                 prediction='epsilon'):  # Added by JA: selectable DDPM objective and network target.
         super(DiffMLPs_DDPM, self).__init__()
+        if prediction not in ('epsilon', 'xstart'):
+            raise ValueError("prediction must be 'epsilon' or 'xstart'")
+        self.prediction = prediction
         self.in_channels = target_channels
         self.net = SimpleMLPAdaLN(
             in_channels=target_channels,
@@ -23,8 +27,19 @@ class DiffMLPs_DDPM(nn.Module):
         )
 
         # Modified by JA: select continuous-latent ELBO or the original noise MSE.
-        self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine", use_kl=use_kl)
-        self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine")
+        predict_xstart = prediction == 'xstart'
+        self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine", use_kl=use_kl,
+                                                predict_xstart=predict_xstart)
+        self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine",
+                                              predict_xstart=predict_xstart)
+
+    def reset_prediction_head(self):
+        """Zero the output projection, as at fresh initialization: the network starts from z0_hat = 0.
+
+        Used when an epsilon checkpoint initializes an xstart model, whose old head predicts noise.
+        """
+        nn.init.zeros_(self.net.final_layer.linear.weight)
+        nn.init.zeros_(self.net.final_layer.linear.bias)
 
     def forward(self, target, z, mask=None, t=None):
         if t is None:
@@ -77,7 +92,7 @@ class DiffMLPs_DDPM(nn.Module):
         }
         return ddim_sample_x0(
             x_t, t, lambda x, s: net(x, s, c=z), x_t.shape,
-            reduced_steps, 0., diff_dict, model_pred_mode='eps',
+            reduced_steps, 0., diff_dict, model_pred_mode='x0' if self.prediction == 'xstart' else 'eps',
         )
 
     def sample(self, z, temperature=1.0, cfg=1.0):

@@ -1,0 +1,39 @@
+{
+  "checkpoint": "/tmp/MARDM-contact-cvae-sandbox/experiments/contact_cvae/runs/joint16_seed20261028/alpha_0p5/checkpoint_step_0032.pt",
+  "motion_id": "000003",
+  "device": "NVIDIA RTX A6000",
+  "alpha": 0.5,
+  "updates": 0,
+  "losses": [
+    4243890.0,
+    4243890.0
+  ],
+  "metric_abs_errors": {
+    "contact_kl": 0.0,
+    "cvae_base_objective": 0.0,
+    "cvae_loss": 0.0,
+    "cvae_nll_bound": 0.0,
+    "cvae_score_function": 0.0,
+    "geometry_kl": 0.0,
+    "gsnn_base_objective": 0.0,
+    "gsnn_loss": 0.0,
+    "gsnn_nll_bound": 0.0,
+    "gsnn_score_function": 0.0,
+    "loss": 0.0,
+    "posterior_entropy_nats": 0.0,
+    "posterior_path_entropy_proxy": 0.0,
+    "q_p_argmax_agreement": 0.0,
+    "q_p_mean_tv": 0.0
+  },
+  "gradient_max_abs_errors": {
+    "MARTransformer.0.attn.query.weight": 0.0,
+    "contact_adapter.geometry.0.weight": 0.0,
+    "contact_adapter.state_projection.weight": 0.0,
+    "ar_index_embedding.weight": 0.0
+  },
+  "sampled_geometry_max_abs_error": 0.0,
+  "sampled_contact_states_equal": true,
+  "sampled_prior_geometry_max_abs_error": 0.0,
+  "sampled_prior_states_equal": true,
+  "ar_order_equal": true
+}

@@ -19,10 +19,32 @@ from utils.train_utils import update_lr_warm_up, def_value, save, print_current_
 from utils.eval_utils import evaluation_mardm
 from utils.physics_calibration import calibrate_foot_height_error_seeded
 from utils.physics_metrics import make_generation_panel, evaluate_generation_penetration
-from utils.contact_teacher import ContactTeacher, TextOnlyContactSampler
+from utils.contact_teacher import ContactTeacher, MicrobatchLoader, TeacherLabeledDataset, TextOnlyContactSampler
 from models.contact_cvae import TextContactPrior
 from models.foot_contact.inference import DEFAULT_CHECKPOINT
 import argparse
+
+def gradient_balance(model, data_loss, physics_nll):
+    """Data and physics gradient norms, their cosine and ratio, and per-module norms (Added by JA)."""
+    named = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
+    params = [p for _, p in named]
+    data = torch.autograd.grad(data_loss, params, retain_graph=True, allow_unused=True)
+    physics = torch.autograd.grad(physics_nll, params, retain_graph=True, allow_unused=True)
+    flat = lambda grads: torch.cat([(torch.zeros_like(p) if g is None else g).reshape(-1)
+                                    for g, p in zip(grads, params)])
+    data_flat, physics_flat = flat(data), flat(physics)
+    metrics = dict(data_grad=data_flat.norm(), physics_grad=physics_flat.norm(),
+                   balance_cosine=torch.nn.functional.cosine_similarity(data_flat, physics_flat, dim=0))
+    metrics['balance_ratio'] = metrics['physics_grad'] / metrics['data_grad']
+    for module in ('DiffMLPs', 'contact_adapter', 'transformer'):
+        owned = [i for i, (n, _) in enumerate(named)
+                 if n.startswith(module) or (module == 'transformer'
+                                             and not n.startswith(('DiffMLPs', 'contact_adapter')))]
+        for kind, grads in (('data', data), ('physics', physics)):
+            metrics[f'{kind}_grad_{module}'] = torch.sqrt(sum(
+                (grads[i].square().sum() for i in owned if grads[i] is not None), torch.zeros((), device=data_flat.device)))
+    return {key: value.detach() for key, value in metrics.items()}
+
 
 def main(args):
     #################################################################################
@@ -32,7 +54,7 @@ def main(args):
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
-    torch.autograd.set_detect_anomaly(True)
+    torch.autograd.set_detect_anomaly(args.detect_anomaly)
     # setting this to true significantly increase training and sampling speed
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True
@@ -77,10 +99,26 @@ def main(args):
             generator=generator,
         )
 
-    train_loader = DataLoader(train_dataset, batch_size=args.batch_size, drop_last=True, num_workers=args.num_workers,
-                              shuffle=True)
-    val_loader = DataLoader(val_dataset, batch_size=args.batch_size, drop_last=True, num_workers=args.num_workers,
-                            shuffle=True)
+    # Added by JA: optionally label training items with the frozen teacher inside the loader workers.
+    labeled = args.physmard and args.teacher_workers
+    train_items = TeacherLabeledDataset(train_dataset, args.foot_contact_checkpoint, mean, std) if labeled \
+        else train_dataset
+    # A few teacher sequences take seconds each. Labeled items come from small micro-batches with a deep queue,
+    # so a slow sequence stalls only its own micro-batch (see MicrobatchLoader).
+    if labeled:
+        train_loader = MicrobatchLoader(train_items, args.batch_size, args.teacher_microbatch, args.num_workers,
+                                        args.teacher_prefetch)
+    else:
+        train_loader = DataLoader(train_items, batch_size=args.batch_size, drop_last=True,
+                                  num_workers=args.num_workers, shuffle=True)
+    val_items = TeacherLabeledDataset(val_dataset, args.foot_contact_checkpoint, mean, std) if labeled \
+        else val_dataset
+    if labeled:
+        val_loader = MicrobatchLoader(val_items, args.batch_size, args.teacher_microbatch, args.num_workers,
+                                      args.teacher_prefetch)
+    else:
+        val_loader = DataLoader(val_items, batch_size=args.batch_size, drop_last=True,
+                                num_workers=args.num_workers, shuffle=True)
 
     #################################################################################
     #                                    Eval Data                                  #
@@ -112,9 +150,10 @@ def main(args):
     model = physmard_ddpm_xl if args.physmard else MARDM_models[args.model]
     physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
                           c_pidm=args.c_pidm, nonflat_pitch=args.nonflat_pitch,
+                          physics_weighting=args.physics_weighting, physics_mask=args.physics_mask,
                           contact_conditioning=True) if args.physmard else {}
     mardm = model(
-        ae_dim=ae.output_emb_width, cond_mode='text', use_kl=args.use_kl,
+        ae_dim=ae.output_emb_width, cond_mode='text', use_kl=args.use_kl, prediction=args.prediction,
         **physics_kwargs,
     )
 
@@ -122,14 +161,24 @@ def main(args):
         print(f'Physics clean estimate: DDIM, reduced steps: {args.physics_ddim_steps}')
 
         if not args.is_continue:
-            state = torch.load(args.init_mardm_checkpoint, map_location='cpu')['mardm']
-            missing, unexpected = mardm.load_state_dict(state, strict=False)
+            init_checkpoint = torch.load(args.init_mardm_checkpoint, map_location='cpu')
+            missing, unexpected = mardm.load_state_dict(init_checkpoint['mardm'], strict=False)
             new_keys = sorted(k for k in missing if not k.startswith('clip_model.'))
 
             if unexpected or any(not k.startswith('contact_adapter.') for k in new_keys):
                 raise RuntimeError(f'Checkpoint mismatch: unexpected={unexpected}, missing={new_keys}')
 
             print(f'Initialized from {args.init_mardm_checkpoint}; new parameters: {new_keys}')
+
+            # An epsilon checkpoint's output head predicts noise, not clean latents.
+            # Checkpoints saved before the prediction option existed are epsilon checkpoints.
+            init_prediction = init_checkpoint.get('prediction', 'epsilon')
+            if args.prediction == 'xstart' and init_prediction == 'epsilon':
+                mardm.DiffMLPs.reset_prediction_head()
+                print('Reset the DiffMLP output head for xstart prediction.')
+            elif init_prediction != args.prediction:
+                raise RuntimeError(f'Cannot initialize {args.prediction} from a {init_prediction} checkpoint')
+            del init_checkpoint
 
     ema_mardm = copy.deepcopy(mardm)
     ema_mardm.eval()
@@ -237,12 +286,17 @@ def main(args):
     log_generated_penetration(epoch)
 
     start_time = time.time()
-    total_iters = args.epoch * len(train_loader)
+    total_iters = args.max_iters or args.epoch * len(train_loader)
     print(f'Total Epochs: {args.epoch}, Total Iters: {total_iters}')
     print('Iters Per Epoch, Training: %04d, Validation: %03d' % (len(train_loader), len(val_loader)))
 
     logs = defaultdict(def_value, OrderedDict())
     logged_batches = 0
+    nonfinite_steps = 0
+    checkpoint_metadata = dict(prediction=args.prediction,
+                               physics_weighting=args.physics_weighting if args.physmard else None,
+                               physics_mask=args.physics_mask if args.physmard else None,
+                               c_pidm=args.c_pidm if args.physmard else None)
 
     best_fid, best_div, best_top1, best_top2, best_top3, best_matching, clip_score = 1000, 0, 0, 0, 0, 100, -1
     worst_loss = 100
@@ -256,7 +310,7 @@ def main(args):
             if it < args.warm_up_iter:
                 update_lr_warm_up(it, args.warm_up_iter, optimizer, args.lr)
 
-            conds, motion, m_lens = batch_data
+            conds, motion, m_lens = batch_data[:3]
             motion = motion.detach().float().to(device)
             m_lens = m_lens.detach().long().to(device)
 
@@ -268,12 +322,15 @@ def main(args):
             conds = conds.to(device).float() if torch.is_tensor(conds) else conds
             
             contact = {}
-            if teacher is not None:
+            if labeled:
+                geometry, states, heights = (value.to(device) for value in batch_data[3:])
+                contact = dict(geometry=geometry, contact_states=states, support_heights=heights)
+            elif teacher is not None:
                 geometry, states, heights = teacher(motion, m_lens * 4, motion_mean, motion_std)
                 contact = dict(geometry=geometry, contact_states=states, support_heights=heights)
 
             if args.physmard:
-                loss, training_metrics = mardm.forward_loss(
+                loss, training_metrics, data_loss, physics_nll = mardm.forward_loss(
                     latent, conds, m_lens,
                     decoder=ae.decode,
                     reference_motion=motion,
@@ -281,6 +338,7 @@ def main(args):
                     std=motion_std,
                     foot_height_bias=foot_height_bias,
                     foot_height_sigma=foot_height_sigma,
+                    return_terms=True,
                     **contact,
                 )
             else:
@@ -288,7 +346,25 @@ def main(args):
                 training_metrics = {"data_loss": loss.detach()}
 
             optimizer.zero_grad()
+            # Added by JA: physics/data gradient balance on this batch, before the combined backward.
+            if args.physmard and args.balance_every and it % args.balance_every == 0 and mardm.c_pidm > 0:
+                balance = {k: v.item() for k, v in gradient_balance(mardm, data_loss, physics_nll).items()}
+                for tag, value in balance.items():
+                    logger.add_scalar('Balance/' + tag, value, it)
+                with open(pjoin(model_dir, 'balance.jsonl'), 'a') as handle:
+                    handle.write(json.dumps(dict(it=it, **balance)) + '\n')
             loss.backward()
+            # Added by JA: unclipped norm is always logged; clipping only when --grad_clip > 0.
+            grad_norm = torch.nn.utils.clip_grad_norm_(
+                mardm.parameters(), args.grad_clip if args.grad_clip > 0 else float('inf'))
+            training_metrics['grad_norm'] = grad_norm.detach()
+            if not (torch.isfinite(loss) and torch.isfinite(grad_norm)):
+                nonfinite_steps += 1
+                print(f'Non-finite loss or gradient at iteration {it}; update skipped ({nonfinite_steps} total).')
+                if nonfinite_steps > args.max_nonfinite_steps:
+                    raise RuntimeError(f'More than {args.max_nonfinite_steps} non-finite updates')
+                optimizer.zero_grad()
+                continue
             optimizer.step()
             scheduler.step()
 
@@ -313,8 +389,14 @@ def main(args):
                 logged_batches = 0
                 print_current_loss(start_time, it, total_iters, mean_loss, epoch=epoch, inner_iter=i)
 
+            if args.save_every_iter and it % args.save_every_iter == 0:
+                save(pjoin(model_dir, f'it{it:06d}.tar'), epoch, mardm, optimizer, scheduler,
+                     it, 'mardm', ema_mardm=ema_mardm, **checkpoint_metadata)
+            if args.max_iters and it >= args.max_iters:
+                break
+
         save(pjoin(model_dir, 'latest.tar'), epoch, mardm, optimizer, scheduler,
-             it, 'mardm', ema_mardm=ema_mardm)
+             it, 'mardm', ema_mardm=ema_mardm, **checkpoint_metadata)
         epoch += 1
         #################################################################################
         #                                      Eval Loop                                #
@@ -325,7 +407,7 @@ def main(args):
         val_loss = []
         with torch.no_grad():
             for i, batch_data in enumerate(val_loader):
-                conds, motion, m_lens = batch_data
+                conds, motion, m_lens = batch_data[:3]
                 motion = motion.detach().float().to(device)
                 m_lens = m_lens.detach().long().to(device)
 
@@ -336,7 +418,9 @@ def main(args):
 
                 # Validation reports the data objective without physical observations.
                 contact = {}
-                if teacher is not None:
+                if labeled:
+                    contact = dict(geometry=batch_data[3].to(device), contact_states=batch_data[4].to(device))
+                elif teacher is not None:
                     geometry, states, _ = teacher(motion, m_lens * 4, motion_mean, motion_std)
                     contact = dict(geometry=geometry, contact_states=states)
                 loss = MARDM.forward_loss(mardm, latent, conds, m_lens, **contact)
@@ -359,7 +443,9 @@ def main(args):
                 best_matching=best_matching, eval_wrapper=eval_wrapper, device=device, train_mean=mean, train_std=std)
             if save_now:
                 save(pjoin(model_dir, 'net_best_fid.tar'), epoch-1, mardm, optimizer, scheduler,
-                     it, 'mardm', ema_mardm=ema_mardm)
+                     it, 'mardm', ema_mardm=ema_mardm, **checkpoint_metadata)
+        if args.max_iters and it >= args.max_iters:
+            break
 
 
 if __name__ == "__main__":
@@ -394,6 +480,8 @@ if __name__ == "__main__":
 
     # Added by JA: omit this flag for MSE; include it for continuous-latent ELBO.
     parser.add_argument('--use_kl', action='store_true', help='Use the DDPM continuous-latent RESCALED_KL objective.')
+    parser.add_argument('--prediction', choices=('epsilon', 'xstart'), default='epsilon',
+                        help='DDPM DiffMLP target: noise (pretrained default) or the clean latent.')
     parser.add_argument('--physmard', action='store_true',
                         help='PhysMARD: frozen B6 teacher (g, s) conditioning plus the PIDM contact residual.')
     parser.add_argument("--physics_ddim_steps", type=int, default=0,
@@ -405,6 +493,24 @@ if __name__ == "__main__":
                         default='./checkpoints/t2m/contact_prior/contact_prior_best.pt',
                         help='Distilled text-contact prior for text-only generation during evaluation.')
     parser.add_argument('--c_pidm', type=float, default=0.0003890523122530724)
+    parser.add_argument('--physics_weighting', choices=('uniform', 'inverse_variance'), default='uniform',
+                        help="PIDM contact weight: c_pidm * R ('uniform'), or legacy c_pidm * R / (2 Sigma_t).")
+    parser.add_argument('--physics_mask', choices=('partial', 'full'), default='partial',
+                        help="Physics probe: native training mask ('partial') or all-masked PDF probe ('full').")
+    parser.add_argument('--teacher_workers', action='store_true',
+                        help='Label training items with the frozen teacher on CPU inside the loader workers.')
+    parser.add_argument('--teacher_microbatch', type=int, default=4,
+                        help='Items per loader task when --teacher_workers is set (full batches are assembled).')
+    parser.add_argument('--teacher_prefetch', type=int, default=16,
+                        help='Micro-batches prefetched per loader worker when --teacher_workers is set.')
+    parser.add_argument('--grad_clip', type=float, default=0.0, help='Max gradient norm; 0 disables clipping.')
+    parser.add_argument('--balance_every', type=int, default=0,
+                        help='Log physics/data gradient norms, cosine and per-module norms every N iterations.')
+    parser.add_argument('--max_nonfinite_steps', type=int, default=10)
+    parser.add_argument('--detect_anomaly', action=argparse.BooleanOptionalAction, default=True,
+                        help='torch autograd anomaly detection (slow); --no-detect_anomaly disables it.')
+    parser.add_argument('--save_every_iter', type=int, default=0, help='Also save it{N}.tar every N iterations.')
+    parser.add_argument('--max_iters', type=int, default=0, help='Stop after N total iterations (0: use --epoch).')
     parser.add_argument('--nonflat_pitch', choices=('none', 'hinge'), default='none')
     parser.add_argument('--use_penetration', action='store_true', help='Add the optional floor-penetration term.')
 

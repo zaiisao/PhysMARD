@@ -1,0 +1,163 @@
+{
+  "created_date": "2026-12-03",
+  "purpose": "Durable provenance for PhysMARD recovery and inference-only historical evaluation; no training executed.",
+  "permanent_root": "/disk4/jaehoon/physmard_recovery_closeout_20261203",
+  "original_dirty_source_archive": {
+    "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203",
+    "manifest": "archive_manifest.sha256",
+    "manifest_verification": "all entries OK",
+    "git_bundle_sha256": "43f18c63144ca12d5a6be693e200ef3c9d57e1413f3d679e3864fe73d3314b27",
+    "worktree_patch_sha256": "baa2d55854c0ea7008b19eb9abfd885bb98c23d8cb393f699134043c5918a86b",
+    "contains": "Original Git bundle, dirty worktree patch, status, manifests, checkpoint provenance, and tests.",
+    "base_commit": "eb7980ac7fd480612be330bd5b68bbb7d84c4639",
+    "tracked_file_hashes": "changed_file_hashes.sha256",
+    "test_sources": [
+      "test_xstart_prediction.py",
+      "test_physics_weighting.py",
+      "test_teacher_forward_partition.py"
+    ]
+  },
+  "november_12k_experiments": {
+    "original_root": "/disk1/jaehoon/MARDM/checkpoints/t2m",
+    "permanent_copy": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_s3_runs",
+    "copy_bytes": 94242338012,
+    "files": 64,
+    "arms": {
+      "A": "z0u_A_control",
+      "B": "z0u_B_r0.1",
+      "C": "z0u_C_r0.3",
+      "D": "z0u_D_r1.0"
+    },
+    "milestones": "3k, 6k, 9k, 12k, latest, logs, and saved physical-evaluation artifacts where present",
+    "final_checkpoint_sha256": {
+      "A": "a7b85d31e51efa0cb49f0ded29c5ad7754830a0e56e7f05546af25bd7dc16242",
+      "B": "40e58ca91389001bbce86ab42ba05a51d943603d59113aab5b9c29d1691ac537",
+      "C": "76a5519df3150352fa4e3f3cb2f4cb1de9e5193941d236f80e98e321fb8f7905",
+      "D": "444aea399675f9cd823cefa452ecd63b768decd1bc266267c4909f3b0daef7c4"
+    },
+    "source_of_record": "Original run logs plus the archived dirty source tree; canonical checkout remains untouched."
+  },
+  "original_teacher_and_priors": {
+    "raw_teacher": {
+      "source": "/disk4/jaehoon/MARDM/analysis/joint_contact_physics/checkpoints/best.pt",
+      "sha256": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb",
+      "permanent_copy": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_checkpoint/best.pt",
+      "designated_file": "This is the verified raw fixed-floor checkpoint (the earlier `best.pt` path), distinct from the packaged inference checkpoint."
+    },
+    "packaged_teacher": {
+      "source": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+      "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+      "permanent_copy": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/humanml3d_best.pt",
+      "inference_convention": "B6 packaged multilevel inference, zero-floor baseline; used for staircase replay and recovered November evaluation.",
+      "designated_file": "This is the verified zero-floor, multilevel B6 inference package used for evaluation."
+    },
+    "packaged_B6_source_hashes": {
+      "model.py": "ea1b7bb0b9cbc91597b1fd9c919c38074e1ba99cc58fb276089d025222c9db96",
+      "geometry.py": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b",
+      "support_geometry.json": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    "raw_B6_training_source": "/disk4/jaehoon/MARDM/analysis/contact_cvae_sandbox/models/foot_contact_vae; preserved under teacher_provenance/original_raw_B6_source",
+    "raw_B6_training_definition": "100 fixed-scale epochs freeze observation parameters; 100 scale-finetuning epochs train air mean, pitch mean, contact/air/flat-pitch/nonflat-pitch/stick/free scales; raw_slide_speed_sd remains frozen. Historical restart: best epoch 28, stop at epoch 31, fresh optimizer, 69 more fixed-scale epochs, then 100 scale-finetuning epochs.",
+    "text_contact_prior": {
+      "source": "/disk1/jaehoon/MARDM/checkpoints/t2m/contact_prior/contact_prior_best.pt",
+      "sha256": "a45a52151f064fb5806843a59f8196668c7f990dffdae388c72989baddb042e2",
+      "permanent_copy": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/text_contact_prior/contact_prior_best.pt"
+    },
+    "reconstructed_teacher_evidence": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments",
+    "raw_B6_training_source_snapshot": {
+      "source": "/disk4/jaehoon/MARDM/analysis/contact_cvae_sandbox/models/foot_contact_vae",
+      "permanent_copy": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source",
+      "hashes": {
+        "model.py": "295a9e11cbfc9a03a3c9b084c9e01ea2c1424cba3057367673e0645d1f3e2f0b",
+        "geometry.py": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b",
+        "support_geometry.json": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+      },
+      "config_source": "/disk4/jaehoon/MARDM/analysis/joint_contact_physics/training_manifest.json",
+      "source_commit": "b87b2bdf6af961ac8eec5ed476af36d4842dc161"
+    }
+  },
+  "48k_initializer": {
+    "source": "/disk4/jaehoon/MARDM/analysis/xstart_pilot/runs/xstart_ext2/init_z0_48k_ema.tar",
+    "sha256": "494895cc8e146bb72bc1c4d4090c089f954c20c8b81728dcae060f8aa5a9f44f",
+    "bytes": 1183798098,
+    "preservation": "Existing durable /disk4 source retained and registered; not duplicated."
+  },
+  "humanml3d": "/disk4/jaehoon/HumanML3D (original S3 dataset; source assets left unchanged)",
+  "fatcat_migration": {
+    "source_manifest": "private/experiments/recovery_closeout_20261203/fatcat_sources.tsv",
+    "nul_manifest": "private/experiments/recovery_closeout_20261203/fatcat_sources.nul",
+    "manifest_files": 951,
+    "manifest_bytes": 197594010005,
+    "status": "in_progress_four_original_disjoint_workers",
+    "destination": "/disk3/jaehoon/physmard_recovery_closeout_20261203/fatcat_import",
+    "transfer_log": "private/experiments/recovery_closeout_20261203/rsync_transfer.log",
+    "dry_run": "private/experiments/recovery_closeout_20261203/rsync_dry_run.log",
+    "no_delete": true,
+    "prior_partial_preserved_at": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import",
+    "prior_partial_copy_bytes": 35207274880,
+    "prior_partial_source_file_count": 84,
+    "worker_manifests": "private/experiments/recovery_closeout_20261203/fatcat_sources_worker{0..3}.nul",
+    "worker_logs": "/disk3/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_transfer_worker{0..3}.log",
+    "destination_headroom_reason": "/disk4 had 250 GiB free for a 197.6 GB import, leaving too little working space; /disk3 had 533 GiB free. Partial copy was preserved without deleting or overwriting the original partial import.",
+    "latest_observation": {
+      "transfer_complete": false,
+      "disk3_free_bytes": 493921239040,
+      "note": "four original workers remain active; current container sees /disk3 and /disk4 read-only, so final counts and SHA-256 checks cannot be completed here",
+      "execution_environment": "current analysis container mounted /disk3,/disk4 read-only; nvidia-smi failed; MARDM env torch.cuda.is_available() false; no transfer worker was stopped"
+    }
+  },
+  "evaluation_assets": {
+    "historical_test_evaluation": "Four recovery A-D legacy evaluator processes accessed HumanML3D/test.txt, loaded the dataset, and began evaluation. Processes had exited before revised request; logs preserved and marked historical test exposure. No outputs used for selection. No test-set evaluation is authorized during development.",
+    "historical_split_audit": "Recovered evaluation_MARDM.py and evaluation_AE.py hardcode test.txt. Earlier November A/C/D physical metrics and original 48k quality metrics lack split manifests and are treated as potentially test-exposed historical results. Staircase sequences 005285/009035 are train IDs. Regression suite did not read test partition.",
+    "development_panel_manifest": "/home/sogang/jaehoon/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+    "development_panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "development_split": "HumanML3D/val.txt only; split SHA256 effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17; 1,460 source IDs, 1,530 eligible caption/full-or-tagged entries.",
+    "development_panel": "256 preselected entries; 247 unique source IDs because some validation motion IDs have separate caption-tagged crops. Categories walking48, running40, jumping40, dancing40, deliberate_foot_lift32, stationary24, other32. Captions, lengths, crop locations and panel saved before generation.",
+    "sampler": "Direct xstart; 18 DDIM steps; CFG 4.5; temperature 1.0; batch size 8; multimodality disabled. Reset paired batch RNG seeds 730000 + batch index; ordered per-batch captions and lengths fixed across all models. Random draws paired wherever call sequence allows.",
+    "models": [
+      "original 48k EMA initializer",
+      "A control 12k EMA",
+      "B r0.1 12k EMA",
+      "C r0.3 12k EMA",
+      "D r1.0 12k EMA"
+    ],
+    "generation_outputs": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/<arm>/generated_dev_panel_256.npz; complete 256x196x67 normalized motions and manifest metadata. Same arrays are reused for quality, physical metrics and video.",
+    "no_training": true,
+    "quality": "FID is a 256-item development diagnostic. R-precision, matching, diversity, CLIP use saved arrays.",
+    "intermediate_checkpoints": "3k/6k/9k and raw-vs-EMA comparison deferred until 12k panel results; evaluate selectively only if needed.",
+    "development_panel_1024_manifest": "/home/sogang/jaehoon/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_1024.json",
+    "development_panel_1024_sha256": "149ad3530eb742ec8644ec722c86e45c66e0788b47fae1dcdbc0768a092496ac",
+    "development_panel_1024_status": "all five 768-item extensions complete; merged 1024-item arrays assembled in private/experiments/recovery_closeout_20261203/*_generated_dev_panel_1024.npz by reusing exact 256 prefixes; final quality/physical/bootstrap metric recomputation pending GPU access",
+    "visual_review_zip": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/visual_review_development_panel.zip",
+    "staircase_displacement_axis": "paired values are left-foot and right-foot mean per-frame displacement; not mean/max",
+    "development_panel_1024_workspace_arrays": [
+      "private/experiments/recovery_closeout_20261203/xstart_48k_ema_generated_dev_panel_1024.npz",
+      "private/experiments/recovery_closeout_20261203/z0u_A_control_generated_dev_panel_1024.npz",
+      "private/experiments/recovery_closeout_20261203/z0u_B_r0.1_generated_dev_panel_1024.npz",
+      "private/experiments/recovery_closeout_20261203/z0u_C_r0.3_generated_dev_panel_1024.npz",
+      "private/experiments/recovery_closeout_20261203/z0u_D_r1.0_generated_dev_panel_1024.npz"
+    ],
+    "representative_visual_review_zip": "private/experiments/recovery_closeout_20261203/validation_artifacts/PHYSMARD_BLINDED_MOTION_REVIEW_ORTHOGRAPHIC.zip",
+    "severe_penetration_failure_review_zip": "private/experiments/recovery_closeout_20261203/validation_artifacts/PHYSMARD_FAILURE_CASES.zip",
+    "contact_conditioning_diagnostic": "paired inference diagnostic attempted in prior GPU runner but failed before outputs due decoder layout mismatch [B,T,67] versus denormalization expecting [B,67,T]; no diagnostic results available; no prior retraining",
+    "manuscript_pidm_preflight": "isolated RIC-proxy implementation and all-50 gradient script prepared and Python-compiled; gradient preflight not run in current shell because nvidia-smi fails and MARDM Python reports CUDA unavailable",
+    "visual_review_revision": "Focused six-example rerender: two walking, two running, two jumping; six separate synchronized panels per video with shared fixed world-coordinate limits (no skeleton overlap or display offsets); four axis-aligned orthographic views at normal and half speed; exact original answer-key bytes retained."
+  },
+  "compute_environment": {
+    "host": "S3",
+    "gpu": "4× NVIDIA RTX A6000 48GiB",
+    "driver": "550.90.07",
+    "python": "/disk4/anaconda3/envs/MARDM/bin/python",
+    "pytorch": "2.2.0",
+    "cuda_available": true,
+    "eval_gpu_assignment": "Development evaluation: baseline physical GPU 1; A GPU0, B GPU2, C GPU3; D queued on a freed GPU. Four RTX A6000 48GiB, driver550.90.07, MARDM Python/PyTorch2.2.0, CUDA visible under elevated execution.",
+    "no_training": true
+  },
+  "storage_environment": {
+    "fatcat_ssh": "reachable with authorized SSH execution",
+    "disk2": "mounted read-write at filesystem level but not writable by sogang under current permissions; no ownership or mount changes made",
+    "selected_destination": "/disk3/jaehoon/physmard_recovery_closeout_20261203/fatcat_import",
+    "disk4_free_at_preflight_bytes": 397077876736,
+    "disk3_free_at_preflight_bytes": 572304392192
+  }
+}

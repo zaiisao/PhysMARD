@@ -1,0 +1,155 @@
+{
+  "panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+  "selection": "caption/category rules fixed in script; no generated outputs or metrics inspected for representative selection",
+  "selection_seed": 20261204,
+  "blinding_seed": 241208,
+  "fps": 20,
+  "layout": "2x3 synchronized; recorded reference identified; generated systems independently permuted by clip",
+  "motion_alterations": "none: no smoothing, snapping, repositioning, or correction",
+  "clips": [
+    {
+      "clip_id": "01",
+      "file": "clip_01.mp4",
+      "panel_index": 3,
+      "category": "walking",
+      "caption": "a person walks casually forward.",
+      "motion_id": "M009433",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "02",
+      "file": "clip_02.mp4",
+      "panel_index": 8,
+      "category": "walking",
+      "caption": "a person walks on a treadmill at a slow pace.",
+      "motion_id": "004469",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "03",
+      "file": "clip_03.mp4",
+      "panel_index": 13,
+      "category": "walking",
+      "caption": "a man walks in a circle before stopping.",
+      "motion_id": "M001653",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "04",
+      "file": "clip_04.mp4",
+      "panel_index": 2,
+      "category": "running",
+      "caption": "the man is jogging on the spot",
+      "motion_id": "M005441",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "05",
+      "file": "clip_05.mp4",
+      "panel_index": 16,
+      "category": "running",
+      "caption": "a person runs forwards quickly.",
+      "motion_id": "M009207",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "06",
+      "file": "clip_06.mp4",
+      "panel_index": 21,
+      "category": "running",
+      "caption": "a person steps back, runs sideways on a left diagonal, and then takes two steps to the right.",
+      "motion_id": "M006542",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "07",
+      "file": "clip_07.mp4",
+      "panel_index": 0,
+      "category": "jumping",
+      "caption": "a person jumping up with both knees high to their chest",
+      "motion_id": "M014280",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "08",
+      "file": "clip_08.mp4",
+      "panel_index": 6,
+      "category": "jumping",
+      "caption": "person jumps forward diagonally with one leg at a time.",
+      "motion_id": "M000814",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "09",
+      "file": "clip_09.mp4",
+      "panel_index": 67,
+      "category": "jumping",
+      "caption": "a person jumps up, flips backwards and twists in the air, landing on their back.",
+      "motion_id": "014030",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "10",
+      "file": "clip_10.mp4",
+      "panel_index": 5,
+      "category": "dancing",
+      "caption": "the person is doing the salsa dance.",
+      "motion_id": "M012187",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "11",
+      "file": "clip_11.mp4",
+      "panel_index": 43,
+      "category": "dancing",
+      "caption": "a figure dances ballet elegantly",
+      "motion_id": "005264",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "12",
+      "file": "clip_12.mp4",
+      "panel_index": 10,
+      "category": "deliberate_foot_lift",
+      "caption": "person holds arms out then put them down then kicks each leg backward one at a time.",
+      "motion_id": "M014432",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "13",
+      "file": "clip_13.mp4",
+      "panel_index": 25,
+      "category": "deliberate_foot_lift",
+      "caption": "a person does two left side kicks, then 2 right front kicks and finally two side right kicks",
+      "motion_id": "M000626",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "14",
+      "file": "clip_14.mp4",
+      "panel_index": 35,
+      "category": "stationary",
+      "caption": "the person stands still and shuffles their feet for a little.",
+      "motion_id": "M006150",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "15",
+      "file": "clip_15.mp4",
+      "panel_index": 160,
+      "category": "stationary",
+      "caption": "a person stands still, then waves, then stands still",
+      "motion_id": "000489",
+      "reference_label": "Recorded reference"
+    },
+    {
+      "clip_id": "16",
+      "file": "clip_16.mp4",
+      "panel_index": 197,
+      "category": "other",
+      "caption": "plants off left foot and quick shuffle to their right.",
+      "motion_id": "011220",
+      "reference_label": "Recorded reference"
+    }
+  ]
+}

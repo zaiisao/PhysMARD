@@ -1,0 +1,2475 @@
+{
+  "environment": {
+    "torch": "2.2.0",
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "reference": "/home/sogang/jaehoon/MARDM/private/port_mini_validation_20261117/results.json",
+  "checkpoint": "/home/sogang/jaehoon/MARDM/analysis/contact_cvae_sandbox/experiments/contact_cvae/runs/joint16_seed20261028/shared_initial.pt",
+  "investigation": "isolated gradient-component probe; no optimizer updates",
+  "result": {
+    "without_physics": {
+      "motion_id": "000047",
+      "step": 7,
+      "seed": 20361040,
+      "recorded_preclip_norm": 77892944.0,
+      "components": {
+        "q_diffusion_likelihood": {
+          "value": -40441.94921875,
+          "gradients": {
+            "mardm": {
+              "norm": 405607.546633741,
+              "max_abs": 15494.93359375
+            },
+            "foot": {
+              "norm": 291.8886595775835,
+              "max_abs": 46.39445495605469
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 405607.6516601135,
+              "max_abs": 15494.93359375
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 205474.55475615314,
+                "max_abs": 11362.134765625
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 172519.45124875574,
+                "max_abs": 6029.38818359375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 139811.8429581269,
+                "max_abs": 3188.1455078125
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 124380.49710671937,
+                "max_abs": 8133.7939453125
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 113318.70798518285,
+                "max_abs": 6238.67431640625
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 100813.62729214606,
+                "max_abs": 2368.2734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 89891.89370068863,
+                "max_abs": 15494.93359375
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 83344.4212985368,
+                "max_abs": 5069.85546875
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 53740.35092251386,
+                "max_abs": 8505.005859375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 53225.9868235906,
+                "max_abs": 1247.051513671875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 31059.88006009935,
+                "max_abs": 11871.3505859375
+              },
+              {
+                "name": "mardm.contact_adapter.state_projection.bias",
+                "norm": 26375.462824670347,
+                "max_abs": 5459.5126953125
+              }
+            ]
+          }
+        },
+        "q_contact_physics_likelihood": {
+          "value": 0.0,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "largest_tensors": []
+          }
+        },
+        "q_floor_physics_likelihood": {
+          "value": 0.0,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "largest_tensors": []
+          }
+        },
+        "q_geometry_kl": {
+          "value": 106.9732666015625,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 3545.1354899525386,
+              "max_abs": 579.4200439453125
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 3545.1354899525386,
+              "max_abs": 579.4200439453125
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 3216.1602426258355,
+                "max_abs": 354.59991455078125
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 1427.3723800176917,
+                "max_abs": 579.4200439453125
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 321.5585965024342,
+                "max_abs": 13.922096252441406
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 283.9776201602264,
+                "max_abs": 53.777931213378906
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 50.13376752134592,
+                "max_abs": 14.338310241699219
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 18.719248227900547,
+                "max_abs": 11.424308776855469
+              }
+            ]
+          }
+        },
+        "q_contact_kl": {
+          "value": 581.2213891269678,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 1978.8123296628914,
+              "max_abs": 317.8126220703125
+            },
+            "text_prior": {
+              "norm": 57.463720169688514,
+              "max_abs": 5.789116859436035
+            },
+            "global": {
+              "norm": 1979.6465126788723,
+              "max_abs": 317.8126220703125
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 1783.4642837041076,
+                "max_abs": 201.05728149414062
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 792.2479960105957,
+                "max_abs": 317.8126220703125
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 268.80393822615736,
+                "max_abs": 44.278438568115234
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 174.19396186282464,
+                "max_abs": 7.3038649559021
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 50.36368179321289,
+                "max_abs": 50.36368179321289
+              },
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 46.16051223659469,
+                "max_abs": 5.789116859436035
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 31.342300415039062,
+                "max_abs": 31.342300415039062
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 30.69010755670044,
+                "max_abs": 1.671392798423767
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 28.12309980193085,
+                "max_abs": 7.888517379760742
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 18.703447503012494,
+                "max_abs": 10.870268821716309
+              },
+              {
+                "name": "text_prior.transition.bias",
+                "norm": 14.143761499237732,
+                "max_abs": 3.331738233566284
+              },
+              {
+                "name": "text_prior.trunk.0.bias",
+                "norm": 4.4309288750906655,
+                "max_abs": 0.9814661741256714
+              }
+            ]
+          }
+        },
+        "q_score_function": {
+          "value": 413909.6728975679,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 78876663.9662408,
+              "max_abs": 12668249.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 78876663.9662408,
+              "max_abs": 12668249.0
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 71089918.31600663,
+                "max_abs": 8014315.5
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 31579597.93316324,
+                "max_abs": 12668249.0
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 10714730.778057156,
+                "max_abs": 1764972.25
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 6943455.118419527,
+                "max_abs": 291137.09375
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 2007533.0,
+                "max_abs": 2007533.0
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 1249327.0,
+                "max_abs": 1249327.0
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 1121007.8934042885,
+                "max_abs": 314442.25
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 745533.7441092448,
+                "max_abs": 433297.1875
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+                "norm": 141487.25,
+                "max_abs": 141487.25
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_contact_sd",
+                "norm": 132268.75,
+                "max_abs": 132268.75
+              },
+              {
+                "name": "foot.prior_transition_logits",
+                "norm": 101359.19335190573,
+                "max_abs": 63711.6171875
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_pitch_sd",
+                "norm": 88002.8125,
+                "max_abs": 88002.8125
+              }
+            ]
+          }
+        },
+        "p_diffusion_likelihood": {
+          "value": -47407.66796875,
+          "gradients": {
+            "mardm": {
+              "norm": 398072.44512084563,
+              "max_abs": 15556.4384765625
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 398072.44512084563,
+              "max_abs": 15556.4384765625
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 191411.21675238898,
+                "max_abs": 13146.388671875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 177045.42920802973,
+                "max_abs": 5670.43212890625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 136314.87696554474,
+                "max_abs": 3255.629150390625
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 127258.95037687656,
+                "max_abs": 8047.51513671875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 120682.8127193365,
+                "max_abs": 7173.79443359375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 104912.78929197918,
+                "max_abs": 2618.316650390625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 87210.99017299816,
+                "max_abs": 15556.4384765625
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 76359.33058673938,
+                "max_abs": 4556.70068359375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 55932.345958342565,
+                "max_abs": 9403.1748046875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 43232.56815866222,
+                "max_abs": 1159.92236328125
+              },
+              {
+                "name": "mardm.MARTransformer.0.attn.proj.weight",
+                "norm": 26545.3817324905,
+                "max_abs": 1027.4268798828125
+              },
+              {
+                "name": "mardm.contact_adapter.state_projection.bias",
+                "norm": 26066.200399140296,
+                "max_abs": 5320.3037109375
+              }
+            ]
+          }
+        },
+        "p_contact_physics_likelihood": {
+          "value": 0.0,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "largest_tensors": []
+          }
+        },
+        "p_floor_physics_likelihood": {
+          "value": 0.0,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "largest_tensors": []
+          }
+        },
+        "p_score_function": {
+          "value": 28046626.0,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 2724220.9398325244,
+              "max_abs": 274448.5625
+            },
+            "global": {
+              "norm": 2724220.9398325244,
+              "max_abs": 274448.5625
+            },
+            "largest_tensors": [
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 2188362.224789544,
+                "max_abs": 274448.5625
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 1454946.4039395677,
+                "max_abs": 79236.828125
+              },
+              {
+                "name": "text_prior.transition.bias",
+                "norm": 670522.7374173627,
+                "max_abs": 157949.921875
+              },
+              {
+                "name": "text_prior.trunk.0.bias",
+                "norm": 210060.00355406853,
+                "max_abs": 46529.02734375
+              },
+              {
+                "name": "text_prior.initial.weight",
+                "norm": 134263.9634252649,
+                "max_abs": 20602.47265625
+              },
+              {
+                "name": "text_prior.initial.bias",
+                "norm": 61876.53382349153,
+                "max_abs": 41068.76953125
+              }
+            ]
+          }
+        },
+        "q_direct_terms": {
+          "value": -39753.75517337303,
+          "gradients": {
+            "mardm": {
+              "norm": 405607.546633741,
+              "max_abs": 15494.93359375
+            },
+            "foot": {
+              "norm": 1884.3314968437492,
+              "max_abs": 308.0018310546875
+            },
+            "text_prior": {
+              "norm": 57.463720169688514,
+              "max_abs": 5.789116859436035
+            },
+            "global": {
+              "norm": 405611.9277012345,
+              "max_abs": 15494.93359375
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 205474.55475615314,
+                "max_abs": 11362.134765625
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 172519.45124875574,
+                "max_abs": 6029.38818359375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 139811.8429581269,
+                "max_abs": 3188.1455078125
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 124380.49710671937,
+                "max_abs": 8133.7939453125
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 113318.70798518285,
+                "max_abs": 6238.67431640625
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 100813.62729214606,
+                "max_abs": 2368.2734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 89891.89370068863,
+                "max_abs": 15494.93359375
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 83344.4212985368,
+                "max_abs": 5069.85546875
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 53740.35092251386,
+                "max_abs": 8505.005859375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 53225.9868235906,
+                "max_abs": 1247.051513671875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 31059.88006009935,
+                "max_abs": 11871.3505859375
+              },
+              {
+                "name": "mardm.contact_adapter.state_projection.bias",
+                "norm": 26375.462824670347,
+                "max_abs": 5459.5126953125
+              }
+            ]
+          }
+        },
+        "p_direct_terms": {
+          "value": -47407.66796875,
+          "gradients": {
+            "mardm": {
+              "norm": 398072.44512084563,
+              "max_abs": 15556.4384765625
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 398072.44512084563,
+              "max_abs": 15556.4384765625
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 191411.21675238898,
+                "max_abs": 13146.388671875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 177045.42920802973,
+                "max_abs": 5670.43212890625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 136314.87696554474,
+                "max_abs": 3255.629150390625
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 127258.95037687656,
+                "max_abs": 8047.51513671875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 120682.8127193365,
+                "max_abs": 7173.79443359375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 104912.78929197918,
+                "max_abs": 2618.316650390625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 87210.99017299816,
+                "max_abs": 15556.4384765625
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 76359.33058673938,
+                "max_abs": 4556.70068359375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 55932.345958342565,
+                "max_abs": 9403.1748046875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 43232.56815866222,
+                "max_abs": 1159.92236328125
+              },
+              {
+                "name": "mardm.MARTransformer.0.attn.proj.weight",
+                "norm": 26545.3817324905,
+                "max_abs": 1027.4268798828125
+              },
+              {
+                "name": "mardm.contact_adapter.state_projection.bias",
+                "norm": 26066.200399140296,
+                "max_abs": 5320.3037109375
+              }
+            ]
+          }
+        },
+        "total_alpha_1": {
+          "value": 374155.9177241949,
+          "gradients": {
+            "mardm": {
+              "norm": 405607.546633741,
+              "max_abs": 15494.93359375
+            },
+            "foot": {
+              "norm": 78878517.61693662,
+              "max_abs": 12668557.0
+            },
+            "text_prior": {
+              "norm": 57.463720169688514,
+              "max_abs": 5.789116859436035
+            },
+            "global": {
+              "norm": 78879560.463599,
+              "max_abs": 12668557.0
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 71091643.79818267,
+                "max_abs": 8014491.5
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 31580345.466950867,
+                "max_abs": 12668557.0
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 10714628.9126676,
+                "max_abs": 1764923.25
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 6943620.083767452,
+                "max_abs": 291141.15625
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 2007483.875,
+                "max_abs": 2007483.875
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 1249296.0,
+                "max_abs": 1249296.0
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 1121033.461133763,
+                "max_abs": 314449.6875
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 745525.9265756089,
+                "max_abs": 433285.25
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 205474.55475615314,
+                "max_abs": 11362.134765625
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 172519.45124875574,
+                "max_abs": 6029.38818359375
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+                "norm": 141487.25,
+                "max_abs": 141487.25
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 139811.8429581269,
+                "max_abs": 3188.1455078125
+              }
+            ]
+          }
+        },
+        "total_alpha_0p5": {
+          "value": 14186686.958862098,
+          "gradients": {
+            "mardm": {
+              "norm": 391650.2157358924,
+              "max_abs": 15525.685546875
+            },
+            "foot": {
+              "norm": 39439258.87028533,
+              "max_abs": 6334278.5
+            },
+            "text_prior": {
+              "norm": 1362139.1972782463,
+              "max_abs": 137227.171875
+            },
+            "global": {
+              "norm": 39464717.8289878,
+              "max_abs": 6334278.5
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 35545821.89909133,
+                "max_abs": 4007245.75
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 15790172.887876363,
+                "max_abs": 6334278.5
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 5357314.4563338,
+                "max_abs": 882461.625
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 3471810.041883726,
+                "max_abs": 145570.578125
+              },
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 1094204.1860100662,
+                "max_abs": 137227.171875
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 1003741.9375,
+                "max_abs": 1003741.9375
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 727488.5483868482,
+                "max_abs": 39619.25
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 624648.0,
+                "max_abs": 624648.0
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 560516.7305668815,
+                "max_abs": 157224.84375
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 372762.96328780445,
+                "max_abs": 216642.625
+              },
+              {
+                "name": "text_prior.transition.bias",
+                "norm": 335268.44153501623,
+                "max_abs": 78976.625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 188059.8231751489,
+                "max_abs": 12254.26171875
+              }
+            ]
+          }
+        },
+        "total_alpha_0": {
+          "value": 27999218.0,
+          "gradients": {
+            "mardm": {
+              "norm": 398072.44512084563,
+              "max_abs": 15556.4384765625
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 2724220.9398325244,
+              "max_abs": 274448.5625
+            },
+            "global": {
+              "norm": 2753151.1764860447,
+              "max_abs": 274448.5625
+            },
+            "largest_tensors": [
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 2188362.224789544,
+                "max_abs": 274448.5625
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 1454946.4039395677,
+                "max_abs": 79236.828125
+              },
+              {
+                "name": "text_prior.transition.bias",
+                "norm": 670522.7374173627,
+                "max_abs": 157949.921875
+              },
+              {
+                "name": "text_prior.trunk.0.bias",
+                "norm": 210060.00355406853,
+                "max_abs": 46529.02734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 191411.21675238898,
+                "max_abs": 13146.388671875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 177045.42920802973,
+                "max_abs": 5670.43212890625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 136314.87696554474,
+                "max_abs": 3255.629150390625
+              },
+              {
+                "name": "text_prior.initial.weight",
+                "norm": 134263.9634252649,
+                "max_abs": 20602.47265625
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 127258.95037687656,
+                "max_abs": 8047.51513671875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 120682.8127193365,
+                "max_abs": 7173.79443359375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 104912.78929197918,
+                "max_abs": 2618.316650390625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 87210.99017299816,
+                "max_abs": 15556.4384765625
+              }
+            ]
+          }
+        }
+      },
+      "log_q": -10.383896517563471,
+      "log_p": -591.6052856445312,
+      "q_nll": -40441.94921875,
+      "p_nll": -47407.66796875,
+      "contact_states_unique": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "support_levels": [
+        0.0
+      ]
+    },
+    "posterior_log_q_attribution": {
+      "full": {
+        "value": -10.383896517563471,
+        "gradients": {
+          "foot": {
+            "norm": 1978.8123320767677,
+            "max_abs": 317.8126220703125
+          },
+          "global": {
+            "norm": 1978.8123320767677,
+            "max_abs": 317.8126220703125
+          },
+          "largest_tensors": [
+            {
+              "name": "foot.geometry_posterior.encoder.0.weight",
+              "norm": 1783.4642837041565,
+              "max_abs": 201.05728149414062
+            },
+            {
+              "name": "foot.geometry_posterior.encoder.0.bias",
+              "norm": 792.2480024848647,
+              "max_abs": 317.8126220703125
+            },
+            {
+              "name": "foot.geometry_posterior.cont_head.weight",
+              "norm": 268.8039369052963,
+              "max_abs": 44.278438568115234
+            },
+            {
+              "name": "foot.geometry_posterior.encoder.2.weight",
+              "norm": 174.19396186282464,
+              "max_abs": 7.3038649559021
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+              "norm": 50.36368179321289,
+              "max_abs": 50.36368179321289
+            },
+            {
+              "name": "foot.foot_contact_emission.pitch_mean",
+              "norm": 31.342300415039062,
+              "max_abs": 31.342300415039062
+            },
+            {
+              "name": "foot.geometry_posterior.encoder.2.bias",
+              "norm": 28.123099950497323,
+              "max_abs": 7.888517379760742
+            },
+            {
+              "name": "foot.geometry_posterior.cont_head.bias",
+              "norm": 18.70344740506448,
+              "max_abs": 10.870268821716309
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+              "norm": 3.5496139526367188,
+              "max_abs": 3.5496139526367188
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_contact_sd",
+              "norm": 3.3182754516601562,
+              "max_abs": 3.3182754516601562
+            },
+            {
+              "name": "foot.prior_transition_logits",
+              "norm": 2.542838946016244,
+              "max_abs": 1.598357081413269
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_pitch_sd",
+              "norm": 2.2077579498291016,
+              "max_abs": 2.2077579498291016
+            }
+          ]
+        }
+      },
+      "detach_sampled_geometry": {
+        "value": -10.383896517563471,
+        "gradients": {
+          "foot": {
+            "norm": 59.637876794398224,
+            "max_abs": 50.36368179321289
+          },
+          "global": {
+            "norm": 59.637876794398224,
+            "max_abs": 50.36368179321289
+          },
+          "largest_tensors": [
+            {
+              "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+              "norm": 50.36368179321289,
+              "max_abs": 50.36368179321289
+            },
+            {
+              "name": "foot.foot_contact_emission.pitch_mean",
+              "norm": 31.342300415039062,
+              "max_abs": 31.342300415039062
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+              "norm": 3.5496139526367188,
+              "max_abs": 3.5496139526367188
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_contact_sd",
+              "norm": 3.3182754516601562,
+              "max_abs": 3.3182754516601562
+            },
+            {
+              "name": "foot.prior_transition_logits",
+              "norm": 2.542838946016244,
+              "max_abs": 1.598357081413269
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_pitch_sd",
+              "norm": 2.2077579498291016,
+              "max_abs": 2.2077579498291016
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_slide_speed_sd",
+              "norm": 1.6815624237060547,
+              "max_abs": 1.6815624237060547
+            },
+            {
+              "name": "foot.foot_contact_emission.air_mean",
+              "norm": 0.21953904628753662,
+              "max_abs": 0.21953904628753662
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_free_speed_sd",
+              "norm": 0.09550857543945312,
+              "max_abs": 0.09550857543945312
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_air_sd",
+              "norm": 0.01420366857200861,
+              "max_abs": 0.01420366857200861
+            },
+            {
+              "name": "foot.prior_init_logits",
+              "norm": 5.619771739546342e-05,
+              "max_abs": 3.981590270996094e-05
+            }
+          ]
+        }
+      },
+      "detach_candidate_heights": {
+        "value": -10.383896517563471,
+        "gradients": {
+          "foot": {
+            "norm": 1978.812332077817,
+            "max_abs": 317.8126220703125
+          },
+          "global": {
+            "norm": 1978.812332077817,
+            "max_abs": 317.8126220703125
+          },
+          "largest_tensors": [
+            {
+              "name": "foot.geometry_posterior.encoder.0.weight",
+              "norm": 1783.4642837041565,
+              "max_abs": 201.05728149414062
+            },
+            {
+              "name": "foot.geometry_posterior.encoder.0.bias",
+              "norm": 792.2480024874859,
+              "max_abs": 317.8126220703125
+            },
+            {
+              "name": "foot.geometry_posterior.cont_head.weight",
+              "norm": 268.8039369052963,
+              "max_abs": 44.278438568115234
+            },
+            {
+              "name": "foot.geometry_posterior.encoder.2.weight",
+              "norm": 174.19396186282464,
+              "max_abs": 7.3038649559021
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+              "norm": 50.36368179321289,
+              "max_abs": 50.36368179321289
+            },
+            {
+              "name": "foot.foot_contact_emission.pitch_mean",
+              "norm": 31.342300415039062,
+              "max_abs": 31.342300415039062
+            },
+            {
+              "name": "foot.geometry_posterior.encoder.2.bias",
+              "norm": 28.123099950497323,
+              "max_abs": 7.888517379760742
+            },
+            {
+              "name": "foot.geometry_posterior.cont_head.bias",
+              "norm": 18.70344740506448,
+              "max_abs": 10.870268821716309
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+              "norm": 3.5496139526367188,
+              "max_abs": 3.5496139526367188
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_contact_sd",
+              "norm": 3.3182754516601562,
+              "max_abs": 3.3182754516601562
+            },
+            {
+              "name": "foot.prior_transition_logits",
+              "norm": 2.542838946016244,
+              "max_abs": 1.598357081413269
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_pitch_sd",
+              "norm": 2.2077579498291016,
+              "max_abs": 2.2077579498291016
+            }
+          ]
+        }
+      },
+      "detach_both_geometry_paths": {
+        "value": -10.383896517563471,
+        "gradients": {
+          "foot": {
+            "norm": 59.637876794398224,
+            "max_abs": 50.36368179321289
+          },
+          "global": {
+            "norm": 59.637876794398224,
+            "max_abs": 50.36368179321289
+          },
+          "largest_tensors": [
+            {
+              "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+              "norm": 50.36368179321289,
+              "max_abs": 50.36368179321289
+            },
+            {
+              "name": "foot.foot_contact_emission.pitch_mean",
+              "norm": 31.342300415039062,
+              "max_abs": 31.342300415039062
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+              "norm": 3.5496139526367188,
+              "max_abs": 3.5496139526367188
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_contact_sd",
+              "norm": 3.3182754516601562,
+              "max_abs": 3.3182754516601562
+            },
+            {
+              "name": "foot.prior_transition_logits",
+              "norm": 2.542838946016244,
+              "max_abs": 1.598357081413269
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_pitch_sd",
+              "norm": 2.2077579498291016,
+              "max_abs": 2.2077579498291016
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_slide_speed_sd",
+              "norm": 1.6815624237060547,
+              "max_abs": 1.6815624237060547
+            },
+            {
+              "name": "foot.foot_contact_emission.air_mean",
+              "norm": 0.21953904628753662,
+              "max_abs": 0.21953904628753662
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_free_speed_sd",
+              "norm": 0.09550857543945312,
+              "max_abs": 0.09550857543945312
+            },
+            {
+              "name": "foot.foot_contact_emission.raw_air_sd",
+              "norm": 0.01420366857200861,
+              "max_abs": 0.01420366857200861
+            },
+            {
+              "name": "foot.prior_init_logits",
+              "norm": 5.619771739546342e-05,
+              "max_abs": 3.981590270996094e-05
+            }
+          ]
+        }
+      }
+    },
+    "with_physics": {
+      "motion_id": "000047",
+      "step": 7,
+      "seed": 20361040,
+      "recorded_preclip_norm": 77892944.0,
+      "components": {
+        "q_diffusion_likelihood": {
+          "value": -40441.9453125,
+          "gradients": {
+            "mardm": {
+              "norm": 405607.546633741,
+              "max_abs": 15494.93359375
+            },
+            "foot": {
+              "norm": 291.88865957758367,
+              "max_abs": 46.39445495605469
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 405607.6516601135,
+              "max_abs": 15494.93359375
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 205474.55475615314,
+                "max_abs": 11362.134765625
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 172519.45124875574,
+                "max_abs": 6029.38818359375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 139811.8429581269,
+                "max_abs": 3188.1455078125
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 124380.49710671937,
+                "max_abs": 8133.7939453125
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 113318.70798518285,
+                "max_abs": 6238.67431640625
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 100813.62729214606,
+                "max_abs": 2368.2734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 89891.89370068863,
+                "max_abs": 15494.93359375
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 83344.4212985368,
+                "max_abs": 5069.85546875
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 53740.35092251386,
+                "max_abs": 8505.005859375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 53225.9868235906,
+                "max_abs": 1247.051513671875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 31059.88006009935,
+                "max_abs": 11871.3505859375
+              },
+              {
+                "name": "mardm.contact_adapter.state_projection.bias",
+                "norm": 26375.462824670347,
+                "max_abs": 5459.5126953125
+              }
+            ]
+          }
+        },
+        "q_contact_physics_likelihood": {
+          "value": 751.4944458007812,
+          "gradients": {
+            "mardm": {
+              "norm": 380880.9441529796,
+              "max_abs": 12496.1572265625
+            },
+            "foot": {
+              "norm": 132.2808025242153,
+              "max_abs": 15.7640962600708
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 380880.967123688,
+              "max_abs": 12496.1572265625
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 285770.5768511266,
+                "max_abs": 3409.155029296875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 204744.00429179656,
+                "max_abs": 2528.2421875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 138618.49806372522,
+                "max_abs": 12496.1572265625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 34920.80784754877,
+                "max_abs": 3888.184814453125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.bias",
+                "norm": 19359.93266014198,
+                "max_abs": 3211.97802734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 11452.860520869568,
+                "max_abs": 437.7214050292969
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.14.adaLN_modulation.1.weight",
+                "norm": 9930.253027533294,
+                "max_abs": 1461.1534423828125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.bias",
+                "norm": 9105.727770088946,
+                "max_abs": 1036.236572265625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.2.adaLN_modulation.1.weight",
+                "norm": 6813.638470126162,
+                "max_abs": 2153.757080078125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 6553.939027684022,
+                "max_abs": 503.8996276855469
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 5474.911430664123,
+                "max_abs": 1016.4750366210938
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 4169.986588960093,
+                "max_abs": 197.5037078857422
+              }
+            ]
+          }
+        },
+        "q_floor_physics_likelihood": {
+          "value": 31.758438110351562,
+          "gradients": {
+            "mardm": {
+              "norm": 1423318.6766594134,
+              "max_abs": 46966.3515625
+            },
+            "foot": {
+              "norm": 9.398102525486957,
+              "max_abs": 1.4306182861328125
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 1423318.6766904409,
+              "max_abs": 46966.3515625
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 1051163.7560917055,
+                "max_abs": 29931.427734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 792282.3710632676,
+                "max_abs": 12795.2802734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 512327.3908424941,
+                "max_abs": 46966.3515625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 129429.04883243631,
+                "max_abs": 14589.6123046875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.bias",
+                "norm": 69224.06242050233,
+                "max_abs": 18847.91796875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.14.adaLN_modulation.1.weight",
+                "norm": 38598.96762672277,
+                "max_abs": 5984.45263671875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.2.adaLN_modulation.1.weight",
+                "norm": 34518.85183819728,
+                "max_abs": 15206.0224609375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.bias",
+                "norm": 33634.07660940031,
+                "max_abs": 3921.6572265625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 32191.083794370148,
+                "max_abs": 1087.15283203125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 23155.80044759886,
+                "max_abs": 2232.48583984375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 21881.037921733077,
+                "max_abs": 5832.67578125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.1.adaLN_modulation.1.weight",
+                "norm": 19399.383630562428,
+                "max_abs": 8891.23828125
+              }
+            ]
+          }
+        },
+        "q_geometry_kl": {
+          "value": 106.9732666015625,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 3545.1354899525386,
+              "max_abs": 579.4200439453125
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 3545.1354899525386,
+              "max_abs": 579.4200439453125
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 3216.1602426258355,
+                "max_abs": 354.59991455078125
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 1427.3723800176917,
+                "max_abs": 579.4200439453125
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 321.5585965024342,
+                "max_abs": 13.922096252441406
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 283.9776201602264,
+                "max_abs": 53.777931213378906
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 50.13376752134592,
+                "max_abs": 14.338310241699219
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 18.719248227900547,
+                "max_abs": 11.424308776855469
+              }
+            ]
+          }
+        },
+        "q_contact_kl": {
+          "value": 581.2213891269678,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 1978.8123296628914,
+              "max_abs": 317.8126220703125
+            },
+            "text_prior": {
+              "norm": 57.463720169688514,
+              "max_abs": 5.789116859436035
+            },
+            "global": {
+              "norm": 1979.6465126788723,
+              "max_abs": 317.8126220703125
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 1783.4642837041076,
+                "max_abs": 201.05728149414062
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 792.2479960105957,
+                "max_abs": 317.8126220703125
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 268.80393822615736,
+                "max_abs": 44.278438568115234
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 174.19396186282464,
+                "max_abs": 7.3038649559021
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 50.36368179321289,
+                "max_abs": 50.36368179321289
+              },
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 46.16051223659469,
+                "max_abs": 5.789116859436035
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 31.342300415039062,
+                "max_abs": 31.342300415039062
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 30.69010755670044,
+                "max_abs": 1.671392798423767
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 28.12309980193085,
+                "max_abs": 7.888517379760742
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 18.703447503012494,
+                "max_abs": 10.870268821716309
+              },
+              {
+                "name": "text_prior.transition.bias",
+                "norm": 14.143761499237732,
+                "max_abs": 3.331738233566284
+              },
+              {
+                "name": "text_prior.trunk.0.bias",
+                "norm": 4.4309288750906655,
+                "max_abs": 0.9814661741256714
+              }
+            ]
+          }
+        },
+        "q_score_function": {
+          "value": 405776.4048259948,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 77326917.90464161,
+              "max_abs": 12419311.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 77326917.90464161,
+              "max_abs": 12419311.0
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 69693211.65308017,
+                "max_abs": 7856955.5
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 30959039.596181657,
+                "max_abs": 12419311.0
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 10504172.216628911,
+                "max_abs": 1730288.5
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 6807021.982563413,
+                "max_abs": 285403.59375
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 1968086.25,
+                "max_abs": 1968086.25
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 1224778.5,
+                "max_abs": 1224778.5
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 1098979.2536248977,
+                "max_abs": 308263.1875
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 730883.0155554423,
+                "max_abs": 424782.375
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+                "norm": 138703.75,
+                "max_abs": 138703.75
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_contact_sd",
+                "norm": 129670.0,
+                "max_abs": 129670.0
+              },
+              {
+                "name": "foot.prior_transition_logits",
+                "norm": 99367.65619447372,
+                "max_abs": 62459.66796875
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_pitch_sd",
+                "norm": 86273.375,
+                "max_abs": 86273.375
+              }
+            ]
+          }
+        },
+        "p_diffusion_likelihood": {
+          "value": 5358.07373046875,
+          "gradients": {
+            "mardm": {
+              "norm": 439169.4409697706,
+              "max_abs": 25898.423828125
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 439169.4409697706,
+              "max_abs": 25898.423828125
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 227991.04090816242,
+                "max_abs": 15185.412109375
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 205168.99330107903,
+                "max_abs": 6498.9580078125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 150278.40623946034,
+                "max_abs": 3269.760009765625
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 137681.756323263,
+                "max_abs": 7338.2421875
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 102093.3038400307,
+                "max_abs": 7187.78955078125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 98625.6838377993,
+                "max_abs": 17721.9140625
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 92538.71783307208,
+                "max_abs": 2244.076904296875
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 63432.62279836992,
+                "max_abs": 9663.0048828125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 55014.856270680335,
+                "max_abs": 1222.194580078125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.0.adaLN_modulation.1.weight",
+                "norm": 45273.94285414367,
+                "max_abs": 25898.423828125
+              },
+              {
+                "name": "mardm.contact_adapter.state_projection.bias",
+                "norm": 34707.49498402768,
+                "max_abs": 8433.783203125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 33551.97750241676,
+                "max_abs": 12404.2060546875
+              }
+            ]
+          }
+        },
+        "p_contact_physics_likelihood": {
+          "value": 212.11839294433594,
+          "gradients": {
+            "mardm": {
+              "norm": 72887.38006739713,
+              "max_abs": 2215.672119140625
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 72887.38006739713,
+              "max_abs": 2215.672119140625
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 53473.04111130502,
+                "max_abs": 668.42724609375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 38675.75177969362,
+                "max_abs": 444.13385009765625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 29120.64871894115,
+                "max_abs": 2215.672119140625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 7463.396396917305,
+                "max_abs": 678.7216796875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.bias",
+                "norm": 4218.187766245441,
+                "max_abs": 907.3154296875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 2171.370141772703,
+                "max_abs": 105.0434341430664
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.2.adaLN_modulation.1.weight",
+                "norm": 2164.7829918401853,
+                "max_abs": 1000.2659912109375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.14.adaLN_modulation.1.weight",
+                "norm": 2095.0652130108756,
+                "max_abs": 391.0350341796875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.bias",
+                "norm": 2013.6645532151238,
+                "max_abs": 180.43939208984375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 1514.7264734342941,
+                "max_abs": 187.68284606933594
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 1324.711109559492,
+                "max_abs": 381.0169372558594
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.1.adaLN_modulation.1.weight",
+                "norm": 1202.0561356172066,
+                "max_abs": 591.74658203125
+              }
+            ]
+          }
+        },
+        "p_floor_physics_likelihood": {
+          "value": 35.218143463134766,
+          "gradients": {
+            "mardm": {
+              "norm": 1121722.8688669552,
+              "max_abs": 33028.19921875
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 1121722.8688669552,
+              "max_abs": 33028.19921875
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 828663.1438092609,
+                "max_abs": 16441.1484375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 611014.1891042326,
+                "max_abs": 8835.515625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 421396.4982289596,
+                "max_abs": 33028.19921875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 104147.867170558,
+                "max_abs": 10116.09375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.bias",
+                "norm": 57686.33054174704,
+                "max_abs": 13818.75
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.14.adaLN_modulation.1.weight",
+                "norm": 30868.364367382834,
+                "max_abs": 5120.9716796875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 30345.434954609555,
+                "max_abs": 1172.4539794921875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.2.adaLN_modulation.1.weight",
+                "norm": 29310.28583802071,
+                "max_abs": 12535.5439453125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.bias",
+                "norm": 27403.528386950817,
+                "max_abs": 2698.09912109375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.15.adaLN_modulation.1.weight",
+                "norm": 18476.648254646298,
+                "max_abs": 4996.2763671875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 18087.78500931983,
+                "max_abs": 1496.2183837890625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.res_blocks.1.adaLN_modulation.1.weight",
+                "norm": 16716.920334857026,
+                "max_abs": 8018.0693359375
+              }
+            ]
+          }
+        },
+        "p_score_function": {
+          "value": -3316190.25,
+          "gradients": {
+            "mardm": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 322107.72028852237,
+              "max_abs": 32450.37109375
+            },
+            "global": {
+              "norm": 322107.72028852237,
+              "max_abs": 32450.37109375
+            },
+            "largest_tensors": [
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 258748.60364725845,
+                "max_abs": 32450.37109375
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 172030.64064715974,
+                "max_abs": 9368.8427734375
+              },
+              {
+                "name": "text_prior.transition.bias",
+                "norm": 79281.58436204253,
+                "max_abs": 18675.759765625
+              },
+              {
+                "name": "text_prior.trunk.0.bias",
+                "norm": 24837.17368829521,
+                "max_abs": 5501.52001953125
+              },
+              {
+                "name": "text_prior.initial.weight",
+                "norm": 15875.164883860327,
+                "max_abs": 2436.004638671875
+              },
+              {
+                "name": "text_prior.initial.bias",
+                "norm": 7316.186351012264,
+                "max_abs": 4855.908203125
+              }
+            ]
+          }
+        },
+        "q_direct_terms": {
+          "value": -38970.49736087303,
+          "gradients": {
+            "mardm": {
+              "norm": 1559378.0857009063,
+              "max_abs": 48863.15234375
+            },
+            "foot": {
+              "norm": 1798.4163226333822,
+              "max_abs": 298.3363342285156
+            },
+            "text_prior": {
+              "norm": 57.463720169688514,
+              "max_abs": 5.789116859436035
+            },
+            "global": {
+              "norm": 1559379.1238077967,
+              "max_abs": 48863.15234375
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 1111547.8223431397,
+                "max_abs": 28103.9140625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 835644.7476822223,
+                "max_abs": 12895.849609375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 547127.7267158806,
+                "max_abs": 48863.15234375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 208479.822612928,
+                "max_abs": 11417.99609375
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 173801.52383760508,
+                "max_abs": 6188.16845703125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 145656.21486132682,
+                "max_abs": 3166.80224609375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 138209.7610160086,
+                "max_abs": 15091.640625
+              },
+              {
+                "name": "mardm.cond_emb.weight",
+                "norm": 125406.55334703255,
+                "max_abs": 8192.8623046875
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 114034.45506582649,
+                "max_abs": 6284.65771484375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 101587.50297600403,
+                "max_abs": 2397.6904296875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 92999.36626287938,
+                "max_abs": 15515.4794921875
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 82347.47286169675,
+                "max_abs": 5026.7978515625
+              }
+            ]
+          }
+        },
+        "p_direct_terms": {
+          "value": 5605.41015625,
+          "gradients": {
+            "mardm": {
+              "norm": 1212247.4836437048,
+              "max_abs": 33755.9609375
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "global": {
+              "norm": 1212247.4836437048,
+              "max_abs": 33755.9609375
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 835113.136235806,
+                "max_abs": 16398.275390625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 618064.8247582148,
+                "max_abs": 9168.5439453125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 424533.2959771509,
+                "max_abs": 33755.9609375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 230228.7785737012,
+                "max_abs": 15315.390625
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 205775.98659580233,
+                "max_abs": 6503.61865234375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 147116.5180555875,
+                "max_abs": 3299.77001953125
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 137877.57135322728,
+                "max_abs": 7348.16455078125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 105038.87287496858,
+                "max_abs": 10299.044921875
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 102192.69471650179,
+                "max_abs": 7252.560546875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 100356.54978267947,
+                "max_abs": 17754.595703125
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+                "norm": 92806.73406231753,
+                "max_abs": 2254.49755859375
+              },
+              {
+                "name": "mardm.MARTransformer.0.adaLN_modulation.1.bias",
+                "norm": 63616.34021351297,
+                "max_abs": 9707.876953125
+              }
+            ]
+          }
+        },
+        "total_alpha_1": {
+          "value": 366805.90746512177,
+          "gradients": {
+            "mardm": {
+              "norm": 1559377.8336171543,
+              "max_abs": 48863.15234375
+            },
+            "foot": {
+              "norm": 77328685.35807207,
+              "max_abs": 12419623.0
+            },
+            "text_prior": {
+              "norm": 57.463720169688514,
+              "max_abs": 5.789116859436035
+            },
+            "global": {
+              "norm": 77344406.63964647,
+              "max_abs": 12419623.0
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 69694841.46055743,
+                "max_abs": 7857171.0
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 30959789.90106599,
+                "max_abs": 12419623.0
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 10504074.600680413,
+                "max_abs": 1730245.375
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 6807169.242000024,
+                "max_abs": 285414.3125
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 1968034.625,
+                "max_abs": 1968034.625
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 1224746.0,
+                "max_abs": 1224746.0
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 1111547.743285621,
+                "max_abs": 28103.9140625
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 1099004.5389802312,
+                "max_abs": 308270.5625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 835644.809125243,
+                "max_abs": 12895.849609375
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 730875.5703210471,
+                "max_abs": 424771.875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 547127.431789908,
+                "max_abs": 48863.15234375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 208479.86213791484,
+                "max_abs": 11417.966796875
+              }
+            ]
+          }
+        },
+        "total_alpha_0p5": {
+          "value": -1471889.4212674391,
+          "gradients": {
+            "mardm": {
+              "norm": 1042538.5885379704,
+              "max_abs": 32422.732421875
+            },
+            "foot": {
+              "norm": 38664342.679036036,
+              "max_abs": 6209811.5
+            },
+            "text_prior": {
+              "norm": 161025.12804962948,
+              "max_abs": 16222.291015625
+            },
+            "global": {
+              "norm": 38678730.726361506,
+              "max_abs": 6209811.5
+            },
+            "largest_tensors": [
+              {
+                "name": "foot.geometry_posterior.encoder.0.weight",
+                "norm": 34847420.730278715,
+                "max_abs": 3928585.5
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.0.bias",
+                "norm": 15479894.950532995,
+                "max_abs": 6209811.5
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.weight",
+                "norm": 5252037.300340206,
+                "max_abs": 865122.6875
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.weight",
+                "norm": 3403584.621000012,
+                "max_abs": 142707.15625
+              },
+              {
+                "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+                "norm": 984017.3125,
+                "max_abs": 984017.3125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 695669.6689661252,
+                "max_abs": 15367.3203125
+              },
+              {
+                "name": "foot.foot_contact_emission.pitch_mean",
+                "norm": 612373.0,
+                "max_abs": 612373.0
+              },
+              {
+                "name": "foot.geometry_posterior.encoder.2.bias",
+                "norm": 549502.2694901156,
+                "max_abs": 154135.28125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 521330.69612392114,
+                "max_abs": 7176.728515625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 395930.3926120195,
+                "max_abs": 32422.732421875
+              },
+              {
+                "name": "foot.geometry_posterior.cont_head.bias",
+                "norm": 365437.78516052355,
+                "max_abs": 212385.9375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 200666.1836538529,
+                "max_abs": 13366.65625
+              }
+            ]
+          }
+        },
+        "total_alpha_0": {
+          "value": -3310584.75,
+          "gradients": {
+            "mardm": {
+              "norm": 1212247.4087940997,
+              "max_abs": 33755.9609375
+            },
+            "foot": {
+              "norm": 0.0,
+              "max_abs": 0.0
+            },
+            "text_prior": {
+              "norm": 322107.72028852237,
+              "max_abs": 32450.37109375
+            },
+            "global": {
+              "norm": 1254311.430067301,
+              "max_abs": 33755.9609375
+            },
+            "largest_tensors": [
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+                "norm": 835113.1400952355,
+                "max_abs": 16398.275390625
+              },
+              {
+                "name": "mardm.DiffMLPs.net.input_proj.weight",
+                "norm": 618064.8301941939,
+                "max_abs": 9168.5439453125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+                "norm": 424533.4115361422,
+                "max_abs": 33755.9609375
+              },
+              {
+                "name": "text_prior.trunk.0.weight",
+                "norm": 258748.60364725845,
+                "max_abs": 32450.37109375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.cond_embed.weight",
+                "norm": 230228.90674277308,
+                "max_abs": 15315.36328125
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+                "norm": 205776.04662793467,
+                "max_abs": 6503.61572265625
+              },
+              {
+                "name": "text_prior.transition.weight",
+                "norm": 172030.64064715974,
+                "max_abs": 9368.8427734375
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+                "norm": 147116.57708222503,
+                "max_abs": 3299.776611328125
+              },
+              {
+                "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+                "norm": 137877.57638345932,
+                "max_abs": 7348.158203125
+              },
+              {
+                "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+                "norm": 105038.89801755165,
+                "max_abs": 10299.052734375
+              },
+              {
+                "name": "mardm.input_process.poseEmbedding.weight",
+                "norm": 102191.14673684348,
+                "max_abs": 7252.216796875
+              },
+              {
+                "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+                "norm": 100356.60512695211,
+                "max_abs": 17754.583984375
+              }
+            ]
+          }
+        }
+      },
+      "log_q": -10.383896517563471,
+      "log_p": -591.6052856445312,
+      "q_nll": -39658.69140625,
+      "p_nll": 5605.41015625,
+      "contact_states_unique": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "support_levels": [
+        0.0
+      ]
+    }
+  }
+}

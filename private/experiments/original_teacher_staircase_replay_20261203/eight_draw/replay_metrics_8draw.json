@@ -1,0 +1,549 @@
+{
+  "model": "original packaged checkpoint + current unrestricted B6",
+  "geometry_draws": 8,
+  "seed_start": 95095,
+  "device": "cpu",
+  "results": [
+    {
+      "motion_id": "005285",
+      "frames": 110,
+      "device": "cpu",
+      "seed_start": 95095,
+      "geometry_draws": 8,
+      "checkpoint_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+      "support_levels_m": [
+        0.0,
+        -0.01647763140499592,
+        0.18969495594501495,
+        0.4112664461135864,
+        0.6161993741989136,
+        0.84832763671875
+      ],
+      "support_hypotheses": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          2,
+          5
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          1,
+          3,
+          5
+        ],
+        [
+          1,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          5
+        ],
+        [
+          2,
+          4,
+          5
+        ],
+        [
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          5
+        ],
+        [
+          0,
+          2,
+          4,
+          5
+        ],
+        [
+          0,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          5
+        ],
+        [
+          1,
+          2,
+          4,
+          5
+        ],
+        [
+          1,
+          3,
+          4,
+          5
+        ],
+        [
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "mean_contact_probability": 0.8326362087273945,
+      "airborne_fraction": 0.16736379127260537,
+      "state_occupancy_all_frames": [
+        0.16736379127260537,
+        0.541674314861397,
+        0.025947200163514744,
+        0.061212514050231086,
+        0.003499133489274188,
+        0.09560892404548808,
+        0.10469412211748948
+      ],
+      "state_occupancy_given_contact": [
+        0.541695769743602,
+        0.0268542370833229,
+        0.0720624137857354,
+        0.06552584397636621,
+        0.09730705153490375,
+        0.16767079228677081
+      ],
+      "contact_region_probability_flat_forefoot_toe_tip": [
+        0.5685500068269249,
+        0.1375882577621016,
+        0.26497784382167455
+      ],
+      "sticking_given_contact": 0.7110652350642411,
+      "sliding_given_contact": 0.26005087334645993,
+      "mean_top_support_probability": 0.9999999999999922,
+      "support_level_switches_while_contact": 0,
+      "contact_region_switches_while_contact": 17,
+      "mean_ankle_speed_m_s": [
+        0.3928021192550659,
+        0.4302418529987335
+      ],
+      "mean_toe_speed_m_s": [
+        0.3345790207386017,
+        0.3551138639450073
+      ],
+      "mean_ankle_displacement_mm_frame": [
+        19.640106201171875,
+        21.51209259033203
+      ],
+      "mean_toe_displacement_mm_frame": [
+        16.72895050048828,
+        17.755693435668945
+      ],
+      "persistent_sticking_point_speed_mean_p95_m_s": [
+        0.02693980373442173,
+        0.09787815958261477
+      ],
+      "persistent_sticking_pairs": 140,
+      "geometry_parameter_std_across_draws": [
+        [
+          0.012458636425435543,
+          0.008981378749012947,
+          0.0226522795855999,
+          0.006330087315291166,
+          0.011350027285516262,
+          0.00889271218329668
+        ],
+        [
+          0.009679160080850124,
+          0.0041432068683207035,
+          0.011901273392140865,
+          0.008404762484133244,
+          0.008791006170213223,
+          0.009073707275092602
+        ]
+      ],
+      "mean_plantar_point_coordinate_sd_across_draws_m": 0.0012845261953771114,
+      "max_plantar_point_coordinate_sd_across_draws_m": 0.0032204047311097383,
+      "geometry_note": "Each draw samples one sequence-level geometry; candidate floors are derived from posterior-mean geometry and were identical across all eight draws."
+    },
+    {
+      "motion_id": "009035",
+      "frames": 123,
+      "device": "cpu",
+      "seed_start": 95095,
+      "geometry_draws": 8,
+      "checkpoint_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+      "support_levels_m": [
+        0.0,
+        0.1899208128452301,
+        0.3804168701171875,
+        0.5850216150283813,
+        0.7733704447746277
+      ],
+      "support_hypotheses": [
+        [
+          0
+        ],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          3
+        ],
+        [
+          0,
+          1,
+          4
+        ],
+        [
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          3,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          0,
+          1,
+          2,
+          4
+        ],
+        [
+          0,
+          1,
+          3,
+          4
+        ],
+        [
+          0,
+          2,
+          3,
+          4
+        ],
+        [
+          1,
+          2,
+          3,
+          4
+        ],
+        [
+          0,
+          1,
+          2,
+          3,
+          4
+        ]
+      ],
+      "mean_contact_probability": 0.8403457124527515,
+      "airborne_fraction": 0.15965428754724845,
+      "state_occupancy_all_frames": [
+        0.15965428754724845,
+        0.6770554104207661,
+        0.02163670294336295,
+        0.012368116108831597,
+        0.009302871400446245,
+        0.07963955220205185,
+        0.0403430593772928
+      ],
+      "state_occupancy_given_contact": [
+        0.6771006290124929,
+        0.02693820677663179,
+        0.01677428059583856,
+        0.04664735927974232,
+        0.08055134242703671,
+        0.15198818190825772
+      ],
+      "contact_region_probability_flat_forefoot_toe_tip": [
+        0.7040388357891247,
+        0.06342163987558089,
+        0.23253952433529443
+      ],
+      "sticking_given_contact": 0.7744262520353682,
+      "sliding_given_contact": 0.2255737479646318,
+      "mean_top_support_probability": 1.0,
+      "support_level_switches_while_contact": 0,
+      "contact_region_switches_while_contact": 22,
+      "mean_ankle_speed_m_s": [
+        0.3395964205265045,
+        0.37263840436935425
+      ],
+      "mean_toe_speed_m_s": [
+        0.3233734965324402,
+        0.3485548496246338
+      ],
+      "mean_ankle_displacement_mm_frame": [
+        16.979822158813477,
+        18.631919860839844
+      ],
+      "mean_toe_displacement_mm_frame": [
+        16.16867446899414,
+        17.42774200439453
+      ],
+      "persistent_sticking_point_speed_mean_p95_m_s": [
+        0.031034039333462715,
+        0.09351178817451
+      ],
+      "persistent_sticking_pairs": 176,
+      "geometry_parameter_std_across_draws": [
+        [
+          0.012491127476096153,
+          0.009119754657149315,
+          0.022559693083167076,
+          0.006648135371506214,
+          0.011452698148787022,
+          0.008915748447179794
+        ],
+        [
+          0.009530906565487385,
+          0.00422557070851326,
+          0.011918104253709316,
+          0.008925043046474457,
+          0.00890661682933569,
+          0.009272011928260326
+        ]
+      ],
+      "mean_plantar_point_coordinate_sd_across_draws_m": 0.0013026645174250007,
+      "max_plantar_point_coordinate_sd_across_draws_m": 0.003199945902451873,
+      "geometry_note": "Each draw samples one sequence-level geometry; candidate floors are derived from posterior-mean geometry and were identical across all eight draws."
+    }
+  ]
+}

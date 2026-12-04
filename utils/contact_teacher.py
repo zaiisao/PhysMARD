@@ -54,3 +54,62 @@ class TextOnlyContactSampler:
         states = self.prior.sample(self.encode_text(captions), 4 * token_lengths)
         states = F.pad(states, (0, frames - states.shape[-1]))
         return geometry, states
+
+
+class TeacherLabeledDataset(torch.utils.data.Dataset):
+    """Adds frozen-teacher (g, s, support heights) to each training item, computed in DataLoader workers.
+
+    Same teacher model and sampler as ContactTeacher, run on CPU per item so the per-sequence posterior
+    sampling overlaps with GPU training instead of serializing ahead of it. Items are padded motions of
+    length F; states and heights are zero beyond the item's length, as ContactTeacher produces them.
+    """
+
+    def __init__(self, dataset, checkpoint, mean, std):
+        self.dataset = dataset
+        self.checkpoint = checkpoint
+        self.mean = torch.as_tensor(mean, dtype=torch.float32)
+        self.std = torch.as_tensor(std, dtype=torch.float32)
+        self.teacher = None
+
+    def __len__(self):
+        return len(self.dataset)
+
+    def __getitem__(self, index):
+        if self.teacher is None:
+            # One single-threaded CPU copy per worker process.
+            torch.set_num_threads(1)
+            self.teacher = ContactTeacher(torch.device('cpu'), self.checkpoint)
+        caption, motion, length = self.dataset[index]
+        motion_tensor = torch.as_tensor(motion, dtype=torch.float32)[None]
+        geometry, states, heights = self.teacher(motion_tensor, torch.tensor([length]), self.mean, self.std)
+        return caption, motion, length, geometry[0], states[0], heights[0]
+
+
+class MicrobatchLoader:
+    """Draw small teacher-labeled micro-batches from loader workers and concatenate them into full batches.
+
+    Workers own whole batches in torch.utils.data.DataLoader and batches are returned in order, so one slow
+    teacher sequence stalls its batch and everything queued behind it. With micro-batches and a deep queue
+    the stall is confined to a few sequences while the other workers keep going. Shuffling, the per-item
+    teacher draw and the full batch size are unchanged; drop_last applies to full batches.
+    """
+
+    def __init__(self, dataset, batch_size, microbatch, num_workers, prefetch, generator=None):
+        assert batch_size % microbatch == 0
+        self.batch_size = batch_size
+        self.parts = batch_size // microbatch
+        self.loader = torch.utils.data.DataLoader(
+            dataset, batch_size=microbatch, shuffle=True, drop_last=True, num_workers=num_workers,
+            prefetch_factor=prefetch, persistent_workers=True, generator=generator)
+
+    def __len__(self):
+        return len(self.loader) // self.parts
+
+    def __iter__(self):
+        parts = []
+        for microbatch in self.loader:
+            parts.append(microbatch)
+            if len(parts) == self.parts:
+                yield [sum((list(p[0]) for p in parts), [])] + [
+                    torch.cat([p[i] for p in parts]) for i in range(1, len(parts[0]))]
+                parts = []

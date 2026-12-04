@@ -1,0 +1,52 @@
+[
+  {
+    "file": "failure_01.mp4",
+    "generated_mapping": {
+      "Generated A": "B r0.1",
+      "Generated B": "C r0.3",
+      "Generated C": "D r1.0",
+      "Generated D": "A control",
+      "Generated E": "Original 48k EMA"
+    }
+  },
+  {
+    "file": "failure_02.mp4",
+    "generated_mapping": {
+      "Generated A": "B r0.1",
+      "Generated B": "D r1.0",
+      "Generated C": "A control",
+      "Generated D": "C r0.3",
+      "Generated E": "Original 48k EMA"
+    }
+  },
+  {
+    "file": "failure_03.mp4",
+    "generated_mapping": {
+      "Generated A": "A control",
+      "Generated B": "C r0.3",
+      "Generated C": "Original 48k EMA",
+      "Generated D": "D r1.0",
+      "Generated E": "B r0.1"
+    }
+  },
+  {
+    "file": "failure_04.mp4",
+    "generated_mapping": {
+      "Generated A": "B r0.1",
+      "Generated B": "Original 48k EMA",
+      "Generated C": "C r0.3",
+      "Generated D": "A control",
+      "Generated E": "D r1.0"
+    }
+  },
+  {
+    "file": "failure_05.mp4",
+    "generated_mapping": {
+      "Generated A": "C r0.3",
+      "Generated B": "B r0.1",
+      "Generated C": "Original 48k EMA",
+      "Generated D": "A control",
+      "Generated E": "D r1.0"
+    }
+  }
+]

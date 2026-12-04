@@ -1,0 +1,8 @@
+artifact,path,size_bytes,sha256,recorded_update_or_epoch,status,provenance
+packaged_contact_vae,/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt,108305,0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f,,verified,Sidecar says converted from raw hash 0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb
+z0u_A_12000,/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_A_control/model/it012000.tar,4711884130,,,present,Nov 2026 S3 run; log reports 12000 iterations complete
+z0u_B_12000,/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_B_r0.1/model/it012000.tar,4711884130,,,present,Nov 2026 S3 run; log exists
+z0u_C_12000,/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_C_r0.3/model/it012000.tar,4711884130,,,present,Nov 2026 S3 run; log/eval artifacts exist
+z0u_D_12000,/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_D_r1.0/model/it012000.tar,4711884130,,,present,Nov 2026 S3 run; log reports 12000 iterations complete
+direct_z0_48k,,,,,,Not located in bounded S3 search; remote/archive search pending
+original_raw_teacher,,,,0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb,,Expected raw hash listed in package sidecar; independent file match pending

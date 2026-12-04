@@ -1,0 +1,7 @@
+{
+  "original_s3_data_roots": ["/disk4/jaehoon/HumanML3D", "/disk4/jaehoon/datasets"],
+  "fatcat_data_roots": ["/data/ssd0/jaehoon/physmard_recovery/ (remote inventory pending)"],
+  "comparison": "not_performed",
+  "required_checks": ["relative path inventory", "file counts", "logical sizes", "SHA-256 for essential arrays/statistics/splits", "normalization and preprocessing sidecars", "symlink and hard-link accounting"],
+  "conclusion": "Fatcat reconstructed arrays are neither confirmed identical nor different from S3 originals."
+}

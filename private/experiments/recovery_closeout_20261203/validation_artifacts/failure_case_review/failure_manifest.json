@@ -1,0 +1,150 @@
+{
+  "selection_rule": "Union of top penetration-depth/rate records from 256-item physical results; metrics-selected by design, not representative or blinded evidence. Uses saved arrays only.",
+  "clips": [
+    {
+      "file": "failure_01.mp4",
+      "panel_index": 236,
+      "motion_id": "010479",
+      "caption": "an exuberant man does a russian dance.",
+      "category": "dancing",
+      "scores": {
+        "xstart_48k_ema": {
+          "joint_pen_mean_mm": 1.2642747024074197,
+          "joint_pen_rate": 0.08749999850988388
+        },
+        "z0u_A_control": {
+          "joint_pen_mean_mm": 0.03706791903823614,
+          "joint_pen_rate": 0.0062500000931322575
+        },
+        "z0u_B_r0.1": {
+          "joint_pen_mean_mm": 0.14107112656347454,
+          "joint_pen_rate": 0.0234375
+        },
+        "z0u_C_r0.3": {
+          "joint_pen_mean_mm": 0.013016141565458383,
+          "joint_pen_rate": 0.0031250000465661287
+        },
+        "z0u_D_r1.0": {
+          "joint_pen_mean_mm": 0.12412120122462511,
+          "joint_pen_rate": 0.0078125
+        }
+      }
+    },
+    {
+      "file": "failure_02.mp4",
+      "panel_index": 116,
+      "motion_id": "M010479",
+      "caption": "an exuberant man does a russian dance.",
+      "category": "dancing",
+      "scores": {
+        "xstart_48k_ema": {
+          "joint_pen_mean_mm": 0.647735025268048,
+          "joint_pen_rate": 0.04218750074505806
+        },
+        "z0u_A_control": {
+          "joint_pen_mean_mm": 1.199608319438994,
+          "joint_pen_rate": 0.06406249850988388
+        },
+        "z0u_B_r0.1": {
+          "joint_pen_mean_mm": 0.48783220699988306,
+          "joint_pen_rate": 0.02968749962747097
+        },
+        "z0u_C_r0.3": {
+          "joint_pen_mean_mm": 0.47542620450258255,
+          "joint_pen_rate": 0.02812500111758709
+        },
+        "z0u_D_r1.0": {
+          "joint_pen_mean_mm": 0.26885836268775165,
+          "joint_pen_rate": 0.02187499962747097
+        }
+      }
+    },
+    {
+      "file": "failure_03.mp4",
+      "panel_index": 239,
+      "motion_id": "000807",
+      "caption": "person doing three full jumping jack exercise",
+      "category": "jumping",
+      "scores": {
+        "xstart_48k_ema": {
+          "joint_pen_mean_mm": 0.0,
+          "joint_pen_rate": 0.0
+        },
+        "z0u_A_control": {
+          "joint_pen_mean_mm": 0.7648480823263526,
+          "joint_pen_rate": 0.03437500074505806
+        },
+        "z0u_B_r0.1": {
+          "joint_pen_mean_mm": 1.1369491694495082,
+          "joint_pen_rate": 0.03750000149011612
+        },
+        "z0u_C_r0.3": {
+          "joint_pen_mean_mm": 0.4716982657555491,
+          "joint_pen_rate": 0.046875
+        },
+        "z0u_D_r1.0": {
+          "joint_pen_mean_mm": 0.9924013866111636,
+          "joint_pen_rate": 0.04062500223517418
+        }
+      }
+    },
+    {
+      "file": "failure_04.mp4",
+      "panel_index": 146,
+      "motion_id": "004489",
+      "caption": "person runs a third of a circle clockwise",
+      "category": "running",
+      "scores": {
+        "xstart_48k_ema": {
+          "joint_pen_mean_mm": 0.8960244595073164,
+          "joint_pen_rate": 0.05681818351149559
+        },
+        "z0u_A_control": {
+          "joint_pen_mean_mm": 0.5585973849520087,
+          "joint_pen_rate": 0.09090909361839294
+        },
+        "z0u_B_r0.1": {
+          "joint_pen_mean_mm": 0.19921809143852443,
+          "joint_pen_rate": 0.034090910106897354
+        },
+        "z0u_C_r0.3": {
+          "joint_pen_mean_mm": 0.9385640732944012,
+          "joint_pen_rate": 0.07386364042758942
+        },
+        "z0u_D_r1.0": {
+          "joint_pen_mean_mm": 0.18026090401690453,
+          "joint_pen_rate": 0.017045455053448677
+        }
+      }
+    },
+    {
+      "file": "failure_05.mp4",
+      "panel_index": 22,
+      "motion_id": "M012946",
+      "caption": "someone jumps up and down in the same spot.",
+      "category": "jumping",
+      "scores": {
+        "xstart_48k_ema": {
+          "joint_pen_mean_mm": 1.1377835180610418,
+          "joint_pen_rate": 0.07692307978868484
+        },
+        "z0u_A_control": {
+          "joint_pen_mean_mm": 0.5987961194477975,
+          "joint_pen_rate": 0.11538462340831757
+        },
+        "z0u_B_r0.1": {
+          "joint_pen_mean_mm": 0.07203561835922301,
+          "joint_pen_rate": 0.014423077926039696
+        },
+        "z0u_C_r0.3": {
+          "joint_pen_mean_mm": 0.03159452899126336,
+          "joint_pen_rate": 0.009615384973585606
+        },
+        "z0u_D_r1.0": {
+          "joint_pen_mean_mm": 0.0,
+          "joint_pen_rate": 0.0
+        }
+      }
+    }
+  ]
+}

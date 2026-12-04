@@ -1,0 +1,12 @@
+[
+  {"date": "2026-10-08", "evidence": "Git history", "event": "DDPM defaults, clean-prediction exposure, physics loss scaffolding"},
+  {"date": "2026-10-09", "evidence": "commit 39a941b", "event": "Sequence-total VLB and terminal prior"},
+  {"date": "2026-10-10", "evidence": "Git history and /disk1 checkpoints", "event": "Ground likelihood, physics diagnostics, timestep scaling, DDIM clean estimates and multiple runs"},
+  {"date": "2026-10-17", "evidence": "/disk4/jaehoon/PhysMARD_experiments/objective_estimator_20261017", "event": "A/B/C/D short objective-estimator study"},
+  {"date": "2026-10-24..29", "evidence": "Git history", "event": "Structured foot-contact VAE source frozen and packaged"},
+  {"date": "2026-11-16..18", "evidence": "private source review, minival, replay and gradient artifacts", "event": "Contact-conditioned implementation and diagnostics"},
+  {"date": "2026-11-20", "evidence": "commits d19538f and eb7980a", "event": "Contact-conditioned PhysMARD and prior distillation trainer"},
+  {"date": "2026-11-21..22", "evidence": "/disk1/jaehoon/MARDM/checkpoints/t2m/z0u_*", "event": "Several 12k direct-z0 objective runs; evaluation assets partially present"},
+  {"date": "2026-11-20..22", "evidence": "/disk4/.../pidm_* reports", "event": "Terminal estimator and gradient diagnostics"},
+  {"date": "2026-11-24 onward", "evidence": "user-provided history; Fatcat unavailable", "event": "Recovery and reconstruction work described but not independently inventoried"}
+]

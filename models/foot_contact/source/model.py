@@ -135,6 +135,20 @@ def log_prefix_scan(m):
     return m
 
 
+def chain_log_partition_forward(init, frame, edge, lengths):
+    """Same value as chain_log_partition, by the sequential forward recursion: O(T K^2) instead of O(T log T K^3).
+
+    Used for teacher sampling, where chains are scored one sequence at a time; the parallel scan suits
+    batched GPU training. edge is [B, T-1, K, K] or [K, K]; padded steps keep alpha unchanged (identity).
+    """
+    alpha = init + frame[:, 0]
+    for step in range(1, frame.shape[1]):
+        step_edge = edge[:, step - 1] if edge.dim() == 4 else edge
+        updated = torch.logsumexp(alpha[:, :, None] + step_edge + frame[:, step, None, :], dim=-2)
+        alpha = torch.where((step < lengths)[:, None], updated, alpha)
+    return torch.logsumexp(alpha, dim=-1)
+
+
 def chain_log_partition(init, frame, edge, lengths):
     """Compute the exact state-marginalized log score with a parallel prefix scan."""
     t, k = frame.shape[1:]

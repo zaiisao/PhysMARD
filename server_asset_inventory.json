@@ -1,0 +1,17 @@
+{
+  "investigation_date": "2026-12-03",
+  "host": "S3",
+  "user": "sogang",
+  "workspace": "/home/sogang/jaehoon/MARDM",
+  "remote_fatcat": {"status": "unavailable", "error": "ssh fatcat attempted ws1.csie.ntu.edu.tw; DNS Temporary failure in name resolution; key exchange closed"},
+  "gpu": {"nvidia_smi": "failed: could not communicate with NVIDIA driver", "python_cuda_probe": "not run"},
+  "filesystems": [
+    {"mount": "/", "size": "879G", "available": "30G", "use_percent": "97%"},
+    {"mount": "/disk1", "size": "13T", "available": "70G", "use_percent": "100%"},
+    {"mount": "/disk2", "size": "1.8T", "available": "1.7T", "use_percent": "4%"},
+    {"mount": "/disk3", "size": "7.3T", "available": "869G", "use_percent": "88%"},
+    {"mount": "/disk4", "size": "7.3T", "available": "370G", "use_percent": "95%"}
+  ],
+  "research_roots": ["/home/sogang/jaehoon/MARDM", "/disk1/jaehoon/MARDM", "/disk4/jaehoon/MARDM", "/disk4/jaehoon/PhysMARD_experiments", "/disk4/jaehoon/HumanML3D"],
+  "notes": ["Read-only investigation; no training or migration.", "No SMART/filesystem repair checks performed.", "No exhaustive all-volume scan was completed; bounded negative findings are not proofs of absence."]
+}

@@ -1,0 +1,25 @@
+{
+  "motion_ids": [
+    "000211",
+    "000133"
+  ],
+  "captions": {
+    "000211": "someone walks slowly clockwise in a complete circle and then stops.",
+    "000133": "a person runs and then jumps and stops, then continues to run forward."
+  },
+  "fps": 20,
+  "initial_final_shared_conditions": true,
+  "conditioned_updated_conditions": "posterior resampled after training",
+  "paths": [
+    "000211__initial__remasking",
+    "000211__initial__conditioned_shared",
+    "000133__initial__remasking",
+    "000133__initial__conditioned_shared",
+    "000211__final__remasking",
+    "000211__final__conditioned_shared",
+    "000211__final__conditioned_updated",
+    "000133__final__remasking",
+    "000133__final__conditioned_shared",
+    "000133__final__conditioned_updated"
+  ]
+}

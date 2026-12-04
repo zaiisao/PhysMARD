@@ -57,7 +57,7 @@ def main(args):
     model_key = 'ae'
     ae.load_state_dict(ckpt[model_key])
 
-    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text')
+    ema_mardm = MARDM_models[args.model](ae_dim=ae.output_emb_width, cond_mode='text', prediction=args.prediction)
     model_dir = os.path.join(model_dir, 'latest.tar')
     checkpoint = torch.load(model_dir, map_location='cpu')
     missing_keys2, unexpected_keys2 = ema_mardm.load_state_dict(checkpoint['ema_mardm'], strict=False)
@@ -132,6 +132,7 @@ def main(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument('--prediction', choices=('epsilon', 'xstart'), default='epsilon')
     parser.add_argument('--name', type=str, default='MARDM')
     parser.add_argument('--ae_name', type=str, default="AE")
     parser.add_argument('--ae_model', type=str, default='AE_Model')

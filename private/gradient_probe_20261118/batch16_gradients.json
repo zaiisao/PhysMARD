@@ -1,0 +1,518 @@
+{
+  "torch": "2.2.0",
+  "gpu": "NVIDIA RTX A6000",
+  "batch_size": 16,
+  "seed": 20361028,
+  "alpha": 0.5,
+  "loss": 1583933.403151716,
+  "loss_leave_one_out": 288882.3148585952,
+  "global_preclip_norm": 622060.9728330013,
+  "components": {
+    "q_score_function": {
+      "value": -17157.735711793226,
+      "gradients": {
+        "global": 995223.1672125811,
+        "mardm": 0.0,
+        "foot": 995223.1672125811,
+        "text_prior": 0.0,
+        "largest_tensors": [
+          {
+            "name": "foot.geometry_posterior.encoder.0.weight",
+            "norm": 872012.614052401
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.0.bias",
+            "norm": 437975.9947362811
+          },
+          {
+            "name": "foot.geometry_posterior.cont_head.weight",
+            "norm": 148720.96944938393
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.2.weight",
+            "norm": 102646.8292963049
+          },
+          {
+            "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+            "norm": 48363.70703125
+          },
+          {
+            "name": "foot.foot_contact_emission.pitch_mean",
+            "norm": 36209.546875
+          },
+          {
+            "name": "foot.foot_contact_emission.raw_stick_speed_sd",
+            "norm": 23433.640625
+          },
+          {
+            "name": "foot.foot_contact_emission.air_mean",
+            "norm": 21331.96484375
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.2.bias",
+            "norm": 17721.123765967783
+          },
+          {
+            "name": "foot.prior_transition_logits",
+            "norm": 15666.288919970124
+          }
+        ]
+      }
+    },
+    "p_score_function": {
+      "value": 3195018.25,
+      "gradients": {
+        "global": 289931.9224471918,
+        "mardm": 0.0,
+        "foot": 0.0,
+        "text_prior": 289931.9224471918,
+        "largest_tensors": [
+          {
+            "name": "text_prior.trunk.0.weight",
+            "norm": 230015.00213240294
+          },
+          {
+            "name": "text_prior.transition.weight",
+            "norm": 159028.0489916845
+          },
+          {
+            "name": "text_prior.transition.bias",
+            "norm": 71654.02137375217
+          },
+          {
+            "name": "text_prior.trunk.0.bias",
+            "norm": 22122.843620008116
+          },
+          {
+            "name": "text_prior.initial.weight",
+            "norm": 14038.012780395658
+          },
+          {
+            "name": "text_prior.initial.bias",
+            "norm": 6550.82362497073
+          }
+        ]
+      }
+    },
+    "q_score_leave_one_out": {
+      "value": -94871.78729803493,
+      "gradients": {
+        "global": 922387.8898772976,
+        "mardm": 0.0,
+        "foot": 922387.8898772976,
+        "text_prior": 0.0,
+        "largest_tensors": [
+          {
+            "name": "foot.geometry_posterior.encoder.0.weight",
+            "norm": 792755.8588064294
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.0.bias",
+            "norm": 420627.01306018885
+          },
+          {
+            "name": "foot.geometry_posterior.cont_head.weight",
+            "norm": 161672.42353163217
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.2.weight",
+            "norm": 100057.63909793479
+          },
+          {
+            "name": "foot.foot_contact_emission.raw_flat_pitch_sd",
+            "norm": 64772.84375
+          },
+          {
+            "name": "foot.foot_contact_emission.pitch_mean",
+            "norm": 39117.18359375
+          },
+          {
+            "name": "foot.foot_contact_emission.air_mean",
+            "norm": 37305.0859375
+          },
+          {
+            "name": "foot.foot_contact_emission.raw_contact_sd",
+            "norm": 30047.43359375
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.2.bias",
+            "norm": 18159.266380368295
+          },
+          {
+            "name": "foot.foot_contact_emission.raw_slide_speed_sd",
+            "norm": 16436.44921875
+          }
+        ]
+      }
+    },
+    "p_score_leave_one_out": {
+      "value": 682630.125,
+      "gradients": {
+        "global": 282231.106651054,
+        "mardm": 0.0,
+        "foot": 0.0,
+        "text_prior": 282231.106651054,
+        "largest_tensors": [
+          {
+            "name": "text_prior.trunk.0.weight",
+            "norm": 222777.75159522108
+          },
+          {
+            "name": "text_prior.transition.weight",
+            "norm": 156338.45113942007
+          },
+          {
+            "name": "text_prior.transition.bias",
+            "norm": 69746.04227734565
+          },
+          {
+            "name": "text_prior.trunk.0.bias",
+            "norm": 21401.81353698223
+          },
+          {
+            "name": "text_prior.initial.weight",
+            "norm": 14550.618120749268
+          },
+          {
+            "name": "text_prior.initial.bias",
+            "norm": 6963.557084050012
+          }
+        ]
+      }
+    },
+    "q_direct_terms": {
+      "value": -3689.5478285247023,
+      "gradients": {
+        "global": 210079.12051268452,
+        "mardm": 210075.5952644751,
+        "foot": 1216.959896555334,
+        "text_prior": 12.58052661316718,
+        "largest_tensors": [
+          {
+            "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+            "norm": 85364.99095119533
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+            "norm": 82449.36912761739
+          },
+          {
+            "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+            "norm": 75630.0232601671
+          },
+          {
+            "name": "mardm.DiffMLPs.net.cond_embed.weight",
+            "norm": 70963.03544492702
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+            "norm": 64448.170253290395
+          },
+          {
+            "name": "mardm.DiffMLPs.net.input_proj.weight",
+            "norm": 62324.87533171403
+          },
+          {
+            "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+            "norm": 48403.33849567654
+          },
+          {
+            "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+            "norm": 47948.52060857341
+          },
+          {
+            "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+            "norm": 42110.14142173304
+          },
+          {
+            "name": "mardm.cond_emb.weight",
+            "norm": 27764.355048434783
+          }
+        ]
+      }
+    },
+    "p_direct_terms": {
+      "value": -6304.16015625,
+      "gradients": {
+        "global": 578661.0408643794,
+        "mardm": 578661.0408643794,
+        "foot": 0.0,
+        "text_prior": 0.0,
+        "largest_tensors": [
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+            "norm": 371172.12970594707
+          },
+          {
+            "name": "mardm.DiffMLPs.net.input_proj.weight",
+            "norm": 281928.8426706224
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+            "norm": 264197.99845496076
+          },
+          {
+            "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+            "norm": 98221.31142904721
+          },
+          {
+            "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+            "norm": 90040.72489142606
+          },
+          {
+            "name": "mardm.DiffMLPs.net.cond_embed.weight",
+            "norm": 86458.42905927068
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.bias",
+            "norm": 65997.56803557879
+          },
+          {
+            "name": "mardm.DiffMLPs.net.time_embed.mlp.2.weight",
+            "norm": 59073.98852559195
+          },
+          {
+            "name": "mardm.MARTransformer.0.mlp.fc1.weight",
+            "norm": 57246.2274976483
+          },
+          {
+            "name": "mardm.MARTransformer.0.adaLN_modulation.1.weight",
+            "norm": 50076.76055041236
+          }
+        ]
+      }
+    },
+    "total_alpha_0p5": {
+      "value": 1583933.403151716,
+      "gradients": {
+        "global": 622060.9728330013,
+        "mardm": 343130.3034748328,
+        "foot": 498202.27976669377,
+        "text_prior": 144968.74557806647,
+        "largest_tensors": [
+          {
+            "name": "foot.geometry_posterior.encoder.0.weight",
+            "norm": 436531.41924431897
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.0.bias",
+            "norm": 219262.71932414075
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+            "norm": 190901.66127801445
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+            "norm": 153895.35142563147
+          },
+          {
+            "name": "mardm.DiffMLPs.net.input_proj.weight",
+            "norm": 145169.929016686
+          },
+          {
+            "name": "text_prior.trunk.0.weight",
+            "norm": 115009.79015885205
+          },
+          {
+            "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+            "norm": 91688.39639230967
+          },
+          {
+            "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+            "norm": 82721.25096490876
+          },
+          {
+            "name": "text_prior.transition.weight",
+            "norm": 79515.4325550791
+          },
+          {
+            "name": "mardm.DiffMLPs.net.cond_embed.weight",
+            "norm": 77123.3344649701
+          }
+        ]
+      }
+    },
+    "total_alpha_0p5_leave_one_out": {
+      "value": 288882.3148585952,
+      "gradients": {
+        "global": 592366.3969039358,
+        "mardm": 343130.3034748328,
+        "foot": 461785.24820820714,
+        "text_prior": 141116.7160739821,
+        "largest_tensors": [
+          {
+            "name": "foot.geometry_posterior.encoder.0.weight",
+            "norm": 396908.12721837003
+          },
+          {
+            "name": "foot.geometry_posterior.encoder.0.bias",
+            "norm": 210588.0892478117
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.linear.weight",
+            "norm": 190901.66127801445
+          },
+          {
+            "name": "mardm.DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+            "norm": 153895.35142563147
+          },
+          {
+            "name": "mardm.DiffMLPs.net.input_proj.weight",
+            "norm": 145169.929016686
+          },
+          {
+            "name": "text_prior.trunk.0.weight",
+            "norm": 111389.88412918993
+          },
+          {
+            "name": "mardm.MARTransformer.0.mlp.fc2.weight",
+            "norm": 91688.39639230967
+          },
+          {
+            "name": "mardm.DiffMLPs.net.time_embed.mlp.0.weight",
+            "norm": 82721.25096490876
+          },
+          {
+            "name": "foot.geometry_posterior.cont_head.weight",
+            "norm": 80861.35636526982
+          },
+          {
+            "name": "text_prior.transition.weight",
+            "norm": 78169.7579588936
+          }
+        ]
+      }
+    },
+    "per_example": [
+      {
+        "motion_id": "000003",
+        "frames": 88,
+        "q_nll": -7948.1103515625,
+        "p_nll": -13525.712890625,
+        "log_q": -0.00033111757056758506,
+        "log_p": -339.8916320800781
+      },
+      {
+        "motion_id": "000005",
+        "frames": 100,
+        "q_nll": 1632.891845703125,
+        "p_nll": 2362.787109375,
+        "log_q": -30.05637852250902,
+        "log_p": -389.8020935058594
+      },
+      {
+        "motion_id": "000034",
+        "frames": 84,
+        "q_nll": -29532.708984375,
+        "p_nll": 25279.826171875,
+        "log_q": -19.623474400968703,
+        "log_p": -327.24761962890625
+      },
+      {
+        "motion_id": "000002",
+        "frames": 80,
+        "q_nll": -41136.21875,
+        "p_nll": -13488.451171875,
+        "log_q": -8.958084617042573,
+        "log_p": -310.7972717285156
+      },
+      {
+        "motion_id": "000036",
+        "frames": 120,
+        "q_nll": 1120.5809326171875,
+        "p_nll": -3873.171875,
+        "log_q": -17.021330941842052,
+        "log_p": -464.3044128417969
+      },
+      {
+        "motion_id": "001257",
+        "frames": 92,
+        "q_nll": -18217.87890625,
+        "p_nll": -25449.90234375,
+        "log_q": -24.085898836773083,
+        "log_p": -358.4333801269531
+      },
+      {
+        "motion_id": "000011",
+        "frames": 52,
+        "q_nll": 11360.0361328125,
+        "p_nll": 29373.970703125,
+        "log_q": -15.030641033437206,
+        "log_p": -202.23434448242188
+      },
+      {
+        "motion_id": "000017",
+        "frames": 60,
+        "q_nll": 13996.9501953125,
+        "p_nll": -3941.6005859375,
+        "log_q": -16.4251716028345,
+        "log_p": -233.54193115234375
+      },
+      {
+        "motion_id": "000527",
+        "frames": 116,
+        "q_nll": 2723.42626953125,
+        "p_nll": 26590.32421875,
+        "log_q": -39.89887418321047,
+        "log_p": -453.3844909667969
+      },
+      {
+        "motion_id": "000015",
+        "frames": 148,
+        "q_nll": 9419.7578125,
+        "p_nll": -22855.6171875,
+        "log_q": -0.0021650576127395828,
+        "log_p": -576.2794799804688
+      },
+      {
+        "motion_id": "000671",
+        "frames": 148,
+        "q_nll": 21033.58203125,
+        "p_nll": 23783.578125,
+        "log_q": -48.70677660461095,
+        "log_p": -576.0216064453125
+      },
+      {
+        "motion_id": "000596",
+        "frames": 128,
+        "q_nll": 13530.6240234375,
+        "p_nll": -34729.56640625,
+        "log_q": -33.72323233276424,
+        "log_p": -496.37762451171875
+      },
+      {
+        "motion_id": "000047",
+        "frames": 152,
+        "q_nll": -21192.767578125,
+        "p_nll": -38279.8359375,
+        "log_q": -7.913885202259962,
+        "log_p": -590.4600830078125
+      },
+      {
+        "motion_id": "000023",
+        "frames": 80,
+        "q_nll": -3363.748291015625,
+        "p_nll": -31451.998046875,
+        "log_q": -21.778964429241256,
+        "log_p": -310.5329895019531
+      },
+      {
+        "motion_id": "000009",
+        "frames": 112,
+        "q_nll": -7340.998046875,
+        "p_nll": 5646.15576171875,
+        "log_q": -6.41801211713755e-05,
+        "log_p": -435.1422119140625
+      },
+      {
+        "motion_id": "000007",
+        "frames": 108,
+        "q_nll": -12457.55078125,
+        "p_nll": -26307.34765625,
+        "log_q": -22.075048029710956,
+        "log_p": -420.2882385253906
+      }
+    ]
+  }
+}

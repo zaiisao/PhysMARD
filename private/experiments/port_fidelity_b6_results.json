@@ -1,0 +1,69 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "checkpoint": "/home/sogang/jaehoon/MARDM/models/foot_contact_vae/checkpoints/humanml3d_best.pt",
+  "seed": 95095,
+  "cases": {
+    "005285": {
+      "frames": 108,
+      "candidate_levels_m": [
+        0.0,
+        -0.016563794694163584,
+        0.18963486949602762,
+        0.4112337529659271,
+        0.6161375641822815,
+        0.8482827905748711
+      ],
+      "hypotheses": 47,
+      "max_candidate_height_abs_error_m": 0.0017035851875940866,
+      "max_support_set_posterior_abs_error": 1.5463711499942128e-19,
+      "max_seven_state_marginal_abs_error": 0.16454123032730167,
+      "current_vs_reference_forward_backward_aggregate_error": 1.540566243463104e-07,
+      "reference_aggregate_vs_infer_error": 0.16454110632770552,
+      "max_augmented_potential_abs_error": 0.0003346353769302368,
+      "max_conditional_state_marginal_abs_error": 1.543159476868894e-07,
+      "state_probability_sum_error": 4.440892098500626e-16,
+      "archived_state_probability_sum_error": 8.177902799388903e-13,
+      "reference_aggregate_sum_error": 8.72413252750448e-13
+    },
+    "009035": {
+      "frames": 120,
+      "candidate_levels_m": [
+        0.0,
+        0.18999060988426208,
+        0.38046008679601884,
+        0.585070530573527,
+        0.7735192971893504
+      ],
+      "hypotheses": 31,
+      "max_candidate_height_abs_error_m": 0.0006086627642313269,
+      "max_support_set_posterior_abs_error": 2.1964288444042883e-42,
+      "max_seven_state_marginal_abs_error": 0.03557999438459333,
+      "current_vs_reference_forward_backward_aggregate_error": 1.0669156869091978e-07,
+      "reference_aggregate_vs_infer_error": 0.03557992476136965,
+      "max_augmented_potential_abs_error": 0.0003346353769302368,
+      "max_conditional_state_marginal_abs_error": 1.0728133559290143e-07,
+      "state_probability_sum_error": 4.440892098500626e-16,
+      "archived_state_probability_sum_error": 1.7774670624248756e-12,
+      "reference_aggregate_sum_error": 1.747602063062459e-12
+    },
+    "014495": {
+      "frames": 92,
+      "candidate_levels_m": [
+        0.0,
+        0.09634966403245926,
+        0.14910584688186646
+      ],
+      "hypotheses": 7,
+      "max_candidate_height_abs_error_m": 0.0004444122314453125,
+      "max_support_set_posterior_abs_error": 5.566097187974261e-43,
+      "max_seven_state_marginal_abs_error": 0.015034442099010392,
+      "current_vs_reference_forward_backward_aggregate_error": 1.1047707765277082e-07,
+      "reference_aggregate_vs_infer_error": 0.015034365990499565,
+      "max_augmented_potential_abs_error": 0.0017138123512268066,
+      "max_conditional_state_marginal_abs_error": 1.1079328465779525e-07,
+      "state_probability_sum_error": 4.440892098500626e-16,
+      "archived_state_probability_sum_error": 4.525269048372138e-13,
+      "reference_aggregate_sum_error": 3.694822225952521e-13
+    }
+  }
+}

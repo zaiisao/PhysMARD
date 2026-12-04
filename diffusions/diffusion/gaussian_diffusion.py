@@ -787,11 +787,14 @@ class GaussianDiffusion:
             }[self.model_mean_type]
             assert model_output.shape == target.shape == x_start.shape
             ##### Start of code added by JA
-            terms["pred_xstart"] = self._predict_xstart_from_eps(
-                x_t=x_t,
-                t=t,
-                eps=model_output,
-            )
+            if self.model_mean_type == ModelMeanType.START_X:
+                terms["pred_xstart"] = model_output
+            else:
+                terms["pred_xstart"] = self._predict_xstart_from_eps(
+                    x_t=x_t,
+                    t=t,
+                    eps=model_output,
+                )
             ##### End of code added by JA
             terms["mse"] = mean_flat((target - model_output) ** 2)
             if "vb" in terms:

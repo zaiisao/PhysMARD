@@ -43,13 +43,14 @@ def update_lr_warm_up(nb_iter, warm_up_iter, optimizer, lr):
     return current_lr
 
 
-def save(file_name, ep, model, optimizer, scheduler, total_it, name, ema_mardm=None):
+def save(file_name, ep, model, optimizer, scheduler, total_it, name, ema_mardm=None, **metadata):
     state = {
         name: model.state_dict(),
         f"opt_{name}": optimizer.state_dict(),
         "scheduler": scheduler.state_dict(),
         'ep': ep,
         'total_it': total_it,
+        **metadata,  # Added by JA: e.g. prediction parameterization and physics weighting.
     }
     if ema_mardm is not None:
         mardm_state_dict = model.state_dict()

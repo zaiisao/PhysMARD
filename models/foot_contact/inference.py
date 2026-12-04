@@ -11,7 +11,7 @@ import yaml
 from .source.geometry import FOOT_JOINTS, SIDE_NAMES
 from .source.model import (
     FPS, GEOMETRY_DIM, NUM_STATES, STATE_ORDER, FootContactModel,
-    chain_log_partition, chain_marginals, support_point_positions,
+    chain_log_partition_forward, chain_marginals, support_point_positions,
 )
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
@@ -312,7 +312,7 @@ def support_set_posterior(joints, model):
             model, ankle, toe, lengths, geometry, levels, subset
         )
         potentials.append((init, frame, edge))
-        log_weights.append(prior[index] + chain_log_partition(init, frame, edge, lengths).sum())
+        log_weights.append(prior[index] + chain_log_partition_forward(init, frame, edge, lengths).sum())
 
     log_q_h = torch.log_softmax(torch.stack(log_weights), dim=0)
     return geometry, levels, hypotheses, potentials, log_q_h, lengths
