@@ -38,6 +38,195 @@
       "sha256": "444aea399675f9cd823cefa452ecd63b768decd1bc266267c4909f3b0daef7c4"
     },
     {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/code_snapshot_epoch1/fit_manuscript_posterior.py",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 15468,
+      "sha256": "6606a925fe194968aa081381e622b9ad72f752e46cc408841826a7883e826da9"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/code_snapshot_epoch1/manuscript_posterior.py",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 16989,
+      "sha256": "64b1786422dcf169aa8535509713361caec45d7306d3ee6c1875f515b5cab096"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204/epoch1_validation_geometry.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 3928,
+      "sha256": "5c44347c02614c226294ec9f948c16be328211439ce18541039f612028938685"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204/history.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 6315,
+      "sha256": "8bfa77295dfdca7d4ce4cff0c2b4a80cf2cac19104b198d4a515d84609efbcf7"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204/manifest.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 71028,
+      "sha256": "d0ae7974c2e1076873e77ceba6c6bc95c11336582bccb1a9ccd5aab8c51e321e"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204/posterior_latest.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26543019,
+      "sha256": "e1c6e31b27ab391ae2ba7926f8935d54933835b9c63c6bf895e793ca9beb06ac"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204/text_features.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 1371578,
+      "sha256": "8f9dcaf796c3f9c0bfcde1f7f2b555d948ef14ea8a63d726a9b23c35247f6e73"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/code_snapshot/fit_manuscript_posterior.py",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 15468,
+      "sha256": "6606a925fe194968aa081381e622b9ad72f752e46cc408841826a7883e826da9"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/code_snapshot/manuscript_posterior.py",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 18692,
+      "sha256": "659a530bc6c6b804ef207f9d9d74e9e02fdc68e695d1907b6ee1992f24bf1bda"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/epoch1_validation_geometry.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 3006,
+      "sha256": "b1bdd7b7db77133627bf8a822a3f6da58a46fd4c12ef538c2555541cbbcf5c0c"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/history.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 6328,
+      "sha256": "1f89a3a27b7742883178bb5651c8ad5b22edf9f7545e0dfa0b140435c77aade4"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/manifest.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 70714,
+      "sha256": "0bc797fda1952dd6da496029fb8bd8a53bf3f972dfa44e55a4f8697ef88f4622"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/posterior_latest.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26543019,
+      "sha256": "e6e379b6193cac89855473d17ec1e480eaf70cfad938cdd946151d5c15769473"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/text_features.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 1371578,
+      "sha256": "8f9dcaf796c3f9c0bfcde1f7f2b555d948ef14ea8a63d726a9b23c35247f6e73"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke/history.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 2302,
+      "sha256": "8ca720471017c24036ae075ded82e8068fde6b2e6ab011ce9d83853341b83a8f"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke/manifest.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 8437,
+      "sha256": "4bef22c2f778f8cf57b608766814496e93bdc4ac131e0d6abab5d089d2820a83"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke/posterior_latest.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26543019,
+      "sha256": "edb5539923aed9195c71135d339a84cc96bf081d0a41a8c30e324ba9e5725e70"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke/text_features.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26874,
+      "sha256": "b08985ab4c730ce7b6e04df22d22c0fb6d49caae1e135f134d04c2379ed4914d"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_corrected/history.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 6338,
+      "sha256": "3f87a8802037c7dd0f2c7ac7b94a151df561629a39f5ee6cc0e5a35a0e14de00"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_corrected/manifest.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 7181,
+      "sha256": "d8ead405e5b22cf36fb9860c207eb371cc111266ea1819dfc255c5c79cf641e6"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_corrected/posterior_latest.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26543019,
+      "sha256": "8820ac7ee037da6b764d9a27991f6e82447f53d0c1d21ab8724de58ef3036805"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_corrected/text_features.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26874,
+      "sha256": "c90193f4f4216494ba13203a7c13e8cd3d27af9782f513adc41d35afbb5b059c"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_pd/history.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 6341,
+      "sha256": "002b14947bd29287e5738750b0b96b6c7e4488e86dbed414a1cfe7e03832fbd3"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_pd/manifest.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 7046,
+      "sha256": "f6ee2ac5eb2dae6ae94e75d8e87a622d2b5680e541722449a7690fdcd28b6697"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_pd/posterior_latest.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26543019,
+      "sha256": "01f9650007f1a0317dc27d3e1e67388f2db2d52fbbb04e494b4f758f8aa9e320"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_smoke_pd/text_features.pt",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 26874,
+      "sha256": "c90193f4f4216494ba13203a7c13e8cd3d27af9782f513adc41d35afbb5b059c"
+    },
+    {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_weak_state_audit.json",
+      "kind": "scheme2_posterior_diagnostic_artifact",
+      "status": "verified",
+      "bytes": 7974,
+      "sha256": "51cbba3bbd8778a92e34b13ee26fc56503cbdb1e2e43dd0cdb4a336b9297fda6"
+    },
+    {
       "path": "/disk4/jaehoon/MARDM/analysis/joint_contact_physics/checkpoints/best.pt",
       "kind": "checkpoint_manifest",
       "status": "verified",
@@ -3286,7 +3475,7 @@
       "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f"
     }
   ],
-  "verified_count": 469,
+  "verified_count": 496,
   "missing_count": 0,
-  "verified_bytes": 27682577561
+  "verified_bytes": 27818389989
 }
