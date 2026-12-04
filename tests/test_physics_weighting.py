@@ -28,6 +28,7 @@ class PhysicsWeightingTests(unittest.TestCase):
         self.motion = motion + 0.05 * torch.randn_like(motion)  # residuals well above zero
         self.lengths = torch.tensor([96, 80])
         teacher = ContactTeacher(torch.device('cpu'), str(DEFAULT_CHECKPOINT))
+        self.calibration = teacher.physical_calibration()
         torch.manual_seed(1)
         self.geometry, self.states, self.heights = teacher(
             recorded_motion('000021').expand(2, -1, -1), self.lengths, torch.tensor(MEAN).float(),
@@ -44,15 +45,14 @@ class PhysicsWeightingTests(unittest.TestCase):
         value, metrics = PhysMARD.physics_nll(
             stub, self.motion, None, self.lengths, torch.tensor(MEAN).float(), torch.tensor(STD).float(),
             foot_height_bias=0.0, sequence_t=self.sequence_t, geometry=self.geometry,
-            contact_states=self.states, support_heights=self.heights)
+            contact_states=self.states, contact_calibration=self.calibration)
         return value, metrics
 
     def residual(self):
         joints = recover_from_ric(self.motion * torch.tensor(STD).float() + torch.tensor(MEAN).float(), 22)
         return PhysMARD.contact_sticking_residual(
             joints, self.geometry.reshape(2, 2, -1), self.states, self.lengths,
-            support_heights=self.heights, ground_height=0.0, floor_threshold=0.03,
-            nonflat_pitch='none').double()
+            contact_calibration=self.calibration, ground_height=0.0).double()
 
     def test_uniform_is_coefficient_times_mean_residual(self):
         value, _ = self.nll('uniform')

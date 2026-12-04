@@ -1,14 +1,14 @@
 {
   "branch": "research/manuscript-baseline",
-  "status": "implementation_preflight_only; training_not_authorized_or_started",
+  "status": "authoritative-paper staged preparation; training not authorized or started",
   "initialization": "original 48k EMA MARDM checkpoint; direct-z0 prediction retained as a declared adaptation",
   "diffusion": {
     "steps": 50,
     "prediction": "xstart",
-    "native_objective": "masked MSE",
-    "physics_estimator": "separate all-valid-token masked pass",
+    "native_objective": "native MARDM masked diffusion objective; current direct-z0 MSE is a declared adaptation",
+    "physics_estimator": "Eq. (108) one-step clean estimate with independent timestep/noise and full-mask context",
     "physics_timestep_and_noise": "independent draw from native objective",
-    "physics_weighting": "inverse posterior variance per Eq. 43",
+    "physics_weighting": "c_PIDM * R_contact / (2 * Sigma_k), Eq. (110); coefficient unset",
     "physics_ddim_steps": 0
   },
   "teacher": {
@@ -16,40 +16,36 @@
     "frozen": true,
     "support_mode": "fixed_floor",
     "latent_contact_states": 7,
-    "geometry": "sequence-level posterior sample",
-    "contact_path": "coherent FFBS sample",
+    "geometry": "scale-free foot-local coordinates in ankle-to-toe length units; current B6 posterior is not the manuscript posterior",
+    "contact_path": "coherent FFBS path from an independent label-free historical teacher, not q_eta,sigma of Eq. (66)",
     "preserved_extension_mode": "multilevel"
   },
   "conditioning": {
     "geometry_and_contact_attention": "separate cross-attention memories; two geometry keys and two contact keys per latent token",
-    "contact_temporal_resolution": "four 20Hz states pooled per latent token; ordered by foot and token as 2L keys",
+    "contact_temporal_resolution": "four 20Hz state embeddings pooled per latent token; 2L=98 keys for 49 latent tokens",
     "residual_output_projections": "zero initialized",
-    "contact_prior": "geometry-conditioned bilateral seven-state Markov prior",
+    "contact_prior": "authoritative p_eta(g|m) p_eta(s|m,g); neither learned component is currently fitted",
     "contact_prior_checkpoint": null,
-    "prior_distillation": "exact expected negative log p(s|text,g) from teacher node and pairwise marginals, Eq. 48",
+    "prior_distillation": "existing expected path NLL is only a possible Scheme 2 initialization; it is not Eq. (129) unless teacher marginals match the fitted manuscript posterior",
     "legacy_text_only_prior": "available only by explicit mode selection"
   },
   "physical_objective": {
-    "residual": "state-specific height, pitch, and persistent-sticking velocity proxy from Eq. 9",
-    "height_sigma_m": 0.02,
-    "pitch_sigma_rad": 0.2,
-    "velocity_sigma_m_per_s": 0.15,
-    "airborne_equality_penalty": false,
+    "residual": "four standardized coordinates per foot/frame from authoritative Eq. (51); every state is scored",
+    "support_point": "ball for states 0-4; toe tip for states 5-6",
+    "height": "learned airborne Gaussian or zero-mean contact Gaussian",
+    "pitch": "geometry-derived flat target for states 1-2; learned non-flat Gaussian otherwise",
+    "velocity": "sticking/sliding/free isotropic 2D Gaussian selected by state transition; first-frame vector zero",
     "extra_penetration_term": false,
     "coefficient_c_pidm": null,
-    "pitch_targets_rad": {
-      "flat": 0.0,
-      "forefoot": 0.35,
-      "toe_tip": 0.65
-    },
-    "coefficient_status": "blocked until all-50-timestep gradient preflight"
+    "calibration": "packaged B6 scales available for diagnostic only; fit/calibrate manuscript posterior before Scheme 2",
+    "coefficient_status": "blocked until authoritative Eq. (51) all-50-timestep gradient preflight"
   },
   "decoder": {
     "frozen_parameters": true,
     "gradient_through_decoder": true
   },
   "representation_limit": "HumanML3D 67D RIC joint-position proxy rather than manuscript 69D axis-angle/FK representation",
-  "training": "disabled for this preflight",
+  "training": "disabled for this preparation",
   "backbone_adaptation": {
     "checkpoint": "original 48k EMA checkpoint",
     "transformer_hidden_width": 1024,
@@ -58,6 +54,8 @@
     "contact_cross_attention_heads": 8,
     "pdf_spec_hidden_width": 256,
     "pdf_spec_blocks": 8,
-    "discrepancy": "checkpoint-compatible inherited backbone retained; the recovered initializer does not match the PDF reference width/block count"
-  }
+    "discrepancy": "paper reference hidden size/block count differs from recovered initializer (1024/1); retain checkpoint-compatible architecture and document adaptation"
+  },
+  "representation": "HumanML3D native 67D RIC with Y-up; checkpoint-compatible and specified by authoritative manuscript",
+  "world_recovery": "released recover_from_ric shifts yaw/step indices and integrates destination-frame planar displacements; turning/translation equivalence fixture remains required"
 }

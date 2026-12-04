@@ -91,26 +91,40 @@ def test_geometry_conditioned_markov_prior_distillation_is_finite_and_differenti
     assert torch.isfinite(prior.transition.weight.grad).all()
 
 
-def test_eq9_proxy_keeps_airborne_free_and_uses_forefoot_and_toe_pitch_targets():
-    batch, frames = 2, 3
+def test_eq51_fixed_length_residual_scores_airborne_and_uses_state_specific_velocity():
+    batch, frames = 3, 3
     joints = torch.zeros(batch, frames, 22, 3)
     for ankle, toe in ((7, 10), (8, 11)):
         joints[:, :, toe, 0] = 0.2
         joints[:, :, ankle, 1] = 0.4
         joints[:, :, toe, 1] = 0.4
+    # Translate both support landmarks at 0.1 m per frame (2 m/s at 20 Hz).
+    joints[:, :, [7, 8, 10, 11], 0] += torch.arange(frames)[None, :, None] * 0.1
     geometry = torch.zeros(batch, 12)
+    geometry[:, [0, 6]] = -0.2  # heel offset; a_heel != a_ball defines a flat pitch
+    geometry[:, [4, 10]] = 0.2  # toe-tip offset
+    joints.requires_grad_()
+    geometry.requires_grad_()
     lengths = torch.full((batch,), frames, dtype=torch.long)
-    support_heights = torch.zeros(batch, 2, frames)
     states = torch.zeros(batch, 2, frames, dtype=torch.long)
-    states[1, 0] = 3
-    states[1, 1] = 5
+    states[0] = 1  # flat sticking
+    states[1] = 2  # flat sliding
+    states[2] = 0  # airborne still has a proper height term
+    calibration = {
+        'air_height_mean': 0.4, 'air_height_sd': 0.1, 'contact_height_sd': 0.1,
+        'flat_pitch_sd': 0.2, 'other_pitch_mean': 0., 'other_pitch_sd': 0.3,
+        'stick_speed_sd': 0.1, 'slide_speed_sd': 1., 'free_speed_sd': 10.,
+    }
 
     terms = PhysMARD.contact_sticking_residual(
-        joints, geometry, states, lengths, support_heights=support_heights,
-        nonflat_pitch='state_specific', return_terms=True,
+        joints, geometry, states, lengths, contact_calibration=calibration, return_terms=True,
     )
-    assert terms['height'][0] == 0
-    assert terms['pitch'][0] == 0
-    assert terms['velocity'][0] == 0
-    assert terms['pitch'][1] > 0
+    # The first-frame velocity entries are exactly zero; velocity terms span two dimensions.
+    torch.testing.assert_close(terms['velocity'], torch.tensor([1600., 16., 0.16]))
+    assert terms['height'][2] == 0  # airborne support height matches its learned mean
+    assert terms['height'][0] > 0  # contact remains scored even with a nonzero height error
+    assert terms['pitch'][2] == 0  # airborne pitch uses the learned non-flat pitch distribution
     assert torch.isfinite(terms['pitch']).all()
+    sum(value.sum() for value in terms.values()).backward()
+    assert joints.grad is not None and torch.isfinite(joints.grad).all()
+    assert geometry.grad is None  # geometry is detached inside virtual-observation term (B)

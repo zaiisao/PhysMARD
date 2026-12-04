@@ -18,6 +18,26 @@ class ContactTeacher:
         self.support_mode = support_mode
 
     @torch.no_grad()
+    def physical_calibration(self):
+        """Return the packaged model's learned Gaussian scales for diagnostics/adaptation.
+
+        These values are not asserted to equal the authoritative manuscript posterior fit.
+        """
+        emission = self.model.foot_contact_emission
+        positive = lambda value: float(F.softplus(value).detach().cpu())
+        return {
+            'air_height_mean': float(emission.air_mean.detach().cpu()),
+            'air_height_sd': positive(emission.raw_air_sd),
+            'contact_height_sd': positive(emission.raw_contact_sd),
+            'flat_pitch_sd': positive(emission.raw_flat_pitch_sd),
+            'other_pitch_mean': float(emission.pitch_mean.detach().cpu()),
+            'other_pitch_sd': positive(emission.raw_pitch_sd),
+            'stick_speed_sd': positive(emission.raw_stick_speed_sd),
+            'slide_speed_sd': positive(emission.raw_slide_speed_sd),
+            'free_speed_sd': positive(emission.raw_free_speed_sd),
+        }
+
+    @torch.no_grad()
     def __call__(self, motion, motion_lengths, mean, std):
         """motion [B, F, 67] normalized. Returns geometry [B, 12], states [B, 2, F] (int64),
         and support heights [B, 2, F]."""

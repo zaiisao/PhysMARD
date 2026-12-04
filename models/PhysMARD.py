@@ -16,7 +16,6 @@ class PhysMARD(MARDM):
     """Reuse MARDM architecture and inference; extend its training objective."""
 
     def __init__(self, *args, physics_ddim_steps=0, use_penetration=False, c_pidm=0.0003890523122530724,
-                 nonflat_pitch='state_specific', floor_threshold=0.03,
                  physics_weighting='uniform', physics_mask='partial',
                  **kwargs):
         if physics_weighting not in ('uniform', 'inverse_variance'):
@@ -38,22 +37,21 @@ class PhysMARD(MARDM):
         # 'full' (PDF Sec. 10.1): a separate Transformer pass with every valid token masked, and every
         # valid token noised at the sequence's shared t and replaced by its clean estimate.
         self.physics_mask = physics_mask
-        self.nonflat_pitch = nonflat_pitch
-        self.floor_threshold = floor_threshold
 
     def forward_loss(self, latents, y, m_lens, *, decoder=None,
                      reference_motion=None, mean=None, std=None,
                      foot_height_bias=None, foot_height_sigma=None,
-                     geometry=None, contact_states=None, support_heights=None, return_terms=False):
+                     geometry=None, contact_states=None,
+                     contact_calibration=None, return_terms=False):
         """Return the combined training loss and detached logging metrics.
 
         return_terms=True also returns the undetached data loss and physics NLL, for gradient diagnostics.
 
-        geometry [B, 12], contact_states [B, 2, 4L] and support_heights [B, 2, 4L] come from the
-        frozen B6 teacher; support_heights are required whenever contact states are given.
+        Geometry and states condition the generator; contact_calibration contains fixed Gaussian
+        means/scales for Eq. (51). Multilevel B6 support heights are not consumed by this objective.
         """
-        if contact_states is not None and support_heights is None:
-            raise ValueError('B6 training requires support_heights with contact_states')
+        if contact_states is not None and contact_calibration is None:
+            raise ValueError('Eq. (51) requires fitted contact_calibration with contact_states')
         result = super().forward_loss(
             latents, y, m_lens,
             shared_timesteps=True, return_details=True,
@@ -103,7 +101,7 @@ class PhysMARD(MARDM):
             foot_height_sigma=foot_height_sigma,
             sequence_t=physics_sequence_t,
             geometry=geometry, contact_states=contact_states,
-            support_heights=support_heights,
+            contact_calibration=contact_calibration,
         )
 
         loss = data_loss + physics_nll
@@ -134,20 +132,20 @@ class PhysMARD(MARDM):
         return indices, noisy, token_t, hidden.reshape(b * l, -1)[indices]
 
     @staticmethod
-    def contact_sticking_residual(joints, geometry, states, lengths, *, support_heights,
-                                  ground_height=0.0, floor_threshold=0.03,
-        nonflat_pitch='state_specific', sigma_height=0.02, sigma_pitch=0.20,
-                                  sigma_velocity=0.15, return_terms=False):
-        """PIDM contact height, foot pitch, and sticking-velocity residuals.
+    def contact_sticking_residual(joints, geometry, states, lengths, *, contact_calibration,
+                                  ground_height=0.0, return_terms=False):
+        """Authoritative Eq. (51): standardized height, pitch, and 2D velocity residuals.
 
-        support_heights [B, 2, T]: teacher-sampled support level per frame (GT world y). Contact
-        height is penalized against the canonical floor only where |level| <= floor_threshold;
-        elevated contacts keep pitch and sticking-velocity terms. Required: there is no all-floor default.
-        Pitch: 'state_specific' uses the manuscript targets (0, 0, 0, 0.35, 0.35, 0.65, 0.65
-        rad); 'none' and 'hinge' remain available for historical ablations.
+        ``contact_calibration`` contains frozen Gaussian means/scales fitted by the posterior.
+        Every state contributes all channels; the state selects landmarks, means and scales.
         """
         batch, frames = joints.shape[:2]
         device, dtype = joints.device, joints.dtype
+        # Scheme 1 reads geometry and physical tolerances through stop-gradient in term (B).
+        # Geometry may still receive gradients through the separate generator-conditioning path.
+        geometry = geometry.detach()
+        def fixed_scale(name):
+            return torch.as_tensor(contact_calibration[name], device=device, dtype=dtype).detach()
         valid = torch.arange(frames, device=device)[None, None] < lengths[:, None, None]
         ankle_ids = (FOOT_JOINTS['left'][0], FOOT_JOINTS['right'][0])
         toe_ids = (FOOT_JOINTS['left'][1], FOOT_JOINTS['right'][1])
@@ -162,56 +160,59 @@ class PhysMARD(MARDM):
             geometry.reshape(batch * 2, GEOMETRY_DIM),
         ).reshape(batch, 2, frames, 3, 3)
 
-        support = torch.tensor(
-            ((0, 0, 0), (1, 1, 0), (1, 1, 0), (0, 1, 0),
-             (0, 1, 0), (0, 0, 1), (0, 0, 1)), device=device, dtype=dtype,
-        )
-        floor = (support_heights.abs() <= floor_threshold).to(dtype)
-        active = support[states] * (valid.to(dtype) * floor)[..., None]
-        height_error = points[..., 1] - float(ground_height)
-        height_residual = ((active * height_error / sigma_height) ** 2).sum((1, 2, 3))
+        # Eq. (43): the ball is active in states 0--4 and the toe tip in states 5--6.
+        point_index = torch.where(states >= 5, 2, 1)
+        selected = points.gather(3, point_index[..., None, None].expand(-1, -1, -1, 1, 3)).squeeze(3)
+        height = selected[..., 1] - float(ground_height)
+        air = states == 0
+        air_mean = fixed_scale('air_height_mean')
+        air_sd = fixed_scale('air_height_sd')
+        contact_sd = fixed_scale('contact_height_sd')
+        height_mean = torch.where(air, air_mean, torch.zeros_like(height))
+        height_sd = torch.where(air, air_sd, contact_sd)
+        height_term = (((height - height_mean) / height_sd).square() * valid.to(dtype)).sum((1, 2))
 
         _, _, _, pitch = foot_frame(
             ankle.reshape(batch * 2, frames, 3), toe.reshape(batch * 2, frames, 3)
         )
         pitch = pitch.reshape(batch, 2, frames)
-        flat_angle = flat_ankle_to_toe_angle(geometry.reshape(batch * 2, GEOMETRY_DIM))
-        pitch_error = pitch - flat_angle.reshape(batch, 2, 1)
+        flat_angle = flat_ankle_to_toe_angle(geometry.reshape(batch * 2, GEOMETRY_DIM)).reshape(batch, 2)
+        if not torch.isfinite(flat_angle).all():
+            raise ValueError('Eq. (46) flat-pitch target is undefined for this geometry sample')
         flat = (states == 1) | (states == 2)
-        if nonflat_pitch == 'state_specific':
-            state_targets = torch.tensor(
-                (0.0, 0.0, 0.0, 0.35, 0.35, 0.65, 0.65), device=device, dtype=dtype
-            )[states]
-            pitch_error = pitch - state_targets
-        elif nonflat_pitch == 'none':
-            pitch_error = torch.where(flat, pitch_error, torch.zeros_like(pitch_error))
-        elif nonflat_pitch == 'hinge':
-            pitch_error = torch.where(flat, pitch_error, pitch_error.clamp_min(0.0))
-        else:
-            raise ValueError("nonflat_pitch must be 'none' or 'hinge'")
-        pitch_active = (states != 0) & valid
-        pitch_residual = ((pitch_error * pitch_active.to(dtype) / sigma_pitch) ** 2).sum((1, 2))
+        flat_sd = fixed_scale('flat_pitch_sd')
+        other_mean = fixed_scale('other_pitch_mean')
+        other_sd = fixed_scale('other_pitch_sd')
+        pitch_mean = torch.where(flat, flat_angle[..., None], other_mean)
+        pitch_sd = torch.where(flat, flat_sd, other_sd)
+        pitch_term = (((pitch - pitch_mean) / pitch_sd).square() * valid.to(dtype)).sum((1, 2))
 
-        velocity_active = torch.zeros_like(active)
+        # Eq. (48): use destination support point and transition-specific isotropic 2D scale.
+        velocity_term = torch.zeros_like(height_term)
         if frames > 1:
-            sticking = torch.tensor((1, 3, 5), device=device)
-            same_sticking = (
-                (states[:, :, 1:] == states[:, :, :-1])
-                & (states[:, :, 1:, None] == sticking).any(-1)
-                & valid[:, :, 1:] & valid[:, :, :-1]
-            )
-            velocity_active[:, :, 1:] = support[states[:, :, 1:]] * same_sticking[..., None].to(dtype)
-            horizontal = points[..., (0, 2)]
-            velocity = torch.zeros_like(horizontal)
-            velocity[:, :, 1:] = (horizontal[:, :, 1:] - horizontal[:, :, :-1]) / 0.05
-            velocity_residual = (
-                velocity_active * velocity.norm(dim=-1) / sigma_velocity
-            ).square().sum((1, 2, 3))
-        else:
-            velocity_residual = torch.zeros_like(height_residual)
+            previous, current = states[:, :, :-1], states[:, :, 1:]
+            destination_point = torch.where(current >= 5, 2, 1)
+            destination_xyz = points[:, :, 1:].gather(
+                3, destination_point[..., None, None].expand(-1, -1, -1, 1, 3)
+            ).squeeze(3)
+            previous_xyz = points[:, :, :-1].gather(
+                3, destination_point[..., None, None].expand(-1, -1, -1, 1, 3)
+            ).squeeze(3)
+            velocity = (destination_xyz[..., (0, 2)] - previous_xyz[..., (0, 2)]) / 0.05
+            same_region = ((((previous >= 1) & (previous <= 2)) & ((current >= 1) & (current <= 2))) |
+                           (((previous >= 3) & (previous <= 4)) & ((current >= 3) & (current <= 4))) |
+                           ((previous >= 5) & (current >= 5)))
+            sticking = (previous == current) & ((current == 1) | (current == 3) | (current == 5))
+            sliding = same_region & ~sticking
+            stick_sd = fixed_scale('stick_speed_sd')
+            slide_sd = fixed_scale('slide_speed_sd')
+            free_sd = fixed_scale('free_speed_sd')
+            scale = torch.where(sticking, stick_sd, torch.where(sliding, slide_sd, free_sd))
+            valid_step = (valid[:, :, 1:] & valid[:, :, :-1]).to(dtype)
+            velocity_term = ((velocity / scale[..., None]).square().sum(-1) * valid_step).sum((1, 2))
         if return_terms:
-            return dict(height=height_residual, pitch=pitch_residual, velocity=velocity_residual)
-        return height_residual + pitch_residual + velocity_residual
+            return {'height': height_term, 'pitch': pitch_term, 'velocity': velocity_term}
+        return height_term + pitch_term + velocity_term
 
     # Added by JA: virtual-observation likelihood on predicted motion.
     def physics_nll(
@@ -226,7 +227,7 @@ class PhysMARD(MARDM):
         sequence_t=None,
         geometry=None,
         contact_states=None,
-        support_heights=None,
+        contact_calibration=None,
     ):
         """Prepare physical motion once and sum the constraint likelihoods."""
         # reference_motion is reserved for future contact supervision.
@@ -265,15 +266,15 @@ class PhysMARD(MARDM):
                 joints, valid_frames, foot_height_bias, foot_height_sigma, sequence_t,
             )
 
-        # Contact virtual observation: c_PIDM * R_contact, or legacy (PDF Eq. 43) c_PIDM * R_contact / (2 Sigma_t)
-        # with Sigma_t the DDPM posterior variance at the sequence's shared timestep (t=0 -> t=1).
+        # Contact virtual observation: c_PIDM * R_contact / (2 Sigma_k), Eq. (110).
         contact_consistency_nll = 0.0
         contact_terms = {}
         if contact_states is not None:
+            if contact_calibration is None:
+                raise ValueError('Eq. (51) requires fitted contact calibration parameters')
             contact_terms = self.contact_sticking_residual(
                 joints, geometry.reshape(b, 2, -1), contact_states[..., :frames], lengths,
-                support_heights=support_heights[..., :frames], ground_height=foot_height_bias,
-                floor_threshold=self.floor_threshold, nonflat_pitch=self.nonflat_pitch,
+                contact_calibration=contact_calibration, ground_height=0.0,
                 return_terms=True,
             )
             residual = sum(contact_terms.values()).double()

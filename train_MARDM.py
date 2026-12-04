@@ -153,8 +153,8 @@ def main(args):
 
     # Select physics-aware training only when requested.
     model = physmard_manuscript if args.physmard else MARDM_models[args.model]
-    physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
-                          c_pidm=args.c_pidm, nonflat_pitch=args.nonflat_pitch,
+        physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
+                          c_pidm=args.c_pidm,
                           physics_weighting=args.physics_weighting, physics_mask=args.physics_mask,
                           contact_conditioning=True) if args.physmard else {}
     mardm = model(
@@ -339,10 +339,10 @@ def main(args):
             contact = {}
             if labeled:
                 geometry, states, heights = (value.to(device) for value in batch_data[3:])
-                contact = dict(geometry=geometry, contact_states=states, support_heights=heights)
+                contact = dict(geometry=geometry, contact_states=states)
             elif teacher is not None:
                 geometry, states, heights = teacher(motion, m_lens * 4, motion_mean, motion_std)
-                contact = dict(geometry=geometry, contact_states=states, support_heights=heights)
+                contact = dict(geometry=geometry, contact_states=states)
 
             if args.physmard:
                 loss, training_metrics, data_loss, physics_nll = mardm.forward_loss(
@@ -353,6 +353,7 @@ def main(args):
                     std=motion_std,
                     foot_height_bias=foot_height_bias,
                     foot_height_sigma=foot_height_sigma,
+                    contact_calibration=teacher.physical_calibration(),
                     return_terms=True,
                     **contact,
                 )
@@ -532,8 +533,6 @@ if __name__ == "__main__":
                         help='torch autograd anomaly detection (slow); --no-detect_anomaly disables it.')
     parser.add_argument('--save_every_iter', type=int, default=0, help='Also save it{N}.tar every N iterations.')
     parser.add_argument('--max_iters', type=int, default=0, help='Stop after N total iterations (0: use --epoch).')
-    parser.add_argument('--nonflat_pitch', choices=('state_specific', 'none', 'hinge'),
-                        default='state_specific')
     parser.add_argument('--use_penetration', action='store_true', help='Add the optional floor-penetration term.')
 
     arg = parser.parse_args()
@@ -548,4 +547,7 @@ if __name__ == "__main__":
     if arg.physmard and arg.need_evaluation and not os.path.exists(arg.contact_prior_checkpoint):
         parser.error(f'{arg.contact_prior_mode} evaluation needs a matching distilled contact prior: '
                      f'{arg.contact_prior_checkpoint} not found')
+    if arg.physmard:
+        parser.error('--physmard is blocked: the recovered B6 teacher is not the authoritative Eq. (86) posterior, '
+                     'and no manuscript-compatible posterior/calibration checkpoint is available yet')
     main(arg)
