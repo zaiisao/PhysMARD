@@ -64,7 +64,9 @@ def main(args):
     val_path=Path(args.dataset_dir)/'HumanML3D/val.txt'
     val_ids=set(val_path.read_text().splitlines())
     ids=[row['motion_id'] for row in panel['items']]
-    if len(set(ids))!=256 or not set(ids)<=val_ids:
+    # The panel has 256 caption/segment items but intentionally repeats a
+    # motion ID when multiple eligible captions come from the same motion.
+    if len(ids)!=256 or not set(ids)<=val_ids:
         raise ValueError('fixed-panel validation provenance check failed')
     if sha256_file(val_path)!=panel['split_sha256']:
         raise ValueError('validation split hash differs from panel manifest')
@@ -99,7 +101,8 @@ def main(args):
         'condition_source':'no recorded joints or posterior contact inference are used to sample conditions',
         'panel':str(panel_path),'panel_sha256':sha256_file(panel_path),'split':'HumanML3D validation only',
         'validation_split_sha256':panel['split_sha256'],'test_partition_accessed':False,
-        'item_count':256,'motion_ids':ids,'target_lengths':[int(x) for x in [r['frames'] for r in panel['items']]],
+        'item_count':256,'unique_motion_count':len(set(ids)),'motion_ids':ids,
+        'target_lengths':[int(r['frames']) for r in panel['items']],
         'generation_settings':{'steps':18,'cfg':4.5,'temperature':1.0,'condition_seed_base':args.condition_seed,
                                'paired_generation_seeds':[r['paired_generation_seed'] for r in panel['items']]},
         'posterior_checkpoint_sha256':sha256_file(args.posterior_checkpoint),
