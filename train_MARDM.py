@@ -9,7 +9,7 @@ from torch.utils.tensorboard import SummaryWriter
 import torch.optim as optim
 from models.AE import AE_models
 from models.MARDM import MARDM, MARDM_models
-from models.PhysMARD import physmard_ddpm_xl
+from models.PhysMARD import physmard_manuscript
 from utils.evaluators import Evaluators
 from utils.datasets import Text2MotionDataset, collate_fn
 import time
@@ -19,8 +19,9 @@ from utils.train_utils import update_lr_warm_up, def_value, save, print_current_
 from utils.eval_utils import evaluation_mardm
 from utils.physics_calibration import calibrate_foot_height_error_seeded
 from utils.physics_metrics import make_generation_panel, evaluate_generation_penetration
-from utils.contact_teacher import ContactTeacher, MicrobatchLoader, TeacherLabeledDataset, TextOnlyContactSampler
-from models.contact_cvae import TextContactPrior
+from utils.contact_teacher import (ContactTeacher, MicrobatchLoader, TeacherLabeledDataset,
+                                   TextOnlyContactSampler, GeometryConditionedContactSampler)
+from models.contact_cvae import GeometryContactPrior, TextContactPrior
 from models.foot_contact.inference import DEFAULT_CHECKPOINT
 import argparse
 
@@ -101,7 +102,9 @@ def main(args):
 
     # Added by JA: optionally label training items with the frozen teacher inside the loader workers.
     labeled = args.physmard and args.teacher_workers
-    train_items = TeacherLabeledDataset(train_dataset, args.foot_contact_checkpoint, mean, std) if labeled \
+    train_items = TeacherLabeledDataset(
+        train_dataset, args.foot_contact_checkpoint, mean, std, args.teacher_support_mode
+    ) if labeled \
         else train_dataset
     # A few teacher sequences take seconds each. Labeled items come from small micro-batches with a deep queue,
     # so a slow sequence stalls only its own micro-batch (see MicrobatchLoader).
@@ -111,7 +114,9 @@ def main(args):
     else:
         train_loader = DataLoader(train_items, batch_size=args.batch_size, drop_last=True,
                                   num_workers=args.num_workers, shuffle=True)
-    val_items = TeacherLabeledDataset(val_dataset, args.foot_contact_checkpoint, mean, std) if labeled \
+    val_items = TeacherLabeledDataset(
+        val_dataset, args.foot_contact_checkpoint, mean, std, args.teacher_support_mode
+    ) if labeled \
         else val_dataset
     if labeled:
         val_loader = MicrobatchLoader(val_items, args.batch_size, args.teacher_microbatch, args.num_workers,
@@ -147,7 +152,7 @@ def main(args):
     ae.eval()
 
     # Select physics-aware training only when requested.
-    model = physmard_ddpm_xl if args.physmard else MARDM_models[args.model]
+    model = physmard_manuscript if args.physmard else MARDM_models[args.model]
     physics_kwargs = dict(physics_ddim_steps=args.physics_ddim_steps, use_penetration=args.use_penetration,
                           c_pidm=args.c_pidm, nonflat_pitch=args.nonflat_pitch,
                           physics_weighting=args.physics_weighting, physics_mask=args.physics_mask,
@@ -165,7 +170,10 @@ def main(args):
             missing, unexpected = mardm.load_state_dict(init_checkpoint['mardm'], strict=False)
             new_keys = sorted(k for k in missing if not k.startswith('clip_model.'))
 
-            if unexpected or any(not k.startswith('contact_adapter.') for k in new_keys):
+            new_prefixes = ('contact_adapter.', '.geometry_cross_attn.', '.contact_cross_attn.')
+            if unexpected or any(not k.startswith('contact_adapter.') and
+                                 not any(prefix in k for prefix in new_prefixes[1:])
+                                 for k in new_keys):
                 raise RuntimeError(f'Checkpoint mismatch: unexpected={unexpected}, missing={new_keys}')
 
             print(f'Initialized from {args.init_mardm_checkpoint}; new parameters: {new_keys}')
@@ -215,13 +223,18 @@ def main(args):
         )
 
     # Added by JA: frozen B6 teacher supplies (g, s, support heights) for each recorded motion.
-    teacher = ContactTeacher(device, args.foot_contact_checkpoint) if args.physmard else None
+    teacher = ContactTeacher(
+        device, args.foot_contact_checkpoint, support_mode=args.teacher_support_mode
+    ) if args.physmard else None
     if teacher is not None and os.path.exists(args.contact_prior_checkpoint):
-        prior = TextContactPrior().to(device)
+        prior_class = (GeometryContactPrior if args.contact_prior_mode == 'geometry'
+                       else TextContactPrior)
+        prior = prior_class().to(device)
         prior_state = torch.load(args.contact_prior_checkpoint, map_location=device)['prior']
         prior.load_state_dict(prior_state)
-        
-        ema_mardm.contact_sampler = TextOnlyContactSampler(prior, teacher.model, ema_mardm.encode_text)
+        sampler_class = (GeometryConditionedContactSampler if args.contact_prior_mode == 'geometry'
+                         else TextOnlyContactSampler)
+        ema_mardm.contact_sampler = sampler_class(prior, teacher.model, ema_mardm.encode_text)
 
     optimizer = optim.AdamW(mardm.parameters(), betas=(0.9, 0.99), lr=args.lr, weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=args.milestones, gamma=args.lr_decay)
@@ -296,6 +309,8 @@ def main(args):
     checkpoint_metadata = dict(prediction=args.prediction,
                                physics_weighting=args.physics_weighting if args.physmard else None,
                                physics_mask=args.physics_mask if args.physmard else None,
+                               teacher_support_mode=args.teacher_support_mode if args.physmard else None,
+                               contact_prior_mode=args.contact_prior_mode if args.physmard else None,
                                c_pidm=args.c_pidm if args.physmard else None)
 
     best_fid, best_div, best_top1, best_top2, best_top3, best_matching, clip_score = 1000, 0, 0, 0, 0, 100, -1
@@ -489,13 +504,19 @@ if __name__ == "__main__":
     # Added by JA: PDF-aligned frozen-teacher contact conditioning and PIDM contact residual.
     parser.add_argument('--init_mardm_checkpoint', type=str, default='./checkpoints/t2m/DDPM_MSE/model/latest.tar')
     parser.add_argument('--foot_contact_checkpoint', type=str, default=str(DEFAULT_CHECKPOINT))
+    parser.add_argument('--teacher_support_mode', choices=('fixed_floor', 'multilevel'),
+                        default='fixed_floor',
+                        help='Teacher support semantics: manuscript fixed floor or preserved B6 multilevel inference.')
     parser.add_argument('--contact_prior_checkpoint', type=str,
-                        default='./checkpoints/t2m/contact_prior/contact_prior_best.pt',
-                        help='Distilled text-contact prior for text-only generation during evaluation.')
-    parser.add_argument('--c_pidm', type=float, default=0.0003890523122530724)
-    parser.add_argument('--physics_weighting', choices=('uniform', 'inverse_variance'), default='uniform',
+                        default='./checkpoints/t2m/geometry_contact_prior/geometry_contact_prior_best.pt',
+                        help='Distilled contact prior checkpoint selected by --contact_prior_mode.')
+    parser.add_argument('--contact_prior_mode', choices=('geometry', 'text_only'), default='geometry',
+                        help='Use manuscript p(s|text,g), or explicitly select the legacy text-only prior.')
+    parser.add_argument('--c_pidm', type=float, default=None,
+                        help='Set only after the all-timestep gradient preflight establishes a coefficient.')
+    parser.add_argument('--physics_weighting', choices=('uniform', 'inverse_variance'), default='inverse_variance',
                         help="PIDM contact weight: c_pidm * R ('uniform'), or legacy c_pidm * R / (2 Sigma_t).")
-    parser.add_argument('--physics_mask', choices=('partial', 'full'), default='partial',
+    parser.add_argument('--physics_mask', choices=('partial', 'full'), default='full',
                         help="Physics probe: native training mask ('partial') or all-masked PDF probe ('full').")
     parser.add_argument('--teacher_workers', action='store_true',
                         help='Label training items with the frozen teacher on CPU inside the loader workers.')
@@ -511,7 +532,8 @@ if __name__ == "__main__":
                         help='torch autograd anomaly detection (slow); --no-detect_anomaly disables it.')
     parser.add_argument('--save_every_iter', type=int, default=0, help='Also save it{N}.tar every N iterations.')
     parser.add_argument('--max_iters', type=int, default=0, help='Stop after N total iterations (0: use --epoch).')
-    parser.add_argument('--nonflat_pitch', choices=('none', 'hinge'), default='none')
+    parser.add_argument('--nonflat_pitch', choices=('state_specific', 'none', 'hinge'),
+                        default='state_specific')
     parser.add_argument('--use_penetration', action='store_true', help='Add the optional floor-penetration term.')
 
     arg = parser.parse_args()
@@ -519,9 +541,11 @@ if __name__ == "__main__":
         parser.error('--eval_every must be positive')
     if arg.physics_ddim_steps < 0:
         parser.error('--physics_ddim_steps must be non-negative')
+    if arg.physmard and arg.c_pidm is None:
+        parser.error('--physmard requires --c_pidm after the all-timestep gradient preflight has completed')
     if arg.physmard and not arg.is_continue and not os.path.exists(arg.init_mardm_checkpoint):
         parser.error(f'--physmard needs a pretrained MARDM checkpoint: {arg.init_mardm_checkpoint} not found')
     if arg.physmard and arg.need_evaluation and not os.path.exists(arg.contact_prior_checkpoint):
-        parser.error(f'text-only evaluation needs the distilled contact prior: {arg.contact_prior_checkpoint} '
-                     'not found (run train_contact_prior.py)')
+        parser.error(f'{arg.contact_prior_mode} evaluation needs a matching distilled contact prior: '
+                     f'{arg.contact_prior_checkpoint} not found')
     main(arg)

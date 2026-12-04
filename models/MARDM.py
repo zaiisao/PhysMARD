@@ -18,6 +18,7 @@ class MARDM(nn.Module):
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, diffmlps_model='DDPM-XL', cond_drop_prob=0.1,
                  clip_version='ViT-B/32', use_kl=False, contact_conditioning=False, prediction='epsilon',
+                 contact_attention_heads=8,
                  **kargs):  # Added by JA: DDPM loss selection.
         super(MARDM, self).__init__()
 
@@ -25,6 +26,7 @@ class MARDM(nn.Module):
         self.latent_dim = latent_dim
         self.clip_dim = clip_dim
         self.dropout = dropout
+        self.contact_conditioning = contact_conditioning
 
         self.cond_mode = cond_mode
         self.cond_drop_prob = cond_drop_prob
@@ -40,7 +42,10 @@ class MARDM(nn.Module):
         self.position_enc = PositionalEncoding(self.latent_dim, self.dropout)
 
         self.MARTransformer = nn.ModuleList([
-            MARTransBlock(self.latent_dim, num_heads, mlp_size=ff_size, drop_out=self.dropout) for _ in range(num_layers)
+            MARTransBlock(self.latent_dim, num_heads, mlp_size=ff_size,
+                          drop_out=self.dropout, contact_conditioning=contact_conditioning,
+                          contact_attention_heads=contact_attention_heads)
+            for _ in range(num_layers)
         ])
 
         if self.cond_mode == 'text':
@@ -61,8 +66,10 @@ class MARDM(nn.Module):
         for block in self.MARTransformer:
             nn.init.constant_(block.adaLN_modulation[-1].weight, 0)
             nn.init.constant_(block.adaLN_modulation[-1].bias, 0)
-        if self.contact_adapter is not None:
-            self.contact_adapter.zero_output()
+            if contact_conditioning:
+                for attention in (block.geometry_cross_attn, block.contact_cross_attn):
+                    nn.init.zeros_(attention.output.weight)
+                    nn.init.zeros_(attention.output.bias)
 
         if self.cond_mode == 'text':
             print('Loading CLIP...')
@@ -131,10 +138,10 @@ class MARDM(nn.Module):
         x = self.input_process(latents)
         cond = self.cond_emb(cond)
         x = self.position_enc(x)
+        geometry_context = contact_context = contact_padding_mask = None
         if contact is not None:
-            # Contact conditions are kept in the text-null branch (only text is dropped).
-            cond = cond + contact[0]
-            x = x + contact[1].transpose(0, 1)
+            # Contact conditions remain active in the text-null CFG branch.
+            geometry_context, contact_context, contact_padding_mask = contact
         x = x.permute(1, 0, 2)
         if mask is not None: # hard pseudo reorder, in practice, after pe, for transformer encoder architecture should be near same without hard because of bidirectional attention.
             sort_indices = torch.argsort(mask.to(torch.float), dim=1)
@@ -143,7 +150,8 @@ class MARDM(nn.Module):
             padding_mask = torch.gather(padding_mask, dim=1, index=sort_indices)
 
         for block in self.MARTransformer:
-            x = block(x, cond, padding_mask)
+            x = block(x, cond, padding_mask, geometry_context,
+                      contact_context, contact_padding_mask)
         if mask is not None:
             x = torch.gather(x, dim=1, index=inverse_indices.unsqueeze(-1).expand(-1, -1, x.size(-1)))
         return x
@@ -471,37 +479,57 @@ class InputProcess(nn.Module):
 
 
 class ContactConditioning(nn.Module):
-    """Added by JA: encode plantar geometry g [B,12] and contact path s [B,2,4L] for MARDM.
-
-    Global token: MLP(g) + mean of per-token state features (added to the text condition).
-    Per-token: mean of the four frame-state embeddings per latent token (added to the input).
-    Output layers are zero-initialized so the pretrained text-only function is unchanged at init.
-    """
-    def __init__(self, hidden_dim, state_dim=32, num_states=7):
+    """Encode two per-foot geometry keys and side/time ordered contact keys."""
+    def __init__(self, hidden_dim, state_dim=32, num_states=7, max_motion_tokens=196):
         super().__init__()
         self.num_states = num_states
-        self.geometry = nn.Sequential(nn.Linear(12, hidden_dim), nn.SiLU(), nn.Linear(hidden_dim, hidden_dim))
-        self.state_embedding = nn.Embedding(2 * num_states, state_dim)   # separate ids per foot
-        self.state_projection = nn.Linear(state_dim, hidden_dim)
-
-    def zero_output(self):
-        for layer in (self.geometry[-1], self.state_projection):
-            nn.init.zeros_(layer.weight)
-            nn.init.zeros_(layer.bias)
+        self.geometry_side = nn.Embedding(2, 16)
+        self.geometry_projection = nn.Linear(6 + 16, hidden_dim)
+        self.state_embedding = nn.Embedding(num_states, state_dim)
+        self.state_position_side = nn.Embedding(2 * max_motion_tokens, 16)
+        self.state_projection = nn.Linear(state_dim + 16, hidden_dim)
 
     def forward(self, geometry, states, token_count, valid_token_mask):
         b = states.shape[0]
-        if states.dtype != torch.long or states.shape[1:] != (2, 4 * token_count):
+        frames = 4 * token_count
+        if states.dtype != torch.long or states.shape != (b, 2, frames):
             raise ValueError('contact states must be int64 [B, 2, 4 * token_count]')
         if geometry.shape != (b, 12):
             raise ValueError('geometry must have shape [B, 12]')
-        sides = torch.arange(2, device=states.device)[None, :, None]
-        frame_features = self.state_embedding(states + sides * self.num_states).sum(1)   # [B, 4L, d]
-        token_features = self.state_projection(frame_features.view(b, token_count, 4, -1).mean(2))
-        weights = valid_token_mask.unsqueeze(-1).to(token_features.dtype)
-        token_features = token_features * weights
-        pooled = token_features.sum(1) / weights.sum(1).clamp_min(1.0)
-        return self.geometry(geometry) + pooled, token_features
+
+        geometry = geometry.reshape(b, 2, 6)
+        sides = torch.arange(2, device=geometry.device)
+        geometry_tokens = self.geometry_projection(torch.cat((
+            geometry, self.geometry_side(sides)[None].expand(b, -1, -1)
+        ), dim=-1))
+        embedded = self.state_embedding(states)
+        per_foot_tokens = embedded.reshape(b, 2, token_count, 4, -1).mean(3)
+        state_tokens = per_foot_tokens.permute(0, 2, 1, 3).reshape(b, 2 * token_count, -1)
+        positions = torch.arange(2 * token_count, device=states.device)
+        position_side = self.state_position_side(positions)[None].expand(b, -1, -1)
+        contact_tokens = self.state_projection(torch.cat((state_tokens, position_side), dim=-1))
+        valid_side_tokens = valid_token_mask.repeat_interleave(2, dim=1)
+        return geometry_tokens, contact_tokens, ~valid_side_tokens
+
+
+class ContactCrossAttention(nn.Module):
+    """Separate pre-normalized cross-attention residual with a zero output projection."""
+    def __init__(self, hidden_size, num_heads):
+        super().__init__()
+        self.norm = nn.LayerNorm(hidden_size)
+        self.attention = nn.MultiheadAttention(
+            hidden_size, num_heads, dropout=0.0, batch_first=True
+        )
+        self.output = nn.Linear(hidden_size, hidden_size)
+        nn.init.zeros_(self.output.weight)
+        nn.init.zeros_(self.output.bias)
+
+    def forward(self, query, keys, key_padding_mask=None):
+        normalized = self.norm(query)
+        attended = self.attention(
+            normalized, keys, keys, key_padding_mask=key_padding_mask, need_weights=False
+        )[0]
+        return query + self.output(attended)
 
 
 class PositionalEncoding(nn.Module):
@@ -558,10 +586,19 @@ class Attention(nn.Module):
 
 
 class MARTransBlock(nn.Module):
-    def __init__(self, hidden_size, num_heads, mlp_size=1024, drop_out=0.2):
+    def __init__(self, hidden_size, num_heads, mlp_size=1024, drop_out=0.2,
+                 contact_conditioning=False, contact_attention_heads=8):
         super().__init__()
         self.norm1 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
         self.attn = Attention(hidden_size, num_heads, drop_out_rate=drop_out)
+        self.geometry_cross_attn = self.contact_cross_attn = None
+        if contact_conditioning:
+            self.geometry_cross_attn = ContactCrossAttention(
+                hidden_size, contact_attention_heads
+            )
+            self.contact_cross_attn = ContactCrossAttention(
+                hidden_size, contact_attention_heads
+            )
         self.norm2 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
         mlp_hidden_dim = mlp_size
         approx_gelu = lambda: nn.GELU(approximate="tanh")
@@ -571,8 +608,13 @@ class MARTransBlock(nn.Module):
             nn.Linear(hidden_size, 6 * hidden_size, bias=True)
         )
 
-    def forward(self, x, c, padding_mask=None):
+    def forward(self, x, c, padding_mask=None, geometry_context=None,
+                contact_context=None, contact_padding_mask=None):
         shift_msa, scale_msa, gate_msa, shift_mlp, scale_mlp, gate_mlp = self.adaLN_modulation(c).chunk(6, dim=1)
         x = x + gate_msa.unsqueeze(1) * self.attn(modulate_here(self.norm1(x), shift_msa, scale_msa), mask=padding_mask)
         x = x + gate_mlp.unsqueeze(1) * self.mlp(modulate_here(self.norm2(x), shift_mlp, scale_mlp))
+        if geometry_context is not None and self.geometry_cross_attn is not None:
+            x = self.geometry_cross_attn(x, geometry_context)
+        if contact_context is not None and self.contact_cross_attn is not None:
+            x = self.contact_cross_attn(x, contact_context, contact_padding_mask)
         return x

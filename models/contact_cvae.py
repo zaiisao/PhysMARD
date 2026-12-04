@@ -58,6 +58,101 @@ class TextContactPrior(nn.Module):
         return total
 
 
+class GeometryContactPrior(nn.Module):
+    """Geometry-conditioned seven-state Markov prior p(s | text, geometry).
+
+    This is the manuscript-facing prior architecture. It is separate from the recovered legacy
+    TextContactPrior, whose checkpoint remains loadable for historical experiments.
+    """
+    def __init__(self, text_dim=512, geometry_dim=12, hidden_dim=256):
+        super().__init__()
+        self.trunk = nn.Sequential(
+            nn.Linear(text_dim + geometry_dim, hidden_dim), nn.GELU(),
+            nn.Linear(hidden_dim, hidden_dim), nn.GELU(),
+        )
+        self.initial = nn.Linear(hidden_dim, NUM_FEET * NUM_STATES)
+        self.transition = nn.Linear(hidden_dim, NUM_FEET * NUM_STATES * NUM_STATES)
+
+    def log_probs(self, text_embedding, geometry):
+        if text_embedding.ndim != 2 or geometry.shape != (text_embedding.shape[0], 12):
+            raise ValueError('expected text [B, D] and geometry [B, 12]')
+        h = self.trunk(torch.cat((text_embedding, geometry), dim=-1))
+        b = h.shape[0]
+        init = self.initial(h).view(b, NUM_FEET, NUM_STATES).log_softmax(-1)
+        edge = self.transition(h).view(
+            b, NUM_FEET, NUM_STATES, NUM_STATES
+        ).log_softmax(-1)
+        return init, edge
+
+    def sample(self, text_embedding, geometry, lengths, generator=None):
+        init, edge = self.log_probs(text_embedding, geometry)
+        b, feet, states = init.shape
+        tmax = int(lengths.max().item())
+        paths = torch.zeros((b, feet, tmax), dtype=torch.long, device=text_embedding.device)
+        first = torch.multinomial(init.exp().reshape(-1, states), 1, generator=generator)
+        paths[:, :, 0] = first.reshape(b, feet)
+        for t in range(1, tmax):
+            previous = paths[:, :, t - 1]
+            probs = edge.exp().gather(
+                -2, previous[..., None, None].expand(-1, -1, 1, states)
+            ).squeeze(-2)
+            draw = torch.multinomial(probs.reshape(-1, states), 1, generator=generator)
+            draw = draw.reshape(b, feet)
+            paths[:, :, t] = torch.where((lengths > t)[:, None], draw, previous)
+        return paths
+
+
+def geometry_contact_prior_kl(q_init, q_frame, q_edge, text_embedding, geometry, lengths,
+                               prior=None):
+    """Per-sequence KL[q(s|x,g) || p_phi(s|text,g)] for bilateral Markov chains.
+
+    q tensors have shapes [B,2,K], [B,2,T,K], and [B,2,T-1,K,K]. The returned [B] value
+    averages the two foot-chain KLs; callers can combine it with the motion objective for Eq. 48.
+    """
+    if prior is None:
+        raise ValueError('a trained or explicitly initialized GeometryContactPrior is required')
+    p_init, p_edge = prior.log_probs(text_embedding, geometry)
+    batch, feet, frames, states = q_frame.shape
+    if q_init.shape != (batch, feet, states) or q_edge.shape != (
+        batch, feet, frames - 1, states, states
+    ):
+        raise ValueError('incompatible posterior chain tensor shapes')
+    flat_lengths = lengths[:, None].expand(batch, feet).reshape(-1)
+    return hmm_kl_to_text_prior(
+        q_init.reshape(batch * feet, states),
+        q_frame.reshape(batch * feet, frames, states),
+        q_edge.reshape(batch * feet, frames - 1, states, states),
+        p_init.reshape(batch * feet, states),
+        p_edge.reshape(batch * feet, states, states),
+        flat_lengths,
+    ).reshape(batch, feet).mean(-1)
+
+
+def geometry_contact_prior_distillation_loss(prior, text_embedding, geometry,
+                                             teacher_gamma, teacher_xi, lengths):
+    """Exact Eq. (48) expected negative log-prior using teacher node/pair marginals.
+
+    ``teacher_gamma`` is [B,2,T,7] and ``teacher_xi`` is [B,2,T-1,7,7]. The returned scalar
+    averages per-sequence NLL across feet and the batch; padded transitions are excluded.
+    """
+    p_init, p_edge = prior.log_probs(text_embedding, geometry)
+    batch, feet, frames, states = teacher_gamma.shape
+    if feet != NUM_FEET or states != NUM_STATES or teacher_xi.shape != (
+        batch, feet, frames - 1, states, states
+    ):
+        raise ValueError('teacher marginals must have shapes [B,2,T,7] and [B,2,T-1,7,7]')
+    lengths = torch.as_tensor(lengths, device=teacher_gamma.device, dtype=torch.long)
+    valid_edge = torch.arange(frames - 1, device=teacher_gamma.device)[None] < (lengths[:, None] - 1)
+    initial_nll = -(teacher_gamma[:, :, 0] * p_init).sum(-1)
+    transition_nll = -(
+        teacher_xi * p_edge[:, :, None]
+    ).sum((-1, -2))
+    sequence_nll = initial_nll + (
+        transition_nll * valid_edge[:, None]
+    ).sum(-1)
+    return sequence_nll.mean()
+
+
 def hmm_marginals_and_xi(init, frame, edge, lengths):
     """Exact node and edge marginals for variable-length batched chains."""
     batch, frames, states = frame.shape

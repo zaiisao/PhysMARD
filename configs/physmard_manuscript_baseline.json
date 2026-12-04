@@ -1,0 +1,63 @@
+{
+  "branch": "research/manuscript-baseline",
+  "status": "implementation_preflight_only; training_not_authorized_or_started",
+  "initialization": "original 48k EMA MARDM checkpoint; direct-z0 prediction retained as a declared adaptation",
+  "diffusion": {
+    "steps": 50,
+    "prediction": "xstart",
+    "native_objective": "masked MSE",
+    "physics_estimator": "separate all-valid-token masked pass",
+    "physics_timestep_and_noise": "independent draw from native objective",
+    "physics_weighting": "inverse posterior variance per Eq. 43",
+    "physics_ddim_steps": 0
+  },
+  "teacher": {
+    "checkpoint": "original packaged B6 teacher",
+    "frozen": true,
+    "support_mode": "fixed_floor",
+    "latent_contact_states": 7,
+    "geometry": "sequence-level posterior sample",
+    "contact_path": "coherent FFBS sample",
+    "preserved_extension_mode": "multilevel"
+  },
+  "conditioning": {
+    "geometry_and_contact_attention": "separate cross-attention memories; two geometry keys and two contact keys per latent token",
+    "contact_temporal_resolution": "four 20Hz states pooled per latent token; ordered by foot and token as 2L keys",
+    "residual_output_projections": "zero initialized",
+    "contact_prior": "geometry-conditioned bilateral seven-state Markov prior",
+    "contact_prior_checkpoint": null,
+    "prior_distillation": "exact expected negative log p(s|text,g) from teacher node and pairwise marginals, Eq. 48",
+    "legacy_text_only_prior": "available only by explicit mode selection"
+  },
+  "physical_objective": {
+    "residual": "state-specific height, pitch, and persistent-sticking velocity proxy from Eq. 9",
+    "height_sigma_m": 0.02,
+    "pitch_sigma_rad": 0.2,
+    "velocity_sigma_m_per_s": 0.15,
+    "airborne_equality_penalty": false,
+    "extra_penetration_term": false,
+    "coefficient_c_pidm": null,
+    "pitch_targets_rad": {
+      "flat": 0.0,
+      "forefoot": 0.35,
+      "toe_tip": 0.65
+    },
+    "coefficient_status": "blocked until all-50-timestep gradient preflight"
+  },
+  "decoder": {
+    "frozen_parameters": true,
+    "gradient_through_decoder": true
+  },
+  "representation_limit": "HumanML3D 67D RIC joint-position proxy rather than manuscript 69D axis-angle/FK representation",
+  "training": "disabled for this preflight",
+  "backbone_adaptation": {
+    "checkpoint": "original 48k EMA checkpoint",
+    "transformer_hidden_width": 1024,
+    "transformer_blocks": 1,
+    "self_attention_heads": 16,
+    "contact_cross_attention_heads": 8,
+    "pdf_spec_hidden_width": 256,
+    "pdf_spec_blocks": 8,
+    "discrepancy": "checkpoint-compatible inherited backbone retained; the recovered initializer does not match the PDF reference width/block count"
+  }
+}

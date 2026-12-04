@@ -267,13 +267,13 @@ def _augmented_support_potentials(model, ankle, toe, lengths, geometry, levels, 
     return augmented_init, augmented_frame, augmented_edge
 
 
-def _sample_augmented_path(forward, edge):
+def _sample_augmented_path(forward, edge, generator=None):
     frames = forward.shape[0]
     path = torch.empty(frames, dtype=torch.long, device=forward.device)
-    path[-1] = torch.multinomial(forward[-1].softmax(-1), 1)
+    path[-1] = torch.multinomial(forward[-1].softmax(-1), 1, generator=generator)
     for frame in range(frames - 2, -1, -1):
         logits = forward[frame] + edge[frame, :, path[frame + 1]]
-        path[frame] = torch.multinomial(logits.softmax(-1), 1)
+        path[frame] = torch.multinomial(logits.softmax(-1), 1, generator=generator)
     return path
 
 
@@ -337,3 +337,89 @@ def sample_support_height_posterior(joints, model):
         'contact_states': sampled // len(subset),
         'support_heights': torch.stack([levels[i] for i in subset])[sampled % len(subset)],
     }
+
+
+@torch.no_grad()
+def fixed_floor_posterior_factors(joints, model, seed=None):
+    """Return sampled geometry and CRF factors q(s | X,g) under fixed-floor semantics.
+
+    This deliberately uses the packaged teacher's original emission and transition factors and
+    omits B6's inferred nonzero support levels. Contact-height evidence is therefore anchored at
+    world y=0, while the distinct airborne state retains its learned elevated-height likelihood.
+    Elevated stationary stair treads are not relabeled as ground contacts.
+    """
+    device = next(model.parameters()).device
+    batch = ankle_toe_from_joints(joints, device)
+    ankle, toe, lengths, sides = (
+        batch['ankle'], batch['toe'], batch['lengths'], batch['sides']
+    )
+    geometry_parameters = model.encode(ankle, toe, lengths)
+    generator = None
+    if seed is not None:
+        generator = torch.Generator(device=device)
+        generator.manual_seed(int(seed))
+    noise = torch.randn(
+        (len(sides), GEOMETRY_DIM), generator=generator, device=device,
+        dtype=ankle.dtype,
+    )
+    geometry, _ = model.geometry_posterior.sample_and_kl(
+        geometry_parameters, model.geometry_mean[sides], model.geometry_cov[sides], noise
+    )
+
+    frames = ankle.shape[1]
+    init, state_edge = model.state_prior_log_potentials(lengths, frames)
+    frame, emission_edge = model.foot_contact_emission(ankle, toe, geometry, lengths)
+    edge = state_edge + emission_edge
+    return {
+        'geometry': geometry.reshape(2 * GEOMETRY_DIM),
+        'init': init,
+        'frame': frame,
+        'edge': edge,
+        'lengths': lengths,
+        'generator': generator,
+    }
+
+
+@torch.no_grad()
+def fixed_floor_posterior_marginals(joints, model, seed=None):
+    """Return exact fixed-floor teacher node/edge marginals for Eq. (48) distillation."""
+    factors = fixed_floor_posterior_factors(joints, model, seed=seed)
+    from models.contact_cvae import hmm_marginals_and_xi
+
+    gamma, xi = hmm_marginals_and_xi(
+        factors['init'], factors['frame'], factors['edge'], factors['lengths']
+    )
+    return {
+        'geometry': factors['geometry'],
+        'state_marginal': gamma.reshape(1, 2, gamma.shape[1], NUM_STATES),
+        'pair_marginal': xi.reshape(1, 2, xi.shape[1], NUM_STATES, NUM_STATES),
+        'lengths': factors['lengths'][:1],
+    }
+
+
+@torch.no_grad()
+def sample_fixed_floor_posterior(joints, model, seed=None):
+    """Sample geometry and a coherent seven-state path under the teacher's fixed-floor model."""
+    factors = fixed_floor_posterior_factors(joints, model, seed=seed)
+    edge, lengths = factors['edge'], factors['lengths']
+    frame, init = factors['frame'], factors['init']
+    generator = factors['generator']
+    _, forward = chain_marginals(init, frame, edge, lengths)
+    path = torch.stack([
+        _sample_augmented_path(forward[foot], edge[foot], generator=generator)
+        for foot in range(2)
+    ])
+    return {
+        'geometry': factors['geometry'],
+        'contact_states': path,
+        'support_heights': torch.zeros_like(path, dtype=frame.dtype),
+    }
+
+
+def sample_contact_posterior(joints, model, support_mode='multilevel', seed=None):
+    """Select the manuscript fixed-floor teacher or the preserved B6 extension explicitly."""
+    if support_mode == 'fixed_floor':
+        return sample_fixed_floor_posterior(joints, model, seed=seed)
+    if support_mode == 'multilevel':
+        return sample_support_height_posterior(joints, model)
+    raise ValueError("support_mode must be 'fixed_floor' or 'multilevel'")

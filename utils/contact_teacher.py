@@ -4,15 +4,18 @@ import torch
 import torch.nn.functional as F
 
 from models.contact_cvae import sample_geometry_prior
-from models.foot_contact.inference import load_model, sample_support_height_posterior
+from models.foot_contact.inference import load_model, sample_contact_posterior
 from utils.motion_process import recover_from_ric
 
 
 class ContactTeacher:
     """Samples (g, s, support heights) from the frozen B6 posterior for recorded motion."""
 
-    def __init__(self, device, checkpoint):
+    def __init__(self, device, checkpoint, support_mode='fixed_floor'):
+        if support_mode not in ('fixed_floor', 'multilevel'):
+            raise ValueError("support_mode must be 'fixed_floor' or 'multilevel'")
         self.model = load_model(device, checkpoint).eval()
+        self.support_mode = support_mode
 
     @torch.no_grad()
     def __call__(self, motion, motion_lengths, mean, std):
@@ -26,7 +29,10 @@ class ContactTeacher:
         heights = torch.zeros(batch, 2, frames, device=device)
         for index in range(batch):
             n = int(motion_lengths[index])
-            posterior = sample_support_height_posterior(joints[index, :n], self.model)
+            posterior = sample_contact_posterior(
+                joints[index, :n], self.model, support_mode=self.support_mode,
+                seed=95095 + index,
+            )
             geometry[index] = posterior['geometry']
             states[index, :, :n] = posterior['contact_states']
             heights[index, :, :n] = posterior['support_heights']
@@ -56,6 +62,29 @@ class TextOnlyContactSampler:
         return geometry, states
 
 
+class GeometryConditionedContactSampler:
+    """Sample g from the anatomical prior and s from the manuscript p(s | text, g)."""
+
+    def __init__(self, prior, foot_model, encode_text):
+        self.prior = prior.eval()
+        self.geometry_mean = foot_model.geometry_mean
+        self.geometry_cov = foot_model.geometry_cov
+        self.encode_text = encode_text
+
+    @torch.no_grad()
+    def __call__(self, captions, token_lengths):
+        token_lengths = torch.as_tensor(token_lengths, device=self.geometry_mean.device)
+        batch, frames = len(token_lengths), 4 * int(token_lengths.max())
+        sides = torch.arange(2, device=self.geometry_mean.device).repeat(batch)
+        geometry = sample_geometry_prior(
+            self.geometry_mean[sides], self.geometry_cov[sides]
+        ).reshape(batch, 12)
+        text = self.encode_text(captions)
+        states = self.prior.sample(text, geometry, 4 * token_lengths)
+        states = F.pad(states, (0, frames - states.shape[-1]))
+        return geometry, states
+
+
 class TeacherLabeledDataset(torch.utils.data.Dataset):
     """Adds frozen-teacher (g, s, support heights) to each training item, computed in DataLoader workers.
 
@@ -64,11 +93,12 @@ class TeacherLabeledDataset(torch.utils.data.Dataset):
     length F; states and heights are zero beyond the item's length, as ContactTeacher produces them.
     """
 
-    def __init__(self, dataset, checkpoint, mean, std):
+    def __init__(self, dataset, checkpoint, mean, std, support_mode='fixed_floor'):
         self.dataset = dataset
         self.checkpoint = checkpoint
         self.mean = torch.as_tensor(mean, dtype=torch.float32)
         self.std = torch.as_tensor(std, dtype=torch.float32)
+        self.support_mode = support_mode
         self.teacher = None
 
     def __len__(self):
@@ -78,7 +108,9 @@ class TeacherLabeledDataset(torch.utils.data.Dataset):
         if self.teacher is None:
             # One single-threaded CPU copy per worker process.
             torch.set_num_threads(1)
-            self.teacher = ContactTeacher(torch.device('cpu'), self.checkpoint)
+            self.teacher = ContactTeacher(
+                torch.device('cpu'), self.checkpoint, support_mode=self.support_mode
+            )
         caption, motion, length = self.dataset[index]
         motion_tensor = torch.as_tensor(motion, dtype=torch.float32)[None]
         geometry, states, heights = self.teacher(motion_tensor, torch.tensor([length]), self.mean, self.std)

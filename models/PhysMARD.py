@@ -16,7 +16,8 @@ class PhysMARD(MARDM):
     """Reuse MARDM architecture and inference; extend its training objective."""
 
     def __init__(self, *args, physics_ddim_steps=0, use_penetration=False, c_pidm=0.0003890523122530724,
-                 nonflat_pitch='none', floor_threshold=0.03, physics_weighting='uniform', physics_mask='partial',
+                 nonflat_pitch='state_specific', floor_threshold=0.03,
+                 physics_weighting='uniform', physics_mask='partial',
                  **kwargs):
         if physics_weighting not in ('uniform', 'inverse_variance'):
             raise ValueError("physics_weighting must be 'uniform' or 'inverse_variance'")
@@ -66,9 +67,13 @@ class PhysMARD(MARDM):
 
         predicted_tokens = result["predicted_tokens"]
         if self.physics_mask == 'full':
+            physics_sequence_t = torch.randint(
+                self.DiffMLPs.train_diffusion.num_timesteps, (b,), device=clean_sequence.device
+            )
             indices, noisy, token_t, token_cond = self.full_mask_probe(
-                clean_sequence, y, m_lens, sequence_t, geometry, contact_states)
+                clean_sequence, y, m_lens, physics_sequence_t, geometry, contact_states)
         else:
+            physics_sequence_t = sequence_t
             indices = sequence_mask.reshape(-1).nonzero(as_tuple=True)[0]
             # First replica, whose rows follow the order of indices; the data loss keeps its own x_t.
             noisy = result["noisy_tokens"][:indices.numel()]
@@ -96,13 +101,14 @@ class PhysMARD(MARDM):
             std=std,
             foot_height_bias=foot_height_bias,
             foot_height_sigma=foot_height_sigma,
-            sequence_t=sequence_t,
+            sequence_t=physics_sequence_t,
             geometry=geometry, contact_states=contact_states,
             support_heights=support_heights,
         )
 
         loss = data_loss + physics_nll
-        physics_metrics.update(data_loss=data_loss.detach(), physics_nll=physics_nll.detach())
+        physics_metrics.update(data_loss=data_loss.detach(), physics_nll=physics_nll.detach(),
+                               physics_timestep_mean=physics_sequence_t.float().mean().detach())
         if self.physics_mask == 'partial':
             physics_metrics.update(ddim_x0_shift=(
                 physics_tokens - predicted_tokens[:num_selected]
@@ -130,15 +136,15 @@ class PhysMARD(MARDM):
     @staticmethod
     def contact_sticking_residual(joints, geometry, states, lengths, *, support_heights,
                                   ground_height=0.0, floor_threshold=0.03,
-                                  nonflat_pitch='none', sigma_height=0.02, sigma_pitch=0.20,
+        nonflat_pitch='state_specific', sigma_height=0.02, sigma_pitch=0.20,
                                   sigma_velocity=0.15, return_terms=False):
         """PIDM contact height, foot pitch, and sticking-velocity residuals.
 
         support_heights [B, 2, T]: teacher-sampled support level per frame (GT world y). Contact
         height is penalized against the canonical floor only where |level| <= floor_threshold;
         elevated contacts keep pitch and sticking-velocity terms. Required: there is no all-floor default.
-        Pitch: flat contact targets the geometry-implied flat angle. nonflat_pitch='none' leaves
-        forefoot/toe-tip pitch unpenalized; 'hinge' penalizes only pitch more nose-up than flat.
+        Pitch: 'state_specific' uses the manuscript targets (0, 0, 0, 0.35, 0.35, 0.65, 0.65
+        rad); 'none' and 'hinge' remain available for historical ablations.
         """
         batch, frames = joints.shape[:2]
         device, dtype = joints.device, joints.dtype
@@ -172,7 +178,12 @@ class PhysMARD(MARDM):
         flat_angle = flat_ankle_to_toe_angle(geometry.reshape(batch * 2, GEOMETRY_DIM))
         pitch_error = pitch - flat_angle.reshape(batch, 2, 1)
         flat = (states == 1) | (states == 2)
-        if nonflat_pitch == 'none':
+        if nonflat_pitch == 'state_specific':
+            state_targets = torch.tensor(
+                (0.0, 0.0, 0.0, 0.35, 0.35, 0.65, 0.65), device=device, dtype=dtype
+            )[states]
+            pitch_error = pitch - state_targets
+        elif nonflat_pitch == 'none':
             pitch_error = torch.where(flat, pitch_error, torch.zeros_like(pitch_error))
         elif nonflat_pitch == 'hinge':
             pitch_error = torch.where(flat, pitch_error, pitch_error.clamp_min(0.0))
@@ -334,6 +345,16 @@ def physmard_ddpm_xl(**kwargs):
         latent_dim=1024, ff_size=4096, num_layers=1, num_heads=16,
         dropout=0.2, clip_dim=512, diffmlps_model="DDPM-XL",
         diffmlps_batch_mul=4, cond_drop_prob=0.1, **kwargs,
+    )
+
+
+def physmard_manuscript(**kwargs):
+    """Manuscript contact method adapted to the recovered 48k EMA checkpoint's backbone."""
+    return PhysMARD(
+        latent_dim=1024, ff_size=4096, num_layers=1, num_heads=16,
+        dropout=0.2, clip_dim=512, diffmlps_model="DDPM-XL",
+        diffmlps_batch_mul=4, cond_drop_prob=0.1,
+        contact_attention_heads=8, **kwargs,
     )
 
 

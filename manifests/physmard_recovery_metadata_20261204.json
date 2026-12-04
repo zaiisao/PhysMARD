@@ -1,0 +1,490 @@
+{
+  "created_date": "2026-12-04",
+  "roots": [
+    "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203",
+    "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests",
+    "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance",
+    "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203"
+  ],
+  "scope": "Regular files in the preserved source snapshot, transfer manifests/logs, and teacher provenance archives. This records current bytes without asserting that the Fatcat migration completed.",
+  "file_count": 95,
+  "total_bytes": 37412011,
+  "elapsed_seconds": 0.5,
+  "files": [
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/MARDM_git.bundle",
+      "bytes": 753153,
+      "sha256": "43f18c63144ca12d5a6be693e200ef3c9d57e1413f3d679e3864fe73d3314b27"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/PHYSMARD_SERVER_RECONCILIATION_REPORT.md",
+      "bytes": 30947,
+      "sha256": "2f06477f98e68713c02d623439f63bc7236987f78a7e651ba0ea1e19a0cdc72c"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/README.txt",
+      "bytes": 825,
+      "sha256": "5278929a3628ce1cb18bfdc8beee3324d2773e5ea3fa0ede2ec78aa48370430e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/archive_added_files.sha256",
+      "bytes": 724,
+      "sha256": "9fb4c4bbca5c0fb03344d451db85e1f7b59ed6e12de7b3967521eb8dc8605acd"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/archive_manifest.sha256",
+      "bytes": 1621,
+      "sha256": "c009ec350c330f9e985fcb6c8c7638225951eda357a70d615c1226644903f793"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/changed_file_hashes.sha256",
+      "bytes": 2056,
+      "sha256": "18c2074e42eca08aaaa44f4a98e8ee790aa7662e3c0c826188b00b8194eab849"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/checkpoint_provenance.csv",
+      "bytes": 1189,
+      "sha256": "17c8b436e9ae5dae2fa0ee5e7937d2f857c42a3bfaa16c8065b6c7df57e50c4f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/data_equivalence_manifest.json",
+      "bytes": 538,
+      "sha256": "aec814bfa722ff8ad7d73ed12e0fc1bca29d9a8cabc67576ccdee33ef661f390"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/experiment_timeline.json",
+      "bytes": 1499,
+      "sha256": "3c9b3c05ba989624726e8bc190ffc5e56b7676f42a7f7307d30fc55a8b41f0f0"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/migrate_fatcat_to_s3.sh",
+      "bytes": 3047,
+      "sha256": "d2f62df0dbafa948d72eac932cdf0ea51eda0f1be27667965111dd697e420f25"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/migration_checksums.sha256",
+      "bytes": 143,
+      "sha256": "f8427bf1f0d3a3b9d11db520321d370070bbb82a49e01ab6d276c805750bddcd"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/migration_manifest.json",
+      "bytes": 1042,
+      "sha256": "7c12431dfe578a20bf172e10309b6ad1cd854a5522d0a3e9bf92068aafc22a62"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/server_asset_inventory.json",
+      "bytes": 1211,
+      "sha256": "f7b78d0623db0498f972666ebd517ae6444c3363db2fce5a51eaa28761f8fe68"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/source_reconciliation.json",
+      "bytes": 700,
+      "sha256": "aa8a0753025b80412684bba18345316e703c8852557d4f992ffcc630e1c36131"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/staged.patch",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/status.txt",
+      "bytes": 1758,
+      "sha256": "62c09dbae982f647610a14c0ae10b947175b0578ad96ed2791abd72b24bd5727"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/test_physics_weighting.py",
+      "bytes": 4318,
+      "sha256": "bf72b0ca99e43084c03a649916f5ecb22ccd4758e0243ac3984837780c073bfb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/test_teacher_forward_partition.py",
+      "bytes": 2336,
+      "sha256": "05c1fb587fc38f667acf0adb6a14f853c2af4faba96775fdae2b6e5c2a846e2b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/test_xstart_prediction.py",
+      "bytes": 5744,
+      "sha256": "98c05de3ebc0b4316f84e252402360dd6d9b8f3d458d2729d4b6f61fcf428a73"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/state_archive_20261203/worktree.patch",
+      "bytes": 37957,
+      "sha256": "baa2d55854c0ea7008b19eb9abfd885bb98c23d8cb393f699134043c5918a86b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/fatcat_sources.nul",
+      "bytes": 110000,
+      "sha256": "d87785cdf6d03674fd67d0fc628da095df19a6fafa83be96c77a8403b9a8cee4"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/fatcat_sources.tsv",
+      "bytes": 116521,
+      "sha256": "fbdfddde780751a11245a39bd457e03d5556e0a8a65948c9b4bdd93e60c82f16"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/fatcat_sources_worker0.nul",
+      "bytes": 2620,
+      "sha256": "0b2e2a1a5bee20d93f7423d72230b0ddb31d30cddb8b349ad821e7a7b2a712d2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/fatcat_sources_worker1.nul",
+      "bytes": 101847,
+      "sha256": "10b10db37b3ca78595bb88869c174b7538402554122d414ed0ed1197de205974"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/fatcat_sources_worker2.nul",
+      "bytes": 2758,
+      "sha256": "9147d607b98d2a3ac944b107ea9cc794368fdec9353279ffaad70216e05422fb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/fatcat_sources_worker3.nul",
+      "bytes": 2775,
+      "sha256": "7109d1031449337fd13be91d957cb1915d548bf03487eb967dbacf428fa0c563"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_dry_run.log",
+      "bytes": 161152,
+      "sha256": "3288fe0cab5a9781d773f98d0b8db23fa1f617e7e8b24352463b2180a1e0ac80"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_transfer.log",
+      "bytes": 26597,
+      "sha256": "40eb0b6358bed4eadc6cdf11a4022232671101b88a947de0d14f311bc0b008d6"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_transfer_worker0.log",
+      "bytes": 199,
+      "sha256": "b6b5e007abb35f53cf2cbe9d1dff87276df6aa808e46bb79b81b2d2b95214396"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_transfer_worker1.log",
+      "bytes": 355,
+      "sha256": "febf849c7bda06f911230d86bdb3682d5a0ca34e631ff1375fe54ef85bcf57aa"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_transfer_worker2.log",
+      "bytes": 224,
+      "sha256": "7968f6c06b6183b43e3a7cc7a383899ab8b957d92366ee7b4c796363b568ab54"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/manifests/rsync_transfer_worker3.log",
+      "bytes": 374,
+      "sha256": "2bac6a000503262cd0e7212fa852544bb8b12b559933bf5eeb896bc918c3bad5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/geometry.py",
+      "bytes": 6519,
+      "sha256": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/humanml3d_best.json",
+      "bytes": 1323,
+      "sha256": "8e27e2f52b1ba3f23a2ad4cbfbde01f0edffb51792e5f09ad4d108145dc9ef67"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/humanml3d_best.pt",
+      "bytes": 108305,
+      "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/model.py",
+      "bytes": 18589,
+      "sha256": "ea1b7bb0b9cbc91597b1fd9c919c38074e1ba99cc58fb276089d025222c9db96"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/__pycache__/__init__.cpython-310.pyc",
+      "bytes": 158,
+      "sha256": "ce9215c605b3f80c76cc75ad6792187b8ea2f2365dbf021b94b4240e494a2e95"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/__pycache__/geometry.cpython-310.pyc",
+      "bytes": 4830,
+      "sha256": "cc974f34dc2cff9b7f07f8f1888a857f4bd986944034ae993cefc265f9a6246b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_packaged_B6_runtime/__pycache__/model.cpython-310.pyc",
+      "bytes": 15324,
+      "sha256": "895ec32555f2c093226b6d2bc588d88647179e6a67e3b3e8f80a0d9475d34451"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/README.md",
+      "bytes": 3452,
+      "sha256": "88c5ab5967d78590abb80660366090d05a0d83f087516e02e2aa325cc6c8ea18"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/__init__.py",
+      "bytes": 169,
+      "sha256": "c606e9a56ec3a4688fa667b2a3506c1066b26e65cebad99ad75d2af48efc3ffb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/geometry_diagram.png",
+      "bytes": 96917,
+      "sha256": "3d6d5f427a08ed529577d5425f14ab1025657cbdce9df32d45fb58c8b1516144"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/geometry_diagram.svg",
+      "bytes": 14024,
+      "sha256": "7bb8f02c847f70e32490ab47932970558c8c911fdd3a0fe97cfafc75165d914b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/geometry_prior_on_mesh.png",
+      "bytes": 202453,
+      "sha256": "14f29ee01b0c25df87e62a69116b58bb7f30f09fbbdd5d063373891f8f9c9752"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/inference.py",
+      "bytes": 5196,
+      "sha256": "4ae9e1113ad0e4418affaa5518d87ac40c2c6143b091b13513b2cf9f5327d08e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/predict.py",
+      "bytes": 1629,
+      "sha256": "ae3913d03406005390d5dd28e1b68eb2138bb9efcff119855a6543413ad576f2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/vector_projection_diagram.png",
+      "bytes": 101292,
+      "sha256": "26da7a46226d1910198868fd0a77114dc8403fcdee6c9fed1936a3ebbd8540b7"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/__pycache__/__init__.cpython-310.pyc",
+      "bytes": 340,
+      "sha256": "6756b2755ac5e4d7ae76c4d8ea2d42d97a0d33a56a2a708e8c02a763fd31e3bc"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/__pycache__/inference.cpython-310.pyc",
+      "bytes": 4088,
+      "sha256": "10981c928dcf71a2d9e9149373453cf603be84ef7807f8c8acdf1532d052260b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/checkpoints/humanml3d_best.json",
+      "bytes": 1323,
+      "sha256": "8e27e2f52b1ba3f23a2ad4cbfbde01f0edffb51792e5f09ad4d108145dc9ef67"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/checkpoints/humanml3d_best.pt",
+      "bytes": 108230,
+      "sha256": "7639918ea80f2a47754adfb65a35c69dd8099a21f73cb681d2b21284081f6b12"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/geometry.py",
+      "bytes": 6519,
+      "sha256": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/model.py",
+      "bytes": 17697,
+      "sha256": "295a9e11cbfc9a03a3c9b084c9e01ea2c1424cba3057367673e0645d1f3e2f0b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/__pycache__/__init__.cpython-310.pyc",
+      "bytes": 167,
+      "sha256": "fc2caaf708b80ee28e8fa6073b54981a8b16f87cf798c97c0ee6b623e9e42bee"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/__pycache__/geometry.cpython-310.pyc",
+      "bytes": 4839,
+      "sha256": "85a6a30ce88aca1d50cfa7afd298aad46eb0b99dd92e7cc50060ea5db0290d38"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/source/__pycache__/model.cpython-310.pyc",
+      "bytes": 14506,
+      "sha256": "57c9e7a7e2d25b9d10b330aebcca85385f6fbb1ee4591e7d2f3d0775a786aa33"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/training/__init__.py",
+      "bytes": 72,
+      "sha256": "4bed7a4da9fa1bf98ff67a7ec553cf9f2405b59335b30a3a5540ef170b51173f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/training/config.yaml",
+      "bytes": 226,
+      "sha256": "6a0e5523de4a23cbc08c5e78c581f6079d7708fb641f66a44e70a09ca1427d7f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/training/dataset.py",
+      "bytes": 3535,
+      "sha256": "4c8176910bfc34d80e7a63c32b243e950f0a20155c5f7e43350e970fa48c10d5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/training/train.py",
+      "bytes": 6096,
+      "sha256": "6dc2deeb6879a98ea70afcb5b4a4440f0735602097224f8de172fc75a0d91da3"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_B6_source/training/trained_checkpoint_manifest.json",
+      "bytes": 16659,
+      "sha256": "58c83aa0e3c3ac3a5b1c7a4bc58eba80686ceb8253ec5fc90d45da5436aa6c00"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/original_raw_checkpoint/best.pt",
+      "bytes": 125584,
+      "sha256": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/training_manifest.json",
+      "bytes": 18732,
+      "sha256": "1fbee227628b18750ad28933447416e64ed2f7af63435a27f3cba4c8e82a8b6f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/checkpoints/best.pt",
+      "bytes": 125584,
+      "sha256": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/checkpoints/best_fixed_scales.pt",
+      "bytes": 126679,
+      "sha256": "3e847af8b41fa147a6eaa18ebaa8df1b7b6b11b6f60d980d937befd87c6693be"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/checkpoints/best_scale_finetune.pt",
+      "bytes": 126749,
+      "sha256": "785ec2f60a35799b0cbcca11b6134add4ecd46fa59c0d044a407f845c1f5bdfa"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/checkpoints/final.pt",
+      "bytes": 125619,
+      "sha256": "85b9c322378b59819b811d611d74b207277a110bb765097ca03c45d22bcbf485"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/checkpoints/final_fixed_scales.pt",
+      "bytes": 126714,
+      "sha256": "58f9f794682280bee54e970b2142c7ecdebcb529ef662dda7d241b322d8ac2af"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/checkpoints/model_metadata.json",
+      "bytes": 710,
+      "sha256": "e81a20d4928cd41b9cd4041df267f6176a04ffb8b2518477b13c2b5f9a0e7dfe"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/results/joint_inference.json",
+      "bytes": 395073,
+      "sha256": "16ff675a898a836e335cc4234335c79599032de4986b09264c25269efd7a1f09"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/results/joint_inference_penetration.json",
+      "bytes": 100119,
+      "sha256": "f12675bf091da8d57df496eb322aabba7627a48ac17b0833a1992460be43a4af"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/results/posterior_metrics.json",
+      "bytes": 547197,
+      "sha256": "bd82580b1584ffc3865ce09001d3c2571d5d02521b601bb9b074d4b436aa0cd1"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/reconstructed_teacher_experiments/results/posterior_metrics_penetration.json",
+      "bytes": 148129,
+      "sha256": "e403d2ce403c9798d46699ab3364dde6d6c8b5e5e1e4b807e68f6ebb1e2f7c27"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/text_contact_prior/contact_prior_best.pt",
+      "bytes": 643382,
+      "sha256": "a45a52151f064fb5806843a59f8196668c7f990dffdae388c72989baddb042e2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/text_contact_prior/teacher_stats_train.pt",
+      "bytes": 28855514,
+      "sha256": "9edb386afd191e9a549140f6d463163025d55f46813784831a5b9f92515e6ea6"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/text_contact_prior/teacher_stats_val.pt",
+      "bytes": 1792162,
+      "sha256": "75f9f4ccf357bf2d57f64eed138d67029e13e36b7cbf23e788f61609a53cd04d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance/text_contact_prior/train.log",
+      "bytes": 2637,
+      "sha256": "39b801b99d27eb445f35dd225b8f8be3726682b9df3ed6741129de6a63f5c83e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/005285_fixed_camera.mp4",
+      "bytes": 165315,
+      "sha256": "b44c9c09e85972de92bad24f94804efb498017e23082f9cc8ffdb1d29f6ac997"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/005285_posterior.npz",
+      "bytes": 85785,
+      "sha256": "51ebdbefaf0f985d4a6514cb10f87285e098bccf66a763a09facb2cc50fcd66b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/009035_fixed_camera.mp4",
+      "bytes": 185965,
+      "sha256": "59542b444fe783296dba99ada700546bc341de37c158d00950d9922f8aa3dc41"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/009035_posterior.npz",
+      "bytes": 88827,
+      "sha256": "f5f9fba2f935848e38b7b7bca06a124166c0afaca0049cc75f0e1b13822953e0"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/STAIRCASE_REPLAY_PACKAGE_README.md",
+      "bytes": 1116,
+      "sha256": "cc3d78e2f0f48b161f50f21848f9047b03bf514175778042c7574c0e52280e7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/original_teacher_staircase_replays.zip",
+      "bytes": 764178,
+      "sha256": "fe710d1f9e045b6ee52c6d332ad0b2f22f8aa2dc529af22c236f7a70f86b134e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/replay_metrics.json",
+      "bytes": 11172,
+      "sha256": "2a8c00b1085a5c43f772e4ba2641d288db125e0d228b46d3187b32ea49fd0aa6"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/run_replay.py",
+      "bytes": 10685,
+      "sha256": "929275b9c3f7295017cf22f0e95279d4c50a2c68676393550c60772f00285ffd"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/eight_draw/005285_8draw_fixed_camera.mp4",
+      "bytes": 195331,
+      "sha256": "a790d28318d59231ffd690ba3f57c4bb25ce1cecc9a497cf0dd75e99f968cb67"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/eight_draw/005285_8draw_posterior.npz",
+      "bytes": 125018,
+      "sha256": "afdef5a0acc1ef49fea177f5da73d1a30f25543362cea60fdfd0b1a1f60f0813"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/eight_draw/009035_8draw_fixed_camera.mp4",
+      "bytes": 217801,
+      "sha256": "a3b1f122a9e7ea85f46d4177ad5e500f005df91d08e8b563b565250bd96741d2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/eight_draw/009035_8draw_posterior.npz",
+      "bytes": 132878,
+      "sha256": "b671584a397eb663f014fe5b90e66012d7103e178158672de267a7178ddeb0f9"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/eight_draw/replay_metrics_8draw.json",
+      "bytes": 10019,
+      "sha256": "66e95880a405598732886c3da6c058f5c3c9a9ada8e3d5c543caa27194676215"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/original_teacher_staircase_replay_20261203/eight_draw/run_replay_8draw.py",
+      "bytes": 8648,
+      "sha256": "a676a742b65a6971137bd5e62a8ddf23d872a4efa45a501536b3e8cbf23cfc55"
+    }
+  ]
+}

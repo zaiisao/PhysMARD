@@ -51,7 +51,8 @@ class PhysicsWeightingTests(unittest.TestCase):
         joints = recover_from_ric(self.motion * torch.tensor(STD).float() + torch.tensor(MEAN).float(), 22)
         return PhysMARD.contact_sticking_residual(
             joints, self.geometry.reshape(2, 2, -1), self.states, self.lengths,
-            support_heights=self.heights, ground_height=0.0, floor_threshold=0.03).double()
+            support_heights=self.heights, ground_height=0.0, floor_threshold=0.03,
+            nonflat_pitch='none').double()
 
     def test_uniform_is_coefficient_times_mean_residual(self):
         value, _ = self.nll('uniform')

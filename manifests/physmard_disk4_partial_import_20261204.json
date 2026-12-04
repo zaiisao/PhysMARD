@@ -1,0 +1,521 @@
+{
+  "created_date": "2026-12-04",
+  "root": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import",
+  "scope": "All regular files in the retained 84-file earlier partial import; compared byte size and SHA-256 against the matching /disk3 files where available. No source or destination files were modified.",
+  "file_count": 84,
+  "total_bytes": 35205882240,
+  "disk3_copy_match_count": 80,
+  "mismatches": [
+    "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/final.pt",
+    "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/progress_100.pt",
+    "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/progress_200.pt",
+    "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3418/A_repo_partial_reused/progress_200.pt"
+  ],
+  "elapsed_seconds": 241.4,
+  "files": [
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/HISTORICAL_REPLAY_REPORT.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/HISTORICAL_REPLAY_REPORT.md",
+      "bytes": 3634,
+      "sha256": "dc666b788202f67bdd4af66b8fde79c8325908cd685989d11aff855aa586048e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/README.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/README.md",
+      "bytes": 1549,
+      "sha256": "df69b79c4d151fec5e88a593d8b0337ed1fe745cfd5f60e52bec83a170cc785c"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/README.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/README.md",
+      "bytes": 2847,
+      "sha256": "8045add1aff65b65b15e3ce27024283d234b1a6c0a24e9025bb942f0f623b225"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/REPLAY_PROMPT.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/REPLAY_PROMPT.md",
+      "bytes": 6714,
+      "sha256": "bc6b003a5f98630281c94417234245354e605dd01cfebb5b1114bb33b3658f51"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/export_git_sources.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/export_git_sources.py",
+      "bytes": 1205,
+      "sha256": "821ea9289124f2e72ff0b548c77f930fde56eb16891e43209a65cddc7bb501d4"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/evidence/chronology.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/evidence/chronology.md",
+      "bytes": 5705,
+      "sha256": "436410c86fc8fd2452c9f8b8e2f2dbb1f3fb168fb03fc72e1e82bf2357f65c7d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/evidence/historical_b6_results.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/evidence/historical_b6_results.md",
+      "bytes": 7502,
+      "sha256": "8238543060bbcbf3a11301b110de158ea432ed820a64b293d8b0263bde44d99a"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/evidence/partial_review_labels.csv",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/evidence/partial_review_labels.csv",
+      "bytes": 392,
+      "sha256": "b735481f83e46fd4e55a915274a3bcc699edf388f31ded1e07c923edffbb4f5a"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/source/support_geometry.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/source/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/source/support_geometry_checkpoint_era.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/source/support_geometry_checkpoint_era.json",
+      "bytes": 3990,
+      "sha256": "2b56f45fb94d5af468dc819e690fbae3941591cc9006ddb6455b034b4fb4ade0"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/source/unrestricted_inference.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/PhysMARD_replay/source/unrestricted_inference.py",
+      "bytes": 19756,
+      "sha256": "14a788d2eaeae847e3cab6b319866ed444433df6e8f028e77d12f68fd11180ed"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/export_report.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/export_report.json",
+      "bytes": 6232,
+      "sha256": "a53f331ce8fdfd394c984330045d4aa636417a0879e9b8048bc962efa7a7a4db"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/inference.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/inference.py",
+      "bytes": 14201,
+      "sha256": "567b7c07bc176eed495f559d54c23fb5d319bed95455f8804d448c76affa2c3f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/source/geometry.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/source/geometry.py",
+      "bytes": 6519,
+      "sha256": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/source/model.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/source/model.py",
+      "bytes": 17841,
+      "sha256": "83d3cf9248d777540f5f78039fa24d44028313b411afdec778996a98d5e0218d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/source/support_geometry.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/source/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/training/dataset.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/9cc7eee9b00306371c666f79242621adc870b5a3/models/foot_contact/training/dataset.py",
+      "bytes": 3535,
+      "sha256": "4c8176910bfc34d80e7a63c32b243e950f0a20155c5f7e43350e970fa48c10d5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/diffusions/diffusion/__init__.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/diffusions/diffusion/__init__.py",
+      "bytes": 1757,
+      "sha256": "476ae4fb67e1de24bce872339573a308e01b3dac6d536634aee3f14467d7aa64"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/DiffMLPs.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/DiffMLPs.py",
+      "bytes": 13744,
+      "sha256": "2d1649ee5518cca7e292fdd666ecdbc500d310378a318dfa02e450109b8658a5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/MARDM.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/MARDM.py",
+      "bytes": 23410,
+      "sha256": "40a73366c7565435a9b6d9b24a27ebf19454d06b14113bf70fe60ccc34a16bd1"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/PhysMARD.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/PhysMARD.py",
+      "bytes": 7617,
+      "sha256": "ac516dccfe79c76b878d08f5890416692da5e54fc766bd1091f26cef7b594302"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/__init__.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/__init__.py",
+      "bytes": 169,
+      "sha256": "c606e9a56ec3a4688fa667b2a3506c1066b26e65cebad99ad75d2af48efc3ffb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/inference.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/inference.py",
+      "bytes": 5196,
+      "sha256": "4ae9e1113ad0e4418affaa5518d87ac40c2c6143b091b13513b2cf9f5327d08e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/source/geometry.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/source/geometry.py",
+      "bytes": 6519,
+      "sha256": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/source/model.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/source/model.py",
+      "bytes": 17697,
+      "sha256": "295a9e11cbfc9a03a3c9b084c9e01ea2c1424cba3057367673e0645d1f3e2f0b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/source/support_geometry.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/source/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/config.yaml",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/config.yaml",
+      "bytes": 226,
+      "sha256": "6a0e5523de4a23cbc08c5e78c581f6079d7708fb641f66a44e70a09ca1427d7f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/dataset.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/dataset.py",
+      "bytes": 3535,
+      "sha256": "4c8176910bfc34d80e7a63c32b243e950f0a20155c5f7e43350e970fa48c10d5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/train.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/train.py",
+      "bytes": 6096,
+      "sha256": "6dc2deeb6879a98ea70afcb5b4a4440f0735602097224f8de172fc75a0d91da3"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/trained_checkpoint_manifest.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f/models/foot_contact_vae/training/trained_checkpoint_manifest.json",
+      "bytes": 16659,
+      "sha256": "58c83aa0e3c3ac3a5b1c7a4bc58eba80686ceb8253ec5fc90d45da5436aa6c00"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/b87b2bdf6af961ac8eec5ed476af36d4842dc161/models/foot_contact_vae/source/geometry.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/b87b2bdf6af961ac8eec5ed476af36d4842dc161/models/foot_contact_vae/source/geometry.py",
+      "bytes": 4078,
+      "sha256": "1c3693a226d56ca60d5d32caaa331908c976444e23f37eff031f8c7188241004"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/b87b2bdf6af961ac8eec5ed476af36d4842dc161/models/foot_contact_vae/source/model.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/b87b2bdf6af961ac8eec5ed476af36d4842dc161/models/foot_contact_vae/source/model.py",
+      "bytes": 13774,
+      "sha256": "208f38e5f9eaf8911a8a07b5601032a701fd2604ccd6eac24f7800a82702c9fe"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/b87b2bdf6af961ac8eec5ed476af36d4842dc161/models/foot_contact_vae/source/support_geometry.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/b87b2bdf6af961ac8eec5ed476af36d4842dc161/models/foot_contact_vae/source/support_geometry.json",
+      "bytes": 3990,
+      "sha256": "2b56f45fb94d5af468dc819e690fbae3941591cc9006ddb6455b034b4fb4ade0"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/inference.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/inference.py",
+      "bytes": 14201,
+      "sha256": "567b7c07bc176eed495f559d54c23fb5d319bed95455f8804d448c76affa2c3f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/source/geometry.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/source/geometry.py",
+      "bytes": 6519,
+      "sha256": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/source/model.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/source/model.py",
+      "bytes": 17841,
+      "sha256": "83d3cf9248d777540f5f78039fa24d44028313b411afdec778996a98d5e0218d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/source/support_geometry.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/source/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/training/dataset.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/current_eb7980a/models/foot_contact/training/dataset.py",
+      "bytes": 3535,
+      "sha256": "4c8176910bfc34d80e7a63c32b243e950f0a20155c5f7e43350e970fa48c10d5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/inference.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/inference.py",
+      "bytes": 14201,
+      "sha256": "567b7c07bc176eed495f559d54c23fb5d319bed95455f8804d448c76affa2c3f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/source/geometry.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/source/geometry.py",
+      "bytes": 6519,
+      "sha256": "d55282bc4607cb2ff118bf50dbd63ba7f7b29908155f983b73db5395a44e0d7b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/source/model.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/source/model.py",
+      "bytes": 17841,
+      "sha256": "83d3cf9248d777540f5f78039fa24d44028313b411afdec778996a98d5e0218d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/source/support_geometry.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/source/support_geometry.json",
+      "bytes": 3991,
+      "sha256": "780ce75119702f8c41472d7247dfda4561c8ac9de421dce7c255e52584873767"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/training/dataset.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/eb7980ac7fd480612be330bd5b68bbb7d84c4639/models/foot_contact/training/dataset.py",
+      "bytes": 3535,
+      "sha256": "4c8176910bfc34d80e7a63c32b243e950f0a20155c5f7e43350e970fa48c10d5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/renders_matched/005285_matched_B1_B2_B6.gif",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/renders_matched/005285_matched_B1_B2_B6.gif",
+      "bytes": 2291669,
+      "sha256": "05b522d730704c7348a18735b8cae8ae1a48fcf2c249dfd7bb5779e5465ad265"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/renders_matched/009035_matched_B1_B2_B6.gif",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/renders_matched/009035_matched_B1_B2_B6.gif",
+      "bytes": 2321327,
+      "sha256": "976de306a515bbbd4e52b7af6bac84ce267a7d9388118be39d84b35ad499e6a6"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/renders_matched/manifest.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/renders_matched/manifest.json",
+      "bytes": 379,
+      "sha256": "04a5185f71757594b8d372f1f91480eafc333a203e18801a2acefa9356bd30e7"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/DATA_AND_TRAINING_PROVENANCE.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/DATA_AND_TRAINING_PROVENANCE.md",
+      "bytes": 3387,
+      "sha256": "16e183d5eb22038bde280073ae12ebfee2395ddacffb76b3419dbf70aaed518b"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/DIFFUSION_INITIALIZATION_AUDIT.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/DIFFUSION_INITIALIZATION_AUDIT.md",
+      "bytes": 1982,
+      "sha256": "e671500b5e0d26f1d0381870da543963335c436fbf7c45f927e9de5e2665afcc"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/HISTORICAL_REPLAY_REPORT.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/HISTORICAL_REPLAY_REPORT.md",
+      "bytes": 3594,
+      "sha256": "5284262c46ed21883dc9c986b56943830b2a5345fe2479969279b4c1d7c9f846"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/MATCHED_INFERENCE_COMPARISON.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/MATCHED_INFERENCE_COMPARISON.md",
+      "bytes": 6575,
+      "sha256": "b25b29ae03c6d5413178a2a69020b87fcdedc50b7aeea31948039bd30adbd4f9"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/SOURCE_PROVENANCE.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/SOURCE_PROVENANCE.md",
+      "bytes": 3871,
+      "sha256": "09bf5919253181ee3a242cc7dad6f98e4ed9a876a12ef25d3c9a8583be08c2bb"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/TEACHER_VERDICT.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/reports/TEACHER_VERDICT.md",
+      "bytes": 2734,
+      "sha256": "2d598169829b710411c11e8b7997da4302301b2730df8d86dfe76fbf6fd4d931"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/core/matched_inference_comparison.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/core/matched_inference_comparison.json",
+      "bytes": 75850,
+      "sha256": "f62b96cc3e213cd7daf2c076d9bd0d95a40a839fb0230196d80d717e80ab1218"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/checkpoint_geometry_buffer_comparison.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/checkpoint_geometry_buffer_comparison.json",
+      "bytes": 3487,
+      "sha256": "dbcf84d8a7d21f74d3675b7f24567a08e2c1427814ae20ddee790c70701b4363"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/matched_inference_comparison.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/matched_inference_comparison.json",
+      "bytes": 402400,
+      "sha256": "15bacb4d2d377890ba9ae0de298f67d604cbe974693f3c8cf741c127db32f7b2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/matched_replay_config.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/matched_replay_config.json",
+      "bytes": 2837,
+      "sha256": "a5a17d1d4302b2ef94b107b92cff3110430ef599c35f3fa7e356b73d8ef234c2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/matched_summary.csv",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/matched_summary.csv",
+      "bytes": 1775,
+      "sha256": "491a9337622b066f6b5ee8773cdf7998069d6b4b2f1b7e46cb69194b2ade7b5e"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/run_environment_after.txt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/results/full/run_environment_after.txt",
+      "bytes": 702,
+      "sha256": "bf411bc6e4683bcfa7f57802c37846ca9817ceeed88dd2847b79f8b3e6d0189c"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/scripts/render_matched_stairs.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/scripts/render_matched_stairs.py",
+      "bytes": 4848,
+      "sha256": "663fd6875cfdfa9d5e85fd715ea73ce36239c0cb5de4841031c6f1f0e27fafa3"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/scripts/replay_matched_b6.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/scripts/replay_matched_b6.py",
+      "bytes": 14120,
+      "sha256": "9148adc67f4f0b57f2e5c9861d10807ac8f70b6db6fc0f2c05681ff76f62d888"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/scripts/write_replay_reports.py",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/scripts/write_replay_reports.py",
+      "bytes": 33481,
+      "sha256": "6bb7d0b3c1358fa01eaa908e45d2f8c7efcaf0838eec815d1bd3e304160b143c"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/REPORT.md",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/REPORT.md",
+      "bytes": 12504,
+      "sha256": "4d98681857df080336bc51050ec98f792ac9c40e9a9d3dd4c5d71be7003982e5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/.mpl/fontlist-v3.11.0.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/.mpl/fontlist-v3.11.0.json",
+      "bytes": 39545,
+      "sha256": "0e8da620fcd661234b4c22929cc531cfcc5d24e41da993eb5caeea2f53a6ca38"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/config.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/config.json",
+      "bytes": 1603,
+      "sha256": "f18af654a3a6bb0eb3d664278c59852f237e2015445e127550942f0cdbad1d83"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_progress_shard0.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_progress_shard0.json",
+      "bytes": 2235,
+      "sha256": "acdeafc366db85140cfe75363ce743e0b7b3abbdb5dd3355dc03d0a7153ac409"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_progress_shard1.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_progress_shard1.json",
+      "bytes": 1974,
+      "sha256": "cd1c308427c45a9b6c3ddb4853cc599d80bea4efd2521dbb045aea837d363bf5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_shard0.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_shard0.json",
+      "bytes": 2235,
+      "sha256": "acdeafc366db85140cfe75363ce743e0b7b3abbdb5dd3355dc03d0a7153ac409"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_shard1.json",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/summary_shard1.json",
+      "bytes": 1974,
+      "sha256": "cd1c308427c45a9b6c3ddb4853cc599d80bea4efd2521dbb045aea837d363bf5"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/A_repo_partial_reused/final.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/A_repo_partial_reused/final.pt",
+      "bytes": 2376353275,
+      "sha256": "8a69e3f5dcead27844aae1f392b5cc15723ea4ad065b0b2a31c77a1249c53938"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/A_repo_partial_reused/progress_100.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/A_repo_partial_reused/progress_100.pt",
+      "bytes": 2376377031,
+      "sha256": "3da85698263f2f11df5c4f5a0ff2f2810fe09af96780bd0bf754aa6bb1bda929"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/A_repo_partial_reused/progress_200.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/A_repo_partial_reused/progress_200.pt",
+      "bytes": 2376377031,
+      "sha256": "7782cf111c2e25f44b216e660fa0e7bee6bc04e182a2cde53cf7449afe63b055"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/B_repo_partial_independent/final.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/B_repo_partial_independent/final.pt",
+      "bytes": 2376353275,
+      "sha256": "c6ef249f9d4b5411b715e05e152f24869c0e86238190dae4514462374b571cee"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/B_repo_partial_independent/progress_100.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/B_repo_partial_independent/progress_100.pt",
+      "bytes": 2376377031,
+      "sha256": "ddc73901f5f62e7fd261c9576e12fa7f22d2358b73733430e513909899b37e2f"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/B_repo_partial_independent/progress_200.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/B_repo_partial_independent/progress_200.pt",
+      "bytes": 2376377031,
+      "sha256": "067eb48519c38777accbf3ea52a9458035acdd9705967ad7ccafe7cd670b5d89"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/C_allmask_coupled/final.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/C_allmask_coupled/final.pt",
+      "bytes": 2376353275,
+      "sha256": "6c1de1691bbc56ff15eb1d24c855db80b3958206a6962bf77e0878e683306f18"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/C_allmask_coupled/progress_100.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/C_allmask_coupled/progress_100.pt",
+      "bytes": 2376377031,
+      "sha256": "c87f541d8e580e388ffb99c0992316f6202cfbcd019ab0a5b7ee40b3c5cae561"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/C_allmask_coupled/progress_200.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/C_allmask_coupled/progress_200.pt",
+      "bytes": 2376377031,
+      "sha256": "0ce018df36cae343efd231efabcce82de2a825a583bfe8060de00936ba8ea777"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/D_allmask_independent/final.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/D_allmask_independent/final.pt",
+      "bytes": 2376353275,
+      "sha256": "9eb4355188a479c16c8851b569e214b514744becb483f0aee533f444daf29600"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/D_allmask_independent/progress_100.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/D_allmask_independent/progress_100.pt",
+      "bytes": 2376377031,
+      "sha256": "a14ceb31396d150d5f020ff798c3eee0e505774ce4bcd2e9f03b10b19423d279"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/D_allmask_independent/progress_200.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/D_allmask_independent/progress_200.pt",
+      "bytes": 2376377031,
+      "sha256": "1e8851d0b89d0ceffbc894de40c4e633275bdb7c9033337923713bb64197f317"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/final.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/final.pt",
+      "bytes": 1848377344,
+      "sha256": "1e2cafcf39b8f78e3807595ae532b61efcfacefc0f9c22c52941f7b4cd365784"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/progress_100.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/progress_100.pt",
+      "bytes": 1748500480,
+      "sha256": "76ff5800fbbd4f0c925b416b9957c62a7a30208c88184601193c2d7a868c91f2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/progress_200.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3407/E_data_only/progress_200.pt",
+      "bytes": 1932525568,
+      "sha256": "1fbe1d53920e70848f88775f6b769239dd599375a9044654c00d9b8dfe73a626"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3418/A_repo_partial_reused/progress_200.pt",
+      "relative_fatcat_path": "data/ssd0/jaehoon/physmard_causal_experiments/20261125_fatcat_gpu/ablation/checkpoints/seed3418/A_repo_partial_reused/progress_200.pt",
+      "bytes": 1154482176,
+      "sha256": "1bb08ef89ceeece41d47faa1fbf10c869b32713ed7f5428bc64daef3c3b258a4"
+    }
+  ]
+}
