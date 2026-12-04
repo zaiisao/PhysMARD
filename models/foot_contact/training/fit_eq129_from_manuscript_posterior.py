@@ -180,8 +180,12 @@ def evaluate(prior, records, device, batch_size, static_control=None):
                     bucket=min(9,int(10*t/length))
                     item['transitions'][bucket]+=xi_i[:,t].sum(0)
                 item['state_frames']+=gi[:,:length].sum((0,1))
-                transition_in=xi_i[:,:length-1].sum(axis=(0,1,2))
-                transition_out=xi_i[:,:length-1].sum(axis=(0,1,3))
+                # A dwell begins/ends only on a state change.  Exclude the
+                # diagonal self-transition mass from entry/exit counts.
+                valid_xi=xi_i[:,:length-1]
+                self_transitions=np.diagonal(valid_xi,axis1=-2,axis2=-1).sum(axis=(0,1))
+                transition_in=valid_xi.sum(axis=(0,1,2))-self_transitions
+                transition_out=valid_xi.sum(axis=(0,1,3))-self_transitions
                 item['state_entries']+=gi[:,0].sum(0)+transition_in
                 item['state_exits']+=transition_out
     h=float(np.average([v for v,_ in entropy],weights=[n for _,n in entropy]))
