@@ -11,7 +11,7 @@ The 3,000-update pilot does not yet show a useful quality–physics trade-off. O
 ## Source and method identity
 
 - Branch: `research/manuscript-baseline`.
-- Last already-pushed commit: `aa7829f4bcea53db0903a1d8991274a0c67cfb01`; the current integration/evaluation/report changes are pending commit and remote readback.
+- Integration commit: `c4b5fca5c141b7ff14f19c173208ed89c4de4072`, pushed to `origin/research/manuscript-baseline` and verified by `git ls-remote`.
 - Authoritative manuscript: the supplied 82-page `Phys_Informed_Variatioal_MDM.pdf` (SHA-256 `f8dc13cf56303b85cc44968836aaa8408bfa51f1b9739ceb212f4dfb4ad6f79d`). It specifies native 67D HumanML3D RIC/Y-up and the four-coordinate generated-motion residual in Eqs. (51)–(56). The older 69D FK/Eq. (9) account is superseded and does not describe this baseline.
 - Executable training path: `train_MARDM.py` → `PhysMARD.forward_loss` → `models/PhysMARD.py` Eq. (51) residual. The generator was not switched to an isolated obsolete Eq. (9) implementation.
 - P3 posterior: `/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt`, SHA-256 `25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7`.
