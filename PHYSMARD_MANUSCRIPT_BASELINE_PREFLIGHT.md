@@ -1,6 +1,6 @@
 # PhysMARD manuscript baseline and preflight
 
-**Status: partial closeout with material execution blockers.** The validation-only 1,024-item generations are complete and merged in this workspace. Their final five-model quality/physical recomputation and paired uncertainty pass are not complete. Fatcat's four existing transfers remain active; final file-count and checksum verification is pending. The current report shell mounts `/disk3` and `/disk4` read-only and has no visible GPU. No training, test-set evaluation, canonical-source modification, or checkpoint replacement occurred in this continuation.
+**Historical snapshot; superseded by [`PHYSMARD_SCHEME2_GENERATOR_PILOT.md`](PHYSMARD_SCHEME2_GENERATOR_PILOT.md).** This file records an earlier preparation-only state and is not a current execution/status report. Its manuscript comparison was based on the superseded 27-page draft and contained incorrect claims about representation and residual equations. The authoritative 82-page manuscript specifies native 67D HumanML3D RIC, Y-up coordinates, and the four-coordinate Eq. (51) residual in Eqs. (51)–(56); 67D RIC is not an approximation to an older 69D FK representation. The live integration, gradient preflight, and authorized generator pilot are reported in the linked current report. Historical test-set exposure remains documented below; this task did not access the test partition.
 
 ## Executive findings
 
@@ -74,35 +74,15 @@ Efficient reuse used fixed ordered batches and paired RNG resets, batched evalua
 
 A bounded 16-caption validation paired inference diagnostic was attempted with A 12k EMA, original B6 geometry, identical geometry and sampler seed, and teacher-path versus text-prior-path contact conditions. It failed before producing outputs because the decoder returned `[B,T,67]` while the denormalization code expected `[B,67,T]` (`RuntimeError: tensor size 196 must match 67`). No results are available and no contact-path conclusion can be drawn. This implementation uses a text-only prior (`log_probs(text_embedding)`), not the manuscript's geometry-conditioned `p(s|m,g)`; the proposed comparison would have diagnosed this existing implementation, not validated manuscript Eq. (48). No prior retraining occurred.
 
-## Exact manuscript audit and objective
+## Corrected authoritative manuscript scope
 
-The local professor manuscript PDF is `private/Phys_Informed_MDM_contact_aware_MARDM.pdf` (SHA-256 is in the manuscript source; it was read directly). Relevant requirements:
+The authoritative local PDF is the 82-page `Phys_Informed_Variatioal_MDM.pdf`. The earlier 27-page draft's 69D FK representation and Eq. (9) residual are superseded and do not describe the manuscript baseline. The current project uses the manuscript's native 67D HumanML3D RIC/Y-up representation and canonical four-coordinate Eq. (51) residual; the executable training path calls that residual. The physical objective uses the specified Eq. (110)/(111) variance convention and staged weighting. Direct-z0 remains a deliberate compatibility adaptation.
 
-| Manuscript requirement | Current November/recovered implementation | Exact discrepancy | Required action |
-|---|---|---|---|
-| Eq. (9) active heel/pad/toe heights | Height applies only to floor-near teacher support heights (`|h|≤0.03 m`) | Manuscript activates the state-specific support set without this floor gate | Isolated baseline removes gate; adapt support points to 67D RIC and label as proxy |
-| Eq. (9) pitch | Flat pitch uses geometry-implied angle; non-flat defaults to no penalty or optional hinge | Manuscript gives state targets 0, 0.35 and 0.65 rad for every non-air contact state | Isolated baseline implements those fixed targets |
-| Eq. (9) sticking velocity | Same-state sticking mask is close; horizontal RIC ankle/toe support points | Manuscript uses fixed active support points and finite-difference horizontal velocity; RIC is not 69D FK | Match active state mask and finite difference with disclosed RIC proxy |
-| Airborne/sliding masks | Height/pitch omitted for air; velocity active only for same sticking state | Broad gating is similar, but Eq. (9) target and support masks differ | Keep exact state masks; synthetic checks cover air, slide, same-stick and stick-to-slide cases |
-| Residual scaling/sum | Existing code aggregates terms differently and may use uniform physics weight | Eq. (9) is fixed standardized 3 height + 1 pitch + 6 velocity coordinates per foot/frame, summed; Eq. (11) contributes `R/(2τ²)` plus parameter-constant term | Use fixed residual with inactive zeros and Eq. (43) posterior variance weighting |
-| Geometry/contact attention | Main MARDM adapter is pooled additive conditioning; an exploratory cross-attention path is not two independent modules after every block | Manuscript specifies separate geometry and contact cross-attention after selected blocks, with zero-init output projections | Isolated prepared architecture supplies separate 8-head attention modules after each inherited block |
-| Same sampled conditions | Generation and residual APIs can receive geometry/contact arrays | Do not establish exact same teacher/prior sample provenance in all prior runs | Pass the same `g,s` arrays to generation and Eq. (9) in the new baseline |
-| Physics branch masking/noise | Historical full-mask probe can share native sequence timestep and use partial/context-derived estimates | Manuscript baseline calls for independent sequence-level timestep/noise and fully masked context | Prepared branch independently draws `t∈{0,…,49}` and Gaussian noise, masks all valid latent context, estimates direct clean latents |
-| Virtual-observation weighting | Default historical weighting is uniform; inverse-variance option is not the specified Eq. (43) | Eq. (43) uses positive posterior variance `Σ_k` | Prepared objective uses `mean_b[c_PIDM R_b/(2Σ_k)]`; one-based manuscript k maps to zero-based `max(t,1)` posterior variance to avoid zero at the first step |
-| Frozen decoder/teacher | Teacher inference is no-grad; decoder may be frozen | Decoder must be parameter-frozen but remain in autograd graph; teacher parameters must not receive gradients | Prepared baseline decodes without detaching; preflight must check no decoder parameter grads and no teacher grads |
-| Eq. (48) prior | `TextContactPrior` receives only text embedding, predicts initial/transition distributions; current inference samples paths ancestrally | Manuscript prior conditions on both text and geometry and distills exact teacher γ/ξ marginals for sampled geometry | Geometry-conditioned prior and Rao–Blackwellized γ/ξ distillation are required before claiming Eq. (48) fidelity |
-| Eq. (39)–(43), direct z0 | Recovered manuscript describes noise prediction and clean reconstruction; project requires direct-z0 checkpoint compatibility | Direct-z0 is a deliberate adaptation, not the paper's original output parameterization | Keep direct-z0 only for this compatible baseline and document adaptation |
-| Representation | Project MARDM/AE uses 67D HumanML3D RIC | Manuscript physical representation is 69D axis-angle plus translation with full FK | Current prepared implementation is a practical RIC proxy, not exact reproduction; exact paper fidelity requires compatible representation/backbone |
+Current implementation details, verified all-50-step preflight results, remaining adaptations (including P3's zero weak-label likelihood with weak-state Markov initialization), and current pilot results are maintained only in [`PHYSMARD_SCHEME2_GENERATOR_PILOT.md`](PHYSMARD_SCHEME2_GENERATOR_PILOT.md). Do not use the preparation-state statements that follow in this archived snapshot to describe current code, training authorization, or GPU availability.
 
-The isolated prepared files are `private/experiments/recovery_closeout_20261203/professor_pidm_baseline.py` and `pidm_gradient_preflight.py`. The objective is native masked direct-z0 MSE plus the minibatch mean `c_PIDM R/(2Σ_k)`. The auxiliary branch estimates every clean latent from an all-mask context and propagates through a frozen decoder. No VLB, Eq. (31), extra nonpenetration loss, architecture change to canonical source, or training step is included.
+## Checkpoints and experiment status at this snapshot
 
-The implementation scripts pass Python bytecode compilation. The gradient preflight has **not run**. Its synthetic mask checks are assertions in code, not passed experimental results. Therefore there is no verified timestep-by-timestep gradient table, no measured finite/nonzero gradient result, and no defensible numeric `c_PIDM` yet. The script's pre-registered calibration rule is `c = 0.05 / max_t (||∇θ[R/(2Σ_t)]|| / ||∇θ L_native||)` over four fixed validation examples and named parameter groups; it should only produce a coefficient after the full all-50-step GPU preflight succeeds. Treat this as the planned rule, not a measured recommendation.
-
-## Checkpoints, ablations and next experiment
-
-The existing 3k/6k/9k/12k checkpoints remain preserved. The 256 endpoint comparison cannot identify when penetration improves, text alignment degrades, or contact enforcement emerges. No earlier milestone or raw-versus-EMA comparison was completed in this pass; do not infer trajectories from endpoint differences.
-
-The smallest informative next training comparison, after blockers close, is three matched arms: (1) original 48k direct-z0 baseline; (2) augmented MARDM with native data loss only; (3) the same augmented initialization/data/optimizer/budget with the Eq. (43) PIDM term and a coefficient established by the all-50 gradient audit. Preserve existing November endpoints as historical comparison. A bounded pilot recommendation is 3,000 updates with checkpoints at 500, 1,000, 2,000 and 3,000; evaluate on a fixed validation subset using caption metrics, diversity, penetration, skating and category-specific lift. Stop for nonfinite loss/gradient, persistent instability, or severe semantic/amplitude/airtime degradation. Do not launch until 1,024 analysis, visual review, Eq. (9) implementation review and gradient preflight are complete. This is a proposed experiment only.
+The existing 3k/6k/9k/12k November checkpoints were preserved. At the time this snapshot was written, the 256 endpoint comparison did not include earlier milestones or raw-versus-EMA analysis. The former proposed pilot plan below has since been superseded by the authorized, matched S2-A/S2-B experiment documented in the linked current report.
 
 ## Fatcat migration and remaining blockers
 
@@ -117,7 +97,7 @@ Other remaining blockers:
 - Evaluate only a justified subset of existing 3k/6k/9k and raw/EMA checkpoints after the endpoint 1,024 evidence is available.
 - Ask for human scoring of the blinded representative package before committing to training.
 
-No new training or test evaluation is authorized or recommended at this stage.
+The no-training statement in this archived snapshot applied only at its original date. A later user instruction authorized the bounded S2-A/S2-B generator pilot. The current continuation has not accessed the test partition; historical exposure remains as stated above.
 
 ## Artifact index
 

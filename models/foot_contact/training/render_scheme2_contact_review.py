@@ -264,6 +264,7 @@ def main(args):
     if args.examples:
         videos = tuple((int(token.split(':')[0]), token.split(':')[1]) for token in args.examples)
     answer_key=[]
+    review_sheet=[]
     review_manifest={'selection':'fixed panel/category IDs before inspecting generated results',
         'blinding_seed':args.blinding_seed,'panel_sha256':sha256(Path(args.panel)),
         'models_anonymized_per_clip':True,'videos':[]}
@@ -272,12 +273,23 @@ def main(args):
             raise ValueError(f'no saved intervention for panel index {index}, kind {kind}')
         make_video(args, panel, index, kind, natural, records, names, kinds, indices,
                    interventions, refs, generated, out_dir, answer_key)
+        for label in (f'Candidate {chr(ord("A")+i)}' for i in range(len(names))):
+            review_sheet.append({'panel_index':index,'motion_id':panel['items'][index]['motion_id'],
+                'category':panel['items'][index]['category'],'condition':kind,'candidate':label,
+                'caption_correctness_1_to_5':'','naturalness_1_to_5':'',
+                'contact_adherence_1_to_5':'','legitimate_foot_lift_1_to_5':'',
+                'overall_preference_1_to_5':'','comments':''})
         review_manifest['videos'].append({'panel_index':index,'motion_id':panel['items'][index]['motion_id'],
             'category':panel['items'][index]['category'],'condition':kind,
             'caption':panel['items'][index]['caption']})
     with (out_dir/'ANSWER_KEY_DO_NOT_OPEN_UNTIL_REVIEW_COMPLETE.csv').open('w',newline='') as handle:
         writer=csv.DictWriter(handle,fieldnames=('panel_index','motion_id','condition','candidate_label','model_name'))
         writer.writeheader();writer.writerows(answer_key)
+    with (out_dir/'review_sheet.csv').open('w',newline='') as handle:
+        fields=('panel_index','motion_id','category','condition','candidate','caption_correctness_1_to_5',
+                'naturalness_1_to_5','contact_adherence_1_to_5','legitimate_foot_lift_1_to_5',
+                'overall_preference_1_to_5','comments')
+        writer=csv.DictWriter(handle,fieldnames=fields);writer.writeheader();writer.writerows(review_sheet)
     (out_dir/'review_manifest.json').write_text(json.dumps(review_manifest,indent=2)+'\n')
     readme = [
         'PhysMARD Scheme 2 orthographic contact review',
@@ -288,6 +300,7 @@ def main(args):
         'Contact state timeline uses codes: ' + '; '.join(f'{i}={STATE_LABELS[i]}' for i in range(7)),
         'Normal-speed videos are 20 fps; half-speed videos are 10 fps. No motion smoothing or snapping is applied.',
         'Generated candidates are independently anonymized in each clip. Do not open the answer key until scoring is complete.',
+        'Use review_sheet.csv to record blinded ratings; the prior package and its answer key are unchanged.',
         'Video SHA-256:',
     ]
     for path in sorted(out_dir.glob('*.mp4')):

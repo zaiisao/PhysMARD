@@ -112,6 +112,10 @@ def paired_conditions(args, panel, references, model_for_text, conditioner,
                       train_mean, train_std, eval_mean, eval_std, device):
     n = len(panel['items'])
     max_frames = references.shape[1]
+    eval_mean_t = torch.as_tensor(eval_mean, dtype=torch.float32, device=device)
+    eval_std_t = torch.as_tensor(eval_std, dtype=torch.float32, device=device)
+    train_mean_t = torch.as_tensor(train_mean, dtype=torch.float32, device=device)
+    train_std_t = torch.as_tensor(train_std, dtype=torch.float32, device=device)
     geometry = np.zeros((n, 12), dtype=np.float32)
     states = np.zeros((n, 2, max_frames), dtype=np.int64)
     lengths = np.asarray([item['frames'] for item in panel['items']], dtype=np.int64)
@@ -122,13 +126,13 @@ def paired_conditions(args, panel, references, model_for_text, conditioner,
         rows = [panel['items'][i] for i in indices]
         lens = torch.tensor([row['frames'] for row in rows], dtype=torch.long, device=device)
         eval_motion = torch.as_tensor(references[indices], dtype=torch.float32, device=device)
-        physical = eval_motion * eval_std[None, None] + eval_mean[None, None]
-        train_motion = (physical - train_mean[None, None]) / train_std[None, None]
+        physical = eval_motion * eval_std_t[None, None] + eval_mean_t[None, None]
+        train_motion = (physical - train_mean_t[None, None]) / train_std_t[None, None]
         captions = [row['caption'] for row in rows]
         with torch.no_grad():
             text = model_for_text.encode_text(captions)
             seed_all(args.condition_seed + batch_id)
-            geom, path = conditioner.sample(train_motion, lens, text, train_mean, train_std)
+            geom, path = conditioner.sample(train_motion, lens, text, train_mean_t, train_std_t)
         geometry[indices] = geom.cpu().numpy()
         states[indices] = path.cpu().numpy()
     return geometry, states, lengths
@@ -279,6 +283,27 @@ def physical_item_metrics(motion, geometry, states, length):
     valid_states = torch.as_tensor(states[:, :n], dtype=torch.long)
     foot_joint_y = joints[:, [7, 10, 8, 11], 1].flatten().numpy()
     penetration_mm = np.maximum(-foot_joint_y, 0.0) * 1000.0
+    # A generated foot is counted airborne only when both its ankle and toe
+    # clear the fixed Y=0 ground by at least 5 cm. This output-derived measure
+    # is kept separate from the P3 state-plan occupancy below.
+    foot_clearance = np.stack((
+        np.minimum(joints[:, 7, 1].numpy(), joints[:, 10, 1].numpy()),
+        np.minimum(joints[:, 8, 1].numpy(), joints[:, 11, 1].numpy()),
+    ), axis=1)
+    foot_airborne = foot_clearance >= 0.05
+    measured_air_durations, measured_air_max_clearance = [], []
+    for side in range(2):
+        start = 0
+        while start < n:
+            if not foot_airborne[start, side]:
+                start += 1
+                continue
+            end = start + 1
+            while end < n and foot_airborne[end, side]:
+                end += 1
+            measured_air_durations.append(end - start)
+            measured_air_max_clearance.append(float(foot_clearance[start:end, side].max()))
+            start = end
 
     points = support_point_positions(flat_ankle, flat_toe, geom).numpy()  # [2,F,3,3]
     state_np = valid_states.numpy()
@@ -322,9 +347,6 @@ def physical_item_metrics(motion, geometry, states, length):
                     selected[side, end - 1, (0, 2)] - selected[side, start, (0, 2)]
                 ))
                 stick_segment_displacements.append(displacement)
-            if s[start] == 0:
-                air_durations.append(duration)
-                max_foot_heights.append(float(heights[side, start:end].max()))
             start = end
     max_both_air = float(np.mean((state_np[0] == 0) & (state_np[1] == 0)))
     root = joints[:, 0].detach().numpy()
@@ -346,7 +368,7 @@ def physical_item_metrics(motion, geometry, states, length):
         'support_penetration_rate_gt_1mm': float(np.mean(support_pen_mm[support_finite] > 1)) if support_finite.any() else float('nan'),
         'support_penetration_rate_gt_5mm': float(np.mean(support_pen_mm[support_finite] > 5)) if support_finite.any() else float('nan'),
         'contact_height_abs_error_m': np.abs(height_error[(state_np != 0) & support_finite]),
-        'air_height_m': heights[(state_np == 0) & support_finite],
+        'planned_air_support_point_height_m': heights[(state_np == 0) & support_finite],
         'pitch_abs_error_rad': np.abs(pitch_error[(state_np != 0) & pitch_finite]),
         'airborne_pitch_abs_error_rad': np.abs(pitch_error[(state_np == 0) & pitch_finite]),
         'near_floor_support_fraction_abs_height_le_10mm': float(np.mean(np.abs(heights[support_finite]) <= 0.01)) if support_finite.any() else float('nan'),
@@ -357,10 +379,15 @@ def physical_item_metrics(motion, geometry, states, length):
         'foot_height_m': foot_heights,
         'persistent_sticking_speed_mps': np.asarray(stick_speeds),
         'persistent_sticking_segment_displacement_m': np.asarray(stick_segment_displacements),
-        'air_interval_duration_frames': np.asarray(air_durations),
-        'air_interval_max_height_m': np.asarray(max_foot_heights),
-        'both_feet_airborne_fraction': max_both_air,
-        'airborne_fraction': float(np.mean(state_np == 0)),
+        'air_interval_duration_frames': np.asarray(measured_air_durations),
+        'air_interval_max_height_m': np.asarray(measured_air_max_clearance),
+        'both_feet_airborne_fraction': float(np.mean(foot_airborne.all(axis=1))),
+        'single_foot_airborne_fraction': float(np.mean(foot_airborne.sum(axis=1) == 1)),
+        'per_foot_airborne_fraction': float(np.mean(foot_airborne)),
+        'airborne_fraction': float(np.mean(foot_airborne.any(axis=1))),
+        'planned_both_feet_airborne_fraction': max_both_air,
+        'planned_airborne_fraction': float(np.mean(state_np == 0)),
+        'airborne_clearance_threshold_m': 0.05,
         'state_durations': state_durations,
         'state_frame_counts': state_frame_counts.tolist(),
         'single_frame_sliding_segment_fraction': (
@@ -391,7 +418,7 @@ def summarize_physical(panel, motions, geometry, states, lengths):
         out = {}
         array_fields = (
             'joint_penetration_mm', 'joint_penetration_positive_mm', 'support_penetration_mm',
-            'contact_height_abs_error_m', 'air_height_m', 'pitch_abs_error_rad',
+            'contact_height_abs_error_m', 'planned_air_support_point_height_m', 'pitch_abs_error_rad',
             'airborne_pitch_abs_error_rad', 'persistent_sticking_speed_mps',
             'persistent_sticking_segment_displacement_m', 'air_interval_duration_frames',
             'air_interval_max_height_m', 'support_clearance_m', 'foot_height_m',
@@ -455,7 +482,8 @@ def summarize_physical(panel, motions, geometry, states, lengths):
                 rows[i]['persistent_sticking_speed_mps'].size for i in idx) else np.asarray([])
             category_max_heights=np.asarray([rows[i]['max_foot_height_m'] for i in idx],dtype=float)
             category_out[category] = {
-                'n_motions': len(idx),
+                'n_items': len(idx),
+                'n_unique_motion_ids': len({panel['items'][i]['motion_id'] for i in idx}),
                 'airborne_fraction': float(np.mean([rows[i]['airborne_fraction'] for i in idx])),
                 'both_feet_airborne_fraction': float(np.mean([rows[i]['both_feet_airborne_fraction'] for i in idx])),
                 'root_vertical_displacement_m': float(np.mean([rows[i]['root_vertical_displacement_m'] for i in idx])),
@@ -495,18 +523,20 @@ def motion_quality(args, panel, references, generated, lengths, eval_mean, eval_
         for indices in groups:
             rows = [panel['items'][i] for i in indices]
             words, poss, lens = zip(*(get_eval_tokens(row, vectorizer) for row in rows))
-            word_t = torch.as_tensor(np.stack(words), device=device)
-            pos_t = torch.as_tensor(np.stack(poss), device=device)
-            cap_lens = torch.tensor(lens, dtype=torch.long)
-            motion_t = torch.as_tensor(eval_normalized[indices], dtype=torch.float32, device=device)
-            frame_lens = torch.as_tensor(lengths[indices], dtype=torch.long, device=device)
+            sort_order = np.argsort(-np.asarray(lens), kind='stable')
+            inverse_order = np.argsort(sort_order)
+            word_t = torch.as_tensor(np.stack(words)[sort_order], device=device)
+            pos_t = torch.as_tensor(np.stack(poss)[sort_order], device=device)
+            cap_lens = torch.tensor(np.asarray(lens)[sort_order], dtype=torch.long)
+            motion_t = torch.as_tensor(eval_normalized[indices][sort_order], dtype=torch.float32, device=device)
+            frame_lens = torch.as_tensor(lengths[indices][sort_order], dtype=torch.long, device=device)
             (et, em), (et_clip, em_clip) = wrapper.get_co_embeddings(
-                word_t, pos_t, cap_lens, [r['caption'] for r in rows], motion_t, frame_lens,
+                word_t, pos_t, cap_lens, [rows[i]['caption'] for i in sort_order], motion_t, frame_lens,
             )
-            text_embeddings.append(et.cpu().numpy())
-            motion_embeddings.append(em.cpu().numpy())
-            clip_texts.append(et_clip.cpu().numpy())
-            clip_motions.append(em_clip.cpu().numpy())
+            text_embeddings.append(et[inverse_order].cpu().numpy())
+            motion_embeddings.append(em[inverse_order].cpu().numpy())
+            clip_texts.append(et_clip[inverse_order].cpu().numpy())
+            clip_motions.append(em_clip[inverse_order].cpu().numpy())
         text = np.concatenate(text_embeddings)
         motion = np.concatenate(motion_embeddings)
         clip_text = np.concatenate(clip_texts)
@@ -544,13 +574,17 @@ def bootstrap_paired_differences(panel, items, reference_name='recorded_referenc
         for field in fields:
             differences = np.asarray([items[model][i][field] - items[reference_name][i][field]
                                       for i in range(len(panel['items']))], dtype=float)
+            by_motion = {}
+            for i, row in enumerate(panel['items']):
+                by_motion.setdefault(row['motion_id'], []).append(differences[i])
+            motion_differences = np.asarray([np.mean(values) for values in by_motion.values()], dtype=float)
             draws = np.empty(reps, dtype=float)
             for r in range(reps):
-                draws[r] = rng.choice(differences, len(differences), replace=True).mean()
+                draws[r] = rng.choice(motion_differences, len(motion_differences), replace=True).mean()
             result[model][field] = {
-                'paired_mean_difference': float(differences.mean()),
+                'paired_mean_difference': float(motion_differences.mean()),
                 'motion_bootstrap_95pct_interval': np.percentile(draws, [2.5, 97.5]).tolist(),
-                'uncertainty_unit': 'validation motion IDs; not independent training-seed replication',
+                'uncertainty_unit': f'{len(motion_differences)} unique validation motion IDs (duplicate caption items averaged within motion); not independent training-seed replication',
             }
     return result
 
@@ -581,7 +615,7 @@ def summarize_interventions(panel, arrays, geometry, names, kinds, item_ids, des
                     'contact_height_abs_error_mean_m':float(m['contact_height_abs_error_m'].mean()) if m['contact_height_abs_error_m'].size else None,
                     'contact_pitch_abs_error_mean_rad':float(m['pitch_abs_error_rad'].mean()) if m['pitch_abs_error_rad'].size else None,
                     'airborne_interval_duration_frames':m['air_interval_duration_frames'].tolist(),
-                    'airborne_support_height_mean_m':float(m['air_height_m'].mean()) if m['air_height_m'].size else None,
+                    'planned_air_support_height_mean_m':float(m['planned_air_support_point_height_m'].mean()) if m['planned_air_support_point_height_m'].size else None,
                     'airborne_foot_height_p95_m':float(np.percentile(m['foot_height_m'],95)),
                     'both_feet_airborne_fraction':m['both_feet_airborne_fraction'],
                     'single_frame_sliding_segment_fraction':m['single_frame_sliding_segment_fraction'],
@@ -610,7 +644,11 @@ def main(args):
         raise ValueError('expected the immutable HumanML3D validation 256-item panel')
     val_ids = set(Path(args.dataset_dir, 'HumanML3D/val.txt').read_text().splitlines())
     ids = [row['motion_id'] for row in panel['items']]
-    if len(set(ids)) != 256 or not set(ids) <= val_ids:
+    panel_indices = [row.get('panel_index') for row in panel['items']]
+    # A fixed item is a caption/segment pair. HumanML3D may contribute more
+    # than one eligible caption segment for a motion, so motion IDs can repeat;
+    # preserve those items and account for dependence by motion in uncertainty.
+    if len(set(panel_indices)) != 256 or set(panel_indices) != set(range(256)) or not set(ids) <= val_ids:
         raise ValueError('fixed-panel split provenance check failed')
     if sha256_file(Path(args.dataset_dir, 'HumanML3D/val.txt')) != panel['split_sha256']:
         raise ValueError('validation split hash differs from the immutable panel manifest')
@@ -636,9 +674,28 @@ def main(args):
                       'checkpoint_sha256': sha256_file(args.posterior_checkpoint),
                       'calibration_identity': 'P3_update64_frozen_checkpoint_scales_no_Eq45_recalibration'},
     }
-    for p in (Path(args.initializer), Path(args.run_root) / 't2m/S2-A/model/it003000.tar',
-              Path(args.run_root) / 't2m/S2-B/model/it003000.tar'):
-        manifest['models'][str(p)] = {'sha256': sha256_file(p)}
+    run_root = Path(args.run_root)
+    arm_a_manifest = json.loads((run_root / 't2m/S2-A/model/scheme2_manifest.json').read_text())
+    arm_b_manifest = json.loads((run_root / 't2m/S2-B/model/scheme2_manifest.json').read_text())
+    registered = {
+        Path(args.initializer): {
+            'sha256': arm_a_manifest['initializer_sha256'],
+            'bytes': Path(args.initializer).stat().st_size,
+            'identity_source': 'S2-A run manifest; initializer hash was verified before training',
+        },
+        run_root / 't2m/S2-A/model/it003000.tar': {
+            **arm_a_manifest['checkpoint_artifacts']['it003000.tar'],
+            'identity_source': 'S2-A run manifest; endpoint hash verified after training',
+        },
+        run_root / 't2m/S2-B/model/it003000.tar': {
+            **arm_b_manifest['checkpoint_artifacts']['it003000.tar'],
+            'identity_source': 'S2-B run manifest; endpoint hash verified after training',
+        },
+    }
+    for p, identity in registered.items():
+        if p.stat().st_size != identity['bytes']:
+            raise ValueError(f'registered model checkpoint size changed: {p}')
+        manifest['models'][str(p)] = identity
     (output / 'evaluation_manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
     seed_all(args.condition_seed)

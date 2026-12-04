@@ -20,7 +20,7 @@ from models.foot_contact.manuscript_posterior import (
     ContactMarkovPrior, ManuscriptContactPosterior, exact_edge_marginals,
 )
 from models.foot_contact.training.fit_manuscript_posterior import (
-    batch_rows, encode_captions, feature_stats, load_rows,
+    batch_rows, captions_for, encode_captions, feature_stats, load_rows,
 )
 
 
@@ -29,6 +29,33 @@ def sha(path):
     with open(path,'rb') as f:
         for block in iter(lambda:f.read(1<<20),b''):h.update(block)
     return h.hexdigest()
+
+
+def load_eligible_rows(root, ids):
+    """Load only motions with the official [T,22,3] joint layout and captions."""
+    from models.foot_contact.source.geometry import FOOT_JOINTS
+    rows, captions, eligible, excluded = [], [], [], []
+    for cid in ids:
+        path = root / 'new_joints' / f'{cid}.npy'
+        if not path.is_file():
+            excluded.append({'motion_id': cid, 'reason': 'missing_new_joints'})
+            continue
+        joints = np.load(path)
+        if joints.ndim != 3 or joints.shape[1:] != (22, 3) or len(joints) < 4:
+            excluded.append({'motion_id': cid, 'reason': f'invalid_joint_shape:{tuple(joints.shape)}'})
+            continue
+        try:
+            caption = captions_for(root, cid)[0]
+        except (FileNotFoundError, IndexError):
+            excluded.append({'motion_id': cid, 'reason': 'missing_caption'})
+            continue
+        joints = joints.astype(np.float32, copy=False)
+        eligible.append(cid)
+        captions.append(caption)
+        for side_id, (side, (ankle, toe)) in enumerate(FOOT_JOINTS.items()):
+            rows.append({'clip': cid, 'side': side, 'side_id': side_id,
+                         'ankle': joints[:, ankle], 'toe': joints[:, toe], 'caption': caption})
+    return rows, captions, eligible, excluded
 
 
 @torch.no_grad()
@@ -167,6 +194,7 @@ def evaluate(prior, records, device, batch_size, static_control=None):
         dwell=np.divide(state_counts,entries,out=np.zeros_like(state_counts),where=entries>0)
         row_sums=transition.sum(-1,keepdims=True)
         timing.setdefault(group,{})[source]={
+            'state_order':list(labels),
             'caption_records_including_geometry_draws':int(v['caption_count']),
             'relative_time_state_occupancy_by_decile':{
                 str(b):{labels[s]:float(occupancy[b,s]/max(1.0,occupancy[b].sum())) for s in range(7)}
@@ -223,10 +251,10 @@ def main():
     # eligible official train and validation motion, not the small fit subset.
     source_train_rows,_=load_rows(root,man['train_ids'])
     feature_mean,feature_sd=feature_stats(source_train_rows)
-    train_ids=[x.strip() for x in (root/'train.txt').read_text().splitlines() if x.strip()]
-    val_ids=[x.strip() for x in (root/'val.txt').read_text().splitlines() if x.strip()]
-    train_rows,train_captions=load_rows(root,train_ids)
-    val_rows,val_captions=load_rows(root,val_ids)
+    train_ids_raw=[x.strip() for x in (root/'train.txt').read_text().splitlines() if x.strip()]
+    val_ids_raw=[x.strip() for x in (root/'val.txt').read_text().splitlines() if x.strip()]
+    train_rows,train_captions,train_ids,train_excluded=load_eligible_rows(root,train_ids_raw)
+    val_rows,val_captions,val_ids,val_excluded=load_eligible_rows(root,val_ids_raw)
     max_frames=max(len(r['ankle']) for r in train_rows+val_rows)
     all_captions=train_captions+val_captions
     caption_embeddings=encode_captions(all_captions,str(dev))
@@ -238,8 +266,8 @@ def main():
     posterior=ManuscriptContactPosterior(feature_mean,feature_sd,am,ac).to(dev)
     state=torch.load(args.p3_checkpoint,map_location='cpu',weights_only=True)['state_dict']
     posterior.load_state_dict(state,strict=True);posterior.eval().requires_grad_(False)
-    train_records=cache_targets(posterior,train_rows,embeddings,train_ids,8,dev,args.seed+100,max_frames)
-    val_records=cache_targets(posterior,val_rows,embeddings,val_ids,8,dev,args.seed+200,max_frames)
+    train_records=cache_targets(posterior,train_rows,embeddings,train_ids,32,dev,args.seed+100,max_frames)
+    val_records=cache_targets(posterior,val_rows,embeddings,val_ids,32,dev,args.seed+200,max_frames)
     torch.save(train_records,out/'frozen_p3_train_marginals.pt')
     torch.save(val_records,out/'frozen_p3_validation_marginals.pt')
     prior=ContactMarkovPrior(text_dim=512,hidden=256,heads=8,layers=4).to(dev)
@@ -254,9 +282,12 @@ def main():
        'posterior_adaptation':'P3 label-free adaptation (omega_weak=0); geometry population frozen at anatomical initialization; contact prior and physical tolerances fine-tuned during posterior fit',
        'source_manifest_sha256':sha(src/'manifest.json'),'p3_checkpoint_sha256':sha(args.p3_checkpoint),
        'train_ids':train_ids,'validation_ids':val_ids,'validation_only':False,'test_split_opened':False,
-       'posterior_geometry_draws':4,'posterior_noise_seed_train':args.seed+100,'posterior_noise_seed_validation':args.seed+200,
-       'train_record_count':len(train_records),'validation_record_count':len(val_records),
+       'official_train_manifest_count':len(train_ids_raw),'official_validation_manifest_count':len(val_ids_raw),
        'unique_train_motion_count':len(train_ids),'unique_validation_motion_count':len(val_ids),
+       'excluded_ineligible_train_ids':train_excluded,'excluded_ineligible_validation_ids':val_excluded,
+       'posterior_geometry_draws':4,'posterior_motions_per_cache_shard':32,
+       'posterior_noise_seed_train':args.seed+100,'posterior_noise_seed_validation':args.seed+200,
+       'train_record_count':len(train_records),'validation_record_count':len(val_records),
        'train_marginals_sha256':sha(out/'frozen_p3_train_marginals.pt'),
        'validation_marginals_sha256':sha(out/'frozen_p3_validation_marginals.pt'),
        'prior':'time-varying ContactMarkovPrior Eq. (127): positional transformer over every valid frame, text and bilateral sampled geometry',
