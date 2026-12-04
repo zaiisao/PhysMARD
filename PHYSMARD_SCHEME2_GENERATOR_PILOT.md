@@ -1,6 +1,6 @@
 # PhysMARD Scheme 2 generator pilot
 
-**Status:** S2-A and S2-B completed 3,000 updates. The fixed validation-only 256-item generation and contact-intervention evaluation is complete. The blinded orthographic package is complete and checksum-verified. The full-corpus time-varying deployment-prior fit remains active on the host; its text-only comparison is therefore pending.
+**Status:** S2-A and S2-B completed 3,000 updates. The fixed validation-only teacher-conditioned evaluation, bounded interventions, full-corpus time-varying deployment-prior fit, separate text-only evaluation, and blinded orthographic review package are complete. No test partition was read for these runs.
 
 ## Findings so far
 
@@ -11,7 +11,7 @@ The 3,000-update pilot does not yet show a useful quality–physics trade-off. O
 ## Source and method identity
 
 - Branch: `research/manuscript-baseline`.
-- Integration commit: `c4b5fca5c141b7ff14f19c173208ed89c4de4072`, pushed to `origin/research/manuscript-baseline` and verified by `git ls-remote`.
+- Generator integration and evaluation fixes through the dwell-count correction are at `a3ee7e737fd886ea90a46d46c6850409c1e94a2f`, pushed to `origin/research/manuscript-baseline`; the remote ref was read back and matched. This consolidated report is being committed to the same branch.
 - Authoritative manuscript: the supplied 82-page `Phys_Informed_Variatioal_MDM.pdf` (SHA-256 `f8dc13cf56303b85cc44968836aaa8408bfa51f1b9739ceb212f4dfb4ad6f79d`). It specifies native 67D HumanML3D RIC/Y-up and the four-coordinate generated-motion residual in Eqs. (51)–(56). The older 69D FK/Eq. (9) account is superseded and does not describe this baseline.
 - Executable training path: `train_MARDM.py` → `PhysMARD.forward_loss` → `models/PhysMARD.py` Eq. (51) residual. The generator was not switched to an isolated obsolete Eq. (9) implementation.
 - P3 posterior: `/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt`, SHA-256 `25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7`.
@@ -86,7 +86,36 @@ The intervention response is weak. Averaged over the four examples, S2-B's max f
 
 ## Deployment prior and text-only generation
 
-The historical time-homogeneous prior remains preserved as a diagnostic control. A full-corpus Eq. (127) time-varying `ContactMarkovPrior` is being fitted by Eq. (129) node/edge-marginal distillation from frozen P3 posterior marginals, with positional information and four geometry draws per eligible motion. The official manifests list 23,384 train and 1,460 validation IDs; the fit filters these to valid HumanML3D `[T,22,3]` motions with eligible captions and records exclusions in its manifest. It uses train and validation only; no test split is opened. At this report revision, the original run is still reading motion data, with host process in uninterruptible disk wait and 74 MB read; no posterior cache or fit checkpoint has been written. The text-only generation comparison cannot complete until this prior checkpoint exists.
+The historical time-homogeneous geometry-contact prior remains intact as a diagnostic control. The new Eq. (127) time-varying `ContactMarkovPrior` was trained by Eq. (129) node/edge-marginal distillation from frozen P3 posterior marginals, with positional information and four geometry draws per eligible motion. Of 23,384 official train IDs, 23,378 had valid `[T,22,3]` joints and captions; six malformed joint arrays were excluded (four `(22,3)`, two `(3,22,3)`). All 1,460 official validation IDs were eligible. The test manifest was not opened. The fit ran ten epochs; its best validation checkpoint was epoch 2 with posterior-to-prior KL `29.0143` per motion, compared with `29.9883` for the historical static control (`0.9740` lower). The static control had been fitted on only 512 train and 128 validation motions, so this is not a matched-data prior comparison. Later validation KL rose through `47.7762` at epoch 10, so the best checkpoint—not the final epoch—was selected. The full train and validation marginal caches are preserved at `/disk3/jaehoon/physmard_scheme2_20261204/timevarying_prior_full_train_val_20261204_retry01/` (19 GB train, 1.2 GB validation); the selected prior checkpoint is 13 MB. After cache creation, `/disk3` showed 98% used but about 205 GB free. The GPU fit used CUDA 0 / RTX A6000.
+
+Validation occupancy, transition, and dwell summaries were recomputed from these cached marginals with dwell entries/exits counting actual state changes and excluding self-transitions. For the time-varying prior, all five action-caption groups assign more airborne occupancy late than early in normalized motion time; the historical static prior shows smaller or near-flat shifts. Sliding-state dwell is approximately one frame for both priors, matching P3's one-frame sliding tendency. The following table reports early-to-late air occupancy by relative-time decile, expected airborne and flat-stick dwell (frames), and air-to-air transition probability in the first and last deciles:
+
+| Caption group | Time-varying air occupancy d0→d9 | Static-control air occupancy d0→d9 | Time-varying dwell: air / flat-stick | Static dwell: air / flat-stick | Time-varying P(air→air) d0→d9 |
+|---|---:|---:|---:|---:|---:|
+| Walking | 0.137→0.200 | 0.160→0.204 | 8.32 / 19.52 | 8.58 / 22.11 | 0.902→0.881 |
+| Running | 0.223→0.244 | 0.178→0.215 | 6.92 / 14.67 | 6.67 / 14.83 | 0.887→0.855 |
+| Jumping | 0.131→0.190 | 0.154→0.206 | 6.94 / 19.91 | 10.29 / 23.35 | 0.893→0.854 |
+| Dancing | 0.117→0.137 | 0.111→0.135 | 5.63 / 16.63 | 6.20 / 21.53 | 0.852→0.815 |
+| Stationary/pose | 0.047→0.068 | 0.062→0.083 | 12.11 / 49.77 | 11.09 / 49.34 | 0.916→0.926 |
+
+Caption groups are lexical strata of validation captions; these are prior marginal expectations, not observed contact ground truth. The full 10-decile 7×7 transition matrices, occupancy and state-duration summaries are in `/disk3/jaehoon/physmard_scheme2_20261204/timevarying_prior_full_train_val_20261204_retry01/validation_comparison_corrected.json`. The modest held-out KL gain and later overfitting do not establish strong caption-dependent contact timing.
+
+Free-text generation used the best time-varying prior and P3's text-conditioned geometry population, with no recorded joints or posterior contact inference in condition sampling. It generated each of the 256 validation panel items once for the 48k initializer, S2-A and S2-B; the same arrays were reused for quality and physical metrics. FID remains a small-panel development diagnostic.
+
+| Model | Diagnostic FID ↓ | R-precision @1 / @2 / @3 ↑ | Matching distance ↓ | CLIP alignment ↑ | Diversity |
+|---|---:|---|---:|---:|---:|
+| 48k EMA initializer | 1.658 | 0.137 / 0.250 / 0.313 | 3.143 | 0.642 | 9.177 |
+| S2-A | 1.432 | 0.148 / 0.238 / 0.293 | 3.131 | 0.649 | 9.393 |
+| S2-B | 1.426 | 0.141 / 0.227 / 0.297 | 3.143 | 0.644 | 9.438 |
+
+| Model | Measured airborne | Both feet airborne | Penetration >1 / >5 / >10 / >20 mm | Flat-stick proxy >20 mm | Persistent stick speed (m/s) | Contact-height error (m) | Root vertical displacement (m) | RIC amplitude RMS |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| Recorded reference | 0.407 | 0.129 | 0 / 0 / 0 / 0 | 0.360 | 0.446 | 0.054 | 0.230 | 0.604 |
+| 48k EMA initializer | 0.485 | 0.156 | 0.0166 / 0.0068 / 0.0031 / 0.0009 | 0.425 | 0.665 | 0.056 | 0.243 | 0.604 |
+| S2-A | 0.477 | 0.156 | 0.0159 / 0.0066 / 0.0029 / 0.0009 | 0.421 | 0.653 | 0.055 | 0.242 | 0.603 |
+| S2-B | 0.466 | 0.155 | 0.0163 / 0.0071 / 0.0031 / 0.0009 | 0.416 | 0.647 | 0.055 | 0.245 | 0.604 |
+
+Text-prior generation retains similar airborne motion and amplitude to the teacher-conditioned panel results, but does not resolve contact adherence: flat-stick support-height violations remain about 42%, and penetration rates are close to the initializer. S2-B's mean persistent sticking speed (`0.647 m/s`) and segment displacement (`0.330 m`) remain high. Versus the recorded references, S2-B's paired differences were `+0.0579` airborne fraction `[0.0194, 0.0960]`, `+0.01623` penetration rate >1 mm `[0.01356, 0.01929]`, `+0.00697` >5 mm `[0.00561, 0.00836]`, and `+0.708 m` root horizontal path `[0.423, 1.009]`; RIC amplitude difference was `-0.00088 [-0.00741, 0.00544]`. These intervals resample the 247 unique motion IDs after averaging repeated caption items, not training seeds. Full metrics and intervals are saved in `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_text_prior_val256/summary.json`; generated arrays and condition manifest are in that directory.
 
 ## Blinded visual review
 
@@ -96,8 +125,8 @@ Target ZIP: `/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/P
 
 ## Validation, caveats, and next controlled experiment
 
-- Full regression suite last completed with `46 passed, 2 dependency warnings` after the physical-metric changes. Later bootstrap/finalizer edits pass `py_compile` and `git diff --check`; a subsequent full-suite rerun produced no output while shared disk I/O was stalled and was interrupted, so those later edits do not have a completed full-suite rerun.
-- CUDA execution used the project's `yoon_sd` environment and RTX A6000; GPU 0 was selected after unrelated jobs saturated GPU 1. No CPU fallback was used for training or evaluation.
+- Canonical repository tests: `46 passed, 3 warnings` in 57.92 s using the project `yoon_sd` environment. Warnings were the `pkg_resources` deprecation, a non-fatal torchvision image-extension load warning, and NVML initialization warning in a test. A broad default pytest discovery also enters archived experiment copies and fails collection on their absent optional dependencies; the canonical current-code suite is `pytest -q tests`.
+- CUDA execution used the project's `yoon_sd` environment and RTX A6000; GPU 0 was selected for the generator and prior fit, while unrelated GPU processes were left alone. No CPU fallback was used for training or evaluation.
 - Historical test exposure remains as documented above. This task accessed validation data only.
 - One generator-training seed and one matched seed pair cannot establish training-seed uncertainty. The 256-item panel, repeated caption IDs, and small intervention set limit generalization. The FID is a development diagnostic.
 - The current evidence does not establish a useful quality–physics trade-off or reliable contact controllability. Recommend a controlled follow-up only after reviewing the blinded videos: keep initialization, data, sampler, P3 conditions, and budget fixed; compare a single targeted increase in contact-conditioning exposure against the current S2-B objective, with a matched data-only control and repeated training seeds. Pre-register measured lift/contact criteria and stop if semantic alignment or deliberate airborne motion degrades.
