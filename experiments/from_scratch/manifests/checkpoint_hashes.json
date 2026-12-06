@@ -18,6 +18,12 @@
         "bytes": 4694517485,
         "sha256": "293b5a52d480e918d9e5dc1403d8895952a4c5ac46b10e05d66dc4ed95576a6f",
         "hardlink_count": 2
+      },
+      "24000": {
+        "path": "/disk1/jaehoon/MARDM/from_scratch_runs/A_DDPM_EPS/update024000.tar",
+        "bytes": 4694540589,
+        "sha256": "7bbd516088a2f2d258d13aa7a86ae924c5054e6dcb2513dd0bd071e1c4376437",
+        "hardlink_count": 2
       }
     },
     "B_SIT": {
