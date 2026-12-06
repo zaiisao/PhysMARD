@@ -67,6 +67,13 @@ def main():
     seeds=np.array([r.get('paired_generation_seed',0) for r in rows],dtype=np.int64)
     batch_timings=[]; batch_network_evals=[]; nfe=[0]
     hook=model.DiffMLPs.net.register_forward_hook(lambda *_: nfe.__setitem__(0,nfe[0]+1))
+    # CFG calls ``forward_with_cfg`` as a Python method, which bypasses the
+    # Module forward hook. Wrap it too so reported call counts are meaningful.
+    original_cfg_forward = model.DiffMLPs.net.forward_with_cfg
+    def counted_cfg_forward(*a, **kw):
+        nfe[0] += 1
+        return original_cfg_forward(*a, **kw)
+    model.DiffMLPs.net.forward_with_cfg = counted_cfg_forward
     generation_start=time.perf_counter()
     with torch.no_grad():
         for start in range(0,n,8):
@@ -102,7 +109,7 @@ def main():
             'sit':'official Dopri5, 50 saved points, atol=1e-6, rtol=1e-3'}[args.variant if args.variant=='sit' else 'ddpm'],
         'randomness':'per-batch fixed panel seed; same seeds and ordered items across models',
         'generation_seconds':generation_seconds,'seconds_per_motion':generation_seconds/n,
-        'diffusion_network_evals_total':int(sum(batch_network_evals)),
+        'diffusion_network_forward_calls_total':int(sum(batch_network_evals)),
         'diffusion_network_evals_per_batch':batch_network_evals,
         'batch_seconds':batch_timings,
         'autoencoder_sha256':sha(AE_PATH),'train_mean_sha256':sha(DATA_ROOT/'Mean.npy'),'train_std_sha256':sha(DATA_ROOT/'Std.npy'),
