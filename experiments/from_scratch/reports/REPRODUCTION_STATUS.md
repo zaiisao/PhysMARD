@@ -100,11 +100,25 @@ First completed reference: official DDPM EMA, native ancestral sampler, fixed pa
 
 This is a 256-item development diagnostic, not the standard full benchmark. Saved motions and metadata are in `generations/official_ddpm_ema_native/`; the per-item quality table uses motion IDs and category labels. No physical metric has been scored yet.
 
+Second completed reference: inherited direct-z0 48k EMA, native ancestral sampler, same panel and settings. Diagnostic FID 1.0368; R-precision @1/@2/@3 0.7734/0.9219/0.9609; matching distance 3.0888; diversity 8.9377; CLIP 0.6419. Generation took 440.8 s (1.72 s/item). The full per-item quality/embedding outputs are saved under `generations/inherited_z0_48k_ema_native/` and will be reused for paired summaries. This is a small-panel diagnostic.
+
+Third completed reference: official SiT EMA, native Dopri5 ODE sampler, same panel, outer settings and evaluator. Diagnostic FID 1.0956; R-precision @1/@2/@3 0.7617/0.9258/0.9844; matching distance 2.9826; diversity 9.1555; CLIP 0.6717. The saved generation records the official ODE tolerances and validation provenance in `generations/official_sit_ema_native/`. Scores are 256-item diagnostics and are not directly interpreted as full-benchmark reproduction results.
+
+The local historical epsilon EMA native ancestral generation remains in progress on physical GPU 0 (PID 93069 at last check), sharing the GPU with the epsilon scratch training run (PID 104397). These are our own jobs. No unrelated job was changed. Future launches set `CUDA_VISIBLE_DEVICES` explicitly. SiT’s adaptive ODE took materially longer per panel than DDPM generation. The in-progress epsilon evaluation is retained rather than discarded.
+
 ## Reproduction driver and deviations
 
 `scripts/train_run.py` uses official model, AE, loader, loss, masking, diffusion, optimizer, scheduler and EMA components. It freezes the AE explicitly and uses a saved permutation/cursor with zero loader workers so a mid-epoch checkpoint records enough sampler and RNG state for exact resume. This changes loader worker mechanics, not the effective data/caption/crop distribution. A compact batch fingerprint stream will verify that A and C see matching sampled data and crops.
 
 The direct-z0 arm sets the official diffusion implementation’s `predict_xstart=True` for both training and generation. It retains the same 50-step cosine forward process and DDPM ancestral transitions; no SNR weighting is introduced.
+
+## Training run status
+
+Native training has started from the shared random initialization. `C_DDPM_Z0` is running on physical GPU 2, and matched `A_DDPM_EPS` is running on physical GPU 0. Both use the same seed, batch size 64, record-order stream, captions/crops and DDPM noise/mask/dropout random streams. The official SiT training arm will start when GPU 0 has adequate headroom after its frozen ODE baseline completes. GPUs 1 and 3 are occupied by unrelated processes and have not been used.
+
+At the latest refresh, C had reached update 1,050 (epoch 2), with 50-update training loss 0.02670 and about 2.27 updates/s; epoch-0 validation loss at update 383 was 0.03857. It crossed the planned update-1,000 resumable checkpoint. A had reached update 100 with 50-update losses 0.9950 then 0.9523, and about 1.33 updates/s while sharing GPU 0 with the two still-running reference evaluations. A/C use identical stream fingerprints through their common updates; this will be checked and recorded from the logs. C uses `experiments/from_scratch/runs/C_DDPM_Z0/` on the worktree filesystem; A uses `/disk1/jaehoon/MARDM/from_scratch_runs/A_DDPM_EPS/`. Logs and commands are recorded in `experiments/from_scratch/logs/` and tmux sessions `mardm_repro_C` and `mardm_repro_A`. The persistent `mardm_repro_status` session updates the machine-readable status every 30 seconds.
+
+GPU utilization, temperatures and free storage are being monitored. During the latest check, GPUs 0 and 2 were each fully utilized; GPU temperatures were 87°C and 89°C respectively, below their reported 95°C slowdown threshold. Disk1 had 61 GB free and the worktree filesystem had 106 GB free. No milestone checkpoint has been written yet; update-zero state and stream fingerprints are present for both arms.
 
 ## Reproduction artifacts
 
