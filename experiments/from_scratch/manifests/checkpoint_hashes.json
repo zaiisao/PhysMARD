@@ -32,6 +32,12 @@
         "bytes": 4694504173,
         "sha256": "605178fa9b69098b1ad0a6a0aaaa6fced5968ae26ace7c452f256c3006069609",
         "hardlink_count": 2
+      },
+      "12000": {
+        "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/B_SIT/update012000.tar",
+        "bytes": 4694517485,
+        "sha256": "14f2629e166f8acc81a57c55b3665accf5dbfe6e550130d232ab304d349c8ec7",
+        "hardlink_count": 2
       }
     },
     "C_DDPM_Z0": {
