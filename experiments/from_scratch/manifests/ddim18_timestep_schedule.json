@@ -1,0 +1,30 @@
+{
+  "base_diffusion_steps": 50,
+  "noise_schedule": "cosine",
+  "respacing_method": "space_timesteps(50,[18]); equal-section fractional spacing with rounded original indices",
+  "original_timestep_indices": [
+    0,
+    3,
+    6,
+    9,
+    12,
+    14,
+    17,
+    20,
+    23,
+    26,
+    29,
+    32,
+    35,
+    37,
+    40,
+    43,
+    46,
+    49
+  ],
+  "sampler": "DDIM eta=0 via GaussianDiffusion.ddim_sample_loop",
+  "outer_masked_autoregressive_iterations": 18,
+  "cfg_scale": 4.5,
+  "temperature": 1.0,
+  "notes": "The initial use of the string shorthand ddim18 failed because 50 steps cannot provide exactly 18 integer-stride steps. The earlier attempted spaced18 generation used ancestral p_sample_loop and is preserved/labeled ancestral_spaced18; it is not treated as DDIM."
+}

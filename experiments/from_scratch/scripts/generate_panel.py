@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Validation-only fixed-panel motion generation for checkpoint evaluation."""
 import argparse, hashlib, json, random, sys, time
+from types import MethodType
 from pathlib import Path
 import numpy as np
 import torch
 ROOT=Path(__file__).resolve().parents[3]; sys.path.insert(0,str(ROOT))
 from models.AE import AE_models
 from models.MARDM import MARDM_models
-from diffusions.diffusion import create_diffusion
+from diffusions.diffusion import create_diffusion, space_timesteps
 
 PANEL_DEFAULT=ROOT/'experiments/from_scratch/manifests/dev_panel_256.json'
 AE_PATH=Path('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar')
@@ -43,6 +44,7 @@ def main():
     ae.load_state_dict(ae_ckpt['ae']); ae.eval().to(device)
     for p in ae.parameters(): p.requires_grad_(False)
     direct=args.variant=='ddpm_z0'
+    ddim_step_ids=sorted(space_timesteps(50, [18])) if args.sampler=='ddim18' else None
     name='MARDM-SiT-XL' if args.variant=='sit' else 'MARDM-DDPM-XL'
     kw={'ae_dim':ae.output_emb_width,'cond_mode':'text'}
     if direct: kw['diffmlps_predict_xstart']=True
@@ -54,7 +56,22 @@ def main():
     model.eval().to(device)
     if args.sampler=='ddim18':
         if args.variant=='sit': raise ValueError('DDIM is not a SiT sampler')
-        model.DiffMLPs.gen_diffusion=create_diffusion(timestep_respacing='ddim18',noise_schedule='cosine',predict_xstart=direct)
+        # The upstream ``ddimN`` shorthand only permits integer strides. Fifty
+        # base steps cannot yield exactly eighteen that way, so use the
+        # supported uniform 18-section spacing (fractional spacing rounded to
+        # original timestep indices) for the requested DDIM18 diagnostic.
+        diffusion=create_diffusion(timestep_respacing=[18],noise_schedule='cosine',predict_xstart=direct)
+        # DiffMLPs.sample normally calls p_sample_loop (ancestral). Route this
+        # evaluation-only diffusion object to the actual DDIM eta=0 loop.
+        def ddim_loop(self, model_fn, shape, noise=None, clip_denoised=True,
+                      denoised_fn=None, cond_fn=None, model_kwargs=None,
+                      device=None, progress=False, temperature=1.0):
+            return self.ddim_sample_loop(model_fn, shape, noise=noise,
+                clip_denoised=clip_denoised, denoised_fn=denoised_fn,
+                cond_fn=cond_fn, model_kwargs=model_kwargs, device=device,
+                progress=progress, eta=0.0)
+        diffusion.p_sample_loop=MethodType(ddim_loop, diffusion)
+        model.DiffMLPs.gen_diffusion=diffusion
     mean=np.load(DATA_ROOT/'Mean.npy'); std=np.load(DATA_ROOT/'Std.npy')
     eval_mean=np.load(ROOT/'utils/eval_mean_std/t2m/eval_mean.npy')
     eval_std=np.load(ROOT/'utils/eval_mean_std/t2m/eval_std.npy')
@@ -104,8 +121,10 @@ def main():
     generation_seconds=time.perf_counter()-generation_start
     meta={'name':args.name,'variant':args.variant,'checkpoint':str(ckpt_path),'checkpoint_sha256':sha(ckpt_path),
         'state_key':args.state_key,'panel':str(args.panel),'panel_sha256':panel_hash,'panel_split':'HumanML3D validation only',
-        'sampler':args.sampler,'outer_steps':args.outer_steps,'cfg':args.cfg,'temperature':args.temperature,
-        'batch_size':8,'inner_sampler':{'ddpm':'ancestral 50 steps' if args.sampler=='native' else 'DDIM 18 steps',
+        'sampler':('ddim_eta0' if args.sampler=='ddim18' else args.sampler),
+        'outer_steps':args.outer_steps,'cfg':args.cfg,'temperature':args.temperature,
+        'ddim_timestep_indices':ddim_step_ids,
+        'batch_size':8,'inner_sampler':{'ddpm':'ancestral 50 steps' if args.sampler=='native' else 'DDIM eta=0, 18 uniformly spaced original timesteps',
             'sit':'official Dopri5, 50 saved points, atol=1e-6, rtol=1e-3'}[args.variant if args.variant=='sit' else 'ddpm'],
         'randomness':'per-batch fixed panel seed; same seeds and ordered items across models',
         'generation_seconds':generation_seconds,'seconds_per_motion':generation_seconds/n,

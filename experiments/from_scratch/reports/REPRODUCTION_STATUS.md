@@ -119,6 +119,12 @@ Physical-coordinate proxies were computed from those same saved arrays. The deco
 
 The local historical epsilon baseline finished on GPU 0 while sharing with the A training process; its 1,414-second panel time is therefore contended. Earlier generation manifests reported zero diffusion network calls because the counter missed the CFG Python method (the actual generation completed). The harness now wraps `forward_with_cfg` and records proper network-forward call counts for subsequent runs. Future launches set `CUDA_VISIBLE_DEVICES` explicitly. SiT’s adaptive ODE took materially longer per panel than fixed-step DDPM generation.
 
+## DDIM18 sampler audit and correction
+
+The first selected-milestone DDIM18 attempt exposed two evaluation-harness issues before the sampler audit. First, the upstream `ddim18` string parser cannot select exactly 18 integer-stride points from the 50-step base schedule; it raised before writing an array. The supported uniform 18-section spacing is exactly `[0,3,6,9,12,14,17,20,23,26,29,32,35,37,40,43,46,49]`, recorded in `manifests/ddim18_timestep_schedule.json`. Second, `DiffMLPs.sample` always calls `p_sample_loop`, so merely swapping in an 18-step `SpacedDiffusion` still ran ancestral transitions. Those first attempted outputs are preserved in directories named `*_spaced18_ancestral/` with corrected manifests and are not reported as DDIM results.
+
+The validation harness now routes the requested 18-point spaced diffusion to the actual `ddim_sample_loop` with `eta=0`; the model/training implementation and training jobs are unchanged. Corrected true DDIM18 generation is running for the matched C raw 5k checkpoint, followed by A raw 5k under the exact same timestep list, seeds and panel. The DDIM audit and script fix are limited to evaluation and do not change training.
+
 ## Reproduction driver and deviations
 
 `scripts/train_run.py` uses official model, AE, loader, loss, masking, diffusion, optimizer, scheduler and EMA components. It freezes the AE explicitly and uses a saved permutation/cursor with zero loader workers so a mid-epoch checkpoint records enough sampler and RNG state for exact resume. This changes loader worker mechanics, not the effective data/caption/crop distribution. A compact batch fingerprint stream will verify that A and C see matching sampled data and crops.
