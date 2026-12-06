@@ -52,6 +52,14 @@ def main():
                     'updates': 0, 'gpu': None, 'tmux': 'mardm_repro_B_queue',
                     'log': relative_log,
                 }
+        active = [
+            arm for arm, run in status.get('runs', {}).items()
+            if arm in RUNS and run.get('state') == 'running'
+        ]
+        if len(active) == len(RUNS):
+            status['phase'] = 'three-arm native training active'
+        elif active:
+            status['phase'] = 'native training active: ' + ', '.join(active)
         try:
             gpu_text = subprocess.check_output([
                 'nvidia-smi', '--query-gpu=index,name,memory.used,memory.total,utilization.gpu,temperature.gpu',
