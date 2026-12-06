@@ -57,7 +57,7 @@ Seed 3407 produced exact tensor equality across all 160 non-CLIP generator state
 
 The schedule math preflight used the source’s actual 50-step cosine beta construction:
 
-- (ar\alpha_0=0.9982524865), (ar\alpha_{49}=9.71193\times10^{-7}).
+- (\bar\alpha_0=0.9982524865), (\bar\alpha_{49}=9.71193\times10^{-7}).
 - (mathrm{SNR}_0=571.24), (mathrm{SNR}_{49}=9.71194\times10^{-7}).
 - At timestep 49, the epsilon-to-clean estimate Jacobian is 1,014.72.
 - For algebraically corresponding predictions, (mathrm{MSE}_{\epsilon}=mathrm{SNR}(t)mathrm{MSE}_{x_0}) held across all 50 timesteps with maximum absolute double-precision error (8.9\times10^{-16}).
@@ -104,6 +104,17 @@ Second completed reference: inherited direct-z0 48k EMA, native ancestral sample
 
 Third completed reference: official SiT EMA, native Dopri5 ODE sampler, same panel, outer settings and evaluator. Diagnostic FID 1.0956; R-precision @1/@2/@3 0.7617/0.9258/0.9844; matching distance 2.9826; diversity 9.1555; CLIP 0.6717. The saved generation records the official ODE tolerances and validation provenance in `generations/official_sit_ema_native/`. Scores are 256-item diagnostics and are not directly interpreted as full-benchmark reproduction results.
 
+Fourth completed reference: local historical epsilon EMA (191,500 updates), native ancestral sampler. Diagnostic FID 0.9608; R-precision @1/@2/@3 0.7578/0.9180/0.9648; matching distance 3.1261; diversity 9.3687; CLIP 0.6498. Generation took 1,414.3 seconds (5.52 seconds/item) while sharing GPU 0 with the A training arm; this is a contended runtime and should not be treated as an isolated throughput benchmark. Arrays and scoring outputs are in `generations/local_historical_eps_191500_ema_native/`.
+
+| Frozen EMA reference | Native sampler | FID diagnostic | R@1 | Matching distance | Diversity | CLIP |
+|---|---|---:|---:|---:|---:|---:|
+| Official DDPM release | Ancestral 50 | 1.0585 | .7031 | 3.1367 | 9.3082 | .6597 |
+| Local historical epsilon, 191.5k | Ancestral 50 | .9608 | .7578 | 3.1261 | 9.3687 | .6498 |
+| Inherited direct-z0 EMA, 48k | Ancestral 50 | 1.0368 | .7734 | 3.0888 | 8.9377 | .6419 |
+| Official SiT release | Dopri5 ODE | 1.0956 | .7617 | 2.9826 | 9.1555 | .6717 |
+
+R-precision uses the established batch-grouped candidate pool of 8. These four figures are fixed-panel diagnostics only; cross-sampler and cross-formulation absolute differences are descriptive, not a single-variable causal comparison. The official DDPM metrics were scored before item-embedding persistence was added to the scorer; its saved per-item quality table remains available, and the same arrays can be rescored if paired bootstrap embeddings are needed.
+
 The local historical epsilon EMA native ancestral generation remains in progress on physical GPU 0 (PID 93069 at last check), sharing the GPU with the epsilon scratch training run (PID 104397). These are our own jobs. No unrelated job was changed. Future launches set `CUDA_VISIBLE_DEVICES` explicitly. SiT’s adaptive ODE took materially longer per panel than DDPM generation. The in-progress epsilon evaluation is retained rather than discarded.
 
 ## Reproduction driver and deviations
@@ -111,6 +122,8 @@ The local historical epsilon EMA native ancestral generation remains in progress
 `scripts/train_run.py` uses official model, AE, loader, loss, masking, diffusion, optimizer, scheduler and EMA components. It freezes the AE explicitly and uses a saved permutation/cursor with zero loader workers so a mid-epoch checkpoint records enough sampler and RNG state for exact resume. This changes loader worker mechanics, not the effective data/caption/crop distribution. A compact batch fingerprint stream will verify that A and C see matching sampled data and crops.
 
 The direct-z0 arm sets the official diffusion implementation’s `predict_xstart=True` for both training and generation. It retains the same 50-step cosine forward process and DDPM ancestral transitions; no SNR weighting is introduced.
+
+The isolated branch is `research/mardm-from-scratch-reproduction`, based on upstream MARDM commit `4579ec83a97340f5bffcad71ccbc212c0735028d`. A/C training instances recorded source commit `7e1a59745195ecc1ba429dfcdb6bb75fb4712e27`; later commits only added report, checksum/status monitoring, and the queued B launcher, without changing the training driver or model implementation. Per-run `config.json` stores the driver/model source hashes, dataset/normalization/AE hashes, GPU, and precision.
 
 ## Training run status
 

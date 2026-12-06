@@ -46,6 +46,12 @@ def main():
                     'state': 'initializing', 'updates': 0,
                     'log': relative_log,
                 })
+            elif arm == 'B_SIT':
+                status.setdefault('runs', {})[arm] = {
+                    'state': 'queued; starts when A or C completes its full budget',
+                    'updates': 0, 'gpu': None, 'tmux': 'mardm_repro_B_queue',
+                    'log': relative_log,
+                }
         try:
             gpu_text = subprocess.check_output([
                 'nvidia-smi', '--query-gpu=index,name,memory.used,memory.total,utilization.gpu,temperature.gpu',
