@@ -26,6 +26,12 @@
         "bytes": 4694496493,
         "sha256": "e1eb638df1d15eae08515f3870847bfce5a6e1de5f455d7757e96b8f339f2ed4",
         "hardlink_count": 2
+      },
+      "5000": {
+        "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/B_SIT/update005000.tar",
+        "bytes": 4694504173,
+        "sha256": "605178fa9b69098b1ad0a6a0aaaa6fced5968ae26ace7c452f256c3006069609",
+        "hardlink_count": 2
       }
     },
     "C_DDPM_Z0": {
@@ -45,6 +51,12 @@
         "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update012000.tar",
         "bytes": 4694517485,
         "sha256": "fa3894b85261a27a6a411d9763a62d13c802a3ed0c9e7eed58182d5bb60caeea",
+        "hardlink_count": 2
+      },
+      "24000": {
+        "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update024000.tar",
+        "bytes": 4694540589,
+        "sha256": "f985f65ee5c3bfe0bebe47ddd4bc0cc02867aa916d12035d9fa5d0df8b46b23a",
         "hardlink_count": 2
       }
     }
