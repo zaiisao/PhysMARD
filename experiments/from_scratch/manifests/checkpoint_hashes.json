@@ -6,6 +6,12 @@
         "bytes": 4694496493,
         "sha256": "e3c5ebcda01f42ff237213fb4afa8e8b6d316d4131f4b39a800018bcb6ff3e83",
         "hardlink_count": 2
+      },
+      "5000": {
+        "path": "/disk1/jaehoon/MARDM/from_scratch_runs/A_DDPM_EPS/update005000.tar",
+        "bytes": 4694504109,
+        "sha256": "c8042aa4a041d891f413cc032efc6f9642e68e296a96e7aece7ecad2e2bc1ac3",
+        "hardlink_count": 2
       }
     },
     "B_SIT": {},
@@ -14,6 +20,18 @@
         "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update001000.tar",
         "bytes": 4694496493,
         "sha256": "889f6f4cce351f71248d25122173041809d2411bf1d1aee791feb6abb6a80308",
+        "hardlink_count": 2
+      },
+      "5000": {
+        "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update005000.tar",
+        "bytes": 4694504109,
+        "sha256": "334a3d9a9e2e89e283c4fb02d1f35e35c88f6ae0e4b051bbcad55f21877e7dd1",
+        "hardlink_count": 2
+      },
+      "12000": {
+        "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update012000.tar",
+        "bytes": 4694517485,
+        "sha256": "fa3894b85261a27a6a411d9763a62d13c802a3ed0c9e7eed58182d5bb60caeea",
         "hardlink_count": 2
       }
     }
