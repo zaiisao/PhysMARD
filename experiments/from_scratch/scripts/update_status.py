@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / 'experiments/from_scratch'
 OUT = BASE / 'status/experiment_status.json'
 RUNS = {
-    'A_DDPM_EPS': ('runs/A_DDPM_EPS/status.json', 'logs/A_DDPM_EPS.log'),
+    'A_DDPM_EPS': ('/disk1/jaehoon/MARDM/from_scratch_runs/A_DDPM_EPS/status.json', 'logs/A_DDPM_EPS.log'),
     'B_SIT': ('runs/B_SIT/status.json', 'logs/B_SIT.log'),
     'C_DDPM_Z0': ('runs/C_DDPM_Z0/status.json', 'logs/C_DDPM_Z0.log'),
 }

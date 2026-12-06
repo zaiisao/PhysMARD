@@ -1,0 +1,21 @@
+{
+  "checkpoints": {
+    "A_DDPM_EPS": {
+      "1000": {
+        "path": "/disk1/jaehoon/MARDM/from_scratch_runs/A_DDPM_EPS/update001000.tar",
+        "bytes": 4694496493,
+        "sha256": "e3c5ebcda01f42ff237213fb4afa8e8b6d316d4131f4b39a800018bcb6ff3e83",
+        "hardlink_count": 2
+      }
+    },
+    "B_SIT": {},
+    "C_DDPM_Z0": {
+      "1000": {
+        "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update001000.tar",
+        "bytes": 4694496493,
+        "sha256": "889f6f4cce351f71248d25122173041809d2411bf1d1aee791feb6abb6a80308",
+        "hardlink_count": 2
+      }
+    }
+  }
+}
