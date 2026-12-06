@@ -23,6 +23,31 @@ def read_json(path):
         return None
 
 
+def collect_generation_metrics():
+    results = {}
+    generation_root = BASE / 'generations'
+    for metrics_path in sorted(generation_root.glob('*/quality_metrics.json'),
+                               key=lambda p: p.stat().st_mtime):
+        metrics = read_json(metrics_path)
+        manifest = read_json(metrics_path.parent / 'generation_manifest.json') or {}
+        if not metrics:
+            continue
+        results[metrics_path.parent.name] = {
+            'metrics_file': str(metrics_path.relative_to(BASE)),
+            'sampler': manifest.get('sampler'),
+            'checkpoint': manifest.get('checkpoint'),
+            'checkpoint_sha256': manifest.get('checkpoint_sha256'),
+            'panel_sha256': metrics.get('panel_sha256'),
+            'fid_dev_diagnostic': metrics.get('fid_dev_diagnostic'),
+            'r_precision_top1_top2_top3': metrics.get('r_precision_top1_top2_top3'),
+            'matching_distance': metrics.get('matching_distance'),
+            'diversity': metrics.get('diversity'),
+            'clip_alignment': metrics.get('clip_alignment'),
+            'scored_at_epoch_seconds': metrics_path.stat().st_mtime,
+        }
+    return results
+
+
 def main():
     while True:
         status = read_json(OUT) or {}
@@ -60,6 +85,7 @@ def main():
             status['phase'] = 'three-arm native training active'
         elif active:
             status['phase'] = 'native training active: ' + ', '.join(active)
+        status['generation_evaluations'] = collect_generation_metrics()
         try:
             gpu_text = subprocess.check_output([
                 'nvidia-smi', '--query-gpu=index,name,memory.used,memory.total,utilization.gpu,temperature.gpu',
