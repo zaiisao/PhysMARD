@@ -1,0 +1,131 @@
+{
+  "official_ddpm": {
+    "keys": [
+      "scheduler",
+      "ep",
+      "total_it",
+      "opt_mardm",
+      "mardm",
+      "ema_mardm"
+    ],
+    "ep": 499,
+    "total_it": 191500,
+    "model_keys": 160,
+    "ema_keys": 160,
+    "opt_keys": [
+      "state",
+      "param_groups"
+    ],
+    "scheduler": {
+      "milestones": {
+        "50000": 1
+      },
+      "gamma": 0.1,
+      "base_lrs": [
+        0.0002
+      ],
+      "last_epoch": 191500,
+      "verbose": false,
+      "_step_count": 191501,
+      "_get_lr_called_within_step": false,
+      "_last_lr": [
+        1.999000499750125e-05
+      ]
+    }
+  },
+  "local_ddpm": {
+    "keys": [
+      "mardm",
+      "opt_mardm",
+      "scheduler",
+      "ep",
+      "total_it",
+      "ema_mardm"
+    ],
+    "ep": 499,
+    "total_it": 191500,
+    "model_keys": 160,
+    "ema_keys": 160,
+    "opt_keys": [
+      "state",
+      "param_groups"
+    ],
+    "scheduler": {
+      "milestones": {
+        "50000": 1
+      },
+      "gamma": 0.1,
+      "base_lrs": [
+        0.0002
+      ],
+      "last_epoch": 191500,
+      "verbose": false,
+      "_step_count": 191501,
+      "_get_lr_called_within_step": false,
+      "_last_lr": [
+        1.999000499750125e-05
+      ]
+    }
+  },
+  "official_sit": {
+    "keys": [
+      "scheduler",
+      "ep",
+      "total_it",
+      "opt_mardm",
+      "mardm",
+      "ema_mardm"
+    ],
+    "ep": 499,
+    "total_it": 191500,
+    "model_keys": 160,
+    "ema_keys": 160,
+    "opt_keys": [
+      "state",
+      "param_groups"
+    ],
+    "scheduler": {
+      "milestones": {
+        "50000": 1
+      },
+      "gamma": 0.1,
+      "base_lrs": [
+        0.0002
+      ],
+      "last_epoch": 191500,
+      "verbose": false,
+      "_step_count": 191501,
+      "_get_lr_called_within_step": false,
+      "_last_lr": [
+        1.999000499750125e-05
+      ]
+    }
+  },
+  "official_vs_local_ddpm": {
+    "same_keys": true,
+    "shape_mismatches": {},
+    "exact_tensor_equal_keys": [
+      "position_enc.pe"
+    ],
+    "compared_count": 160
+  },
+  "official_sources": {
+    "ddpm_archive_url": "https://huggingface.co/cr8br0ze/MARDM_DDPM_XL/resolve/main/MARDM_DDPM_XL.zip",
+    "ddpm_archive_sha256": "50102bfbebc2288e2d8a7766ce58f89839e98bc26e04794769f236e75afda6c6",
+    "ddpm_archive_bytes": 4337007871,
+    "ddpm_extracted_checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "sit_archive_url": "https://huggingface.co/cr8br0ze/MARDM_SiT_XL/resolve/main/MARDM_SiT_XL.zip",
+    "sit_archive_sha256": "7d47658f2414f712273487d170fd334ffb57b515bae1c60062152b21a45accfa",
+    "sit_archive_bytes": 4343430480,
+    "sit_extracted_checkpoint_sha256": "194733240a9b41eda2e9fcbdbafda98b7fc03274e0138160428cec7a16f9f600",
+    "local_historical_ddpm_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/DDPM_MSE/model/latest.tar",
+    "local_historical_ddpm_sha256": "ff585143062f25df279eb5624db5ebb08fef9310b9e7deb68aacd9c13f337f17",
+    "comparison": "Official and local checkpoint key and tensor-shape sets match (160 entries); only the deterministic positional-encoding tensor is exactly equal among the raw model tensors. They are not tensor-identical; local identity with the public release is unverified."
+  },
+  "acquisition": {
+    "download_date_filesystem": "2026-12-06 Asia/Seoul (archive file timestamps 14:53 DDPM; 14:55 SiT)",
+    "extraction": "unzip -o <official Hugging Face ZIP> -d /disk1/jaehoon/MARDM/official_repro_assets; extracted latest.tar SHA-256 verified; original ZIP removed after extraction/hash verification to conserve storage",
+    "software_repository": "https://github.com/neu-3dvi/MARDM",
+    "paper": "https://openaccess.thecvf.com/content/CVPR2025/html/Meng_Rethinking_Diffusion_for_Text-Driven_Human_Motion_Generation_Redundant_Representations_Evaluation_CVPR_2025_paper.html"
+  }
+}

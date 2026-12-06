@@ -1,0 +1,224 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "cuda": "12.1",
+  "batch_size": 64,
+  "arms": [
+    {
+      "arm": "A_DDPM_EPS",
+      "losses_and_gradients": [
+        {
+          "step": 1,
+          "loss": 0.9996402263641357,
+          "gradient_norms": {
+            "DiffMLPs.": 0.15390251576900482,
+            "MARTransformer.": 0.0,
+            "input_process.": 0.0,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 2,
+          "loss": 0.9774704575538635,
+          "gradient_norms": {
+            "DiffMLPs.": 0.1524049937725067,
+            "MARTransformer.": 0.0,
+            "input_process.": 0.0,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 3,
+          "loss": 0.9534028768539429,
+          "gradient_norms": {
+            "DiffMLPs.": 0.1597411185503006,
+            "MARTransformer.": 8.072765922406688e-05,
+            "input_process.": 8.048720337683335e-05,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 4,
+          "loss": 0.9257540106773376,
+          "gradient_norms": {
+            "DiffMLPs.": 0.16496728360652924,
+            "MARTransformer.": 0.00044146805885247886,
+            "input_process.": 0.00038447167025879025,
+            "cond_emb.": 2.837343890860211e-05
+          }
+        },
+        {
+          "step": 5,
+          "loss": 0.8944336771965027,
+          "gradient_norms": {
+            "DiffMLPs.": 0.1757327765226364,
+            "MARTransformer.": 0.0008426152635365725,
+            "input_process.": 0.0010432874551042914,
+            "cond_emb.": 4.3401236325735226e-05
+          }
+        }
+      ],
+      "parameter_update_norms": {
+        "DiffMLPs.net.final_layer.linear.weight": 0.8476260304450989,
+        "MARTransformer.0.attn.query.weight": 0.016829639673233032
+      },
+      "ema_vs_raw_head_norm": 0.8473677039146423,
+      "generated_latent_shape": [
+        1,
+        512,
+        8
+      ],
+      "decoded_shape": [
+        1,
+        32,
+        67
+      ],
+      "peak_memory_bytes": 13238924800,
+      "finite_generation": true
+    },
+    {
+      "arm": "B_SIT",
+      "losses_and_gradients": [
+        {
+          "step": 1,
+          "loss": 1.079731822013855,
+          "gradient_norms": {
+            "DiffMLPs.": 0.1647651493549347,
+            "MARTransformer.": 0.0,
+            "input_process.": 0.0,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 2,
+          "loss": 1.0625590085983276,
+          "gradient_norms": {
+            "DiffMLPs.": 0.16074340045452118,
+            "MARTransformer.": 0.0,
+            "input_process.": 0.0,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 3,
+          "loss": 1.0294755697250366,
+          "gradient_norms": {
+            "DiffMLPs.": 0.16523200273513794,
+            "MARTransformer.": 0.00025881713372655213,
+            "input_process.": 0.00023998173128347844,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 4,
+          "loss": 1.013323426246643,
+          "gradient_norms": {
+            "DiffMLPs.": 0.16820262372493744,
+            "MARTransformer.": 0.0002463504788465798,
+            "input_process.": 0.00023064730339683592,
+            "cond_emb.": 3.5510370253177825e-06
+          }
+        },
+        {
+          "step": 5,
+          "loss": 0.9849934577941895,
+          "gradient_norms": {
+            "DiffMLPs.": 0.16572964191436768,
+            "MARTransformer.": 0.000951759226154536,
+            "input_process.": 0.0008028234587982297,
+            "cond_emb.": 0.0001846837403718382
+          }
+        }
+      ],
+      "parameter_update_norms": {
+        "DiffMLPs.net.final_layer.linear.weight": 0.8188640475273132,
+        "MARTransformer.0.attn.query.weight": 0.020964479073882103
+      },
+      "ema_vs_raw_head_norm": 0.8186125159263611,
+      "generated_latent_shape": [
+        1,
+        512,
+        8
+      ],
+      "decoded_shape": [
+        1,
+        32,
+        67
+      ],
+      "peak_memory_bytes": 13238501888,
+      "finite_generation": true
+    },
+    {
+      "arm": "C_DDPM_Z0",
+      "losses_and_gradients": [
+        {
+          "step": 1,
+          "loss": 0.08040560781955719,
+          "gradient_norms": {
+            "DiffMLPs.": 0.09274446219205856,
+            "MARTransformer.": 0.0,
+            "input_process.": 0.0,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 2,
+          "loss": 0.07108237594366074,
+          "gradient_norms": {
+            "DiffMLPs.": 0.07792779058218002,
+            "MARTransformer.": 0.0,
+            "input_process.": 0.0,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 3,
+          "loss": 0.06665802001953125,
+          "gradient_norms": {
+            "DiffMLPs.": 0.11035584658384323,
+            "MARTransformer.": 0.0002799634530674666,
+            "input_process.": 0.0002644571359269321,
+            "cond_emb.": 0.0
+          }
+        },
+        {
+          "step": 4,
+          "loss": 0.06416773796081543,
+          "gradient_norms": {
+            "DiffMLPs.": 0.10133548080921173,
+            "MARTransformer.": 0.00019473698921501637,
+            "input_process.": 0.0001828908280003816,
+            "cond_emb.": 2.125974242517259e-05
+          }
+        },
+        {
+          "step": 5,
+          "loss": 0.05715033784508705,
+          "gradient_norms": {
+            "DiffMLPs.": 0.07901343703269958,
+            "MARTransformer.": 0.00017294696590397507,
+            "input_process.": 0.00019561820954550058,
+            "cond_emb.": 7.669708793400787e-06
+          }
+        }
+      ],
+      "parameter_update_norms": {
+        "DiffMLPs.net.final_layer.linear.weight": 0.44687291979789734,
+        "MARTransformer.0.attn.query.weight": 0.007935944013297558
+      },
+      "ema_vs_raw_head_norm": 0.4467175304889679,
+      "generated_latent_shape": [
+        1,
+        512,
+        8
+      ],
+      "decoded_shape": [
+        1,
+        32,
+        67
+      ],
+      "peak_memory_bytes": 13243507200,
+      "finite_generation": true
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "compared_fields": [
+    "mardm",
+    "ema_mardm",
+    "opt_mardm",
+    "scheduler",
+    "epoch",
+    "total_it",
+    "sample_presentations",
+    "epoch_order",
+    "cursor",
+    "rng"
+  ],
+  "field_mismatches": {
+    "mardm": [],
+    "ema_mardm": [],
+    "opt_mardm": [],
+    "scheduler": [],
+    "epoch": [],
+    "total_it": [],
+    "sample_presentations": [],
+    "epoch_order": [],
+    "cursor": [],
+    "rng": []
+  },
+  "sample_fingerprints_equal": true,
+  "fingerprints_split": [
+    [
+      "1",
+      "5710353414593fde0e87fc9c5f4a7fb58f7c1b7b2f1fff69f9927650d0488447"
+    ],
+    [
+      "2",
+      "c69597a49b5a419e2942084a0184593d771fd16756dd04c4f74a119c27703f23"
+    ]
+  ],
+  "fingerprints_continuous": [
+    [
+      "1",
+      "5710353414593fde0e87fc9c5f4a7fb58f7c1b7b2f1fff69f9927650d0488447"
+    ],
+    [
+      "2",
+      "c69597a49b5a419e2942084a0184593d771fd16756dd04c4f74a119c27703f23"
+    ]
+  ],
+  "exact_state_match": true
+}

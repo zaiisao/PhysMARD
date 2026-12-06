@@ -1,0 +1,123 @@
+# MARDM from-scratch reproduction — setup and preflight status
+
+**Status:** preflight in progress; full training has not started.
+
+This report is updated as the three authorized native training runs proceed. The HumanML3D test split is excluded. The upstream evaluator is not used because its script directly opens `test.txt`.
+
+## Workspace and provenance
+
+- Isolated worktree: `/home/sogang/jaehoon/MARDM/repro_workspace`
+- Branch: `research/mardm-from-scratch-reproduction`
+- Upstream repository: [neu-3dvi/MARDM](https://github.com/neu-3dvi/MARDM); pinned commit `4579ec83a97340f5bffcad71ccbc212c0735028d`.
+- Relevant training/model/data files are unchanged from the dataset audit’s reference commit `443313b2482674d0cb2223721708652fd9b78faf`; the pinned commit contributes no diff in the training, model, diffusion, or loader files being reproduced. The only local source changes are the explicit DDPM output-target selector and the resumable experiment driver.
+- The supplied URL `neu-vi/MARDM` redirects to the official `neu-3dvi/MARDM` repository.
+- Official reference archives were downloaded from the authors’ Hugging Face links listed in the README and verified:
+
+| Reference | Archive SHA-256 | Extracted checkpoint SHA-256 |
+|---|---|---|
+| DDPM-XL | `50102bfbebc2288e2d8a7766ce58f89839e98bc26e04794769f236e75afda6c6` | `142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526` |
+| SiT-XL | `7d47658f2414f712273487d170fd334ffb57b515bae1c60062152b21a45accfa` | `194733240a9b41eda2e9fcbdbafda98b7fc03274e0138160428cec7a16f9f600` |
+
+Extracted assets live on disk1 under `/disk1/jaehoon/MARDM/official_repro_assets/`; no pretrained generator weights initialize the three scratch arms. The official DDPM, official SiT, local historical epsilon model, and inherited direct-z0 model are evaluation references only.
+
+The local historical epsilon checkpoint (`ff585143062f25df279eb5624db5ebb08fef9310b9e7deb68aacd9c13f337f17`) and official DDPM checkpoint both report update 191,500/epoch 499 and have 160 matching model keys and shapes. They are **not tensor-identical**: only the fixed positional encoding tensor matches exactly among the raw model tensors. Thus the local checkpoint is not verified as a byte- or tensor-copy of the public release.
+
+## Dataset, AE, normalization, and panel
+
+- Dataset: `/disk4/jaehoon/HumanML3D`; the previous exhaustive audit found 24,546 official-loader training records, 1,530 validation records, all eligible mirrored records, and no extra cache restriction. The loader source and effective-record inventory are included in the manifests.
+- This run uses the upstream HumanML3D representation, truncating to the 67 features selected by the official loader, with motion lengths 40–199 frames, unit length 4, padded/cropped to 196.
+- Frozen official AE: `/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar`; verified SHA-256 `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79`. Its input width is 67 and latent width is **512**. The first initialization check incorrectly used 67 for the generator latent width; it was discarded and regenerated with the verified 512 width before any training.
+- Runtime normalization files are `Mean.npy` and `Std.npy`, hashes `b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c` and `3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704`.
+- Fixed development panel manifests are copied under `manifests/dev_panel_256.json` and `manifests/dev_panel_1024.json`; hashes are respectively `0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0` and `149ad3530eb742ec8644ec722c86e45c66e0788b47fae1dcdbc0768a092496ac`. They identify validation only. Existing validation reference arrays are referenced in-place and are not duplicated.
+
+## Official configurations recovered from source
+
+Both XL generators have a one-layer, 1,024-wide, 16-head masked autoregressive Transformer with 4,096-wide feed-forward layer and dropout 0.2. Their conditional DiffMLP is 16 residual blocks at width 1,792, input/output width 512. Each has 290,816,512 trainable generator parameters; including frozen CLIP, the instantiated MARDM has 442,093,825 parameters. The AE is separate and frozen. CLIP ViT-B/32 text encoding is frozen; classifier-free text drop is 0.1.
+
+| Setting | DDPM epsilon / direct-z0 | SiT |
+|---|---|---|
+| Training path | 50-step cosine DDPM; uniform integer timestep per selected latent token; forward Gaussian corruption | Linear interpolant (x_t=(1-t)x_{noise}+t x_{data}), (tsim U[0,1]) per token |
+| Prediction/loss | epsilon target, ordinary MSE; direct-z0 arm uses (x_0) target, ordinary unweighted MSE | velocity (x_{data}-x_{noise}), ordinary unweighted MSE |
+| Masking | one cosine-scheduled mask count per sequence; at least one valid token; 10% masked tokens replaced by Gaussian noise and 88% of remaining masked tokens by learned mask token | same outer masking |
+| DiffMLP batch multiplier | 4 | 4 |
+| Optimizer | AdamW, lr (2e-4), betas (0.9, 0.99), weight decay (10^{-5}) | same |
+| Schedule | warmup 2,000 updates; MultiStepLR at 50,000, gamma 0.1, scheduler stepped each update | same |
+| Batch/budget | 64; 500 epochs × 383 batches = 191,500 updates | released checkpoint and README use the same HumanML3D budget |
+| EMA / precision | EMA 0.9999, initialized from raw initialization; FP32, TF32 allowed; no clipping | same |
+| Native sampling | ancestral DDPM, 50 inner steps | probability-flow ODE, Dopri5, (t=0) to 1, 50 saved points, atol (10^{-6}), rtol (10^{-3}) |
+| Outer generation | 18 iterations, CFG 4.5, temperature 1 | 18 iterations, CFG 4.5, temperature 1 |
+
+SiT is not DDPM (v)-prediction. Its code uses a linear interpolation path and directly integrates the predicted vector field. Along that path, an instantaneous clean estimate is (x_{data}=x_t+(1-t)hat v), with output Jacobian (1-t).
+
+The official training script’s `evaluation_MARDM.py` reads the test split, so it is excluded. We use a validation-only harness for evaluations. Official evaluation uses separate documented scripts/settings; those results will be labeled separately from the fixed common development comparison.
+
+## Initialization and diffusion math checks
+
+Seed 3407 produced exact tensor equality across all 160 non-CLIP generator state entries for DDPM epsilon, SiT, and DDPM direct-z0 initialization. This includes the transformer and conditional MLP; no generator checkpoint was loaded. The direct-z0 toggle changes the Gaussian diffusion mean type from epsilon to clean-start and therefore changes only the target interpretation, training target, and sampler’s corresponding clean-start interpretation—not parameters or architecture.
+
+The schedule math preflight used the source’s actual 50-step cosine beta construction:
+
+- (ar\alpha_0=0.9982524865), (ar\alpha_{49}=9.71193\times10^{-7}).
+- (mathrm{SNR}_0=571.24), (mathrm{SNR}_{49}=9.71194\times10^{-7}).
+- At timestep 49, the epsilon-to-clean estimate Jacobian is 1,014.72.
+- For algebraically corresponding predictions, (mathrm{MSE}_{\epsilon}=mathrm{SNR}(t)mathrm{MSE}_{x_0}) held across all 50 timesteps with maximum absolute double-precision error (8.9\times10^{-16}).
+
+The per-step values are in `manifests/diffusion_math_preflight.json`. The 1,014.7 amplification is reproduced by the official schedule itself; it is not evidence of a learned-model failure.
+
+![Official MARDM cosine schedule and epsilon-to-clean conditioning](../figures/ddpm_cosine_schedule.png)
+
+## Initialization equality and the preflight still required
+
+Current initialization manifest: `manifests/initialization_manifest.json`. Shared initialization tensor file: `initialization_common.pt` (1.18 GB, untracked artifact). Direct-z0 and epsilon parameter settings have exact common weights.
+
+GPU status was checked in the host environment: four RTX A6000s, GPUs 0 and 2 were idle, GPUs 1 and 3 were occupied by unrelated jobs and are left untouched. The intended environment is `/home/sogang/mnt/db_2/anaconda3/envs/MARDM`, PyTorch 2.2.0/CUDA 12.1; CUDA reports available on all four GPUs in host execution. The restricted shell cannot see the NVIDIA driver, so GPU operations are run through the authorized host execution path.
+
+Storage at setup: approximately 106 GB free on the worktree filesystem, 53 GB on disk1, 132 GB on disk3, and 22 GB on disk4. The training plan keeps one arm’s milestone checkpoints on disk1 and two arms’ checkpoints on the worktree filesystem, with one rolling resumable checkpoint per arm. The downloaded archives are redundant after hash-verified extraction and will be removed only after their checksums are persisted, preserving the extracted official references.
+
+### Preflight update: completed
+
+- Real training batches (64 records) passed forward, finite-loss, backward, optimizer-update, EMA-update, and native generation/decode checks for epsilon DDPM, SiT, and direct-z0 DDPM.
+- Every arm reached finite nonzero DiffMLP gradients immediately. The official zero-initialized modulation/output layers delay gradients into the autoregressive Transformer and text projection for the first two updates; those gradients became nonzero by updates 3–5 in all arms. This staged gradient flow is recorded in `manifests/model_preflight_results.json`.
+- All generated latent/decode shapes were correct: `[1, 512, 8]` and `[1, 32, 67]`. Peak PyTorch allocated GPU memory was 13.24 GB at batch 64 on an RTX A6000. No OOM occurred.
+- Exact checkpoint restoration passed. A two-step uninterrupted DDPM epsilon run and a one-step save followed by resume produced exactly equal raw model, EMA, AdamW state, scheduler, epoch/cursor/permutation, Python/NumPy/CPU/CUDA RNG states, and actual sampled-batch/crop fingerprints at updates 1 and 2. Result: `manifests/resume_equivalence.json`. Temporary 14 GB checkpoints were deleted after comparison.
+- No full scientific training has started yet.
+
+### Frozen validation baseline evaluation in progress
+
+The first attempted generation used TF32 enabled and was interrupted before saving any arrays when I found that upstream `sample.py` disables TF32. The harness now follows that upstream precision setting. The only files affected by that stopped run were process memory; no partial generation file was written.
+
+Before starting the three long trajectories, the official DDPM EMA, official SiT EMA, local historical epsilon EMA, inherited direct-z0 48k EMA, and matched DDPM DDIM18 initializers will be generated on the fixed 256-item validation panel. Generation arrays will be saved once and reused for quality/physical scoring. The test split is not read.
+
+First completed reference: official DDPM EMA, native ancestral sampler, fixed panel of 256, 18 outer iterations, CFG 4.5, temperature 1, TF32 off, candidate pool 8:
+
+| Diagnostic | Result |
+|---|---:|
+| FID | 1.0585 |
+| R-precision @1 / @2 / @3 | 0.7031 / 0.9375 / 0.9766 |
+| Matching distance | 3.1367 |
+| Diversity | 9.3082 |
+| CLIP alignment | 0.6597 |
+
+This is a 256-item development diagnostic, not the standard full benchmark. Saved motions and metadata are in `generations/official_ddpm_ema_native/`; the per-item quality table uses motion IDs and category labels. No physical metric has been scored yet.
+
+## Reproduction driver and deviations
+
+`scripts/train_run.py` uses official model, AE, loader, loss, masking, diffusion, optimizer, scheduler and EMA components. It freezes the AE explicitly and uses a saved permutation/cursor with zero loader workers so a mid-epoch checkpoint records enough sampler and RNG state for exact resume. This changes loader worker mechanics, not the effective data/caption/crop distribution. A compact batch fingerprint stream will verify that A and C see matching sampled data and crops.
+
+The direct-z0 arm sets the official diffusion implementation’s `predict_xstart=True` for both training and generation. It retains the same 50-step cosine forward process and DDPM ancestral transitions; no SNR weighting is introduced.
+
+## Reproduction artifacts
+
+- `scripts/verify_initialization.py`
+- `scripts/math_preflight.py`
+- `scripts/plot_diffusion_schedule.py`
+- `scripts/train_run.py`
+- `manifests/dataset_normalization_manifest.json`
+- `manifests/effective_train_validation_records.json`
+- `manifests/initialization_manifest.json`
+- `manifests/pretrained_checkpoint_audit.json`
+- `manifests/diffusion_math_preflight.json`
+- `manifests/dev_panel_256.json`
+- `manifests/dev_panel_1024.json`
+
+Training commands, job IDs, resume commands, status and measured results will be added here after preflight. No success claim is made before a run is actually verified.

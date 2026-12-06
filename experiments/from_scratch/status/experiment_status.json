@@ -1,0 +1,34 @@
+{
+  "project": "MARDM from-scratch reproduction and prediction parameterization study",
+  "branch": "research/mardm-from-scratch-reproduction",
+  "upstream_commit": "4579ec83a97340f5bffcad71ccbc212c0735028d",
+  "phase": "frozen validation baselines",
+  "test_partition_accessed": false,
+  "full_training_started": false,
+  "runs": {
+    "A_DDPM_EPS": {"state": "not started", "updates": 0, "gpu": 0},
+    "B_SIT": {"state": "not started", "updates": 0, "gpu": 0},
+    "C_DDPM_Z0": {"state": "not started", "updates": 0, "gpu": 2}
+  },
+  "preflight": {
+    "corrected_ae_latent_width": 512,
+    "random_initialization_verified": true,
+    "epsilon_z0_initial_tensors_equal": true,
+    "sit_initial_tensors_equal": true,
+    "schedule_identity_verified_all_50_steps": true,
+    "real_batch_forward_backward_and_native_sampling": "passed on RTX A6000; see manifests/model_preflight_results.json",
+    "save_resume_equivalence": "passed exactly at two updates; model, EMA, optimizer, scheduler, RNG, sampler state, and sampled data/crop fingerprints identical",
+    "safe_validation_generation_baselines": "in progress; official DDPM EMA native 256-item validation panel generated and scored; SiT generation active"
+  },
+  "latest_checkpoint": null,
+  "recent_train_loss": null,
+  "recent_validation_loss": null,
+  "training_updates_per_second": null,
+  "peak_gpu_memory_bytes": 13243507200,
+  "storage": {
+    "worktree_filesystem_free_gb_at_setup": 106,
+    "disk1_free_gb_after_archive_cleanup": 61,
+    "disk3_free_gb_at_setup": 132,
+    "disk4_free_gb_at_setup": 22
+  }
+}

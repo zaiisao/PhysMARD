@@ -1,0 +1,8 @@
+initialization_common.pt
+generations/
+runs/
+*.tar
+*.pt
+*.npz
+*.log
+manifests/effective_train_validation_records.json

@@ -1,0 +1,95 @@
+{
+  "manifest_version": 1,
+  "scope": "Authorized training and validation only; test split and contents excluded.",
+  "pinned_official_source": {
+    "url": "https://github.com/neu-3dvi/MARDM",
+    "commit": "4579ec83a97340f5bffcad71ccbc212c0735028d",
+    "dirty": false,
+    "reproduction_branch": "research/mardm-from-scratch-reproduction"
+  },
+  "dataset": {
+    "name": "HumanML3D",
+    "root": "/disk4/jaehoon/HumanML3D",
+    "provenance": "Audited local reconstruction; official-loader records previously matched byte-for-byte record content and order at upstream commit 443313b; pinned 4579ec8 changes README only in relevant training/data source files.",
+    "split_files": {},
+    "motion_representation": "official HumanML3D 67D representation used by MARDM (feature selection is motion[:, :mean.shape[0]])",
+    "effective_records": {
+      "train": 24546,
+      "validation": 1530,
+      "train_split_ids": 23384,
+      "validation_split_ids": 1460,
+      "official_filter": "HumanML3D motion length 40 <= frames < 200; temporal caption segments follow official loader."
+    },
+    "effective_record_manifest": {
+      "source": "/home/sogang/jaehoon/MARDM/dataset_equivalence_audit_20261206/effective_loader_records.json",
+      "sha256": "c02ec5ad9ae4f9657be563bcf4300d12f28ae0356c31a734b2bb3bf38e532e7c",
+      "scope": [
+        "train",
+        "val"
+      ]
+    },
+    "files": {
+      "train.txt": {
+        "path": "/disk4/jaehoon/HumanML3D/train.txt",
+        "sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+        "bytes": 175380
+      },
+      "val.txt": {
+        "path": "/disk4/jaehoon/HumanML3D/val.txt",
+        "sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+        "bytes": 10950
+      },
+      "Mean.npy": {
+        "path": "/disk4/jaehoon/HumanML3D/Mean.npy",
+        "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+        "bytes": 664
+      },
+      "Std.npy": {
+        "path": "/disk4/jaehoon/HumanML3D/Std.npy",
+        "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+        "bytes": 664
+      }
+    }
+  },
+  "normalization": {
+    "Mean.npy": {
+      "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "shape": [
+        67
+      ],
+      "dtype": "float64",
+      "finite": true,
+      "minimum": -0.26470510409560677,
+      "maximum": 1.4883033589005432
+    },
+    "Std.npy": {
+      "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "shape": [
+        67
+      ],
+      "dtype": "float64",
+      "finite": true,
+      "minimum": 0.012866834941388926,
+      "maximum": 0.15302042657365372
+    }
+  },
+  "official_source_file_sha256": {
+    "train_MARDM.py": "d4f16051162fc26c94f148e0c0154ca75f0b61d331759e0701313ad69782f355",
+    "models/MARDM.py": "39c38c7f486a2d704bb51ec292c997a9fc49688a682561abeec522dc1ac9eeba",
+    "models/DiffMLPs.py": "2dfc0ea7bff827e6b58dcc5f8cb84f65c416640b86c16b7cadbeaf21272c1476",
+    "utils/datasets.py": "b6cc7e3f1470920fde6b8ea7a1f029b2e3162bb7b90709f5c8374e3105b0eec1",
+    "utils/train_utils.py": "5f72e82b8734ee7c8d7d0e180671e987c2bf6c3d24934f51dc8a0864b26c7fde",
+    "diffusions/diffusion/__init__.py": "476ae4fb67e1de24bce872339573a308e01b3dac6d536634aee3f14467d7aa64",
+    "diffusions/diffusion/gaussian_diffusion.py": "d7caef1dffab1525170f6886eefe49a0935ccc210220900eefc6bfe71d7ce8c8",
+    "diffusions/transport/__init__.py": "ba5328496daa67a07dd00aa6be408c4c2591d4f003938c867e139512b7cc8611",
+    "diffusions/transport/transport.py": "94409dfe84e80adcabf34743a7432d27dcf36a89f955eeff5649b827da8f2d16",
+    "diffusions/transport/path.py": "298ae86a39d84d133cab517ddd25654631446652768c32b3729f6977753e86a1",
+    "diffusions/transport/integrators.py": "4bddce847040d5bce411fc02b5b879943c978b30ab30edbcfdd6bd1ce76ddc59",
+    "evaluation_MARDM.py": "5c7bfb68a2159dcfb1ef828f9a679c5d6ad7a33116d373c07ad090ea037365d3",
+    "sample.py": "8de3d5044d93c7203165f7404702490506ff2ed0ddc1780562ae6009359ac1eb"
+  },
+  "previous_dataset_audit": {
+    "summary": "/home/sogang/jaehoon/MARDM/MARDM_DATASET_EQUIVALENCE_AUDIT.md",
+    "official_loader_commit": "443313b2482674d0cb2223721708652fd9b78faf"
+  }
+}

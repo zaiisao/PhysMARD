@@ -66,7 +66,11 @@ class MARDM(nn.Module):
         # --------------------------------------------------------------------------
         # DiffMLPs
         print('Loading DiffMLPs...')
-        self.DiffMLPs = DiffMLPs_models[diffmlps_model](target_channels=self.ae_dim, z_channels=self.latent_dim)
+        diffmlps_kwargs = {}
+        if diffmlps_model == "DDPM-XL":
+            diffmlps_kwargs["predict_xstart"] = bool(kargs.get("diffmlps_predict_xstart", False))
+        self.DiffMLPs = DiffMLPs_models[diffmlps_model](target_channels=self.ae_dim, z_channels=self.latent_dim,
+                                                        **diffmlps_kwargs)
         self.diffmlps_batch_mul = diffmlps_batch_mul
 
     def __init_weights(self, module):
