@@ -293,7 +293,13 @@ def main():
                     sup_batch[bi] = infer_coherent_b6_supervision(
                         b6_model, ui_mod, joints_ep[local_bi, :L_bi], ui_cfg, seed=state['step'] * BATCH + bi
                     )
-            loss, _ = objective(latent, conds, lengths // 4, supervision=sup_batch, t_seq=t_seq, timestep_probs=t_probs)
+            loss, obj_info = objective(latent, conds, lengths // 4, supervision=sup_batch, t_seq=t_seq, timestep_probs=t_probs)
+            sh = hashlib.sha256()
+            sh.update(obj_info['t_seq'].cpu().numpy().tobytes())
+            sh.update(obj_info['mask'].cpu().numpy().astype(np.uint8).tobytes())
+            sh.update(obj_info['noise_seq'][:, ::4, ::16].contiguous().cpu().numpy().tobytes())
+            with open(out / 'stochastic_stream.sha256', 'a') as sf:
+                sf.write(f'{state["step"]} {sh.hexdigest()}\n')
         if not torch.isfinite(loss): raise FloatingPointError(f'nonfinite loss at {state["step"]}')
         loss.backward()
         grad_sq = torch.zeros((), device=device)

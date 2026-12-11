@@ -465,4 +465,7 @@ class EndpointPhysicalObjective(nn.Module):
             "n_endpoint_seqs": torch.tensor(int(ep_indices.numel()), device=device),
             "total_masked_dims": total_masked_dims.detach(),
             "norm_scale": torch.tensor(self.norm_scale, device=device),
+            "t_seq": t_seq.detach(),
+            "mask": mask.detach(),
+            "noise_seq": noise_seq.detach(),
         }
