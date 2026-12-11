@@ -1,0 +1,32 @@
+{
+  "n_panel_items": 16,
+  "evaluations": {
+    "u096000_mardm": {
+      "step": 96000,
+      "state_key": "mardm",
+      "finite": true,
+      "motion_rms": 0.5893077349186818
+    },
+    "u096000_ema_mardm": {
+      "step": 96000,
+      "state_key": "ema_mardm",
+      "finite": true,
+      "motion_rms": 0.5876106250587853
+    },
+    "u096500_mardm": {
+      "step": 96500,
+      "state_key": "mardm",
+      "finite": true,
+      "motion_rms": 0.5868352898111965
+    },
+    "u096500_ema_mardm": {
+      "step": 96500,
+      "state_key": "ema_mardm",
+      "finite": true,
+      "motion_rms": 0.5877937254250334
+    }
+  },
+  "raw_weight_l2_delta": 5.1834917068481445,
+  "ema_weight_l2_delta": 0.8573260307312012,
+  "runtime_s": 122.88817644119263
+}
