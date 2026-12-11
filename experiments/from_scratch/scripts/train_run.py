@@ -30,6 +30,7 @@ from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.endpoint_reconstruction import (
     EndpointPhysicalObjective,
+    evaluate_endpoint_validation,
     infer_coherent_b6_supervision,
     recover_from_ric_torch,
 )
@@ -341,6 +342,25 @@ def main():
             vr=float(np.mean(vals)); state['metrics']['validation'].append({'step':state['step'],'epoch':state['epoch'],'loss':vr})
             with open(out/'validation.jsonl','a') as f: f.write(json.dumps({'step':state['step'],'epoch':state['epoch'],'loss':vr})+'\n')
             print(json.dumps({'validation_step':state['step'],'epoch':state['epoch'],'loss':vr}),flush=True)
+            if objective is not None and args.endpoint_mode in ('C', 'D'):
+                ep_val_ids = torch.randperm(len(val_ds), generator=torch.Generator().manual_seed(SEED + 999))[:16].tolist()
+                cb_v, mm_v, ll_v = default_collate([val_ds[i] for i in ep_val_ids])
+                mm_v = mm_v.float().to(device); ll_v = ll_v.to(device=device, dtype=torch.long)
+                with torch.no_grad():
+                    zz_v = ae.encode(mm_v)
+                    mean_tv = torch.from_numpy(mean).to(device=device, dtype=mm_v.dtype)
+                    std_tv = torch.from_numpy(std).to(device=device, dtype=mm_v.dtype)
+                    j_v = recover_from_ric_torch(mm_v * std_tv + mean_tv).cpu().numpy()
+                sup_v = [infer_coherent_b6_supervision(b6_model, ui_mod, j_v[k, :int(ll_v[k].item())], ui_cfg, seed=SEED + 999 + k) for k in range(len(ep_val_ids))]
+                vg = torch.Generator(device=device).manual_seed(SEED + 999)
+                b_v, _, l_v = zz_v.shape
+                mask_v = (torch.rand((b_v, l_v), generator=vg, device=device) < 0.5) & (torch.arange(l_v, device=device)[None, :] < (ll_v // 4)[:, None])
+                noise_v = torch.randn((b_v, l_v, zz_v.shape[1]), generator=vg, device=device, dtype=zz_v.dtype)
+                ep_val_res = evaluate_endpoint_validation(objective, zz_v, cb_v, ll_v // 4, sup_v, mask_v, noise_v)
+                ep_val_rec = {'step': state['step'], 'epoch': state['epoch'], **ep_val_res}
+                with open(out / 'endpoint_validation.jsonl', 'a') as ef:
+                    ef.write(json.dumps(ep_val_rec) + '\n')
+                print(json.dumps({'endpoint_validation': ep_val_rec}), flush=True)
             model.train()
             state['cursor']=0
             if state['step'] < min(args.max_updates,TOTAL_UPDATES):

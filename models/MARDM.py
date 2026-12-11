@@ -182,6 +182,7 @@ class MARDM(nn.Module):
             return self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
 
         logits = self.forward(latents, cond_vector, padding_mask, mask=reorder_mask)
+        b_orig = latents.shape[0]
         if cfg != 1:
             aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask)
             mixed_logits = torch.cat([logits, aux_logits], dim=0)
@@ -189,7 +190,7 @@ class MARDM(nn.Module):
             mixed_logits = logits
         b, l, d = mixed_logits.size()
         if mask is not None:
-            mask2 = torch.cat([mask, mask], dim=0).reshape(b * l)
+            mask2 = (torch.cat([mask, mask], dim=0) if cfg != 1 else mask).reshape(b * l)
             mixed_logits = (mixed_logits.reshape(b * l, d))[mask2]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
@@ -199,9 +200,9 @@ class MARDM(nn.Module):
         else:
             scaled_logits = output
         if mask is not None:
-            latents = latents.reshape(b//2 * l, self.ae_dim)
-            latents[mask.reshape(b//2 * l)] = scaled_logits
-            scaled_logits = latents.reshape(b//2, l, self.ae_dim)
+            latents_out = latents.clone().reshape(b_orig * l, self.ae_dim)
+            latents_out[mask.reshape(b_orig * l)] = scaled_logits
+            scaled_logits = latents_out.reshape(b_orig, l, self.ae_dim)
 
         return scaled_logits
 

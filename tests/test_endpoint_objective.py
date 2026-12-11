@@ -248,6 +248,175 @@ def test_14_inverse_duration_velocity_mode():
     assert p_test.grad is not None and torch.isfinite(p_test.grad).all()
 
 
+def test_15_vertical_shift_counterexample_and_height_residual():
+    """Verify velocity_residual vertical-shift nullspace and explicit support_height_residual / nonpenetration."""
+    from models.endpoint_reconstruction import (
+        nonpenetration_diagnostics,
+        support_height_residual,
+        support_point_positions_torch,
+        velocity_residual,
+    )
+    dtype = torch.float64
+    n = 30
+    ankle = torch.tensor([0.0, 0.05, 0.0], dtype=dtype).repeat(1, n, 1)
+    toe = ankle + torch.tensor([0.20, 0.0, 0.0], dtype=dtype)
+    geom = torch.tensor([[0.0, -0.25, 0.5, -0.25, 1.0, -0.25]], dtype=dtype)
+    p0 = support_point_positions_torch(ankle, toe, geom)[0, :, 1]
+    torch.testing.assert_close(p0[..., 1], torch.zeros_like(p0[..., 1]))
+
+    for height in [0.0, 0.18, 0.36]:
+        h = torch.full((1, n), height, dtype=dtype, requires_grad=True)
+        shift = torch.stack([torch.zeros_like(h), h, torch.zeros_like(h)], dim=-1)
+        p = support_point_positions_torch(ankle + shift, toe + shift, geom)[0, :, 1]
+        loss = velocity_residual(p[:, [0, 2]]) / (2.0 * 9.26723980366322e-7)
+        (grad,) = torch.autograd.grad(loss, h)
+        assert abs(loss.item()) < 1e-15 and grad.abs().max().item() < 1e-15
+        h_res = support_height_residual(p, target_height=0.0)
+        assert math.isclose(h_res.item(), n * (height ** 2), rel_tol=1e-12, abs_tol=1e-12)
+
+    # Time-varying vertical shift is also invisible to horizontal velocity, but detected by support_height_residual
+    h_ramp = torch.linspace(0.0, 0.36, n, dtype=dtype)[None].requires_grad_(True)
+    shift_r = torch.stack([torch.zeros_like(h_ramp), h_ramp, torch.zeros_like(h_ramp)], dim=-1)
+    p_r = support_point_positions_torch(ankle + shift_r, toe + shift_r, geom)[0, :, 1]
+    (g_v,) = torch.autograd.grad(velocity_residual(p_r[:, [0, 2]]), h_ramp, retain_graph=True)
+    torch.testing.assert_close(g_v, torch.zeros_like(g_v))
+    h_res_r = support_height_residual(p_r, target_height=0.0)
+    (g_h,) = torch.autograd.grad(h_res_r, h_ramp)
+    assert g_h.abs().max().item() > 0.5
+
+    # Nonpenetration diagnostics below floor (-0.02 m)
+    p_pen = p0.clone()
+    p_pen[:, 1] = -0.02
+    diag = nonpenetration_diagnostics(p_pen, floor_height=0.0)
+    assert math.isclose(diag["support_pen_mean_mm"], 20.0, rel_tol=1e-6)
+    assert math.isclose(diag["support_pen_gt5mm"], 1.0, rel_tol=1e-6)
+
+
+def test_16_temporal_degeneracy_and_schedule_thresholds():
+    """Verify directional vs alternating temporal degeneracy and actual DDPM50 schedule parameters."""
+    from models.endpoint_reconstruction import gaussian_episode_nll, velocity_residual
+    sigma_p = 9.26723980366322e-7
+    c_q = 2.1993878435933332e-5
+    m = 100
+    d1 = torch.zeros((m, 2), dtype=torch.float64)
+    d1[:, 0] = 0.001
+    d2 = torch.zeros((m, 2), dtype=torch.float64)
+    d2[:, 0] = 0.001 * ((-1.0) ** torch.arange(m, dtype=torch.float64))
+    p1 = torch.cat([torch.zeros(1, 2, dtype=torch.float64), torch.cumsum(d1, dim=0)], dim=0)
+    p2 = torch.cat([torch.zeros(1, 2, dtype=torch.float64), torch.cumsum(d2, dim=0)], dim=0)
+    r1 = velocity_residual(p1)
+    r2 = velocity_residual(p2)
+    assert math.isclose(r1.item(), r2.item(), rel_tol=1e-12)
+    assert math.isclose(gaussian_episode_nll(r1, m + 1, sigma_p).item(), gaussian_episode_nll(r2, m + 1, sigma_p).item(), rel_tol=1e-12)
+    assert math.isclose(gaussian_episode_nll(r1, m + 1, c_q / m).item(), gaussian_episode_nll(r2, m + 1, c_q / m).item(), rel_tol=1e-12)
+
+    mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True)
+    diff = mardm.DiffMLPs.train_diffusion
+    n_t = 50
+    f = lambda t: np.cos((t + 0.008) / 1.008 * np.pi / 2.0) ** 2
+    b = np.array([min(1.0 - f((i + 1) / n_t) / f(i / n_t), 0.999) for i in range(n_t)])
+    ab = np.cumprod(1.0 - b)
+    prev = np.r_[1.0, ab[:-1]]
+    post = b * (1.0 - prev) / (1.0 - ab)
+    assert math.isclose(float(diff.posterior_variance[1]), float(post[1]), rel_tol=1e-6)
+    assert math.isclose(float(diff.alphas_cumprod[0]), float(ab[0]), rel_tol=1e-6)
+
+
+def test_17_anchor_hessian_and_exact_newton_step():
+    """Verify analytical anchor Hessian & exact translation-only Newton step against recover_from_ric_torch + support_point_positions_torch."""
+    from models.endpoint_reconstruction import anchor_residual, recover_from_ric_torch, support_point_positions_torch, velocity_residual
+    dtype = torch.float64
+    for n in [10, 30]:
+        rng = np.random.default_rng(n)
+        D = np.diff(np.eye(n), axis=0)
+        C = np.tril(np.ones((n, n - 1)), k=-1)
+        A = C - C.mean(axis=0)
+        H_ana = A.T @ A
+        exact_inv = D @ D.T
+        np.testing.assert_allclose(H_ana @ exact_inv, np.eye(n - 1), atol=1e-11)
+        np.testing.assert_allclose(np.linalg.cond(H_ana), 1.0 / (np.tan(np.pi / (2.0 * n)) ** 2), rtol=1e-9)
+
+        data = torch.zeros(1, n, 67, dtype=dtype)
+        # Fixed non-zero local ankle/toe pose; zero root yaw (data[..., 0]=0) so data[..., 1:3] are root (dx, dz) increments
+        data[0, :, 4 + 6 * 3 : 4 + 6 * 3 + 3] = torch.tensor([0.1, 0.05, 0.0], dtype=dtype)   # joint 7 (left ankle)
+        data[0, :, 4 + 9 * 3 : 4 + 9 * 3 + 3] = torch.tensor([0.1, 0.05, 0.2], dtype=dtype)   # joint 10 (left toe)
+        u_init = torch.from_numpy(rng.normal(scale=0.01, size=(n - 1, 2))).to(dtype)
+        geom = torch.tensor([[0.0, -0.25, 0.5, -0.25, 1.0, -0.25]], dtype=dtype)
+
+        def loss_from_u(u_var):
+            d_var = data.clone()
+            d_var[0, :-1, 1:3] = u_var
+            j = recover_from_ric_torch(d_var)
+            pts = support_point_positions_torch(j[:, :, 7], j[:, :, 10], geom)
+            return 0.5 * anchor_residual(pts[0, :, 1, [0, 2]])
+
+        u_x = u_init[:, 0].clone().requires_grad_(True)
+        def loss_ux(ux):
+            return loss_from_u(torch.stack([ux, u_init[:, 1]], dim=-1))
+
+        H_auto = torch.autograd.functional.hessian(loss_ux, u_x).detach().numpy()
+        np.testing.assert_allclose(H_auto, H_ana, atol=1e-11, rtol=1e-9)
+
+        # Exact single Newton step on full 2D translation u reduces both anchor_residual and velocity_residual to ~0
+        u_var = u_init.clone().requires_grad_(True)
+        val = loss_from_u(u_var)
+        (g_u,) = torch.autograd.grad(val, u_var)
+        delta_u = torch.from_numpy(-exact_inv @ g_u.detach().numpy()).to(dtype)
+        with torch.no_grad():
+            d_corr = data.clone()
+            d_corr[0, :-1, 1:3] = u_init + delta_u
+            j_corr = recover_from_ric_torch(d_corr)
+            p_corr = support_point_positions_torch(j_corr[:, :, 7], j_corr[:, :, 10], geom)[0, :, 1, [0, 2]]
+            assert anchor_residual(p_corr).item() < 1e-18
+            assert velocity_residual(p_corr).item() < 1e-18
+
+
+def test_18_cfg1_and_cfg_gt1_generate():
+    """Verify MARDM.generate works with cond_scale=1 and preserves cond_scale>1."""
+    torch.manual_seed(3)
+    if torch.cuda.is_available():
+        torch.cuda.set_device(2)
+        dev = torch.device("cuda:2")
+    else:
+        dev = torch.device("cpu")
+    mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True).to(dev)
+    mardm.eval()
+    m_lens = torch.tensor([6, 4], dtype=torch.long, device=dev)
+    out1 = mardm.generate(["", ""], m_lens, timesteps=2, cond_scale=1)
+    assert out1.shape == (2, 512, 6) and torch.isfinite(out1).all()
+    out3 = mardm.generate(["", ""], m_lens, timesteps=2, cond_scale=3)
+    assert out3.shape == (2, 512, 6) and torch.isfinite(out3).all()
+
+
+def test_19_endpoint_validation_separation():
+    """Verify evaluate_endpoint_validation separately reports latent, physical, and decoded motion metrics."""
+    from models.endpoint_reconstruction import evaluate_endpoint_validation
+    torch.manual_seed(5)
+    ae = AE_models["AE_Model"](input_width=67)
+    mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True)
+    obj = EndpointPhysicalObjective(
+        mardm, ae=ae, train_mean=torch.zeros(67), train_std=torch.ones(67),
+        mode="C", sigma_vel_sq=9.267e-7, endpoint_subset_size=2,
+    )
+    latents = torch.randn(2, 512, 4)
+    m_lens = torch.tensor([4, 4], dtype=torch.long)
+    mask = torch.tensor([[True, False, True, False], [False, True, False, True]])
+    noise_seq = torch.randn(2, 4, 512)
+    sup = [
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 12)], "episodes_right": []},
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 10)], "episodes_right": []},
+    ]
+    res1 = evaluate_endpoint_validation(obj, latents, ["", ""], m_lens, sup, mask, noise_seq, floor_height=0.0)
+    res2 = evaluate_endpoint_validation(obj, latents, ["", ""], m_lens, sup, mask, noise_seq, floor_height=0.0)
+    for k in [
+        "latent_masked_mse", "endpoint_vlb_nats", "decoded_feat_mse",
+        "decoded_joint_mpjpe_mm", "decoded_root_pos_err_mm",
+        "vel_residual_m2", "vel_nll_nats", "support_height_rss_m2", "support_pen_mean_mm",
+    ]:
+        assert k in res1 and np.isfinite(res1[k])
+        assert math.isclose(res1[k], res2[k], rel_tol=1e-6, abs_tol=1e-6)
+
+
 if __name__ == "__main__":
     test_1_kl_equals_direct_z0_weighted_squared_error()
     test_2_endpoint_indexing_and_finite_all_timesteps()
@@ -257,4 +426,9 @@ if __name__ == "__main__":
     test_12_stratified_training_integration()
     test_13_recover_from_ric_forward_and_gradient_parity()
     test_14_inverse_duration_velocity_mode()
-    print("ALL 14 VERIFICATION CHECKS PASSED.")
+    test_15_vertical_shift_counterexample_and_height_residual()
+    test_16_temporal_degeneracy_and_schedule_thresholds()
+    test_17_anchor_hessian_and_exact_newton_step()
+    test_18_cfg1_and_cfg_gt1_generate()
+    test_19_endpoint_validation_separation()
+    print("ALL 19 VERIFICATION CHECKS PASSED.")

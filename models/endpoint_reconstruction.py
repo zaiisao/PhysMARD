@@ -180,6 +180,39 @@ def anchor_residual(p_horiz: torch.Tensor) -> torch.Tensor:
     return (centered * centered).sum()
 
 
+def support_height_residual(p_3d: torch.Tensor, target_height: float = 0.0) -> torch.Tensor:
+    """Explicit target-environment support-height residual R_{h,k} = sum_t (p_{t,y} - target_height)^2 (m^2)."""
+    if p_3d.shape[0] == 0:
+        return p_3d.new_zeros(())
+    return torch.sum((p_3d[..., 1] - float(target_height)) ** 2)
+
+
+@torch.no_grad()
+def nonpenetration_diagnostics(
+    p_3d: torch.Tensor,
+    joints: Optional[torch.Tensor] = None,
+    floor_height: float = 0.0,
+) -> Dict[str, float]:
+    """Compute support-point and optional joint-center penetration / floating diagnostics."""
+    pen_m = torch.clamp(float(floor_height) - p_3d[..., 1], min=0.0)
+    flt_m = torch.clamp(p_3d[..., 1] - float(floor_height), min=0.0)
+    out = {
+        "support_pen_mean_mm": float(pen_m.mean().item() * 1000.0) if pen_m.numel() else 0.0,
+        "support_pen_max_mm": float(pen_m.max().item() * 1000.0) if pen_m.numel() else 0.0,
+        "support_pen_gt1mm": float((pen_m > 1e-3).float().mean().item()) if pen_m.numel() else 0.0,
+        "support_pen_gt5mm": float((pen_m > 5e-3).float().mean().item()) if pen_m.numel() else 0.0,
+        "support_float_mean_mm": float(flt_m.mean().item() * 1000.0) if flt_m.numel() else 0.0,
+        "support_height_rss_m2": float(support_height_residual(p_3d, floor_height).item()),
+    }
+    if joints is not None:
+        j_pen_all = torch.clamp(float(floor_height) - joints[..., 1], min=0.0)
+        j_pen_foot = torch.clamp(float(floor_height) - joints[..., [LEFT_ANKLE, RIGHT_ANKLE, LEFT_TOE, RIGHT_TOE], 1], min=0.0)
+        out["joint_all_pen_gt1mm"] = float((j_pen_all > 1e-3).float().mean().item())
+        out["joint_foot_pen_gt1mm"] = float((j_pen_foot > 1e-3).float().mean().item())
+        out["joint_foot_pen_mean_mm"] = float(j_pen_foot.mean().item() * 1000.0)
+    return out
+
+
 def gaussian_episode_nll(residual: torch.Tensor, n_k: int, sigma2: float) -> torch.Tensor:
     """Normalized Gaussian NLL: R_k / (2*sigma^2) + (n_k - 1)*log(2*pi*sigma^2). Zero for n_k <= 1."""
     if n_k <= 1:
@@ -479,3 +512,115 @@ class EndpointPhysicalObjective(nn.Module):
             "mask": mask.detach(),
             "noise_seq": noise_seq.detach(),
         }
+
+
+@torch.no_grad()
+def evaluate_endpoint_validation(
+    objective: EndpointPhysicalObjective,
+    latents: torch.Tensor,
+    y,
+    m_lens: torch.Tensor,
+    supervision: List[Dict[str, object]],
+    mask: torch.Tensor,
+    noise_seq: torch.Tensor,
+    floor_height: float = 0.0,
+) -> Dict[str, float]:
+    """Fixed-supervision, fixed-randomness endpoint validation separating latent, physical, and decoded motion errors."""
+    mardm = objective.mardm
+    was_training = mardm.training
+    mardm.eval()
+    try:
+        latents_bld = latents.permute(0, 2, 1)
+        b, l, d = latents_bld.shape
+        device = latents_bld.device
+        diff = mardm.DiffMLPs.train_diffusion
+
+        non_pad_mask = lengths_to_mask(m_lens, l)
+        target = torch.where(non_pad_mask.unsqueeze(-1), latents_bld, torch.zeros_like(latents_bld))
+        inp = torch.where(mask.unsqueeze(-1), mardm.mask_latent.repeat(b, l, 1), target)
+
+        if mardm.cond_mode == "text":
+            cond_vector = mardm.encode_text(y)
+        elif mardm.cond_mode == "action":
+            cond_vector = mardm.enc_action(y).to(device).float()
+        else:
+            cond_vector = torch.zeros(b, mardm.latent_dim, device=device)
+
+        z_cond = mardm.forward(inp, cond_vector, ~non_pad_mask, mardm.cond_mode == "uncond")
+        t_seq = torch.zeros((b,), dtype=torch.long, device=device)
+        t_tok = t_seq[:, None].expand(b, l)
+        x_0 = diff.q_sample(target.reshape(b * l, d), t_tok.reshape(b * l), noise=noise_seq.reshape(b * l, d))
+        pred_x0 = mardm.DiffMLPs.net(x_0, t_tok.reshape(b * l), c=z_cond.reshape(b * l, -1)).reshape(b, l, d)
+
+        mask_f = mask.float()
+        latent_masked_mse = float((((pred_x0 - target) ** 2) * mask_f.unsqueeze(-1)).sum().item() / max(mask_f.sum().item() * d, 1.0))
+        vlb = compute_ddpm_vlb_terms(
+            diff, target.reshape(b * l, d), x_0, pred_x0.reshape(b * l, d), t_tok.reshape(b * l), sigma0_sq=objective.sigma0_sq
+        )
+        tok_vlb = vlb["L_T"].reshape(b, l) + vlb["step_nll"].reshape(b, l)
+        endpoint_vlb_nats = float((tok_vlb * mask_f).sum(dim=1).mean().item())
+
+        z_coherent = torch.where(mask.unsqueeze(-1), pred_x0, target)
+        z_coherent = torch.where(non_pad_mask.unsqueeze(-1), z_coherent, torch.zeros_like(z_coherent))
+        phys_pred = objective.ae.decode(z_coherent.permute(0, 2, 1)) * objective.train_std + objective.train_mean
+        phys_gt = objective.ae.decode(target.permute(0, 2, 1)) * objective.train_std + objective.train_mean
+        joints_pred = recover_from_ric_torch(phys_pred)
+        joints_gt = recover_from_ric_torch(phys_gt)
+
+        feat_se_sum, feat_cnt = 0.0, 0
+        joint_err_sum, root_err_sum, frame_cnt = 0.0, 0.0, 0
+        vel_res_list, vel_nll_list, h_rss_list = [], [], []
+        pen_pts = []
+        for bi in range(b):
+            T_m = int(m_lens[bi].item()) * 4
+            feat_se_sum += float(((phys_pred[bi, :T_m] - phys_gt[bi, :T_m]) ** 2).sum().item())
+            feat_cnt += T_m * phys_pred.shape[-1]
+            j_diff = torch.linalg.norm(joints_pred[bi, :T_m] - joints_gt[bi, :T_m], dim=-1)
+            joint_err_sum += float(j_diff.sum().item())
+            root_err_sum += float(j_diff[:, 0].sum().item())
+            frame_cnt += T_m
+
+            sup = supervision[bi]
+            geom = sup["geom"].to(device=device, dtype=joints_pred.dtype)
+            for side, ankle_idx, toe_idx, ep_key in [
+                (0, LEFT_ANKLE, LEFT_TOE, "episodes_left"),
+                (1, RIGHT_ANKLE, RIGHT_TOE, "episodes_right"),
+            ]:
+                pts = support_point_positions_torch(
+                    joints_pred[bi : bi + 1, :T_m, ankle_idx],
+                    joints_pred[bi : bi + 1, :T_m, toe_idx],
+                    geom[side : side + 1],
+                ).squeeze(0)
+                for lm_idx, a, e in sup[ep_key]:
+                    if e - a <= 1:
+                        continue
+                    p_3d = pts[a:e, lm_idx]
+                    pen_pts.append(p_3d)
+                    res_v = velocity_residual(p_3d[:, [0, 2]])
+                    s2_ep = (
+                        objective.sigma_vel_sq / float((e - a) - 1)
+                        if objective.vel_duration_mode == "inverse_duration"
+                        else objective.sigma_vel_sq
+                    )
+                    vel_res_list.append(float(res_v.item()))
+                    vel_nll_list.append(float(gaussian_episode_nll(res_v, e - a, s2_ep).item()))
+                    h_rss_list.append(float(support_height_residual(p_3d, floor_height).item()))
+
+        all_p3d = torch.cat(pen_pts, dim=0) if pen_pts else joints_pred.new_zeros((0, 3))
+        nonpen = nonpenetration_diagnostics(all_p3d, joints=joints_pred, floor_height=floor_height)
+
+        return {
+            "latent_masked_mse": latent_masked_mse,
+            "endpoint_vlb_nats": endpoint_vlb_nats,
+            "decoded_feat_mse": feat_se_sum / max(feat_cnt, 1),
+            "decoded_joint_mpjpe_mm": (joint_err_sum / max(frame_cnt * 22, 1)) * 1000.0,
+            "decoded_root_pos_err_mm": (root_err_sum / max(frame_cnt, 1)) * 1000.0,
+            "n_sticking_episodes": len(vel_res_list),
+            "vel_residual_m2": float(np.mean(vel_res_list)) if vel_res_list else 0.0,
+            "vel_nll_nats": float(np.mean(vel_nll_list)) if vel_nll_list else 0.0,
+            "support_height_rss_m2": float(np.mean(h_rss_list)) if h_rss_list else 0.0,
+            **nonpen,
+        }
+    finally:
+        if was_training:
+            mardm.train()
