@@ -1,32 +1,32 @@
 {
-  "lambda_anchor": 0.03315098190540253,
+  "lambda_anchor": 0.03439713363453123,
   "batch_gradient_stats": [
     {
       "batch": 0,
-      "gn_phys_C": 17.186304092407227,
-      "gn_phys_D": 940.9259643554688,
-      "ratio_C_over_D": 0.018265309645461626,
+      "gn_phys_C": 1.3568624258041382,
+      "gn_phys_D": 75.42652130126953,
+      "ratio_C_over_D": 0.01798919534396319,
       "max_ep_frames": 192
     },
     {
       "batch": 1,
-      "gn_phys_C": 24.39561653137207,
-      "gn_phys_D": 332.1440124511719,
-      "ratio_C_over_D": 0.07344891257059298,
+      "gn_phys_C": 1.937598705291748,
+      "gn_phys_D": 24.423551559448242,
+      "ratio_C_over_D": 0.07933320838189845,
       "max_ep_frames": 176
     },
     {
       "batch": 2,
-      "gn_phys_C": 42.86729431152344,
-      "gn_phys_D": 1598.91162109375,
-      "ratio_C_over_D": 0.026810296295300972,
+      "gn_phys_C": 3.4738380908966064,
+      "gn_phys_D": 127.68280792236328,
+      "ratio_C_over_D": 0.02720678020339944,
       "max_ep_frames": 180
     },
     {
       "batch": 3,
-      "gn_phys_C": 47.86137008666992,
-      "gn_phys_D": 3399.3876953125,
-      "ratio_C_over_D": 0.014079409110254518,
+      "gn_phys_C": 3.836164712905884,
+      "gn_phys_D": 293.7485046386719,
+      "ratio_C_over_D": 0.013059350608863846,
       "max_ep_frames": 196
     }
   ],
@@ -36,46 +36,46 @@
       "param_delta_norm_10steps": 1.4902840852737427,
       "relative_param_delta": 0.0023565674147403896,
       "eval_mask50": {
-        "joint_rmse_cm": 0.8941657901741564,
-        "contact_speed_cm_s": 5.696205184125064,
-        "vel_res_mean": 0.0004003697391408689,
-        "anc_res_mean": 0.002407450737432337,
+        "joint_rmse_cm": 0.9033782030455768,
+        "contact_speed_cm_s": 5.6727903223578044,
+        "vel_res_mean": 0.0003892564104292854,
+        "anc_res_mean": 0.002322367771031416,
         "root_speed_cm_s": 25.406118031591177,
         "root_speed_gt_cm_s": 25.4646830894053,
-        "swing_speed_cm_s": 99.09030542048541,
-        "swing_speed_gt_cm_s": 99.25989145582372
+        "swing_speed_cm_s": 97.72191267663783,
+        "swing_speed_gt_cm_s": 97.8882802237164
       }
     },
     "C": {
       "lambda_anchor": 1.0,
-      "param_delta_norm_10steps": 1.5775624513626099,
-      "relative_param_delta": 0.002494579593471418,
+      "param_delta_norm_10steps": 1.5718512535095215,
+      "relative_param_delta": 0.002485548548388996,
       "eval_mask50": {
-        "joint_rmse_cm": 1.193034908734262,
-        "contact_speed_cm_s": 5.70669110267483,
-        "vel_res_mean": 0.00033999333142662537,
-        "anc_res_mean": 0.0024043149998845717,
-        "root_speed_cm_s": 25.52848107367754,
+        "joint_rmse_cm": 1.204580885823816,
+        "contact_speed_cm_s": 5.706504296817456,
+        "vel_res_mean": 0.000328877021129129,
+        "anc_res_mean": 0.0023659735178981505,
+        "root_speed_cm_s": 25.5211089104414,
         "root_speed_gt_cm_s": 25.4646830894053,
-        "swing_speed_cm_s": 99.06124373999509,
-        "swing_speed_gt_cm_s": 99.25989145582372
+        "swing_speed_cm_s": 97.67749803174625,
+        "swing_speed_gt_cm_s": 97.8882802237164
       }
     },
     "D_tempered": {
-      "lambda_anchor": 0.03315098190540253,
-      "param_delta_norm_10steps": 1.3730400800704956,
-      "relative_param_delta": 0.00217117094908272,
+      "lambda_anchor": 0.03439713363453123,
+      "param_delta_norm_10steps": 1.3812212944030762,
+      "relative_param_delta": 0.002184107800049377,
       "eval_mask50": {
-        "joint_rmse_cm": 3.301916688680649,
-        "contact_speed_cm_s": 6.163712540129472,
-        "vel_res_mean": 0.0004220634896546957,
-        "anc_res_mean": 0.012972807724634926,
-        "root_speed_cm_s": 25.837630163878202,
+        "joint_rmse_cm": 3.74395206104964,
+        "contact_speed_cm_s": 6.272259541341334,
+        "vel_res_mean": 0.00041512065904299064,
+        "anc_res_mean": 0.014637947667748695,
+        "root_speed_cm_s": 25.959097266197205,
         "root_speed_gt_cm_s": 25.4646830894053,
-        "swing_speed_cm_s": 99.1824043176391,
-        "swing_speed_gt_cm_s": 99.25989145582372
+        "swing_speed_cm_s": 97.92973836985502,
+        "swing_speed_gt_cm_s": 97.8882802237164
       }
     }
   },
-  "runtime_s": 39.668238401412964
+  "runtime_s": 95.51122689247131
 }
