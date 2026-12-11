@@ -114,8 +114,9 @@ def main():
     p.add_argument('--max-updates', type=int, default=TOTAL_UPDATES)
     p.add_argument('--endpoint-mode', choices=['A', 'B', 'C', 'D'], default='A')
     p.add_argument('--endpoint-subset-size', type=int, default=8)
-    p.add_argument('--sigma-vel-sq', type=float, default=9.860921e-7)
-    p.add_argument('--sigma-anc-sq', type=float, default=8.725857e-6)
+    p.add_argument('--sigma-vel-sq', type=float, default=8.793241e-7)
+    p.add_argument('--sigma-anc-sq', type=float, default=8.222277e-6)
+    p.add_argument('--lambda-anchor', type=float, default=1.0)
     args = p.parse_args()
 
     torch.cuda.set_device(args.device)
@@ -213,6 +214,7 @@ def main():
             mode=args.endpoint_mode,
             sigma_vel_sq=args.sigma_vel_sq,
             sigma_anc_sq=args.sigma_anc_sq,
+            lambda_anchor=args.lambda_anchor,
             endpoint_subset_size=args.endpoint_subset_size,
         ).to(device)
         if args.endpoint_mode in ('C', 'D'):
@@ -267,19 +269,31 @@ def main():
         if args.endpoint_mode == 'A':
             loss = model.forward_loss(latent, conds, lengths // 4)
         else:
+            b_cur = latent.shape[0]
+            T_steps = model.DiffMLPs.train_diffusion.num_timesteps
+            k_ep = min(args.endpoint_subset_size, b_cur)
+            perm_b = torch.randperm(b_cur, device=device)
+            ep_sel = perm_b[:k_ep]
+            inter_sel = perm_b[k_ep:]
+            t_seq = torch.empty((b_cur,), dtype=torch.long, device=device)
+            t_seq[ep_sel] = 0
+            t_seq[inter_sel] = torch.randint(1, T_steps, (b_cur - k_ep,), device=device)
+            t_probs = torch.full((T_steps,), float(b_cur - k_ep) / float(b_cur * (T_steps - 1)), device=device)
+            t_probs[0] = float(k_ep) / float(b_cur)
+
             sup_batch = None
             if args.endpoint_mode in ('C', 'D'):
-                sup_batch = []
+                sup_batch = [None] * b_cur
                 mean_t = torch.from_numpy(mean).to(device=motion.device, dtype=motion.dtype)
                 std_t = torch.from_numpy(std).to(device=motion.device, dtype=motion.dtype)
                 with torch.no_grad():
-                    joints_batch = recover_from_ric_torch(motion * std_t + mean_t).cpu().numpy()
-                for bi in range(motion.shape[0]):
+                    joints_ep = recover_from_ric_torch(motion[ep_sel] * std_t + mean_t).cpu().numpy()
+                for local_bi, bi in enumerate(ep_sel.tolist()):
                     L_bi = int(lengths[bi].item())
-                    sup_batch.append(infer_coherent_b6_supervision(
-                        b6_model, ui_mod, joints_batch[bi, :L_bi], ui_cfg, seed=state['step'] * BATCH + bi
-                    ))
-            loss, _ = objective(latent, conds, lengths // 4, supervision=sup_batch)
+                    sup_batch[bi] = infer_coherent_b6_supervision(
+                        b6_model, ui_mod, joints_ep[local_bi, :L_bi], ui_cfg, seed=state['step'] * BATCH + bi
+                    )
+            loss, _ = objective(latent, conds, lengths // 4, supervision=sup_batch, t_seq=t_seq, timestep_probs=t_probs)
         if not torch.isfinite(loss): raise FloatingPointError(f'nonfinite loss at {state["step"]}')
         loss.backward()
         grad_sq = torch.zeros((), device=device)

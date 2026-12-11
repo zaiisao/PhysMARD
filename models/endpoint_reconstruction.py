@@ -301,6 +301,7 @@ class EndpointPhysicalObjective(nn.Module):
         sigma0_sq: Optional[float] = None,
         sigma_vel_sq: float = 1e-4,
         sigma_anc_sq: float = 1e-4,
+        lambda_anchor: float = 1.0,
         endpoint_subset_size: int = 8,
         norm_scale: float = 10240.0,
     ):
@@ -312,6 +313,7 @@ class EndpointPhysicalObjective(nn.Module):
         self.sigma0_sq = sigma0_sq
         self.sigma_vel_sq = float(sigma_vel_sq)
         self.sigma_anc_sq = float(sigma_anc_sq)
+        self.lambda_anchor = float(lambda_anchor)
         self.endpoint_subset_size = int(endpoint_subset_size)
         self.norm_scale = float(norm_scale)
         if train_mean is not None:
@@ -450,7 +452,7 @@ class EndpointPhysicalObjective(nn.Module):
                             nll_i = nll_i + gaussian_episode_nll(res, e - a, self.sigma_vel_sq)
                         else:
                             res = anchor_residual(p_horiz)
-                            nll_i = nll_i + gaussian_episode_nll(res, e - a, self.sigma_anc_sq)
+                            nll_i = nll_i + self.lambda_anchor * gaussian_episode_nll(res, e - a, self.sigma_anc_sq)
                 seq_phys[batch_i] = mc_weight[batch_i] * nll_i
 
         total_masked_dims = mask.float().sum().clamp_min(1.0) * float(d)
