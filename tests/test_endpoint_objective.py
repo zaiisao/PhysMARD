@@ -169,10 +169,42 @@ def test_5_and_6_and_7_and_8_physical_residuals():
     assert math.isclose(sig2, 2.0 / 3.0)
 
 
+def test_12_stratified_training_integration():
+    """Integration test for stratified timestep estimation & train_run CLI help."""
+    import subprocess
+    torch.manual_seed(7)
+    ae = AE_models["AE_Model"](input_width=67)
+    mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True)
+    mardm.DiffMLPs.net.final_layer.linear.weight.data.normal_(0.0, 0.02)
+    mardm.DiffMLPs.net.final_layer.adaLN_modulation[-1].weight.data.normal_(0.0, 0.02)
+    obj = EndpointPhysicalObjective(
+        mardm, ae=ae, train_mean=torch.zeros(67), train_std=torch.ones(67),
+        mode="C", sigma_vel_sq=8.793e-7, endpoint_subset_size=2,
+    )
+    latents = torch.randn(8, 512, 8)
+    m_lens = torch.full((8,), 8, dtype=torch.long)
+    sup = [{"episodes_left": [(1, 0, 8)], "episodes_right": [(1, 0, 8)], "geom": torch.zeros(2, 6)} for _ in range(8)]
+    mardm.zero_grad()
+    loss, info = obj(latents, [""] * 8, m_lens, supervision=sup)
+    assert int(info["n_endpoint_seqs"]) == 2
+    assert torch.isfinite(loss)
+    loss.backward()
+    assert any(p.grad is not None and p.grad.abs().sum() > 0 for p in mardm.DiffMLPs.net.parameters())
+    assert all(p.grad is None for p in ae.parameters())
+
+    # Verify train_run.py CLI parses cleanly
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "experiments/from_scratch/scripts/train_run.py"), "--help"],
+        capture_output=True, text=True, check=True,
+    )
+    assert "--endpoint-mode" in r.stdout and "--init-checkpoint" in r.stdout
+
+
 if __name__ == "__main__":
     test_1_kl_equals_direct_z0_weighted_squared_error()
     test_2_endpoint_indexing_and_finite_all_timesteps()
     test_3_and_9_and_10_and_11_objective_gradients_and_configs()
     test_4_timestep_sampling_weights()
     test_5_and_6_and_7_and_8_physical_residuals()
-    print("ALL 11 VERIFICATION CHECKS PASSED.")
+    test_12_stratified_training_integration()
+    print("ALL 12 VERIFICATION CHECKS PASSED.")

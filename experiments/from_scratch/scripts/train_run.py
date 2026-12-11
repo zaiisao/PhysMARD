@@ -25,8 +25,14 @@ from torch.utils.data._utils.collate import default_collate
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
+import importlib.util
 from models.AE import AE_models
 from models.MARDM import MARDM_models
+from models.endpoint_reconstruction import (
+    EndpointPhysicalObjective,
+    infer_coherent_b6_supervision,
+    recover_from_ric_torch,
+)
 from utils.datasets import Text2MotionDataset
 from utils.train_utils import update_ema, update_lr_warm_up
 
@@ -104,7 +110,12 @@ def main():
     p.add_argument('--device', type=int, required=True)
     p.add_argument('--out', required=True)
     p.add_argument('--resume', action='store_true')
+    p.add_argument('--init-checkpoint', type=Path, default=None)
     p.add_argument('--max-updates', type=int, default=TOTAL_UPDATES)
+    p.add_argument('--endpoint-mode', choices=['A', 'B', 'C', 'D'], default='A')
+    p.add_argument('--endpoint-subset-size', type=int, default=8)
+    p.add_argument('--sigma-vel-sq', type=float, default=9.860921e-7)
+    p.add_argument('--sigma-anc-sq', type=float, default=8.725857e-6)
     args = p.parse_args()
 
     torch.cuda.set_device(args.device)
@@ -141,10 +152,15 @@ def main():
     # Common DDPM initialization is loaded for A/C; SiT shares its compatible
     # initialized tensors by construction but applies its native vector field.
     init_path = ROOT / 'experiments/from_scratch/initialization_common.pt'
-    initial = torch.load(init_path, map_location='cpu', weights_only=False)['mardm']
-    missing, unexpected = model.load_state_dict(initial, strict=False)
-    assert not unexpected and set(missing) == {k for k in model.state_dict() if k.startswith('clip_model.')}
-    ema.load_state_dict(model.state_dict(), strict=False)
+    if not init_path.exists():
+        alt_init = Path('/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/initialization_common.pt')
+        if alt_init.exists():
+            init_path = alt_init
+    if not args.resume and args.init_checkpoint is None:
+        initial = torch.load(init_path, map_location='cpu', weights_only=False)['mardm']
+        missing, unexpected = model.load_state_dict(initial, strict=False)
+        assert not unexpected and set(missing) == {k for k in model.state_dict() if k.startswith('clip_model.')}
+        ema.load_state_dict(model.state_dict(), strict=False)
 
     optimizer = torch.optim.AdamW(model.parameters(), lr=2e-4, betas=(0.9, 0.99), weight_decay=1e-5)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=[50000], gamma=0.1)
@@ -172,8 +188,9 @@ def main():
     state['config'] = config; state['provenance'] = environment_info(args.device)
     state['epoch_order'] = torch.randperm(len(train_ds), generator=order_gen)
     state['rng'] = rng_state(order_gen)
-    if args.resume:
-        ck = torch.load(out/'latest.tar', map_location='cpu', weights_only=False)
+    if args.resume or args.init_checkpoint is not None:
+        ck_path = (out / 'latest.tar') if args.resume else args.init_checkpoint
+        ck = torch.load(ck_path, map_location='cpu', weights_only=False)
         model.load_state_dict(ck['mardm'], strict=False); ema.load_state_dict(ck['ema_mardm'], strict=False)
         optimizer.load_state_dict(ck['opt_mardm']); scheduler.load_state_dict(ck['scheduler'])
         state.update({k:ck[k] for k in ['epoch','total_it','cursor','epoch_order','metrics']})
@@ -181,6 +198,34 @@ def main():
         restore_rng(ck['rng'], order_gen); state['rng'] = ck['rng']
     elif (out/'latest.tar').exists():
         raise RuntimeError('latest.tar already exists; use --resume')
+
+    objective = None
+    b6_model = None
+    ui_mod = None
+    ui_cfg = None
+    if args.endpoint_mode != 'A':
+        assert args.arm == 'C_DDPM_Z0', 'Endpoint VLB/physical modes require C_DDPM_Z0'
+        objective = EndpointPhysicalObjective(
+            model,
+            ae=ae,
+            train_mean=torch.from_numpy(mean).to(device=device, dtype=torch.float32),
+            train_std=torch.from_numpy(std).to(device=device, dtype=torch.float32),
+            mode=args.endpoint_mode,
+            sigma_vel_sq=args.sigma_vel_sq,
+            sigma_anc_sq=args.sigma_anc_sq,
+            endpoint_subset_size=args.endpoint_subset_size,
+        ).to(device)
+        if args.endpoint_mode in ('C', 'D'):
+            b6_repo = '/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f'
+            b6_prov = '/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance'
+            sys.path.extend([b6_repo, b6_prov])
+            from original_raw_B6_source.inference import load_model as load_b6_model
+            ui_path = Path('/home/sogang/jaehoon/MARDM/private/physmard_source_review/unrestricted_support_height_inference.py')
+            spec = importlib.util.spec_from_file_location('ui_train', ui_path)
+            ui_mod = importlib.util.module_from_spec(spec); sys.modules[spec.name] = ui_mod; spec.loader.exec_module(ui_mod)
+            b6_model = load_b6_model('cpu', checkpoint='/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt').eval()
+            b6_model.requires_grad_(False)
+            ui_cfg = ui_mod.Config(name='b6_train', arm='unrestricted')
 
     # Update-zero resumption state references common initialized model tensors.
     (out/'config.json').write_text(json.dumps({**config, 'provenance':state['provenance']}, indent=2)+'\n')
@@ -219,7 +264,22 @@ def main():
         if state['step'] < 2000:
             update_lr_warm_up(state['step'], 2000, optimizer, 2e-4)
         optimizer.zero_grad(set_to_none=True)
-        loss = model.forward_loss(latent, conds, lengths // 4)
+        if args.endpoint_mode == 'A':
+            loss = model.forward_loss(latent, conds, lengths // 4)
+        else:
+            sup_batch = None
+            if args.endpoint_mode in ('C', 'D'):
+                sup_batch = []
+                mean_t = torch.from_numpy(mean).to(device=motion.device, dtype=motion.dtype)
+                std_t = torch.from_numpy(std).to(device=motion.device, dtype=motion.dtype)
+                with torch.no_grad():
+                    joints_batch = recover_from_ric_torch(motion * std_t + mean_t).cpu().numpy()
+                for bi in range(motion.shape[0]):
+                    L_bi = int(lengths[bi].item())
+                    sup_batch.append(infer_coherent_b6_supervision(
+                        b6_model, ui_mod, joints_batch[bi, :L_bi], ui_cfg, seed=state['step'] * BATCH + bi
+                    ))
+            loss, _ = objective(latent, conds, lengths // 4, supervision=sup_batch)
         if not torch.isfinite(loss): raise FloatingPointError(f'nonfinite loss at {state["step"]}')
         loss.backward()
         grad_sq = torch.zeros((), device=device)

@@ -301,6 +301,8 @@ class EndpointPhysicalObjective(nn.Module):
         sigma0_sq: Optional[float] = None,
         sigma_vel_sq: float = 1e-4,
         sigma_anc_sq: float = 1e-4,
+        endpoint_subset_size: int = 8,
+        norm_scale: float = 10240.0,
     ):
         super().__init__()
         assert mode in ("A", "B", "C", "D")
@@ -310,6 +312,8 @@ class EndpointPhysicalObjective(nn.Module):
         self.sigma0_sq = sigma0_sq
         self.sigma_vel_sq = float(sigma_vel_sq)
         self.sigma_anc_sq = float(sigma_anc_sq)
+        self.endpoint_subset_size = int(endpoint_subset_size)
+        self.norm_scale = float(norm_scale)
         if train_mean is not None:
             self.register_buffer("train_mean", train_mean.float())
         if train_std is not None:
@@ -371,8 +375,24 @@ class EndpointPhysicalObjective(nn.Module):
         z_cond = self.mardm.forward(inp, cond_vector, ~non_pad_mask, force_mask)
 
         if t_seq is None:
-            t_seq = torch.randint(0, T, (b,), device=device)
-        if timestep_probs is None:
+            k_ep = min(self.endpoint_subset_size, b)
+            if k_ep > 0 and k_ep < b:
+                perm_b = torch.randperm(b, device=device)
+                ep_sel = perm_b[:k_ep]
+                inter_sel = perm_b[k_ep:]
+                t_seq = torch.empty((b,), dtype=torch.long, device=device)
+                t_seq[ep_sel] = 0
+                t_seq[inter_sel] = torch.randint(1, T, (b - k_ep,), device=device)
+                mc_weight = torch.empty((b,), dtype=latents_bld.dtype, device=device)
+                mc_weight[ep_sel] = float(b) / float(k_ep)
+                mc_weight[inter_sel] = (float(b) / float(b - k_ep)) * float(T - 1)
+            elif k_ep == b:
+                t_seq = torch.zeros((b,), dtype=torch.long, device=device)
+                mc_weight = torch.ones((b,), dtype=latents_bld.dtype, device=device)
+            else:
+                t_seq = torch.randint(0, T, (b,), device=device)
+                mc_weight = torch.full((b,), float(T), device=device, dtype=latents_bld.dtype)
+        elif timestep_probs is None:
             mc_weight = torch.full((b,), float(T), device=device, dtype=latents_bld.dtype)
         else:
             mc_weight = 1.0 / timestep_probs[t_seq]
@@ -434,11 +454,13 @@ class EndpointPhysicalObjective(nn.Module):
                 seq_phys[batch_i] = mc_weight[batch_i] * nll_i
 
         total_masked_dims = mask.float().sum().clamp_min(1.0) * float(d)
-        total_loss = (seq_vlb.sum() + seq_phys.sum()) / total_masked_dims
+        # Fixed constant normalizer (B * norm_scale) eliminates ratio-estimator bias while preserving 1:1 nat weighting.
+        total_loss = (seq_vlb.mean() + seq_phys.mean()) / self.norm_scale
         return total_loss, {
             "loss": total_loss.detach(),
-            "vlb_nats": seq_vlb.sum().detach(),
-            "phys_nats": seq_phys.sum().detach(),
+            "vlb_nats": seq_vlb.mean().detach(),
+            "phys_nats": seq_phys.mean().detach(),
             "n_endpoint_seqs": torch.tensor(int(ep_indices.numel()), device=device),
             "total_masked_dims": total_masked_dims.detach(),
+            "norm_scale": torch.tensor(self.norm_scale, device=device),
         }
