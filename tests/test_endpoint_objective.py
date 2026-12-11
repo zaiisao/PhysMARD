@@ -218,6 +218,36 @@ def test_13_recover_from_ric_forward_and_gradient_parity():
     assert torch.allclose(x1.grad, x2.grad, atol=1e-5, rtol=1e-5)
 
 
+def test_14_inverse_duration_velocity_mode():
+    from models.endpoint_reconstruction import gaussian_episode_nll
+    torch.manual_seed(7)
+    ae = AE_models["AE_Model"](input_width=67)
+    mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True)
+    mardm.DiffMLPs.net.final_layer.linear.weight.data.normal_(0.0, 0.02)
+    mardm.DiffMLPs.net.final_layer.adaLN_modulation[-1].weight.data.normal_(0.0, 0.02)
+    c_inv = 2.2e-5
+    obj = EndpointPhysicalObjective(
+        mardm, ae=ae, train_mean=torch.zeros(67), train_std=torch.ones(67),
+        mode="C", sigma_vel_sq=c_inv, vel_duration_mode="inverse_duration", endpoint_subset_size=1,
+    )
+    latents = torch.randn(2, 512, 8)
+    m_lens = torch.tensor([8, 8])
+    sup = [
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 10)], "episodes_right": []},
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 10)], "episodes_right": []},
+    ]
+    t_seq = torch.tensor([0, 10])
+    t_probs = torch.full((50,), 1.0 / 50.0)
+    loss, info = obj(latents, ["", ""], m_lens, supervision=sup, t_seq=t_seq, timestep_probs=t_probs)
+    assert torch.isfinite(loss) and info["phys_nats"].item() != 0.0
+    p_test = torch.randn(10, 2, requires_grad=True)
+    res = torch.sum((p_test[1:] - p_test[:-1]) ** 2)
+    nll_inv = gaussian_episode_nll(res, 10, c_inv / 9.0)
+    assert torch.isfinite(nll_inv)
+    nll_inv.backward()
+    assert p_test.grad is not None and torch.isfinite(p_test.grad).all()
+
+
 if __name__ == "__main__":
     test_1_kl_equals_direct_z0_weighted_squared_error()
     test_2_endpoint_indexing_and_finite_all_timesteps()
@@ -226,4 +256,5 @@ if __name__ == "__main__":
     test_5_and_6_and_7_and_8_physical_residuals()
     test_12_stratified_training_integration()
     test_13_recover_from_ric_forward_and_gradient_parity()
-    print("ALL 13 VERIFICATION CHECKS PASSED.")
+    test_14_inverse_duration_velocity_mode()
+    print("ALL 14 VERIFICATION CHECKS PASSED.")

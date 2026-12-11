@@ -115,8 +115,10 @@ def main():
     p.add_argument('--endpoint-mode', choices=['A', 'B', 'C', 'D'], default='A')
     p.add_argument('--endpoint-subset-size', type=int, default=8)
     p.add_argument('--sigma-vel-sq', type=float, default=8.793241e-7)
+    p.add_argument('--vel-duration-mode', choices=['pooled', 'inverse_duration'], default='pooled')
     p.add_argument('--sigma-anc-sq', type=float, default=8.222277e-6)
     p.add_argument('--lambda-anchor', type=float, default=1.0)
+    p.add_argument('--save-milestone', type=int, action='append', default=[])
     args = p.parse_args()
 
     torch.cuda.set_device(args.device)
@@ -216,6 +218,7 @@ def main():
             sigma_anc_sq=args.sigma_anc_sq,
             lambda_anchor=args.lambda_anchor,
             endpoint_subset_size=args.endpoint_subset_size,
+            vel_duration_mode=args.vel_duration_mode,
         ).to(device)
         if args.endpoint_mode in ('C', 'D'):
             b6_repo = '/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f'
@@ -344,8 +347,8 @@ def main():
                 state['epoch'] += 1; state['epoch_order']=torch.randperm(len(train_ds),generator=order_gen)
 
         state['rng']=rng_state(order_gen)
-        if state['step'] % 5000 == 0 or state['step'] in MAJOR or state['step'] == min(args.max_updates,TOTAL_UPDATES):
-            major=state['step'] in MAJOR
+        if state['step'] % 5000 == 0 or state['step'] in MAJOR or state['step'] in args.save_milestone or state['step'] == min(args.max_updates,TOTAL_UPDATES):
+            major=(state['step'] in MAJOR) or (state['step'] in args.save_milestone)
             name_ck=f'update{state["step"]:06d}.tar' if major else 'rolling.tar'
             checkpoint(model,ema,optimizer,scheduler,state,out/name_ck)
             link_latest(out/name_ck,out/'latest.tar')

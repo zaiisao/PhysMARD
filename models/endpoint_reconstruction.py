@@ -306,9 +306,11 @@ class EndpointPhysicalObjective(nn.Module):
         lambda_anchor: float = 1.0,
         endpoint_subset_size: int = 8,
         norm_scale: float = 10240.0,
+        vel_duration_mode: str = "pooled",
     ):
         super().__init__()
         assert mode in ("A", "B", "C", "D")
+        assert vel_duration_mode in ("pooled", "inverse_duration")
         self.mardm = mardm
         self.ae = ae
         self.mode = mode
@@ -318,6 +320,7 @@ class EndpointPhysicalObjective(nn.Module):
         self.lambda_anchor = float(lambda_anchor)
         self.endpoint_subset_size = int(endpoint_subset_size)
         self.norm_scale = float(norm_scale)
+        self.vel_duration_mode = vel_duration_mode
         if train_mean is not None:
             self.register_buffer("train_mean", train_mean.float())
         if train_std is not None:
@@ -451,7 +454,12 @@ class EndpointPhysicalObjective(nn.Module):
                         p_horiz = pts[a:e, lm_idx][:, [0, 2]]
                         if self.mode == "C":
                             res = velocity_residual(p_horiz)
-                            nll_i = nll_i + gaussian_episode_nll(res, e - a, self.sigma_vel_sq)
+                            s2_ep = (
+                                self.sigma_vel_sq / float((e - a) - 1)
+                                if self.vel_duration_mode == "inverse_duration"
+                                else self.sigma_vel_sq
+                            )
+                            nll_i = nll_i + gaussian_episode_nll(res, e - a, s2_ep)
                         else:
                             res = anchor_residual(p_horiz)
                             nll_i = nll_i + self.lambda_anchor * gaussian_episode_nll(res, e - a, self.sigma_anc_sq)
