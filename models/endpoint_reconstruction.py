@@ -85,7 +85,7 @@ def recover_from_ric_torch(data: torch.Tensor) -> torch.Tensor:
     root = torch.cumsum(root, dim=-2)
     root[..., 1] = data[..., 3]
 
-    pos = data[..., 4:64].view(data.shape[:-1] + (-1, 3))
+    pos = data[..., 4:67].view(data.shape[:-1] + (-1, 3))
     qi = quat.clone()
     qi[..., 1:] *= -1.0
     pos = qrot(qi[..., None, :].expand(pos.shape[:-1] + (4,)), pos)
@@ -253,8 +253,18 @@ def infer_coherent_b6_supervision(
         aug_pots.append((H, init_h, frame_h, edge_h))
 
     w_h = torch.softmax(torch.stack(log_w), dim=0)
-    gen = torch.Generator(device=dev).manual_seed(int(seed))
-    h_idx = int(torch.multinomial(w_h, 1, generator=gen).item())
+    # Sample geometry with exact same generator seed as ui_module.foot_potentials(..., samples=1, seed=seed)
+    geom_gen = torch.Generator(device=dev).manual_seed(int(seed))
+    b = ui_module.make_batch(joints_clean, dev)
+    params = b6_model.encode(b["ankle"], b["toe"], b["lengths"])
+    sides = b["sides"]
+    noise = torch.randn((1, 2, 6), generator=geom_gen, device=dev, dtype=b["ankle"].dtype)
+    geom, _ = b6_model.geometry_posterior.sample_and_kl(
+        params, b6_model.geometry_mean[sides], b6_model.geometry_cov[sides], noise
+    )
+
+    path_gen = torch.Generator(device=dev).manual_seed(int(seed) + 1)
+    h_idx = int(torch.multinomial(w_h, 1, generator=path_gen).item())
     H, init_h, frame_h, edge_h = aug_pots[h_idx]
     kh = len(H)
     K = 7 * kh
@@ -264,7 +274,7 @@ def infer_coherent_b6_supervision(
     frame_flat = frame_h.reshape(2, T, K)
     edge_flat = edge_h.reshape(2, T - 1, K, K)
     lengths = torch.tensor([T, T], dtype=torch.long, device=dev)
-    flat_paths = ffbs_sample_chain(init_flat, frame_flat, edge_flat, lengths, generator=gen).cpu().numpy()
+    flat_paths = ffbs_sample_chain(init_flat, frame_flat, edge_flat, lengths, generator=path_gen).cpu().numpy()
 
     side_episodes = []
     for side in range(2):
@@ -273,14 +283,6 @@ def infer_coherent_b6_supervision(
         lv_path = np.asarray([H[j] for j in lv_idx_path], dtype=np.int64)
         side_episodes.append(episodes_from_coherent_path(st_path, lv_path))
 
-    # Extract coherent geometry vector (posterior mean at zero noise, or sampled; use posterior mean here)
-    b = ui_module.make_batch(joints_clean, dev)
-    params = b6_model.encode(b["ankle"], b["toe"], b["lengths"])
-    sides = b["sides"]
-    noise = torch.randn((1, 2, 6), generator=gen, device=dev, dtype=b["ankle"].dtype)
-    geom, _ = b6_model.geometry_posterior.sample_and_kl(
-        params, b6_model.geometry_mean[sides], b6_model.geometry_cov[sides], noise
-    )
     return {
         "episodes_left": side_episodes[0],
         "episodes_right": side_episodes[1],

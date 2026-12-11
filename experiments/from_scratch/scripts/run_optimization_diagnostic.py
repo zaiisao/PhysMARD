@@ -198,6 +198,8 @@ def main():
     b = upd_lat.shape[0]
     t_seq_matched = torch.zeros(b, dtype=torch.long, device=device)
     t_seq_matched[8:] = torch.randint(1, 50, (b - 8,), device=device)
+    t_probs_matched = torch.full((50,), (b - 8) / (b * 49.0), device=device)
+    t_probs_matched[0] = 8.0 / float(b)
     noise_matched = torch.randn(b, upd_lat.shape[2], upd_lat.shape[1], device=device)
 
     grads = {}
@@ -210,7 +212,7 @@ def main():
         ).to(device)
         m.zero_grad(set_to_none=True)
         torch.manual_seed(777)
-        loss, info = obj(upd_lat, upd_caps, upd_mlens, supervision=upd_sups, t_seq=t_seq_matched, noise_seq=noise_matched)
+        loss, info = obj(upd_lat, upd_caps, upd_mlens, supervision=upd_sups, t_seq=t_seq_matched, noise_seq=noise_matched, timestep_probs=t_probs_matched)
         loss.backward()
         g = flat_grad(m).cpu()
         grads[mode] = g

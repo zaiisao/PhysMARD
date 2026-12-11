@@ -18,8 +18,10 @@ from models.endpoint_reconstruction import (
     compute_ddpm_vlb_terms,
     episodes_from_coherent_path,
     gaussian_episode_nll,
+    recover_from_ric_torch,
     velocity_residual,
 )
+from utils.motion_process import recover_from_ric as native_recover_from_ric
 
 
 def test_1_kl_equals_direct_z0_weighted_squared_error():
@@ -200,6 +202,22 @@ def test_12_stratified_training_integration():
     assert "--endpoint-mode" in r.stdout and "--init-checkpoint" in r.stdout
 
 
+def test_13_recover_from_ric_forward_and_gradient_parity():
+    """Forward and backward parity of recover_from_ric_torch vs native 22-joint recovery."""
+    torch.manual_seed(11)
+    x1 = torch.randn(3, 32, 67, dtype=torch.float32, requires_grad=True)
+    x2 = x1.detach().clone().requires_grad_(True)
+    j1 = recover_from_ric_torch(x1)
+    j2 = native_recover_from_ric(x2, 22)
+    assert j1.shape == (3, 32, 22, 3) and j2.shape == (3, 32, 22, 3)
+    assert torch.allclose(j1, j2, atol=1e-5, rtol=1e-5)
+
+    w = torch.randn_like(j1)
+    (j1 * w).sum().backward()
+    (j2 * w).sum().backward()
+    assert torch.allclose(x1.grad, x2.grad, atol=1e-5, rtol=1e-5)
+
+
 if __name__ == "__main__":
     test_1_kl_equals_direct_z0_weighted_squared_error()
     test_2_endpoint_indexing_and_finite_all_timesteps()
@@ -207,4 +225,5 @@ if __name__ == "__main__":
     test_4_timestep_sampling_weights()
     test_5_and_6_and_7_and_8_physical_residuals()
     test_12_stratified_training_integration()
-    print("ALL 12 VERIFICATION CHECKS PASSED.")
+    test_13_recover_from_ric_forward_and_gradient_parity()
+    print("ALL 13 VERIFICATION CHECKS PASSED.")

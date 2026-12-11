@@ -103,6 +103,8 @@ def main():
         b = lat_t.shape[0]
         t_seq = torch.zeros(b, dtype=torch.long, device=device)
         t_seq[8:] = torch.randint(1, 50, (b - 8,), device=device)
+        t_probs = torch.full((50,), (b - 8) / (b * 49.0), device=device)
+        t_probs[0] = 8.0 / float(b)
         noise = torch.randn(b, lat_t.shape[2], lat_t.shape[1], device=device)
 
         g_by = {}
@@ -114,7 +116,7 @@ def main():
             ).to(device)
             m.zero_grad(set_to_none=True)
             torch.manual_seed(777 + b_idx)
-            loss, _ = obj(lat_t, caps, mlens, supervision=sups, t_seq=t_seq, noise_seq=noise)
+            loss, _ = obj(lat_t, caps, mlens, supervision=sups, t_seq=t_seq, noise_seq=noise, timestep_probs=t_probs)
             loss.backward()
             g_by[mode] = flat_grad(m).cpu()
 
