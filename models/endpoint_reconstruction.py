@@ -8,7 +8,9 @@ Implements:
 """
 from __future__ import annotations
 
+import hashlib
 import math
+import random
 from typing import Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -514,6 +516,143 @@ class EndpointPhysicalObjective(nn.Module):
         }
 
 
+def _save_rng_state() -> Dict[str, object]:
+    return {
+        "python": random.getstate(),
+        "numpy": np.random.get_state(),
+        "torch_cpu": torch.get_rng_state(),
+        "torch_cuda": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else None,
+    }
+
+
+def _restore_rng_state(state: Dict[str, object]) -> None:
+    random.setstate(state["python"])
+    np.random.set_state(state["numpy"])
+    torch.set_rng_state(state["torch_cpu"])
+    if state["torch_cuda"] is not None and torch.cuda.is_available():
+        torch.cuda.set_rng_state_all(state["torch_cuda"])
+
+
+def compute_validation_panel_sha256(
+    captions: Sequence[str],
+    motion: torch.Tensor,
+    lengths: torch.Tensor,
+    supervision: Sequence[Dict[str, object]],
+    mask: torch.Tensor,
+    noise_seq: torch.Tensor,
+) -> str:
+    """SHA-256 fingerprint of all fixed validation panel inputs (captions, motions, lengths, B6 sup, mask, noise)."""
+    h = hashlib.sha256()
+    h.update("\0".join(str(c) for c in captions).encode("utf-8"))
+    h.update(motion.detach().cpu().contiguous().numpy().tobytes())
+    h.update(lengths.detach().cpu().contiguous().numpy().tobytes())
+    for sup in supervision:
+        h.update(sup["geom"].detach().cpu().contiguous().numpy().tobytes())
+        for key in ("episodes_left", "episodes_right"):
+            ep_arr = np.asarray(sup[key], dtype=np.int64)
+            h.update(ep_arr.tobytes())
+    h.update(mask.detach().cpu().contiguous().numpy().astype(np.uint8).tobytes())
+    h.update(noise_seq.detach().cpu().contiguous().numpy().tobytes())
+    return h.hexdigest()
+
+
+@torch.no_grad()
+def _summarize_physical_episodes(
+    joints: torch.Tensor,
+    lengths_frames: Sequence[int],
+    supervision: Sequence[Dict[str, object]],
+    sigma_vel_sq: float,
+    vel_duration_mode: str,
+    floor_height: float = 0.0,
+) -> Dict[str, object]:
+    """Compute per-episode, per-transition, duration-stratified physical residuals & nonpenetration (excluding padding)."""
+    b = len(lengths_frames)
+    device = joints.device
+    ep_records: List[Dict[str, float]] = []
+    pen_pts: List[torch.Tensor] = []
+    valid_joints: List[torch.Tensor] = []
+
+    for bi in range(b):
+        T_m = int(lengths_frames[bi])
+        valid_joints.append(joints[bi, :T_m])
+        sup = supervision[bi]
+        geom = sup["geom"].to(device=device, dtype=joints.dtype)
+        for side, ankle_idx, toe_idx, ep_key in [
+            (0, LEFT_ANKLE, LEFT_TOE, "episodes_left"),
+            (1, RIGHT_ANKLE, RIGHT_TOE, "episodes_right"),
+        ]:
+            pts = support_point_positions_torch(
+                joints[bi : bi + 1, :T_m, ankle_idx],
+                joints[bi : bi + 1, :T_m, toe_idx],
+                geom[side : side + 1],
+            ).squeeze(0)
+            for lm_idx, a, e in sup[ep_key]:
+                n_k = int(e - a)
+                if n_k <= 1:
+                    continue
+                p_3d = pts[a:e, lm_idx]
+                pen_pts.append(p_3d)
+                res_v = float(velocity_residual(p_3d[:, [0, 2]]).item())
+                s2_ep = sigma_vel_sq / float(n_k - 1) if vel_duration_mode == "inverse_duration" else sigma_vel_sq
+                nll_v = float(gaussian_episode_nll(p_3d.new_tensor(res_v), n_k, s2_ep).item())
+                res_h = float(support_height_residual(p_3d, floor_height).item())
+                ep_records.append({
+                    "n_k": n_k,
+                    "n_trans": n_k - 1,
+                    "vel_res": res_v,
+                    "vel_nll": nll_v,
+                    "h_rss": res_h,
+                })
+
+    def _agg(recs: List[Dict[str, float]]) -> Dict[str, float]:
+        if not recs:
+            return {
+                "n_episodes": 0,
+                "n_transitions": 0,
+                "vel_residual_per_ep_m2": 0.0,
+                "vel_residual_per_trans_m2": 0.0,
+                "vel_nll_per_ep_nats": 0.0,
+                "vel_nll_per_trans_nats": 0.0,
+                "support_height_rss_per_ep_m2": 0.0,
+                "support_height_rss_per_frame_m2": 0.0,
+            }
+        tot_t = sum(r["n_trans"] for r in recs)
+        tot_f = sum(r["n_k"] for r in recs)
+        return {
+            "n_episodes": len(recs),
+            "n_transitions": int(tot_t),
+            "vel_residual_per_ep_m2": float(np.mean([r["vel_res"] for r in recs])),
+            "vel_residual_per_trans_m2": float(sum(r["vel_res"] for r in recs) / max(tot_t, 1)),
+            "vel_nll_per_ep_nats": float(np.mean([r["vel_nll"] for r in recs])),
+            "vel_nll_per_trans_nats": float(sum(r["vel_nll"] for r in recs) / max(tot_t, 1)),
+            "support_height_rss_per_ep_m2": float(np.mean([r["h_rss"] for r in recs])),
+            "support_height_rss_per_frame_m2": float(sum(r["h_rss"] for r in recs) / max(tot_f, 1)),
+        }
+
+    all_p3d = torch.cat(pen_pts, dim=0) if pen_pts else joints.new_zeros((0, 3))
+    all_valid_joints = torch.cat(valid_joints, dim=0) if valid_joints else joints.new_zeros((0, 22, 3))
+    nonpen = nonpenetration_diagnostics(all_p3d, joints=all_valid_joints, floor_height=floor_height)
+
+    overall = _agg(ep_records)
+    by_duration = {
+        "short_lt_0.5s": _agg([r for r in ep_records if r["n_k"] < 10]),
+        "medium_0.5_to_1.5s": _agg([r for r in ep_records if 10 <= r["n_k"] < 30]),
+        "long_ge_1.5s": _agg([r for r in ep_records if r["n_k"] >= 30]),
+    }
+    return {
+        "n_sticking_episodes": overall["n_episodes"],
+        "n_sticking_transitions": overall["n_transitions"],
+        "vel_residual_m2": overall["vel_residual_per_ep_m2"],
+        "vel_residual_per_trans_m2": overall["vel_residual_per_trans_m2"],
+        "vel_nll_nats": overall["vel_nll_per_ep_nats"],
+        "vel_nll_per_trans_nats": overall["vel_nll_per_trans_nats"],
+        "support_height_rss_m2": overall["support_height_rss_per_ep_m2"],
+        "support_height_rss_per_frame_m2": overall["support_height_rss_per_frame_m2"],
+        "by_duration": by_duration,
+        **nonpen,
+    }
+
+
 @torch.no_grad()
 def evaluate_endpoint_validation(
     objective: EndpointPhysicalObjective,
@@ -524,8 +663,10 @@ def evaluate_endpoint_validation(
     mask: torch.Tensor,
     noise_seq: torch.Tensor,
     floor_height: float = 0.0,
-) -> Dict[str, float]:
+    panel_sha256: Optional[str] = None,
+) -> Dict[str, object]:
     """Fixed-supervision, fixed-randomness endpoint validation separating latent, physical, and decoded motion errors."""
+    rng_saved = _save_rng_state()
     mardm = objective.mardm
     was_training = mardm.training
     mardm.eval()
@@ -567,12 +708,10 @@ def evaluate_endpoint_validation(
         joints_pred = recover_from_ric_torch(phys_pred)
         joints_gt = recover_from_ric_torch(phys_gt)
 
+        lengths_frames = [int(m_lens[bi].item()) * 4 for bi in range(b)]
         feat_se_sum, feat_cnt = 0.0, 0
         joint_err_sum, root_err_sum, frame_cnt = 0.0, 0.0, 0
-        vel_res_list, vel_nll_list, h_rss_list = [], [], []
-        pen_pts = []
-        for bi in range(b):
-            T_m = int(m_lens[bi].item()) * 4
+        for bi, T_m in enumerate(lengths_frames):
             feat_se_sum += float(((phys_pred[bi, :T_m] - phys_gt[bi, :T_m]) ** 2).sum().item())
             feat_cnt += T_m * phys_pred.shape[-1]
             j_diff = torch.linalg.norm(joints_pred[bi, :T_m] - joints_gt[bi, :T_m], dim=-1)
@@ -580,47 +719,71 @@ def evaluate_endpoint_validation(
             root_err_sum += float(j_diff[:, 0].sum().item())
             frame_cnt += T_m
 
-            sup = supervision[bi]
-            geom = sup["geom"].to(device=device, dtype=joints_pred.dtype)
-            for side, ankle_idx, toe_idx, ep_key in [
-                (0, LEFT_ANKLE, LEFT_TOE, "episodes_left"),
-                (1, RIGHT_ANKLE, RIGHT_TOE, "episodes_right"),
-            ]:
-                pts = support_point_positions_torch(
-                    joints_pred[bi : bi + 1, :T_m, ankle_idx],
-                    joints_pred[bi : bi + 1, :T_m, toe_idx],
-                    geom[side : side + 1],
-                ).squeeze(0)
-                for lm_idx, a, e in sup[ep_key]:
-                    if e - a <= 1:
-                        continue
-                    p_3d = pts[a:e, lm_idx]
-                    pen_pts.append(p_3d)
-                    res_v = velocity_residual(p_3d[:, [0, 2]])
-                    s2_ep = (
-                        objective.sigma_vel_sq / float((e - a) - 1)
-                        if objective.vel_duration_mode == "inverse_duration"
-                        else objective.sigma_vel_sq
-                    )
-                    vel_res_list.append(float(res_v.item()))
-                    vel_nll_list.append(float(gaussian_episode_nll(res_v, e - a, s2_ep).item()))
-                    h_rss_list.append(float(support_height_residual(p_3d, floor_height).item()))
-
-        all_p3d = torch.cat(pen_pts, dim=0) if pen_pts else joints_pred.new_zeros((0, 3))
-        nonpen = nonpenetration_diagnostics(all_p3d, joints=joints_pred, floor_height=floor_height)
-
-        return {
+        phys_summary = _summarize_physical_episodes(
+            joints_pred,
+            lengths_frames,
+            supervision,
+            objective.sigma_vel_sq,
+            objective.vel_duration_mode,
+            floor_height=floor_height,
+        )
+        out: Dict[str, object] = {
             "latent_masked_mse": latent_masked_mse,
             "endpoint_vlb_nats": endpoint_vlb_nats,
             "decoded_feat_mse": feat_se_sum / max(feat_cnt, 1),
             "decoded_joint_mpjpe_mm": (joint_err_sum / max(frame_cnt * 22, 1)) * 1000.0,
             "decoded_root_pos_err_mm": (root_err_sum / max(frame_cnt, 1)) * 1000.0,
-            "n_sticking_episodes": len(vel_res_list),
-            "vel_residual_m2": float(np.mean(vel_res_list)) if vel_res_list else 0.0,
-            "vel_nll_nats": float(np.mean(vel_nll_list)) if vel_nll_list else 0.0,
-            "support_height_rss_m2": float(np.mean(h_rss_list)) if h_rss_list else 0.0,
-            **nonpen,
+            **phys_summary,
         }
+        if panel_sha256 is not None:
+            out["panel_sha256"] = panel_sha256
+        return out
     finally:
         if was_training:
             mardm.train()
+        _restore_rng_state(rng_saved)
+
+
+@torch.no_grad()
+def evaluate_reference_physical_validation(
+    ae: nn.Module,
+    train_mean: torch.Tensor,
+    train_std: torch.Tensor,
+    motions: torch.Tensor,
+    latents: torch.Tensor,
+    m_lens: torch.Tensor,
+    supervision: List[Dict[str, object]],
+    sigma_vel_sq: float,
+    vel_duration_mode: str = "pooled",
+    floor_height: float = 0.0,
+) -> Dict[str, Dict[str, object]]:
+    """Evaluate Recorded and frozen AE D(E(X)) physical references under identical supervision."""
+    rng_saved = _save_rng_state()
+    try:
+        lengths_frames = [int(m_lens[bi].item()) * 4 for bi in range(latents.shape[0])]
+        phys_rec = motions * train_std + train_mean
+        phys_ae = ae.decode(latents) * train_std + train_mean
+        joints_rec = recover_from_ric_torch(phys_rec)
+        joints_ae = recover_from_ric_torch(phys_ae)
+
+        feat_se, feat_cnt, j_err, r_err, f_cnt = 0.0, 0, 0.0, 0.0, 0
+        for bi, T_m in enumerate(lengths_frames):
+            feat_se += float(((phys_ae[bi, :T_m] - phys_rec[bi, :T_m]) ** 2).sum().item())
+            feat_cnt += T_m * phys_rec.shape[-1]
+            jd = torch.linalg.norm(joints_ae[bi, :T_m] - joints_rec[bi, :T_m], dim=-1)
+            j_err += float(jd.sum().item())
+            r_err += float(jd[:, 0].sum().item())
+            f_cnt += T_m
+
+        rec_summary = _summarize_physical_episodes(
+            joints_rec, lengths_frames, supervision, sigma_vel_sq, vel_duration_mode, floor_height=floor_height
+        )
+        ae_summary = _summarize_physical_episodes(
+            joints_ae, lengths_frames, supervision, sigma_vel_sq, vel_duration_mode, floor_height=floor_height
+        )
+        ae_summary["ae_vs_rec_feat_mse"] = feat_se / max(feat_cnt, 1)
+        ae_summary["ae_vs_rec_joint_mpjpe_mm"] = (j_err / max(f_cnt * 22, 1)) * 1000.0
+        ae_summary["ae_vs_rec_root_pos_err_mm"] = (r_err / max(f_cnt, 1)) * 1000.0
+        return {"Recorded": rec_summary, "AE_reconstructed": ae_summary}
+    finally:
+        _restore_rng_state(rng_saved)

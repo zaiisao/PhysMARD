@@ -30,6 +30,9 @@ from models.AE import AE_models
 from models.MARDM import MARDM_models
 from models.endpoint_reconstruction import (
     EndpointPhysicalObjective,
+    _restore_rng_state,
+    _save_rng_state,
+    compute_validation_panel_sha256,
     evaluate_endpoint_validation,
     infer_coherent_b6_supervision,
     recover_from_ric_torch,
@@ -120,6 +123,7 @@ def main():
     p.add_argument('--sigma-anc-sq', type=float, default=8.222277e-6)
     p.add_argument('--lambda-anchor', type=float, default=1.0)
     p.add_argument('--save-milestone', type=int, action='append', default=[])
+    p.add_argument('--endpoint-val-panel', type=Path, default=None)
     args = p.parse_args()
 
     torch.cuda.set_device(args.device)
@@ -235,6 +239,31 @@ def main():
 
     # Update-zero resumption state references common initialized model tensors.
     (out/'config.json').write_text(json.dumps({**config, 'provenance':state['provenance']}, indent=2)+'\n')
+    ep_panel = None
+    if objective is not None and args.endpoint_mode in ('C', 'D'):
+        panel_file = args.endpoint_val_panel if args.endpoint_val_panel is not None else (out / 'endpoint_val_panel.pt')
+        if panel_file.exists():
+            ep_panel = torch.load(panel_file, map_location='cpu', weights_only=False)
+        else:
+            saved_rng = _save_rng_state()
+            ep_ids = torch.randperm(len(val_ds), generator=torch.Generator().manual_seed(SEED + 999))[:32].tolist()
+            cb_v, mm_v, ll_v = default_collate([val_ds[i] for i in ep_ids])
+            mm_v = mm_v.float(); ll_v = ll_v.to(dtype=torch.long)
+            with torch.no_grad():
+                zz_v = ae.encode(mm_v.to(device)).cpu()
+                j_v = recover_from_ric_torch(mm_v * torch.from_numpy(std).float() + torch.from_numpy(mean).float()).numpy()
+            sup_v = [infer_coherent_b6_supervision(b6_model, ui_mod, j_v[k, :int(ll_v[k].item())], ui_cfg, seed=SEED + 999 + k) for k in range(len(ep_ids))]
+            vg = torch.Generator(device='cpu').manual_seed(SEED + 999)
+            b_v, _, l_v = zz_v.shape
+            mask_v = (torch.rand((b_v, l_v), generator=vg) < 0.5) & (torch.arange(l_v)[None, :] < (ll_v // 4)[:, None])
+            noise_v = torch.randn((b_v, l_v, zz_v.shape[1]), generator=vg, dtype=zz_v.dtype)
+            p_sha = compute_validation_panel_sha256(cb_v, mm_v, ll_v, sup_v, mask_v, noise_v)
+            ep_panel = {
+                'motion_indices': ep_ids, 'captions': list(cb_v), 'motion': mm_v, 'lengths': ll_v,
+                'latents': zz_v, 'supervision': sup_v, 'mask': mask_v, 'noise_seq': noise_v, 'panel_sha256': p_sha,
+            }
+            atomic_save(ep_panel, panel_file)
+            _restore_rng_state(saved_rng)
     if state['step'] == 0:
         atomic_save({'initialization': str(init_path), 'optimizer': optimizer.state_dict(), 'scheduler': scheduler.state_dict(),
                      'rng': state['rng'], 'epoch_order': state['epoch_order'], 'cursor':0,
@@ -331,36 +360,32 @@ def main():
             # The official loader drops the final partial batch.
             state['cursor'] = len(train_ds)
             model.eval(); vals=[]
-            py_rng, np_rng = random.getstate(), np.random.get_state()
+            saved_val_rng = _save_rng_state()
             val_ids = torch.randperm(len(val_ds), generator=torch.Generator().manual_seed(SEED+state['epoch']))[:(len(val_ds)//BATCH)*BATCH].tolist()
             with torch.no_grad():
                 for j in range(0,len(val_ids),BATCH):
                     cb, mm, ll = default_collate([val_ds[i] for i in val_ids[j:j+BATCH]])
                     mm=mm.float().to(device); ll=ll.to(device=device,dtype=torch.long)
                     zz=ae.encode(mm); vals.append(float(model.forward_loss(zz,cb,ll//4)))
-            random.setstate(py_rng); np.random.set_state(np_rng)
             vr=float(np.mean(vals)); state['metrics']['validation'].append({'step':state['step'],'epoch':state['epoch'],'loss':vr})
             with open(out/'validation.jsonl','a') as f: f.write(json.dumps({'step':state['step'],'epoch':state['epoch'],'loss':vr})+'\n')
             print(json.dumps({'validation_step':state['step'],'epoch':state['epoch'],'loss':vr}),flush=True)
-            if objective is not None and args.endpoint_mode in ('C', 'D'):
-                ep_val_ids = torch.randperm(len(val_ds), generator=torch.Generator().manual_seed(SEED + 999))[:16].tolist()
-                cb_v, mm_v, ll_v = default_collate([val_ds[i] for i in ep_val_ids])
-                mm_v = mm_v.float().to(device); ll_v = ll_v.to(device=device, dtype=torch.long)
-                with torch.no_grad():
-                    zz_v = ae.encode(mm_v)
-                    mean_tv = torch.from_numpy(mean).to(device=device, dtype=mm_v.dtype)
-                    std_tv = torch.from_numpy(std).to(device=device, dtype=mm_v.dtype)
-                    j_v = recover_from_ric_torch(mm_v * std_tv + mean_tv).cpu().numpy()
-                sup_v = [infer_coherent_b6_supervision(b6_model, ui_mod, j_v[k, :int(ll_v[k].item())], ui_cfg, seed=SEED + 999 + k) for k in range(len(ep_val_ids))]
-                vg = torch.Generator(device=device).manual_seed(SEED + 999)
-                b_v, _, l_v = zz_v.shape
-                mask_v = (torch.rand((b_v, l_v), generator=vg, device=device) < 0.5) & (torch.arange(l_v, device=device)[None, :] < (ll_v // 4)[:, None])
-                noise_v = torch.randn((b_v, l_v, zz_v.shape[1]), generator=vg, device=device, dtype=zz_v.dtype)
-                ep_val_res = evaluate_endpoint_validation(objective, zz_v, cb_v, ll_v // 4, sup_v, mask_v, noise_v)
+            if ep_panel is not None:
+                ep_val_res = evaluate_endpoint_validation(
+                    objective,
+                    ep_panel['latents'].to(device),
+                    ep_panel['captions'],
+                    (ep_panel['lengths'] // 4).to(device),
+                    ep_panel['supervision'],
+                    ep_panel['mask'].to(device),
+                    ep_panel['noise_seq'].to(device),
+                    panel_sha256=ep_panel['panel_sha256'],
+                )
                 ep_val_rec = {'step': state['step'], 'epoch': state['epoch'], **ep_val_res}
                 with open(out / 'endpoint_validation.jsonl', 'a') as ef:
                     ef.write(json.dumps(ep_val_rec) + '\n')
                 print(json.dumps({'endpoint_validation': ep_val_rec}), flush=True)
+            _restore_rng_state(saved_val_rng)
             model.train()
             state['cursor']=0
             if state['step'] < min(args.max_updates,TOTAL_UPDATES):

@@ -417,6 +417,72 @@ def test_19_endpoint_validation_separation():
         assert math.isclose(res1[k], res2[k], rel_tol=1e-6, abs_tol=1e-6)
 
 
+def test_20_padding_exclusion_and_per_trans_stratification():
+    """Verify padded frames are excluded from joint penetration and per-episode/per-transition + duration strata work."""
+    from models.endpoint_reconstruction import _summarize_physical_episodes
+    joints = torch.zeros(2, 40, 22, 3, dtype=torch.float32)
+    # Put severe negative penetration (-5.0 m) in padded frames (bi=0 after 16, bi=1 after 32)
+    joints[0, 16:, :, 1] = -5.0
+    joints[1, 32:, :, 1] = -5.0
+    sup = [
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 6)], "episodes_right": []},
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 30)], "episodes_right": []},
+    ]
+    res = _summarize_physical_episodes(joints, [16, 32], sup, sigma_vel_sq=1e-6, vel_duration_mode="pooled", floor_height=0.0)
+    assert res["joint_all_pen_gt1mm"] == 0.0 and res["joint_foot_pen_gt1mm"] == 0.0 and res["joint_foot_pen_mean_mm"] == 0.0
+    assert res["n_sticking_episodes"] == 2 and res["n_sticking_transitions"] == (5 + 29)
+    assert res["by_duration"]["short_lt_0.5s"]["n_episodes"] == 1 and res["by_duration"]["short_lt_0.5s"]["n_transitions"] == 5
+    assert res["by_duration"]["long_ge_1.5s"]["n_episodes"] == 1 and res["by_duration"]["long_ge_1.5s"]["n_transitions"] == 29
+
+
+def test_21_validation_determinism_rng_preservation_and_sha256():
+    """Verify RNG preservation, cross-seed & repeated-load determinism, SHA-256 sensitivity, and reference eval."""
+    import random
+    from models.endpoint_reconstruction import (
+        compute_validation_panel_sha256,
+        evaluate_endpoint_validation,
+        evaluate_reference_physical_validation,
+    )
+    torch.manual_seed(17)
+    ae = AE_models["AE_Model"](input_width=67)
+    mardm = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True)
+    sd = mardm.state_dict()
+    latents = torch.randn(2, 512, 4)
+    motions = torch.randn(2, 16, 67)
+    m_lens = torch.tensor([4, 4], dtype=torch.long)
+    mask = torch.tensor([[True, False, True, False], [False, True, False, True]])
+    noise_seq = torch.randn(2, 4, 512)
+    sup = [
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 12)], "episodes_right": []},
+        {"geom": torch.zeros(2, 6), "episodes_left": [(1, 0, 10)], "episodes_right": []},
+    ]
+    sha1 = compute_validation_panel_sha256(["a", "b"], motions, m_lens * 4, sup, mask, noise_seq)
+    sha2 = compute_validation_panel_sha256(["a", "c"], motions, m_lens * 4, sup, mask, noise_seq)
+    assert sha1 != sha2
+
+    # Run 1 under global RNG seed 111
+    random.seed(111); np.random.seed(111); torch.manual_seed(111)
+    rng_before = (random.getstate(), np.random.get_state()[1].copy(), torch.get_rng_state().clone())
+    obj1 = EndpointPhysicalObjective(mardm, ae=ae, train_mean=torch.zeros(67), train_std=torch.ones(67), mode="C", sigma_vel_sq=9.267e-7)
+    out1 = evaluate_endpoint_validation(obj1, latents, ["a", "b"], m_lens, sup, mask, noise_seq, panel_sha256=sha1)
+    assert random.getstate() == rng_before[0]
+    assert np.array_equal(np.random.get_state()[1], rng_before[1])
+    assert torch.equal(torch.get_rng_state(), rng_before[2])
+
+    # Run 2 under different global RNG seed 99999 and fresh reloaded model
+    random.seed(99999); np.random.seed(99999); torch.manual_seed(99999)
+    mardm2 = MARDM_models["MARDM-DDPM-XL"](ae_dim=512, cond_mode="uncond", diffmlps_predict_xstart=True)
+    mardm2.load_state_dict(sd)
+    obj2 = EndpointPhysicalObjective(mardm2, ae=ae, train_mean=torch.zeros(67), train_std=torch.ones(67), mode="C", sigma_vel_sq=9.267e-7)
+    out2 = evaluate_endpoint_validation(obj2, latents, ["a", "b"], m_lens, sup, mask, noise_seq, panel_sha256=sha1)
+    assert out1["panel_sha256"] == sha1
+    for k in ["latent_masked_mse", "endpoint_vlb_nats", "decoded_feat_mse", "vel_residual_m2", "vel_residual_per_trans_m2", "joint_foot_pen_mean_mm"]:
+        assert out1[k] == out2[k]
+
+    ref = evaluate_reference_physical_validation(ae, torch.zeros(67), torch.ones(67), motions, latents, m_lens, sup, sigma_vel_sq=9.267e-7)
+    assert "Recorded" in ref and "AE_reconstructed" in ref and "ae_vs_rec_joint_mpjpe_mm" in ref["AE_reconstructed"]
+
+
 if __name__ == "__main__":
     test_1_kl_equals_direct_z0_weighted_squared_error()
     test_2_endpoint_indexing_and_finite_all_timesteps()
@@ -431,4 +497,6 @@ if __name__ == "__main__":
     test_17_anchor_hessian_and_exact_newton_step()
     test_18_cfg1_and_cfg_gt1_generate()
     test_19_endpoint_validation_separation()
-    print("ALL 19 VERIFICATION CHECKS PASSED.")
+    test_20_padding_exclusion_and_per_trans_stratification()
+    test_21_validation_determinism_rng_preservation_and_sha256()
+    print("ALL 21 VERIFICATION CHECKS PASSED.")
