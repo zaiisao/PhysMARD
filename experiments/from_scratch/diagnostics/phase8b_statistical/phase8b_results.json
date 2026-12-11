@@ -1,0 +1,74 @@
+{
+  "ar1_limits": {
+    "rho0_diff": 0.0,
+    "rho1_rel_diff": 4.899977582430477e-07
+  },
+  "shared_graph_additivity": {
+    "full_grad_norm": 46.48906326293945,
+    "short_grad_norm": 0.12588180601596832,
+    "medium_grad_norm": 0.7030319571495056,
+    "long_grad_norm": 46.94982147216797,
+    "vector_sum_grad_norm": 46.489070892333984,
+    "vector_additivity_l2_error": 0.00021196443412918597
+  },
+  "fit_stats": {
+    "n_episodes": 11266,
+    "pos_autocorr_means": {
+      "1": 0.49137389426253647,
+      "2": 0.2740928271072895,
+      "3": 0.1446192187967914,
+      "5": -0.0023777881015720637,
+      "10": -0.09145970457298637
+    },
+    "disp_autocorr_lag1_mean": 0.2596441387542056,
+    "by_duration": {
+      "short_lt_0.5s": {
+        "n_episodes": 6352,
+        "sigma_anc_sq": 3.940860989909443e-06,
+        "sigma_vel_sq": 3.604091150030801e-06,
+        "mean_net_disp_cm": 0.37413914855992847
+      },
+      "medium_0.5_to_1.5s": {
+        "n_episodes": 3450,
+        "sigma_anc_sq": 7.238438088215314e-06,
+        "sigma_vel_sq": 1.0105217591088805e-06,
+        "mean_net_disp_cm": 0.7700338457016772
+      },
+      "long_ge_1.5s": {
+        "n_episodes": 1464,
+        "sigma_anc_sq": 9.521252086652135e-06,
+        "sigma_vel_sq": 3.042082958525716e-07,
+        "mean_net_disp_cm": 0.7332499831809813
+      }
+    }
+  },
+  "fitted_models": {
+    "indep_anchor_sigma2": 8.220936670407472e-06,
+    "random_walk_sigma2": 8.948357902274165e-07,
+    "ar1_rho": 0.9995,
+    "ar1_sigma2": 0.0008950470272744024
+  },
+  "heldout_eval_nll": {
+    "n_episodes": 5827,
+    "total_dof": 181496,
+    "indep_anchor_nats": -811671.3194616546,
+    "random_walk_nats": -1017618.1757255609,
+    "ar1_nats": -1017598.4576811625,
+    "nats_per_dof": {
+      "indep_anchor": -4.472116848093923,
+      "random_walk": -5.6068352786042714,
+      "ar1": -5.606726636846886
+    }
+  },
+  "batch_grad_norms_eval_mode": {
+    "velocity": 1.0595701932907104,
+    "anchor": 51.36101150512695,
+    "ar1": 1.076653003692627
+  },
+  "constant_drift_196_nll_grad_u": {
+    "velocity": 156053.660305876,
+    "anchor": 59721162.4575245,
+    "ar1": 163707.27846196055
+  },
+  "runtime_s": 101.34915256500244
+}

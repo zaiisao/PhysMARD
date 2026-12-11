@@ -1,47 +1,47 @@
 {
   "n_motions": 1024,
-  "n_episodes": 11263,
-  "sigma_vel_sq": 8.793240543442016e-07,
-  "sigma_anc_sq": 8.222277092057588e-06,
+  "n_episodes": 11342,
+  "sigma_vel_sq": 7.743428307878377e-07,
+  "sigma_anc_sq": 8.13260237863307e-06,
   "convergence": {
     "128": {
       "n_motions": 128,
-      "n_episodes": 1400,
-      "sigma_vel_sq": 9.132747973673899e-07,
-      "sigma_anc_sq": 1.0870140989318994e-05
+      "n_episodes": 1425,
+      "sigma_vel_sq": 7.475379386077455e-07,
+      "sigma_anc_sq": 1.0783084418136598e-05
     },
     "256": {
       "n_motions": 256,
-      "n_episodes": 2779,
-      "sigma_vel_sq": 7.725529150032542e-07,
-      "sigma_anc_sq": 9.263314329510494e-06
+      "n_episodes": 2832,
+      "sigma_vel_sq": 8.388966841747414e-07,
+      "sigma_anc_sq": 9.190033076872875e-06
     },
     "512": {
       "n_motions": 512,
-      "n_episodes": 5631,
-      "sigma_vel_sq": 9.455346546671621e-07,
-      "sigma_anc_sq": 9.049297656606532e-06
+      "n_episodes": 5641,
+      "sigma_vel_sq": 7.668218113427229e-07,
+      "sigma_anc_sq": 8.83665166484423e-06
     },
     "1024": {
       "n_motions": 1024,
-      "n_episodes": 11263,
-      "sigma_vel_sq": 8.793240543442016e-07,
-      "sigma_anc_sq": 8.222277092057588e-06
+      "n_episodes": 11342,
+      "sigma_vel_sq": 7.743428307878377e-07,
+      "sigma_anc_sq": 8.13260237863307e-06
     }
   },
   "duration_s": {
-    "mean": 0.8701678060907396,
+    "mean": 0.8642655616293423,
     "median": 0.4,
     "p90": 1.85,
     "max": 9.8
   },
   "pad_vs_toe_tip": {
-    "pad_episodes": 7915,
-    "pad_sigma_vel_sq": 8.438154418304158e-07,
-    "pad_sigma_anc_sq": 8.415075565391941e-06,
-    "toe_tip_episodes": 3348,
-    "toe_tip_sigma_vel_sq": 1.2326171765862056e-06,
-    "toe_tip_sigma_anc_sq": 6.304027693229608e-06
+    "pad_episodes": 7954,
+    "pad_sigma_vel_sq": 7.297255391181232e-07,
+    "pad_sigma_anc_sq": 8.33473746686745e-06,
+    "toe_tip_episodes": 3388,
+    "toe_tip_sigma_vel_sq": 1.2186416941803936e-06,
+    "toe_tip_sigma_anc_sq": 6.119741745605237e-06
   },
-  "runtime_s": 193.3151032924652
+  "runtime_s": 47.600642681121826
 }
