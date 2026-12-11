@@ -1,126 +1,114 @@
-# Phase 8D: Actual Foot Trajectory Analysis
+# Phase 8D (Corrected): Sticking-Only & Sliding Trajectory Analysis
 
-## 1. Scope & Setup
+## 1. Correction Scope & Definitions
 
-Before proceeding to Phase 9, we analyzed the actual world-space horizontal sticking-foot trajectories on the **256-item development panel** across:
+The initial Phase 8D script grouped sticking and sliding states together (`PAD: 1–4`, `TOE_TIP: 5–6`). Because training applies physical supervision exclusively to **sticking** episodes (`PAD: 1, 3`; `TOE_TIP: 5`), we re-evaluated the saved Phase 7 256-item development-panel arrays using **coherent B6 joint `(state, level)` trajectories** (`infer_coherent_b6_supervision` logic via `ffbs_sample_chain`, splitting whenever state leaves the target set, landmark changes, or support level changes, with episode length $\ge 2$ frames):
 
-- **Recorded** human motion (clean ground truth)
-- **AE `D(E(X))`** (frozen autoencoder reconstruction evaluated on the identical Recorded B6 sticking episodes)
-- **Arm A** (`A_101k_raw`, `A_101k_ema`): Native direct-$z_0$ MSE (101k updates)
-- **Arm B** (`B_101k_raw`, `B_101k_ema`): DDPM VLB only (101k updates)
-- **Arm C** (`C_101k_raw`, `C_101k_ema`): DDPM VLB + endpoint velocity likelihood (101k updates)
+- **Sticking (primary)**: `PAD` states `{1, 3}`, `TOE_TIP` state `{5}`
+- **Sliding (separate category)**: `PAD` states `{2, 4}`, `TOE_TIP` state `{6}`
+- **All-contact (preserved)**: original marginal `probs >= 0.5` (`PAD: 1–4`, `TOE_TIP: 5–6`) preserved in [`phase8d_summary.json`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/phase8d_summary.json)
+- **Paired `Recorded` vs. `AE D(E(X))`**: evaluated using **identical** `Recorded` coherent `(state_path, level_path)` episodes and **identical** `Recorded` sampled geometry `geom` via `support_point_positions_torch`.
 
-All generated motions reuse the saved Phase 7 256-item `.npz` arrays without re-training or re-sampling. Support trajectories (`PAD` during flat/forefoot sticking, `TOE_TIP` during toe-tip sticking) are decomposed into:
+### Temporal Decomposition & Event Definitions (20 Hz)
 
-- **Low-frequency drift** ($\le 4\text{ Hz}$ Gaussian-smoothed trajectory) vs. **high-frequency jitter** ($> 4\text{ Hz}$ residual RMS)
-- **Sudden displacement events** (per-frame horizontal step $> 1.25\text{ cm/frame} = 25\text{ cm/s}$)
-- **Directional consistency** (`net_disp / path_length`) and **consecutive-step cosine** (`step_cos`)
-- **Root vs. local-foot origin**: $\mathbf{p}_{\text{net}} = \mathbf{r}_{\text{net}} + \mathbf{l}_{\text{net}}$, with interaction $2\langle \mathbf{r}_{\text{net}}, \mathbf{l}_{\text{net}}\rangle$
+- **Moving-average decomposition (`smooth_linear_extrap`)**: For each sticking/sliding episode of length $N$, low-frequency drift $q_{\text{slow}}$ is extracted using a **centered moving average** with linear boundary extrapolation (`win = 5` frames $= 0.25\text{ s}$ at $20\text{ Hz}$, cutoff $\approx 4\text{ Hz}$ for $N \ge 5$; `win = 3` for $N \in \{3, 4\}$; `win = 1` for $N = 2$). High-frequency jitter `fast_jitter_rms_cm` is the RMS Euclidean norm of the residual $q_{\text{fast}} = p - q_{\text{slow}}$.
+- **Speed-threshold sudden events (`SUDDEN_STEP_CM = 1.25`)**: `sudden_event_frac` is the fraction of frame-to-frame horizontal displacements $\|p_t - p_{t-1}\|_2$ within an episode exceeding $1.25\text{ cm/frame}$ ($25\text{ cm/s}$ at $20\text{ Hz}$); `sudden_event_mag_cm` is the mean step magnitude over those threshold-exceeding transitions ($0$ if none).
 
 Script: [`run_phase8d_trajectory_analysis.py`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/scripts/run_phase8d_trajectory_analysis.py)  
 Machine-readable summary: [`phase8d_summary.json`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/phase8d_summary.json)
 
 ---
 
-## 2. Systematic Representative Visualizations
+## 2. Representative Plots (With Each Model's Own Inferred Contact States)
 
-Four items were selected systematically at the **25th and 75th percentiles of frame length** within `walking` and `stationary`:
+Four items were selected systematically at the 25th and 75th percentiles of frame length within `walking` and `stationary`. Each figure now includes a bottom contact-state strip showing **each model's own coherent B6 sticking (green), sliding (orange), and airborne (white) intervals**:
 
-| Category | Panel Index | Motion ID | Frames (s) | Caption | Plot |
-|---|---:|---|---:|---|---|
-| `walking` (25th pct) | 161 | `M002998` | 104 (5.20s) | "a person changing their walking path to the left." | [`traj_walking_161.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_walking_161.png) |
-| `walking` (75th pct) | 49 | `011641` | 196 (9.80s) | "a man walks forward, turns and look towards his right, and then turns around and walks back." | [`traj_walking_49.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_walking_49.png) |
-| `stationary` (25th pct) | 185 | `010016` | 88 (4.40s) | "a person who is standing with his hands down by his sides raises his left hand and scrubs his stomach." | [`traj_stationary_185.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_stationary_185.png) |
-| `stationary` (75th pct) | 160 | `000489` | 196 (9.80s) | "a person stands still, then waves, then stands still" | [`traj_stationary_160.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_stationary_160.png) |
+- `walking` (25th pct): [`traj_walking_161.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_walking_161.png) (`M002998`, 104 frames / 5.20s)
+- `walking` (75th pct): [`traj_walking_49.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_walking_49.png) (`011641`, 196 frames / 9.80s)
+- `stationary` (25th pct): [`traj_stationary_185.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_stationary_185.png) (`010016`, 88 frames / 4.40s)
+- `stationary` (75th pct): [`traj_stationary_160.png`](file:///home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/phase8d_trajectories/traj_stationary_160.png) (`000489`, 196 frames / 9.80s)
 
-In `traj_stationary_160.png` (9.8s stationary waving), `Recorded` and `AE D(E(X))` keep the right PAD within ~2–3 cm throughout (with one ~2.5 cm weight-shift near $t=6.5\text{ s}$), achieving cancellation between ~10–12 cm root and local-foot displacements. By contrast, `A_101k_ema` drifts ~15 cm in X and wanders -9 to +4 cm in Z, while `B_101k_ema` and `C_101k_ema` wander ~8–9 cm in X and Z with persistent low-frequency oscillation (`<= 4 Hz` speed 5–15 cm/s) and elevated high-frequency jitter (`> 4 Hz` norm 0.1–0.5 cm vs. <0.1 cm in Recorded).
+In `traj_stationary_160.png`, `Recorded` and `AE` remain in green sticking for ~98% of the 9.8s clip, whereas `A_101k_ema`, `B_101k_ema`, and `C_101k_ema` fragment into brief sticking islands separated by long orange sliding intervals.
 
 ---
 
-## 3. Quantitative Characterization (256-Item Dev Panel)
+## 3. Quantitative Results (256-Item Dev Panel)
 
-### 3.1 Overall Sticking Episodes
+### 3.1 Sticking-Only Overall (`PAD: 1,3`, `TOE_TIP: 5`)
 
-| Source | Episodes | Dur (s) | Net Disp (cm) | Path (cm) | Max Exc (cm) | Dir Cons | Step Cos | Fast Jitter RMS (cm) | Sudden Frac (>1.25 cm/fr) | Sudden Mag (cm) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `Recorded` | 3641 | 0.820 | 5.43 | 8.51 | 5.81 | 0.641 | 0.446 | 0.471 | 0.219 | 1.85 |
-| `AE_reconstructed` | 3641 | 0.820 | 5.52 | 8.94 | 5.91 | 0.613 | 0.346 | 0.491 | 0.227 | 1.88 |
-| `A_101k_raw` | 3761 | 0.711 | 9.45 | 17.62 | 10.32 | 0.640 | 0.517 | 0.743 | 0.509 | 2.32 |
-| `A_101k_ema` | 3675 | 0.728 | 9.91 | 18.05 | 10.74 | 0.646 | 0.516 | 0.750 | 0.512 | 2.37 |
-| `B_101k_raw` | 3803 | 0.703 | 9.95 | 17.46 | 10.74 | 0.650 | 0.506 | 0.764 | 0.515 | 2.39 |
-| `B_101k_ema` | 3809 | 0.696 | 9.29 | 17.16 | 10.12 | 0.646 | 0.497 | 0.746 | 0.515 | 2.34 |
-| `C_101k_raw` | 3766 | 0.715 | 9.53 | 16.70 | 10.31 | 0.652 | 0.517 | 0.722 | 0.488 | 2.30 |
-| `C_101k_ema` | 3780 | 0.701 | 9.25 | 16.79 | 10.03 | 0.655 | 0.506 | 0.726 | 0.510 | 2.32 |
+| Source | Episodes | Cov (all / $\ge 2$) | Dur (s) | Net Disp (cm) | Path (cm) | Max Exc (cm) | Dir Cons | Step Cos | Fast Jitter (cm) | Sudden Frac | Root Net (cm) | Local Net (cm) | Interaction ($\text{cm}^2$) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `Recorded` | 3508 | 0.600 / 0.590 | 0.617 | 0.53 | 1.15 | 0.59 | 0.643 | 0.353 | 0.056 | 0.002 | 11.03 | 10.99 | -533.2 |
+| `AE_reconstructed` | 3508 | 0.600 / 0.590 | 0.617 | 0.67 | 1.53 | 0.75 | 0.595 | 0.204 | 0.082 | 0.005 | 11.06 | 11.02 | -534.3 |
+| `A_101k_raw` | 2283 | 0.153 / 0.126 | 0.203 | 0.36 | 0.59 | 0.39 | 0.796 | 0.119 | 0.043 | 0.002 | 2.48 | 2.52 | -42.2 |
+| `A_101k_ema` | 2323 | 0.156 / 0.131 | 0.207 | 0.37 | 0.60 | 0.40 | 0.811 | 0.144 | 0.041 | 0.002 | 2.44 | 2.47 | -39.6 |
+| `B_101k_raw` | 2215 | 0.166 / 0.140 | 0.232 | 0.41 | 0.68 | 0.43 | 0.804 | 0.137 | 0.041 | 0.004 | 2.71 | 2.73 | -46.1 |
+| `B_101k_ema` | 2257 | 0.153 / 0.126 | 0.206 | 0.36 | 0.60 | 0.39 | 0.807 | 0.121 | 0.041 | 0.002 | 2.41 | 2.44 | -38.0 |
+| `C_101k_raw` | 2372 | 0.183 / 0.157 | 0.243 | 0.41 | 0.72 | 0.44 | 0.794 | 0.155 | 0.044 | 0.002 | 2.77 | 2.80 | -50.8 |
+| `C_101k_ema` | 2296 | 0.159 / 0.134 | 0.214 | 0.37 | 0.62 | 0.40 | 0.798 | 0.126 | 0.044 | 0.001 | 2.48 | 2.51 | -42.5 |
 
-### 3.2 Activity Stratification (`walking` vs. `stationary`)
+### 3.2 Sticking-Only by Activity & Duration
 
-| Activity | Source | Episodes | Dur (s) | Net Disp (cm) | Path (cm) | Max Exc (cm) | Dir Cons | Step Cos | Fast Jitter (cm) | Sudden Frac |
+| Stratum | Source | Episodes | Dur (s) | Net Disp (cm) | Path (cm) | Max Exc (cm) | Dir Cons | Step Cos | Fast Jitter (cm) | Sudden Frac |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `walking` | `Recorded` | 808 | 0.675 | 6.29 | 8.13 | 6.51 | 0.701 | 0.532 | 0.473 | 0.225 |
-| `walking` | `AE_reconstructed` | 808 | 0.675 | 6.33 | 8.41 | 6.57 | 0.668 | 0.436 | 0.481 | 0.227 |
-| `walking` | `A_101k_ema` | 866 | 0.578 | 9.32 | 13.50 | 9.87 | 0.691 | 0.583 | 0.633 | 0.400 |
-| `walking` | `B_101k_ema` | 899 | 0.536 | 8.04 | 11.68 | 8.55 | 0.689 | 0.560 | 0.609 | 0.389 |
-| `walking` | `C_101k_raw` | 838 | 0.599 | 8.27 | 11.74 | 8.73 | 0.695 | 0.609 | 0.560 | 0.333 |
-| `walking` | `C_101k_ema` | 895 | 0.544 | 8.02 | 11.63 | 8.51 | 0.697 | 0.571 | 0.604 | 0.379 |
-| `stationary` | `Recorded` | 119 | 2.876 | 3.90 | 9.13 | 4.53 | 0.474 | 0.515 | 0.247 | 0.071 |
-| `stationary` | `AE_reconstructed` | 119 | 2.876 | 4.36 | 10.17 | 4.94 | 0.467 | 0.377 | 0.260 | 0.072 |
-| `stationary` | `A_101k_ema` | 156 | 2.108 | 12.18 | 30.51 | 13.51 | 0.544 | 0.541 | 0.575 | 0.308 |
-| `stationary` | `B_101k_ema` | 147 | 2.241 | 11.61 | 30.64 | 13.19 | 0.515 | 0.565 | 0.578 | 0.316 |
-| `stationary` | `C_101k_raw` | 176 | 1.852 | 11.94 | 24.51 | 12.84 | 0.604 | 0.584 | 0.583 | 0.330 |
-| `stationary` | `C_101k_ema` | 150 | 2.196 | 11.30 | 29.47 | 12.85 | 0.499 | 0.571 | 0.578 | 0.306 |
+| `walking` | `Recorded` | 677 | 0.585 | 0.60 | 1.17 | 0.67 | 0.619 | 0.479 | 0.057 | 0.002 |
+| `walking` | `AE_reconstructed` | 677 | 0.585 | 0.70 | 1.49 | 0.78 | 0.566 | 0.324 | 0.079 | 0.002 |
+| `walking` | `A_101k_ema` | 511 | 0.214 | 0.40 | 0.64 | 0.42 | 0.792 | 0.169 | 0.047 | 0.002 |
+| `walking` | `B_101k_ema` | 487 | 0.220 | 0.40 | 0.65 | 0.43 | 0.781 | 0.151 | 0.045 | 0.002 |
+| `walking` | `C_101k_ema` | 509 | 0.225 | 0.42 | 0.67 | 0.44 | 0.788 | 0.155 | 0.048 | 0.001 |
+| `stationary` | `Recorded` | 205 | 1.522 | 0.53 | 1.85 | 0.69 | 0.526 | 0.317 | 0.056 | 0.005 |
+| `stationary` | `AE_reconstructed` | 205 | 1.522 | 0.83 | 2.51 | 0.97 | 0.505 | 0.176 | 0.076 | 0.005 |
+| `stationary` | `A_101k_ema` | 417 | 0.271 | 0.46 | 0.85 | 0.50 | 0.723 | 0.173 | 0.058 | 0.000 |
+| `stationary` | `B_101k_ema` | 442 | 0.283 | 0.50 | 0.90 | 0.54 | 0.736 | 0.196 | 0.057 | 0.002 |
+| `stationary` | `C_101k_ema` | 449 | 0.291 | 0.50 | 0.93 | 0.54 | 0.737 | 0.204 | 0.058 | 0.002 |
+| `< 0.5s` | `Recorded` | 2272 | 0.214 | 0.39 | 0.57 | 0.41 | 0.760 | 0.253 | 0.050 | 0.003 |
+| `< 0.5s` | `AE_reconstructed` | 2272 | 0.214 | 0.48 | 0.78 | 0.52 | 0.708 | 0.121 | 0.076 | 0.007 |
+| `< 0.5s` | `A_101k_ema` | 2151 | 0.160 | 0.30 | 0.43 | 0.32 | 0.840 | 0.118 | 0.036 | 0.002 |
+| `< 0.5s` | `B_101k_ema` | 2103 | 0.156 | 0.29 | 0.41 | 0.31 | 0.834 | 0.094 | 0.036 | 0.002 |
+| `< 0.5s` | `C_101k_ema` | 2131 | 0.161 | 0.30 | 0.42 | 0.31 | 0.825 | 0.100 | 0.039 | 0.001 |
+| `0.5 - 1.5s` | `Recorded` | 976 | 0.785 | 0.78 | 1.73 | 0.89 | 0.475 | 0.536 | 0.072 | 0.000 |
+| `0.5 - 1.5s` | `AE_reconstructed` | 976 | 0.785 | 0.87 | 2.22 | 1.00 | 0.411 | 0.346 | 0.101 | 0.000 |
+| `0.5 - 1.5s` | `A_101k_ema` | 160 | 0.726 | 1.13 | 2.57 | 1.28 | 0.448 | 0.467 | 0.109 | 0.000 |
+| `0.5 - 1.5s` | `B_101k_ema` | 138 | 0.763 | 1.21 | 2.71 | 1.35 | 0.453 | 0.469 | 0.108 | 0.000 |
+| `0.5 - 1.5s` | `C_101k_ema` | 149 | 0.772 | 1.22 | 2.70 | 1.35 | 0.457 | 0.463 | 0.106 | 0.000 |
+| `>= 1.5s` | `Recorded` | 260 | 3.505 | 0.75 | 4.00 | 1.06 | 0.257 | 0.546 | 0.042 | 0.000 |
+| `>= 1.5s` | `AE_reconstructed` | 260 | 3.505 | 1.56 | 5.55 | 1.81 | 0.308 | 0.400 | 0.063 | 0.000 |
+| `>= 1.5s` | `A_101k_ema` | 12 | 1.825 | 1.95 | 6.35 | 2.35 | 0.308 | 0.516 | 0.107 | 0.000 |
+| `>= 1.5s` | `B_101k_ema` | 16 | 1.869 | 2.44 | 6.58 | 2.64 | 0.390 | 0.559 | 0.100 | 0.000 |
+| `>= 1.5s` | `C_101k_raw` | 29 | 2.690 | 2.57 | 8.33 | 3.03 | 0.323 | 0.569 | 0.088 | 0.000 |
+| `>= 1.5s` | `C_101k_ema` | 16 | 2.059 | 2.44 | 7.35 | 2.70 | 0.341 | 0.563 | 0.100 | 0.000 |
 
-### 3.3 Episode Duration Stratification
+### 3.3 Sliding-Only Overall (`PAD: 2,4`, `TOE_TIP: 6`)
 
-| Duration Bin | Source | Episodes | Dur (s) | Net Disp (cm) | Path (cm) | Max Exc (cm) | Dir Cons | Step Cos | Fast Jitter (cm) | Sudden Frac |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `< 0.5s` | `Recorded` | 1946 | 0.247 | 3.32 | 4.36 | 3.47 | 0.739 | 0.351 | 0.470 | 0.307 |
-| `< 0.5s` | `A_101k_ema` | 2084 | 0.265 | 6.37 | 8.68 | 6.70 | 0.746 | 0.453 | 0.726 | 0.603 |
-| `< 0.5s` | `B_101k_ema` | 2216 | 0.259 | 6.22 | 8.49 | 6.52 | 0.750 | 0.433 | 0.722 | 0.608 |
-| `< 0.5s` | `C_101k_ema` | 2195 | 0.258 | 6.29 | 8.43 | 6.56 | 0.762 | 0.444 | 0.711 | 0.606 |
-| `0.5 - 1.5s` | `Recorded` | 1222 | 0.813 | 6.76 | 10.18 | 7.22 | 0.571 | 0.566 | 0.508 | 0.132 |
-| `0.5 - 1.5s` | `A_101k_ema` | 1230 | 0.806 | 12.85 | 23.17 | 13.99 | 0.555 | 0.597 | 0.842 | 0.436 |
-| `0.5 - 1.5s` | `B_101k_ema` | 1253 | 0.790 | 11.91 | 22.11 | 13.10 | 0.537 | 0.580 | 0.833 | 0.423 |
-| `0.5 - 1.5s` | `C_101k_ema` | 1247 | 0.795 | 11.64 | 21.35 | 12.77 | 0.541 | 0.587 | 0.800 | 0.412 |
-| `>= 1.5s` | `Recorded` | 473 | 3.198 | 10.66 | 21.26 | 11.76 | 0.417 | 0.531 | 0.380 | 0.082 |
-| `>= 1.5s` | `A_101k_ema` | 361 | 3.136 | 20.29 | 54.66 | 23.02 | 0.376 | 0.612 | 0.576 | 0.248 |
-| `>= 1.5s` | `B_101k_ema` | 340 | 3.204 | 19.61 | 55.40 | 22.55 | 0.373 | 0.602 | 0.584 | 0.250 |
-| `>= 1.5s` | `C_101k_raw` | 348 | 3.174 | 21.15 | 51.50 | 23.81 | 0.409 | 0.625 | 0.525 | 0.239 |
-| `>= 1.5s` | `C_101k_ema` | 338 | 3.232 | 19.72 | 54.33 | 22.47 | 0.380 | 0.614 | 0.554 | 0.245 |
+| Source | Episodes | Cov (all) | Dur (s) | Net Disp (cm) | Path (cm) | Fast Jitter (cm) | Sudden Frac |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `Recorded` | 3621 | 0.217 | 0.200 | 5.42 | 6.33 | 0.396 | 0.460 |
+| `AE_reconstructed` | 3621 | 0.217 | 0.200 | 5.44 | 6.37 | 0.400 | 0.463 |
+| `A_101k_raw` | 5770 | 0.580 | 0.360 | 6.67 | 9.97 | 0.544 | 0.466 |
+| `A_101k_ema` | 5682 | 0.576 | 0.363 | 6.90 | 10.08 | 0.546 | 0.460 |
+| `B_101k_raw` | 5688 | 0.566 | 0.356 | 6.93 | 10.05 | 0.555 | 0.476 |
+| `B_101k_ema` | 5800 | 0.574 | 0.354 | 6.58 | 9.80 | 0.553 | 0.462 |
+| `C_101k_raw` | 5625 | 0.554 | 0.352 | 6.67 | 9.57 | 0.521 | 0.443 |
+| `C_101k_ema` | 5716 | 0.566 | 0.355 | 6.51 | 9.60 | 0.532 | 0.455 |
 
-### 3.4 Root vs. Local-Foot Decomposition
+### 3.4 Paired Motion-Level Bootstrap 95% CIs (Sticking-Only)
 
-| Subset | Source | Root Net (cm) | Local Net (cm) | Root Path (cm) | Local Path (cm) | Interaction $2\langle \mathbf{r}, \mathbf{l}\rangle$ ($\text{cm}^2$) | World Net (cm) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| Overall | `Recorded` | 18.55 | 17.52 | 23.31 | 25.46 | -1165.1 | 5.43 |
-| Overall | `AE_reconstructed` | 18.59 | 17.54 | 23.34 | 25.58 | -1166.8 | 5.52 |
-| Overall | `A_101k_ema` | 19.38 | 18.50 | 23.54 | 28.78 | -1091.9 | 9.91 |
-| Overall | `B_101k_ema` | 18.94 | 18.28 | 22.76 | 27.89 | -1094.0 | 9.29 |
-| Overall | `C_101k_ema` | 19.10 | 18.44 | 22.92 | 27.74 | -1127.5 | 9.25 |
-| `stationary` | `Recorded` | 13.71 | 13.65 | 27.75 | 29.39 | -672.9 | 3.90 |
-| `stationary` | `A_101k_ema` | 16.71 | 16.20 | 25.46 | 38.40 | -796.2 | 12.18 |
-| `stationary` | `B_101k_ema` | 17.67 | 15.45 | 25.29 | 37.99 | -806.1 | 11.61 |
-| `stationary` | `C_101k_ema` | 17.41 | 15.71 | 25.50 | 37.60 | -829.0 | 11.30 |
-| `>= 1.5s` | `Recorded` | 20.34 | 16.65 | 45.14 | 51.59 | -980.0 | 10.66 |
-| `>= 1.5s` | `C_101k_ema` | 24.96 | 18.78 | 47.28 | 67.12 | -990.3 | 19.72 |
+| Comparison | Subset ($n$) | $\Delta$ Net Disp (cm) | $\Delta$ Path (cm) | $\Delta$ Max Exc (cm) | $\Delta$ Fast Jitter (cm) | $\Delta$ Sudden Frac |
+|---|---|---:|---:|---:|---:|---:|
+| `C_ema - A_ema` | Overall (`222`) | `-0.003 [-0.035, +0.025]` | `+0.013 [-0.033, +0.055]` | `-0.002 [-0.034, +0.026]` | `+0.003 [-0.000, +0.006]` | `-0.002 [-0.005, +0.001]` |
+| `C_ema - B_ema` | Overall (`224`) | `+0.008 [-0.013, +0.025]` | `+0.023 [-0.004, +0.046]` | `+0.009 [-0.012, +0.025]` | `+0.002 [-0.000, +0.005]` | `-0.001 [-0.004, +0.000]` |
+| `C_raw - A_raw` | Overall (`230`) | `+0.015 [-0.031, +0.068]` | `+0.057 [-0.025, +0.163]` | `+0.022 [-0.026, +0.083]` | `+0.002 [-0.001, +0.005]` | `-0.000 [-0.005, +0.004]` |
+| `C_raw - B_raw` | Overall (`229`) | `+0.008 [-0.043, +0.062]` | `+0.040 [-0.032, +0.113]` | `+0.015 [-0.036, +0.070]` | `+0.005 [+0.002, +0.008]` | `-0.004 [-0.015, +0.005]` |
 
 ---
 
 ## 4. Explicit Answers
 
-1. **Is the remaining displacement predominantly gradual sliding, irregular wandering, or intermittent large movements?**
-   - It is predominantly **correlated, meandering drift/sliding superimposed with frequent sudden frame-level slips (`>1.25 cm/frame`)**, rather than isolated rare spikes or pure zero-mean jitter.
-   - Across all generated models (`A/B/C`), consecutive-step cosine (`step_cos`) is `0.50–0.62` (higher than `Recorded`'s `0.45`), showing that frame-to-frame errors are positively correlated rather than zero-mean oscillation.
-   - In **short episodes (`<0.5s`)**, `dir_consistency` is `0.75–0.76` and `sudden_event_frac` is `0.60` (2x `Recorded`'s `0.31`), indicating rapid directional skating during brief stance phases.
-   - In **long episodes (`>=1.5s`, ~3.1–3.2s)** and **stationary motions**, `dir_consistency` drops to `0.37–0.41` (`path` 54–55 cm vs. `net_disp` ~20 cm, ~2.7x ratio) while `step_cos` rises to `0.60–0.62`, diagnostic of **correlated random-walk wandering** accompanied by ~25–31% sudden-event frames and ~0.55–0.58 cm high-frequency jitter (vs. 0.25–0.38 cm in `Recorded`).
+1. **Does excessive drift persist specifically during sticking?**
+   - **Yes, once stratified by episode duration — and the dominant failure is sticking-state fragmentation into sliding.** Unstratified sticking means look small in `A/B/C` (`0.36–0.41 cm` net vs. `0.53 cm` in `Recorded`) only because generated sticking episodes are 3× shorter (`0.20–0.24 s` vs. `0.62 s`) and 3.5× rarer (`15.3–18.3%` coverage vs. `60.0%` in `Recorded`), while `55.4–58.0%` of generated foot-frames are classified by B6 as **sliding** (`21.7%` in `Recorded`). Within duration-matched sticking episodes, `A/B/C` exhibit **~50–60% larger net displacement (`1.13–1.25 cm` vs. `0.78 cm`) in `0.5–1.5 s` episodes**, and **2.6–4.0× larger net displacement (`1.95–3.03 cm` vs. `0.75 cm`) and ~2.2× larger fast jitter (`0.088–0.107 cm` vs. `0.042 cm`) in $\ge 1.5\text{ s}$ episodes**.
 
-2. **Has velocity supervision changed the nature of these errors, or merely their magnitude?**
-   - **Merely a modest magnitude reduction** (~4–8% reduction in path length, fast jitter, and sudden events relative to `A_101k_ema`, and ~0–2% relative to `B_101k_ema`), **without altering the structural error regime**. `dir_consistency` (`0.640–0.655`), `step_cos` (`0.497–0.517`), `sudden_event_frac` (`0.488–0.515`), and the long-episode path-to-net ratio (~2.7x) are virtually unchanged across `A`, `B`, and `C`.
+2. **Does existing velocity supervision (`C`) reduce sticking-foot jitter or drift?**
+   - **Not significantly within sticking-only episodes.** Paired motion-level bootstrap 95% CIs for `C_ema - A_ema` and `C_ema - B_ema` straddle zero across net displacement, path, max excursion, and fast jitter. Instead, `C` shows a modest shift in **contact-state occupancy** (`C_101k_raw` sticking coverage `0.183` vs. `0.153` in `A_raw` and `0.166` in `B_raw`) and slightly lower sliding-state path/jitter (`9.57–9.60 cm` vs. `9.80–10.08 cm`), explaining why aggregate all-contact metrics showed a small improvement that disappears when conditioning strictly on sticking.
 
-3. **How much of the displacement originates from root movement vs. local foot movement and their interaction?**
-   - World-space foot stability in `Recorded` motion relies on **>95% anti-phase cancellation** between root translation (`18.55 cm`) and local foot translation (`17.52 cm`) via negative interaction (`-1165.1 cm^2`), leaving only `5.43 cm` world net displacement.
-   - In generated motions (`A/B/C`), **both components contribute and fail to cancel cleanly**: in `stationary` episodes, `root_net` increases from `13.71 cm` (`Recorded`) to `16.71–17.67 cm`, `local_net` increases from `13.65 cm` to `15.45–16.20 cm`, and `local_path` swells from `29.39 cm` to `37.60–38.40 cm` (+28%), while the negative interaction (`-796` to `-829 cm^2`) fails to offset the larger squared norms (`net_disp` jumps 3x from `3.90` to `11.30–12.18 cm`). In `>=1.5s` episodes, `root_net` rises from `20.34 cm` (`Recorded`) to `24.96 cm` (`C_101k_ema`) with virtually identical interaction (`-990.3` vs `-980.0 cm^2`), leaving `19.72 cm` world displacement.
-
-4. **Does the evidence support duration-conditioned velocity supervision as the next intervention?**
-   - **Yes, with an important mechanistic caveat.**
-   - *Supporting evidence*: Short episodes (`<0.5s`) already exhibit high per-frame variance (`sudden_event_frac ~0.60`), so pooled velocity calibration (`sigma^2`) over-tolerates per-step motion in long episodes (`>=1.5s`) and stationary segments (`sudden_event_frac` 0.25–0.31, `fast_jitter` 0.55–0.58 cm vs. 0.25–0.38 cm in `Recorded`). Conditioning `sigma^2(n_k)` on episode duration tightens per-step supervision specifically on medium/long episodes where path (`54 cm`) and excursion (`22.5 cm`) diverge most from `Recorded` (`21 cm`, `11.8 cm`).
-   - *Caveat*: Because single-step velocity residuals penalize `||p_t - p_{t-1}||^2` without directly penalizing positive multi-step correlation (`step_cos ~ 0.61`) or root–local mis-cancellation, duration-conditioned velocity supervision is expected to reduce local/fast step errors in long episodes but may only partially curb multi-second correlated wandering. Running the controlled Phase 9 duration-conditioned velocity pilot is therefore justified as the next clean step, with `net_disp`, `max_excursion`, and `step_cos` in `>=1.5s` episodes as key diagnostic readouts.
+3. **Does duration-conditioned velocity remain justified as the next intervention?**
+   - **Yes, with an important mechanistic caveat.** Within $\ge 0.5\text{ s}$ (and especially $\ge 1.5\text{ s}$) sticking episodes, generated motions exhibit 2–4× higher drift and ~2.2× higher jitter than `Recorded`, and Phase 8C showed pooled $\sigma^2$ over-tolerates per-step error in these longer clean-reference sticking episodes (`60%` of `Recorded` frames). Conditioning $\sigma^2(n_k)$ on episode duration targets those exact long stance segments so the generator learns to hold stationary contact rather than drifting into B6 sliding states. Because single-step velocity residuals do not directly penalize positive multi-step correlation (`step_cos = 0.52–0.57` in $\ge 1.5\text{ s}$ sticking), the Phase 9 pilot should monitor sticking coverage/duration alongside duration-stratified sticking and sliding metrics.
