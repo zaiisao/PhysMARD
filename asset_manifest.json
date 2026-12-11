@@ -1,0 +1,46 @@
+{
+  "worktree": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace",
+  "branch": "research/endpoint-physical-reconstruction",
+  "base_commit": "80bfd9d",
+  "assets": {
+    "ddpm_z0_96k": {
+      "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update096000.tar",
+      "sha256": "fe69641b83eec99e2cf1cb0d94d7e599cbb527208e9b3b1daa14370bf42bc954",
+      "verified_keys": ["mardm", "ema_mardm", "ema", "opt_mardm", "scheduler", "perm", "cursor", "rng", "epoch", "step", "total_it"]
+    },
+    "ddpm_z0_191500": {
+      "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update191500.tar",
+      "sha256": "87b62d513b83410b7562be2526dab6ab9af049d272ca0bf194ba97284419f0ca"
+    },
+    "b6_teacher_checkpoint": {
+      "path": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+      "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f"
+    },
+    "b6_teacher_inference_source": {
+      "path": "/home/sogang/jaehoon/MARDM/private/physmard_source_review/unrestricted_support_height_inference.py",
+      "sha256": "14a788d2eaeae847e3cab6b319866ed444433df6e8f028e77d12f68fd11180ed"
+    },
+    "frozen_ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "dev_panel_256": {
+      "path": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/manifests/dev_panel_256.json"
+    },
+    "generations_96k_ema": {
+      "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/generations/C_DDPM_Z0_u096000_ema_native/generated_dev_panel_256.npz"
+    },
+    "generations_191500_ema": {
+      "path": "/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/generations/C_DDPM_Z0_u191500_ema_native/generated_dev_panel_256.npz"
+    }
+  },
+  "environment": {
+    "gpus_available": [0, 2],
+    "gpus_occupied": [1, 3],
+    "disk_free_gb": 19,
+    "blockers": [
+      "torch not found on default PATH python3/python3.10; activate Python 3.10.13 + PyTorch 2.2.0 + CUDA 12.1 environment before running training/eval",
+      "19 GB free on /dev/sdd2"
+    ]
+  }
+}
