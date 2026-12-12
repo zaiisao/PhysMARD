@@ -1,0 +1,71 @@
+{
+  "checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "total_it": 101000,
+  "model_weights": "raw Arm C model; frozen AE/B6",
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 16,
+  "endpoint_sequences": 8,
+  "timestep_sampling": "8 endpoint + 8 uniform non-endpoint, stratified MC probabilities matched across arms",
+  "sigma_vel_sq": 7.743428307878377e-07,
+  "geometry_tolerance_mm": 20,
+  "mask_definition": "S0 coherent B6 stick; S1 adds all-three-point geometry at both transition endpoints with same level and PAD velocity; S1_state adds coherent FLAT_SLIDE; S2 adds all same-level contact transitions at active PAD/TIP",
+  "input_sha256": "19e953ce413a39019302b5e202b440898e27c544463c383dba2c9383377aa3b1",
+  "masks": {
+    "S0": {
+      "total_grad_norm": 5.06022834777832,
+      "physical_grad_norm": 1.384234070777893,
+      "vlb_grad_norm": 4.887141227722168,
+      "total_grad_cosine_with_vlb": 0.9618653059005737,
+      "physical_grad_cosine_with_vlb": -0.014363856054842472,
+      "physical_to_vlb_norm_ratio": 0.28324005007743835,
+      "physical_nats": -1173.5513916015625,
+      "vlb_nats": -8320.765625,
+      "supervised_episode_counts": {},
+      "supervised_episode_count_total": 128
+    },
+    "S1": {
+      "total_grad_norm": 5.180209159851074,
+      "physical_grad_norm": 2.0302419662475586,
+      "vlb_grad_norm": 4.887141227722168,
+      "total_grad_cosine_with_vlb": 0.9202890396118164,
+      "physical_grad_cosine_with_vlb": -0.05903323367238045,
+      "physical_to_vlb_norm_ratio": 0.41542527079582214,
+      "physical_nats": 343.79962158203125,
+      "vlb_nats": -8320.765625,
+      "supervised_episode_counts": {},
+      "supervised_episode_count_total": 165
+    },
+    "S1_state": {
+      "total_grad_norm": 5.493789196014404,
+      "physical_grad_norm": 2.882855176925659,
+      "vlb_grad_norm": 4.887141227722168,
+      "total_grad_cosine_with_vlb": 0.8520830273628235,
+      "physical_grad_cosine_with_vlb": -0.07144907861948013,
+      "physical_to_vlb_norm_ratio": 0.5898857712745667,
+      "physical_nats": 3135.826416015625,
+      "vlb_nats": -8320.765625,
+      "supervised_episode_counts": {},
+      "supervised_episode_count_total": 152
+    },
+    "S2": {
+      "total_grad_norm": 7.558182239532471,
+      "physical_grad_norm": 6.536226749420166,
+      "vlb_grad_norm": 4.887141227722168,
+      "total_grad_cosine_with_vlb": 0.5182753801345825,
+      "physical_grad_cosine_with_vlb": -0.14839160442352295,
+      "physical_to_vlb_norm_ratio": 1.3374335765838623,
+      "physical_nats": 19029.953125,
+      "vlb_nats": -8320.765625,
+      "supervised_episode_counts": {},
+      "supervised_episode_count_total": 111
+    }
+  },
+  "B": {
+    "total_grad_norm": 4.887141227722168,
+    "vlb_grad_norm": 4.887141227722168,
+    "vlb_nats": -8320.765625,
+    "physical_nats": 0.0
+  },
+  "optimizer_update_magnitudes": "Not calculated in this shared-graph gradient preflight; no optimizer steps or checkpoint writes were performed.",
+  "interpretation_limit": "Gradients characterize a matched reconstruction endpoint batch only; they do not establish generation benefit."
+}
