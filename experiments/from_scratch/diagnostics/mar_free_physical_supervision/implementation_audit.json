@@ -1,0 +1,38 @@
+{
+  "audit_scope": "Static source audit of the checked-out research/endpoint-physical-reconstruction branch plus existing Arm C EMA endpoint implementation.",
+  "training": {
+    "mar_mask_distribution": {
+      "source": "models/endpoint_reconstruction.py:405-417; models/MARDM.py:154-166",
+      "description": "One sequence-level MAR mask fraction is sampled from cosine_schedule(U[0,1]); masked valid tokens receive 10% random latent replacement, then 88% of the remaining masked positions are replaced by mask_latent. Thus approximately 10% of selected positions are random, 79.2% are mask tokens, and 10.8% remain clean reference latents; unselected valid positions always remain clean reference latents."
+    },
+    "sequence_timestep_sampling": {
+      "source": "experiments/from_scratch/scripts/train_run.py:302-329; models/endpoint_reconstruction.py:419-445",
+      "description": "A scalar t_seq is sampled per sequence. endpoint_subset_size sequences receive t=0 and the rest sample t uniformly from 1..T-1, with inverse sampling probabilities used for Monte Carlo weighting. The scalar is broadcast to every temporal token in the sequence."
+    },
+    "noise": "q_sample receives independent standard Gaussian noise for each token and latent dimension via randn_like(target); noise is not coupled across tokens.",
+    "diffusion_prediction": "The direct-x0 DiffMLPs head predicts each flattened token from its noisy latent and a static MARTransformer output z_cond. There is no token-axis operation in the diffusion head; cross-token information comes through z_cond.",
+    "physical_reconstruction": {
+      "source": "models/endpoint_reconstruction.py:459-501",
+      "description": "Only mode C/D sequences with t_seq==0 receive physical likelihood. z_coherent = where(MAR_mask, pred_x0, clean_reference_target), then padding is zeroed and the full sequence is decoded by the frozen AE. Predicted masked latents retain gradients; clean targets, B6 contact episodes, and sampled geometry are fixed supervision. Thus the physical term is evaluated on a hybrid sequence, not an entirely predicted sequence."
+    },
+    "normalization": "Endpoint and intermediate VLB terms are inverse-probability weighted; physical endpoint NLL is also multiplied by the endpoint Monte Carlo weight. Total loss is (mean sequence VLB + mean sequence physical NLL)/norm_scale. Physical terms are not applied at t>0."
+  },
+  "sampling": {
+    "source": "models/MARDM.py:176-207, 211-279",
+    "mar1": "All valid tokens begin masked, padding is excluded, and all valid tokens are selected for the sole outer iteration. The MARTransformer receives masked temporal tokens plus active text condition and positional encoding; it produces one static context sequence. The inner DDPM then samples all selected tokens. The 50 inner DDPM calls are separate from the one outer MAR iteration.",
+    "diffusion_coordination": "During the inner DDPM loop, the same Transformer context is used; token-wise DiffMLPs predictions do not update one another's context. This is not a jointly conditioned sequence denoiser.",
+    "cfg1": "forward_with_CFG executes one conditional Transformer path, skips unconditional prediction and batch concatenation/splitting, then passes cfg=1 to DiffMLPs.sample; there is no guidance extrapolation.",
+    "padding_and_conditioning": "Padding is masked from attention and zeroed in returned latents; valid-length masking remains active. Text embedding and positional encoding remain enabled."
+  },
+  "ae_temporal_mapping": {
+    "source": "models/AE.py:39-41, 73-95, 98-109, 151-170",
+    "mapping": "AE down_t=2 and stride_t=2 give a 4-frame-per-token output stride; decoder uses two nearest-neighbor 2x upsampling stages and temporal convolutions. Therefore token interval boundaries are a useful nominal alignment, but output frames overlap in their latent dependencies.",
+    "receptive_field": "Broad and overlapping: three dilated residual blocks with dilation 1,3,9 are applied at coarse and half-rate stages, plus resampling and final convolutions. Frame-to-token influence is not confined to its nominal four-frame interval."
+  },
+  "known_discrepancy": "Endpoint physical supervision sees partially corrupted MAR context and, for the reconstructed sequence, substitutes clean reference latents at all unmasked positions. Native MAR=1 sees all-mask context and predicts every valid token in a single outer iteration. Training physical supervision is t=0 only; native generation traverses the full reverse DDPM chain.",
+  "limitations": [
+    "The no-update probe uses one EMA checkpoint and a 32-motion matched subset.",
+    "Full reverse DDPM physical paths are only instrumented on four examples; their contact labels are terminal B6 paths held fixed over earlier noisy estimates.",
+    "Existing gradient norm/alignment measurements are training-batch endpoint measurements; no model parameter updates or new parameter-gradient comparison across all-mask/noise contexts was run in this diagnostic."
+  ]
+}
