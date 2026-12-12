@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-ROOT = Path('/home/sogang/jaehoon/MARDM/endpoint_recon_workspace')
+ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 sys.path.extend([
     '/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f',
@@ -39,6 +39,8 @@ SUBSET_PATH = ROOT / 'experiments/from_scratch/diagnostics/representation_diagno
 REF_NPZ = Path('/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz')
 OUT_DIR = ROOT / 'experiments/from_scratch/diagnostics/phase6_extension'
 GEN_DIR = OUT_DIR / 'generations'
+DEVICE_INDEX = 2
+EVAL_SEED = 3407
 
 MODELS_TO_EVAL = {
     'init_96000': Path('/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update096000.tar'),
@@ -98,8 +100,8 @@ def main():
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     GEN_DIR.mkdir(parents=True, exist_ok=True)
-    device = torch.device('cuda:2')
-    torch.cuda.set_device(2)
+    device = torch.device(f'cuda:{DEVICE_INDEX}')
+    torch.cuda.set_device(DEVICE_INDEX)
 
     subset = json.loads(SUBSET_PATH.read_text())
     panel_indices = np.array([int(r['panel_index']) for r in subset], dtype=np.int64)
@@ -162,8 +164,8 @@ def main():
             tag = f'{arm_name}_{sk}'
             mardm.load_state_dict(ck[sk], strict=False)
             mardm.eval()
-            torch.manual_seed(3407)
-            torch.cuda.manual_seed_all(3407)
+            torch.manual_seed(EVAL_SEED)
+            torch.cuda.manual_seed_all(EVAL_SEED)
             with torch.no_grad():
                 latents = mardm.generate(caps, m_lens, timesteps=18, cond_scale=4.5, temperature=1.0, hard_pseudo_reorder=False)
                 train_norm = ae.decode(latents).cpu().numpy()  # [64, 196, 67]
@@ -198,7 +200,7 @@ def main():
                     gen_embs.append(eg.cpu().numpy())
             gen_emb_all = np.concatenate(gen_embs, axis=0)
             gm, gc = calculate_activation_statistics(gen_emb_all)
-            random.seed(3407); np.random.seed(3407)
+            random.seed(EVAL_SEED); np.random.seed(EVAL_SEED)
             quality = {
                 'fid': float(calculate_frechet_distance(rm, rc, gm, gc)),
                 'r_precision_top1_top2_top3': np.concatenate(r_prec).mean(0).tolist(),
@@ -272,14 +274,16 @@ def main():
             }
             print(f"{tag}: FID={quality['fid']:.3f} R1={quality['r_precision_top1_top2_top3'][0]:.3f} speed={summaries[tag]['overall_motion_means']['contact_motion_speed_cm_s']:.2f} jitter={summaries[tag]['overall_motion_means']['ep_fast_jitter_rms_cm']:.3f}", flush=True)
 
-    # Paired bootstrap CIs at 98,000
+    # Paired bootstrap CIs against the common continuation checkpoint.
     comparisons = {}
     for sk in ['mardm', 'ema_mardm']:
-        for pair_name, a_tag, b_tag in [
-            (f'C_minus_B_{sk}', f'C_98000_{sk}', f'B_98000_{sk}'),
-            (f'C_minus_A_{sk}', f'C_98000_{sk}', f'A_98000_{sk}'),
-            (f'B_minus_A_{sk}', f'B_98000_{sk}', f'A_98000_{sk}'),
-        ]:
+        baseline_tag = f'baseline_101000_{sk}'
+        b_tag = baseline_tag
+        for model_name in MODELS_TO_EVAL:
+            if model_name == 'baseline_101000':
+                continue
+            a_tag = f'{model_name}_{sk}'
+            pair_name = f'{model_name}_minus_baseline_{sk}'
             comparisons[pair_name] = {
                 cat_lbl: {
                     k: paired_bootstrap_ci(per_motion_all[a_tag], per_motion_all[b_tag], k, cat_filter=(None if cat_lbl == 'overall' else cat_lbl))
