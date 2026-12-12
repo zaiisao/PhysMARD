@@ -1,0 +1,740 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "decoder_precision": "float64 evaluation of the frozen float32 AE weights to reduce finite-difference roundoff",
+  "checkpoint": "Arm C EMA 101k, sha256 f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706",
+  "context": "native generated context, MAR pass 18, inner reverse index 49 (timestep 0)",
+  "fixed_contact": "coherent B6 active sticking states from decoded conditional clean estimate; PAD states 1/3 and TOE_TIP state 5; same support levels and geometry held fixed for alpha perturbations",
+  "residual": "signed support clearance and sticking-point horizontal displacement; each divided by 0.02 m for exploratory local loss; this is not a calibrated likelihood",
+  "alpha_definition": "z(alpha)=z_c+alpha*(z_c-z_u); CFG scale w=1+alpha",
+  "finite_difference_alpha_steps": [
+    0.005,
+    0.01,
+    0.02,
+    0.05
+  ],
+  "cases": [
+    {
+      "motion_id": "M014280",
+      "activity": "jumping",
+      "n_height": 2,
+      "n_tangent_pairs": 1,
+      "latent_direction_norm": 0.25238442469968553,
+      "base_residual_norm": 1.0109691799960465,
+      "Jd_norm": 0.001964993089146372,
+      "directional_loss_derivative": -0.00028524223532923614,
+      "curvature_fd_alpha_0.05": -0.0001161567254159834,
+      "quadratic_prediction_alpha_3.5": 0.1260475275959096,
+      "actual_loss_curve": [
+        {
+          "alpha": -1.0,
+          "loss": 0.1279800591813425,
+          "residual_rms_scaled": 0.505925012588511,
+          "clearance_rms_m": 0.014265846210205615,
+          "tangent_displacement_rms_m": 0.0011196993332632482
+        },
+        {
+          "alpha": -0.5,
+          "loss": 0.1278719233989079,
+          "residual_rms_scaled": 0.5057112286649524,
+          "clearance_rms_m": 0.014259133198328876,
+          "tangent_displacement_rms_m": 0.0011279174928016434
+        },
+        {
+          "alpha": -0.1,
+          "loss": 0.12778472252066161,
+          "residual_rms_scaled": 0.5055387671003315,
+          "clearance_rms_m": 0.014253711878936448,
+          "tangent_displacement_rms_m": 0.0011345720361988945
+        },
+        {
+          "alpha": -0.01,
+          "loss": 0.12776020914127184,
+          "residual_rms_scaled": 0.505490275161198,
+          "clearance_rms_m": 0.014252206545371016,
+          "tangent_displacement_rms_m": 0.001136196820149793
+        },
+        {
+          "alpha": 0.0,
+          "loss": 0.12775733536273481,
+          "residual_rms_scaled": 0.5054845899980233,
+          "clearance_rms_m": 0.014252030617256379,
+          "tangent_displacement_rms_m": 0.0011363801587332071
+        },
+        {
+          "alpha": 0.01,
+          "loss": 0.12775446435585583,
+          "residual_rms_scaled": 0.5054789102541387,
+          "clearance_rms_m": 0.014251854703872673,
+          "tangent_displacement_rms_m": 0.0011365652066959008
+        },
+        {
+          "alpha": 0.05,
+          "loss": 0.127743090166468,
+          "residual_rms_scaled": 0.5054564079452708,
+          "clearance_rms_m": 0.014251157905733598,
+          "tangent_displacement_rms_m": 0.0011372961849032812
+        },
+        {
+          "alpha": 0.1,
+          "loss": 0.12772885880244095,
+          "residual_rms_scaled": 0.5054282516884884,
+          "clearance_rms_m": 0.014250285703794937,
+          "tangent_displacement_rms_m": 0.0011382141468647899
+        },
+        {
+          "alpha": 0.25,
+          "loss": 0.12768592015749006,
+          "residual_rms_scaled": 0.5053432895715348,
+          "clearance_rms_m": 0.01424765562816028,
+          "tangent_displacement_rms_m": 0.001140956332791389
+        },
+        {
+          "alpha": 0.5,
+          "loss": 0.12761316356793492,
+          "residual_rms_scaled": 0.5051992944728544,
+          "clearance_rms_m": 0.014243228079199158,
+          "tangent_displacement_rms_m": 0.0011452142125421571
+        },
+        {
+          "alpha": 1.0,
+          "loss": 0.12747944981767959,
+          "residual_rms_scaled": 0.5049345498531064,
+          "clearance_rms_m": 0.014235050759492595,
+          "tangent_displacement_rms_m": 0.0011534511619295646
+        },
+        {
+          "alpha": 2.0,
+          "loss": 0.12723531955748224,
+          "residual_rms_scaled": 0.5044508292340935,
+          "clearance_rms_m": 0.014220097210857449,
+          "tangent_displacement_rms_m": 0.0011684804687010256
+        },
+        {
+          "alpha": 3.5,
+          "loss": 0.12699545689766759,
+          "residual_rms_scaled": 0.5039751122777147,
+          "clearance_rms_m": 0.014205022897669997,
+          "tangent_displacement_rms_m": 0.0011874575836379278
+        }
+      ],
+      "epsilon_sweep": [
+        {
+          "epsilon_alpha": 0.005,
+          "Jd_fd_norm": 0.0019614570480647707,
+          "Jd_autograd_functional_norm": 0.001964993089146372,
+          "Jd_torch_func_norm": 0.001964993089146372,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.011071851640587403,
+          "Jd_fd_relative_error_vs_torch_func": 0.011071851640587386,
+          "JVP_implementations_relative_error": 2.7587938551090334e-17,
+          "scalar_a_fd": -0.00028302617652298245,
+          "scalar_a_autodiff": -0.00028524223532923614,
+          "scalar_b_central_fd": -0.0004713782719711901,
+          "loss_plus": 0.1277559143396238,
+          "loss_minus": 0.12775874460138903
+        },
+        {
+          "epsilon_alpha": 0.01,
+          "Jd_fd_norm": 0.00197096427281261,
+          "Jd_autograd_functional_norm": 0.001964993089146372,
+          "Jd_torch_func_norm": 0.001964993089146372,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.0069592103650255544,
+          "Jd_fd_relative_error_vs_torch_func": 0.006959210365025579,
+          "JVP_implementations_relative_error": 2.7587938551090334e-17,
+          "scalar_a_fd": -0.00028723927080059886,
+          "scalar_a_autodiff": -0.00028524223532923614,
+          "scalar_b_central_fd": 2.7716580419667736e-05,
+          "loss_plus": 0.12775446435585583,
+          "loss_minus": 0.12776020914127184
+        },
+        {
+          "epsilon_alpha": 0.02,
+          "Jd_fd_norm": 0.0019622373062784153,
+          "Jd_autograd_functional_norm": 0.001964993089146372,
+          "Jd_torch_func_norm": 0.001964993089146372,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.0018474696316634013,
+          "Jd_fd_relative_error_vs_torch_func": 0.0018474696316633946,
+          "JVP_implementations_relative_error": 2.7587938551090334e-17,
+          "scalar_a_fd": -0.0002843779971874183,
+          "scalar_a_autodiff": -0.00028524223532923614,
+          "scalar_b_central_fd": -3.8649880032548545e-05,
+          "loss_plus": 0.12775164007281506,
+          "loss_minus": 0.12776301519270256
+        },
+        {
+          "epsilon_alpha": 0.05,
+          "Jd_fd_norm": 0.0019522498249473228,
+          "Jd_autograd_functional_norm": 0.001964993089146372,
+          "Jd_torch_func_norm": 0.001964993089146372,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.0076640595062603435,
+          "Jd_fd_relative_error_vs_torch_func": 0.00766405950626034,
+          "JVP_implementations_relative_error": 2.7587938551090334e-17,
+          "scalar_a_fd": -0.00028200000720068896,
+          "scalar_a_autodiff": -0.00028524223532923614,
+          "scalar_b_central_fd": -0.0001161567254159834,
+          "loss_plus": 0.127743090166468,
+          "loss_minus": 0.12777129016718808
+        }
+      ]
+    },
+    {
+      "motion_id": "M012187",
+      "activity": "dancing",
+      "n_height": 32,
+      "n_tangent_pairs": 5,
+      "latent_direction_norm": 0.06770644067452491,
+      "base_residual_norm": 3.3625334052570732,
+      "Jd_norm": 0.016449731330076725,
+      "directional_loss_derivative": 0.00028809751886321955,
+      "curvature_fd_alpha_0.05": -1.0972100339401434e-06,
+      "quadratic_prediction_alpha_3.5": 0.13560436973158396,
+      "actual_loss_curve": [
+        {
+          "alpha": -1.0,
+          "loss": 0.1343088978769028,
+          "residual_rms_scaled": 0.5182835090506022,
+          "clearance_rms_m": 0.011855805954459635,
+          "tangent_displacement_rms_m": 0.0012187967061949535
+        },
+        {
+          "alpha": -0.5,
+          "loss": 0.1344552999497233,
+          "residual_rms_scaled": 0.5185659069968316,
+          "clearance_rms_m": 0.011861816190892164,
+          "tangent_displacement_rms_m": 0.0012333779316306616
+        },
+        {
+          "alpha": -0.1,
+          "loss": 0.1345736295989287,
+          "residual_rms_scaled": 0.5187940431402981,
+          "clearance_rms_m": 0.011866651004387418,
+          "tangent_displacement_rms_m": 0.0012456709279050915
+        },
+        {
+          "alpha": -0.01,
+          "loss": 0.134599857922278,
+          "residual_rms_scaled": 0.5188445970081562,
+          "clearance_rms_m": 0.011867718111722518,
+          "tangent_displacement_rms_m": 0.001248509689619063
+        },
+        {
+          "alpha": 0.0,
+          "loss": 0.13460274882702059,
+          "residual_rms_scaled": 0.5188501687906069,
+          "clearance_rms_m": 0.011867835562343231,
+          "tangent_displacement_rms_m": 0.0012488270766480639
+        },
+        {
+          "alpha": 0.01,
+          "loss": 0.13460562441358714,
+          "residual_rms_scaled": 0.5188557109902273,
+          "clearance_rms_m": 0.011867952279359077,
+          "tangent_displacement_rms_m": 0.0012491460495839513
+        },
+        {
+          "alpha": 0.05,
+          "loss": 0.13461715041579922,
+          "residual_rms_scaled": 0.5188779247873226,
+          "clearance_rms_m": 0.011868420366041818,
+          "tangent_displacement_rms_m": 0.0012504155488642615
+        },
+        {
+          "alpha": 0.1,
+          "loss": 0.1346315840348633,
+          "residual_rms_scaled": 0.518905741025985,
+          "clearance_rms_m": 0.01186900612207839,
+          "tangent_displacement_rms_m": 0.0012520152212137567
+        },
+        {
+          "alpha": 0.25,
+          "loss": 0.13467496960452488,
+          "residual_rms_scaled": 0.5189893440226396,
+          "clearance_rms_m": 0.01187076471184587,
+          "tangent_displacement_rms_m": 0.0012568700690155548
+        },
+        {
+          "alpha": 0.5,
+          "loss": 0.13474755478412478,
+          "residual_rms_scaled": 0.5191291838918802,
+          "clearance_rms_m": 0.01187370013896506,
+          "tangent_displacement_rms_m": 0.0012651356079373015
+        },
+        {
+          "alpha": 1.0,
+          "loss": 0.13489263557707853,
+          "residual_rms_scaled": 0.5194085782446773,
+          "clearance_rms_m": 0.011879536240342678,
+          "tangent_displacement_rms_m": 0.001282355420706698
+        },
+        {
+          "alpha": 2.0,
+          "loss": 0.13518429769973173,
+          "residual_rms_scaled": 0.5199698023918923,
+          "clearance_rms_m": 0.011891178854339152,
+          "tangent_displacement_rms_m": 0.0013186393457933904
+        },
+        {
+          "alpha": 3.5,
+          "loss": 0.13562951338228946,
+          "residual_rms_scaled": 0.5208253322992066,
+          "clearance_rms_m": 0.01190873736307982,
+          "tangent_displacement_rms_m": 0.001377491596885425
+        }
+      ],
+      "epsilon_sweep": [
+        {
+          "epsilon_alpha": 0.005,
+          "Jd_fd_norm": 0.016432298490509735,
+          "Jd_autograd_functional_norm": 0.01644973133007673,
+          "Jd_torch_func_norm": 0.016449731330076725,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.00503031731210818,
+          "Jd_fd_relative_error_vs_torch_func": 0.005030317312108161,
+          "JVP_implementations_relative_error": 1.4356381027284472e-15,
+          "scalar_a_fd": 0.0002881011899269481,
+          "scalar_a_autodiff": 0.00028809751886321955,
+          "scalar_b_central_fd": -0.000661507295607322,
+          "loss_plus": 0.13460418106412902,
+          "loss_minus": 0.13460130005222976
+        },
+        {
+          "epsilon_alpha": 0.01,
+          "Jd_fd_norm": 0.016464736603414777,
+          "Jd_autograd_functional_norm": 0.01644973133007673,
+          "Jd_torch_func_norm": 0.016449731330076725,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.002341500622751486,
+          "Jd_fd_relative_error_vs_torch_func": 0.0023415006227516136,
+          "JVP_implementations_relative_error": 1.4356381027284472e-15,
+          "scalar_a_fd": 0.0002883245654575206,
+          "scalar_a_autodiff": 0.00028809751886321955,
+          "scalar_b_central_fd": -0.00015318176033174424,
+          "loss_plus": 0.13460562441358714,
+          "loss_minus": 0.134599857922278
+        },
+        {
+          "epsilon_alpha": 0.02,
+          "Jd_fd_norm": 0.016453797777749534,
+          "Jd_autograd_functional_norm": 0.01644973133007673,
+          "Jd_torch_func_norm": 0.016449731330076725,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.002392274929748976,
+          "Jd_fd_relative_error_vs_torch_func": 0.002392274929749071,
+          "JVP_implementations_relative_error": 1.4356381027284472e-15,
+          "scalar_a_fd": 0.00028816226805700174,
+          "scalar_a_autodiff": 0.00028809751886321955,
+          "scalar_b_central_fd": -4.165433123426432e-05,
+          "loss_plus": 0.13460850374151548,
+          "loss_minus": 0.1345969772507932
+        },
+        {
+          "epsilon_alpha": 0.05,
+          "Jd_fd_norm": 0.01644896515288915,
+          "Jd_autograd_functional_norm": 0.01644973133007673,
+          "Jd_torch_func_norm": 0.016449731330076725,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.0003954873826002564,
+          "Jd_fd_relative_error_vs_torch_func": 0.00039548738260023505,
+          "JVP_implementations_relative_error": 1.4356381027284472e-15,
+          "scalar_a_fd": 0.00028805920582353206,
+          "scalar_a_autodiff": 0.00028809751886321955,
+          "scalar_b_central_fd": -1.0972100339401434e-06,
+          "loss_plus": 0.13461715041579922,
+          "loss_minus": 0.13458834449521687
+        }
+      ]
+    },
+    {
+      "motion_id": "004489",
+      "activity": "running",
+      "n_height": 2,
+      "n_tangent_pairs": 0,
+      "latent_direction_norm": 0.08751311195292898,
+      "base_residual_norm": 0.5598252860443675,
+      "Jd_norm": 0.0019687670944885482,
+      "directional_loss_derivative": 7.788121202152235e-05,
+      "curvature_fd_alpha_0.05": 7.483877178526831e-05,
+      "quadratic_prediction_alpha_3.5": 0.07908205944292458,
+      "actual_loss_curve": [
+        {
+          "alpha": -1.0,
+          "loss": 0.07828502437730915,
+          "residual_rms_scaled": 0.3956893336376637,
+          "clearance_rms_m": 0.007913786672753274,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": -0.5,
+          "loss": 0.0783147716718166,
+          "residual_rms_scaled": 0.39576450490617926,
+          "clearance_rms_m": 0.007915290098123586,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": -0.1,
+          "loss": 0.07834369559692357,
+          "residual_rms_scaled": 0.3958375818360949,
+          "clearance_rms_m": 0.007916751636721897,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": -0.01,
+          "loss": 0.0783503038730589,
+          "residual_rms_scaled": 0.3958542758972269,
+          "clearance_rms_m": 0.007917085517944537,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 0.0,
+          "loss": 0.07835108772366449,
+          "residual_rms_scaled": 0.39585625604167096,
+          "clearance_rms_m": 0.007917125120833418,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 0.01,
+          "loss": 0.0783518715070335,
+          "residual_rms_scaled": 0.39585823600636,
+          "clearance_rms_m": 0.0079171647201272,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 0.05,
+          "loss": 0.07835503091175983,
+          "residual_rms_scaled": 0.39586621707784014,
+          "clearance_rms_m": 0.007917324341556804,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 0.1,
+          "loss": 0.07835896528327452,
+          "residual_rms_scaled": 0.39587615559231276,
+          "clearance_rms_m": 0.007917523111846255,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 0.25,
+          "loss": 0.07837078998630756,
+          "residual_rms_scaled": 0.395906024168129,
+          "clearance_rms_m": 0.007918120483362578,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 0.5,
+          "loss": 0.07839461349967963,
+          "residual_rms_scaled": 0.39596619426329727,
+          "clearance_rms_m": 0.007919323885265945,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 1.0,
+          "loss": 0.0784258278926191,
+          "residual_rms_scaled": 0.39604501737206366,
+          "clearance_rms_m": 0.007920900347441273,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 2.0,
+          "loss": 0.07847770164956656,
+          "residual_rms_scaled": 0.39617597516650743,
+          "clearance_rms_m": 0.007923519503330149,
+          "tangent_displacement_rms_m": null
+        },
+        {
+          "alpha": 3.5,
+          "loss": 0.07857832496597818,
+          "residual_rms_scaled": 0.39642988022089903,
+          "clearance_rms_m": 0.00792859760441798,
+          "tangent_displacement_rms_m": null
+        }
+      ],
+      "epsilon_sweep": [
+        {
+          "epsilon_alpha": 0.005,
+          "Jd_fd_norm": 0.0019733553764916933,
+          "Jd_autograd_functional_norm": 0.0019687670944885482,
+          "Jd_torch_func_norm": 0.0019687670944885482,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.0023383327688418875,
+          "Jd_fd_relative_error_vs_torch_func": 0.0023383327688418875,
+          "JVP_implementations_relative_error": 8.604704428424121e-19,
+          "scalar_a_fd": 7.816695371809512e-05,
+          "scalar_a_autodiff": 7.788121202152235e-05,
+          "scalar_b_central_fd": -8.77273675925494e-05,
+          "loss_plus": 0.07835147746184098,
+          "loss_minus": 0.0783506957923038
+        },
+        {
+          "epsilon_alpha": 0.01,
+          "Jd_fd_norm": 0.001979383592735991,
+          "Jd_autograd_functional_norm": 0.0019687670944885482,
+          "Jd_torch_func_norm": 0.0019687670944885482,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.005394466027934145,
+          "Jd_fd_relative_error_vs_torch_func": 0.005394466027934145,
+          "JVP_implementations_relative_error": 8.604704428424121e-19,
+          "scalar_a_fd": 7.838169873014555e-05,
+          "scalar_a_autodiff": 7.788121202152235e-05,
+          "scalar_b_central_fd": -6.723657741680711e-07,
+          "loss_plus": 0.0783518715070335,
+          "loss_minus": 0.0783503038730589
+        },
+        {
+          "epsilon_alpha": 0.02,
+          "Jd_fd_norm": 0.001979929076702069,
+          "Jd_autograd_functional_norm": 0.0019687670944885482,
+          "Jd_torch_func_norm": 0.0019687670944885482,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.00567208438866555,
+          "Jd_fd_relative_error_vs_torch_func": 0.00567208438866555,
+          "JVP_implementations_relative_error": 8.604704428424121e-19,
+          "scalar_a_fd": 7.841608462393068e-05,
+          "scalar_a_autodiff": 7.788121202152235e-05,
+          "scalar_b_central_fd": 2.639451813363225e-05,
+          "loss_plus": 0.0783526613242606,
+          "loss_minus": 0.07834952468087564
+        },
+        {
+          "epsilon_alpha": 0.05,
+          "Jd_fd_norm": 0.0019456192402475968,
+          "Jd_autograd_functional_norm": 0.0019687670944885482,
+          "Jd_torch_func_norm": 0.0019687670944885482,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.011757628561403388,
+          "Jd_fd_relative_error_vs_torch_func": 0.011757628561403388,
+          "JVP_implementations_relative_error": 8.604704428424121e-19,
+          "scalar_a_fd": 7.699279261211278e-05,
+          "scalar_a_autodiff": 7.788121202152235e-05,
+          "scalar_b_central_fd": 7.483877178526831e-05,
+          "loss_plus": 0.07835503091175983,
+          "loss_minus": 0.07834733163249862
+        }
+      ]
+    },
+    {
+      "motion_id": "M007440",
+      "activity": "deliberate_foot_lift",
+      "n_height": 26,
+      "n_tangent_pairs": 5,
+      "latent_direction_norm": 0.11726086713302494,
+      "base_residual_norm": 3.751329938337434,
+      "Jd_norm": 0.004945323004367166,
+      "directional_loss_derivative": -5.800059856372249e-05,
+      "curvature_fd_alpha_0.05": 4.409993770160269e-06,
+      "quadratic_prediction_alpha_3.5": 0.19527506892612942,
+      "actual_loss_curve": [
+        {
+          "alpha": -1.0,
+          "loss": 0.1955028173273368,
+          "residual_rms_scaled": 0.6253044335798952,
+          "clearance_rms_m": 0.01468881655620146,
+          "tangent_displacement_rms_m": 0.0014382806284627026
+        },
+        {
+          "alpha": -0.5,
+          "loss": 0.19548026266750312,
+          "residual_rms_scaled": 0.6252683626531941,
+          "clearance_rms_m": 0.014687929767603547,
+          "tangent_displacement_rms_m": 0.0014392450282935134
+        },
+        {
+          "alpha": -0.1,
+          "loss": 0.195456873500304,
+          "residual_rms_scaled": 0.6252309549283432,
+          "clearance_rms_m": 0.014687050707129336,
+          "tangent_displacement_rms_m": 0.001439167693156697
+        },
+        {
+          "alpha": -0.01,
+          "loss": 0.19545164437766355,
+          "residual_rms_scaled": 0.6252225913667284,
+          "clearance_rms_m": 0.014686853741988385,
+          "tangent_displacement_rms_m": 0.001439161709961627
+        },
+        {
+          "alpha": 0.0,
+          "loss": 0.19545105980926022,
+          "residual_rms_scaled": 0.6252216563895723,
+          "clearance_rms_m": 0.014686831739438352,
+          "tangent_displacement_rms_m": 0.001439160602565845
+        },
+        {
+          "alpha": 0.01,
+          "loss": 0.195450483815167,
+          "residual_rms_scaled": 0.6252207351250708,
+          "clearance_rms_m": 0.014686810047622387,
+          "tangent_displacement_rms_m": 0.0014391598288001147
+        },
+        {
+          "alpha": 0.05,
+          "loss": 0.19544816213103014,
+          "residual_rms_scaled": 0.6252170217309029,
+          "clearance_rms_m": 0.014686722630334511,
+          "tangent_displacement_rms_m": 0.0014391562543307067
+        },
+        {
+          "alpha": 0.1,
+          "loss": 0.19544525618465178,
+          "residual_rms_scaled": 0.6252123738133336,
+          "clearance_rms_m": 0.014686613172027673,
+          "tangent_displacement_rms_m": 0.0014391528770000784
+        },
+        {
+          "alpha": 0.25,
+          "loss": 0.1954365435037845,
+          "residual_rms_scaled": 0.6251984381039103,
+          "clearance_rms_m": 0.014686284816796895,
+          "tangent_displacement_rms_m": 0.0014391472539993975
+        },
+        {
+          "alpha": 0.5,
+          "loss": 0.19542207222942012,
+          "residual_rms_scaled": 0.6251752909855285,
+          "clearance_rms_m": 0.014685739199954403,
+          "tangent_displacement_rms_m": 0.001439143777782047
+        },
+        {
+          "alpha": 1.0,
+          "loss": 0.19539293007856662,
+          "residual_rms_scaled": 0.6251286748799268,
+          "clearance_rms_m": 0.014684636338119627,
+          "tangent_displacement_rms_m": 0.0014392439789455344
+        },
+        {
+          "alpha": 2.0,
+          "loss": 0.1953342951938541,
+          "residual_rms_scaled": 0.6250348713373584,
+          "clearance_rms_m": 0.014682405096418464,
+          "tangent_displacement_rms_m": 0.001439763757853726
+        },
+        {
+          "alpha": 3.5,
+          "loss": 0.19524450993047782,
+          "residual_rms_scaled": 0.62489120641993,
+          "clearance_rms_m": 0.014678982430485888,
+          "tangent_displacement_rms_m": 0.001440702291953987
+        }
+      ],
+      "epsilon_sweep": [
+        {
+          "epsilon_alpha": 0.005,
+          "Jd_fd_norm": 0.004960267509182205,
+          "Jd_autograd_functional_norm": 0.004945323004367165,
+          "Jd_torch_func_norm": 0.004945323004367166,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.005621510927365748,
+          "Jd_fd_relative_error_vs_torch_func": 0.005621510927365336,
+          "JVP_implementations_relative_error": 1.5789096533380497e-15,
+          "scalar_a_fd": -5.8387198956233455e-05,
+          "scalar_a_autodiff": -5.800059856372249e-05,
+          "scalar_b_central_fd": 0.0003693914674141041,
+          "loss_plus": 0.1954507724906588,
+          "loss_minus": 0.19545135636264835
+        },
+        {
+          "epsilon_alpha": 0.01,
+          "Jd_fd_norm": 0.004935203351770438,
+          "Jd_autograd_functional_norm": 0.004945323004367165,
+          "Jd_torch_func_norm": 0.004945323004367166,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.00483212190590541,
+          "Jd_fd_relative_error_vs_torch_func": 0.004832121905906219,
+          "JVP_implementations_relative_error": 1.5789096533380497e-15,
+          "scalar_a_fd": -5.802812482746944e-05,
+          "scalar_a_autodiff": -5.800059856372249e-05,
+          "scalar_b_central_fd": 8.574310095266213e-05,
+          "loss_plus": 0.195450483815167,
+          "loss_minus": 0.19545164437766355
+        },
+        {
+          "epsilon_alpha": 0.02,
+          "Jd_fd_norm": 0.004947444335238364,
+          "Jd_autograd_functional_norm": 0.004945323004367165,
+          "Jd_torch_func_norm": 0.004945323004367166,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.003151613867992825,
+          "Jd_fd_relative_error_vs_torch_func": 0.0031516138679922637,
+          "JVP_implementations_relative_error": 1.5789096533380497e-15,
+          "scalar_a_fd": -5.79398817660004e-05,
+          "scalar_a_autodiff": -5.800059856372249e-05,
+          "scalar_b_central_fd": 1.9496981251698742e-05,
+          "loss_plus": 0.19544990491102116,
+          "loss_minus": 0.1954522225062918
+        },
+        {
+          "epsilon_alpha": 0.05,
+          "Jd_fd_norm": 0.004940960037601719,
+          "Jd_autograd_functional_norm": 0.004945323004367165,
+          "Jd_torch_func_norm": 0.004945323004367166,
+          "Jd_fd_relative_error_vs_autograd_functional": 0.002298961106628804,
+          "Jd_fd_relative_error_vs_torch_func": 0.002298961106629191,
+          "JVP_implementations_relative_error": 1.5789096533380497e-15,
+          "scalar_a_fd": -5.806381444595221e-05,
+          "scalar_a_autodiff": -5.800059856372249e-05,
+          "scalar_b_central_fd": 4.409993770160269e-06,
+          "loss_plus": 0.19544816213103014,
+          "loss_minus": 0.19545396851247474
+        }
+      ]
+    }
+  ],
+  "damped_constraint_and_apg_decomposition": [
+    {
+      "motion_id": "M014280",
+      "residual_dimension": 4,
+      "latent_dimension": 25088,
+      "damping": 0.001934233676521865,
+      "linear_solve_relative_residual": 2.4713927441929636e-16,
+      "normal_energy_fraction": 4.324215291148005e-06,
+      "tangent_energy_fraction": 0.9999956740473076,
+      "original_Jd_norm": 0.001964993103748859,
+      "projected_Jd_norm": 3.256724508004794e-07,
+      "projected_to_original_Jd_ratio": 0.00016573719776085568,
+      "normal_vs_apg_parallel_cosine": 0.00017737932237602155,
+      "normal_vs_apg_orthogonal_cosine": 0.002147111141760177,
+      "apg_parallel_energy_fraction": 0.11516627408553352,
+      "apg_orthogonal_Jd_norm": 0.0018035859431158713
+    },
+    {
+      "motion_id": "M012187",
+      "residual_dimension": 42,
+      "latent_dimension": 25088,
+      "damping": 0.0016705988076530737,
+      "linear_solve_relative_residual": 2.2844727497003827e-16,
+      "normal_energy_fraction": 0.003643942088678732,
+      "tangent_energy_fraction": 0.996354938113608,
+      "original_Jd_norm": 0.016449731262144076,
+      "projected_Jd_norm": 2.070515814387018e-06,
+      "projected_to_original_Jd_ratio": 0.0001258692790335151,
+      "normal_vs_apg_parallel_cosine": -0.019708559452708142,
+      "normal_vs_apg_orthogonal_cosine": 0.06350281744904383,
+      "apg_parallel_energy_fraction": 0.01715545808548101,
+      "apg_orthogonal_Jd_norm": 0.016645935692818355
+    },
+    {
+      "motion_id": "004489",
+      "residual_dimension": 2,
+      "latent_dimension": 25088,
+      "damping": 0.003351659722049024,
+      "linear_solve_relative_residual": 2.2028046729652047e-16,
+      "normal_energy_fraction": 2.1237842864571e-05,
+      "tangent_energy_fraction": 0.9999787560508083,
+      "original_Jd_norm": 0.001968766791247731,
+      "projected_Jd_norm": 2.7693920648679896e-07,
+      "projected_to_original_Jd_ratio": 0.0001406663336547946,
+      "normal_vs_apg_parallel_cosine": 0.004738959773151705,
+      "normal_vs_apg_orthogonal_cosine": 0.003771512016117191,
+      "apg_parallel_energy_fraction": 0.036660725784660245,
+      "apg_orthogonal_Jd_norm": 0.001581195835052304
+    },
+    {
+      "motion_id": "M007440",
+      "residual_dimension": 36,
+      "latent_dimension": 25088,
+      "damping": 0.001896368205701153,
+      "linear_solve_relative_residual": 2.7739120531342734e-16,
+      "normal_energy_fraction": 0.00010077869050442652,
+      "tangent_energy_fraction": 0.9998991936729529,
+      "original_Jd_norm": 0.0049453230530083015,
+      "projected_Jd_norm": 5.994722814461036e-07,
+      "projected_to_original_Jd_ratio": 0.00012122004465617612,
+      "normal_vs_apg_parallel_cosine": 0.0018918665736961347,
+      "normal_vs_apg_orthogonal_cosine": 0.0099093491057259,
+      "apg_parallel_energy_fraction": 0.008251120773687873,
+      "apg_orthogonal_Jd_norm": 0.004903930534353041
+    }
+  ],
+  "decomposition_method": "explicit Jacobian over active residual coordinates; damped normal solve (J J^T + lambda I) u = Jd; d_normal=J^T u; not exact nullspace projection",
+  "limitations": [
+    "four representative motions, one checkpoint, one late MAR/inner state",
+    "does not establish a population curvature distribution"
+  ]
+}

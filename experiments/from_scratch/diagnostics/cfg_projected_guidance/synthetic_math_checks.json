@@ -1,0 +1,78 @@
+{
+  "linear_feasible_endpoints": {
+    "max_residual": 7.850462293418876e-17,
+    "expected": "zero at all alpha"
+  },
+  "nonlinear_feasible_endpoints": {
+    "endpoint_residuals": [
+      0.0,
+      0.0
+    ],
+    "alpha": [
+      -1.0,
+      -0.5,
+      -0.1,
+      -0.01,
+      0.0,
+      0.01,
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      3.5
+    ],
+    "residual": [
+      -0.10524429213646486,
+      -0.06986299279147798,
+      -0.01374605892187429,
+      -0.0013322021187206212,
+      0.0,
+      0.0013209376437000597,
+      0.006482064771134527,
+      0.012620363968195852,
+      0.028361860542238992,
+      0.042173642215453944,
+      0.0,
+      -0.47211357375148943,
+      -1.9806180834305394
+    ],
+    "max_abs_extrapolated": 1.9806180834305394
+  },
+  "locally_tangent_finite_distance": {
+    "directional_derivative": 0.0,
+    "residual_alpha_0.1": 0.010000000000000009,
+    "residual_alpha_0.5": 0.25
+  },
+  "improving_guidance": {
+    "r_conditional": 0.5,
+    "r_guided_alpha_1": 0.09999999999999998,
+    "loss_delta": -0.24
+  },
+  "damped_projection": {
+    "full_rank": {
+      "normal_fraction": 0.9999800002999958,
+      "tangent_fraction": 9.999800003201065e-11,
+      "projected_residual_norm": 8.543918306220383e-06,
+      "damping": 1e-05
+    },
+    "rank_deficient": {
+      "normal_fraction": 0.12328717808367122,
+      "tangent_fraction": 0.8767123287676165,
+      "projected_residual_norm": 1.3416381031672874e-06,
+      "damping": 1e-05
+    },
+    "nearly_singular": {
+      "normal_fraction": 0.12328520551643783,
+      "tangent_fraction": 0.8767123270260272,
+      "projected_residual_norm": 3.001036488069107e-06,
+      "damping": 1e-05
+    }
+  },
+  "zero_Jd": {
+    "jd_norm": 0.0,
+    "normal_norm": 0.0,
+    "finite": true
+  }
+}
