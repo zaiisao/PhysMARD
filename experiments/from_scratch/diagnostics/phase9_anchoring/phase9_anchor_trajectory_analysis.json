@@ -1,0 +1,1362 @@
+{
+  "Recorded": {
+    "trans_freq_3state_per_s": 2.640230515916575,
+    "trans_freq_2state_per_s": 0.9549945115257958,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.18273108785698713,
+        "overall": {
+          "n_episodes": 1786,
+          "duration_s": 0.37122060470324747,
+          "mean_speed_cm_s": 214.69634078482164,
+          "slow_speed_cm_s": 205.9622779957473,
+          "fast_jitter_rms_cm": 2.0634776894427196,
+          "net_disp_cm": 52.90421366220234,
+          "path_cm": 66.87666684327334
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1397,
+            "duration_s": 0.26249105225483177,
+            "mean_speed_cm_s": 214.4854497264045,
+            "slow_speed_cm_s": 208.0945399791606,
+            "fast_jitter_rms_cm": 1.6013916716193426,
+            "net_disp_cm": 44.69520319335422,
+            "path_cm": 47.02287165540871
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 367,
+            "duration_s": 0.6438692098092643,
+            "mean_speed_cm_s": 221.4047977214649,
+            "slow_speed_cm_s": 203.7068715862936,
+            "fast_jitter_rms_cm": 3.7923411297276526,
+            "net_disp_cm": 77.61279401306092,
+            "path_cm": 128.91118738591302
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 22,
+            "duration_s": 2.7272727272727275,
+            "mean_speed_cm_s": 116.17866409666614,
+            "slow_speed_cm_s": 108.18792169762106,
+            "fast_jitter_rms_cm": 2.565354249201239,
+            "net_disp_cm": 161.9923334901894,
+            "path_cm": 292.744068584098
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.5998473948114236,
+        "overall": {
+          "n_episodes": 3508,
+          "duration_s": 0.6168472063854048,
+          "mean_speed_cm_s": 3.224922534606981,
+          "slow_speed_cm_s": 2.6575153390591417,
+          "fast_jitter_rms_cm": 0.055849922074867886,
+          "net_disp_cm": 0.5255678559615133,
+          "path_cm": 1.1468337328834368
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2272,
+            "duration_s": 0.21397447183098592,
+            "mean_speed_cm_s": 3.7681640591016023,
+            "slow_speed_cm_s": 3.2022821041491465,
+            "fast_jitter_rms_cm": 0.05038091787843703,
+            "net_disp_cm": 0.3893674047664325,
+            "path_cm": 0.5674111995644745
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 976,
+            "duration_s": 0.7852459016393443,
+            "mean_speed_cm_s": 2.4721599401511174,
+            "slow_speed_cm_s": 1.8306111392687976,
+            "fast_jitter_rms_cm": 0.07220757694079233,
+            "net_disp_cm": 0.7836031755633293,
+            "path_cm": 1.7344729423623162
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 260,
+            "duration_s": 3.5051923076923073,
+            "mean_speed_cm_s": 1.3035823366729238,
+            "slow_speed_cm_s": 1.0011630648702425,
+            "fast_jitter_rms_cm": 0.04223648509467036,
+            "net_disp_cm": 0.7471253682070957,
+            "path_cm": 4.004188068457653
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.21742151733158926,
+        "overall": {
+          "n_episodes": 3621,
+          "duration_s": 0.2000414250207125,
+          "mean_speed_cm_s": 40.26973460915371,
+          "slow_speed_cm_s": 38.045254993684935,
+          "fast_jitter_rms_cm": 0.3961710278844555,
+          "net_disp_cm": 5.41544990222804,
+          "path_cm": 6.330734925401591
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 3449,
+            "duration_s": 0.17689185271093072,
+            "mean_speed_cm_s": 39.95277868105474,
+            "slow_speed_cm_s": 37.90771216866876,
+            "fast_jitter_rms_cm": 0.367906711408867,
+            "net_disp_cm": 4.6336665264722585,
+            "path_cm": 5.232357610921838
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 171,
+            "duration_s": 0.6587719298245615,
+            "mean_speed_cm_s": 46.59441736277502,
+            "slow_speed_cm_s": 40.85514048948915,
+            "fast_jitter_rms_cm": 0.9591111003482644,
+            "net_disp_cm": 21.075619176383032,
+            "path_cm": 28.050867229194207
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 1,
+            "duration_s": 1.6,
+            "mean_speed_cm_s": 51.92997975324829,
+            "slow_speed_cm_s": 31.940038691982693,
+            "fast_jitter_rms_cm": 1.6170461608780053,
+            "net_disp_cm": 23.897367003416637,
+            "path_cm": 80.49146861753485
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.8172689121430129,
+        "overall": {
+          "n_episodes": 3732,
+          "duration_s": 0.8005225080385853,
+          "mean_speed_cm_s": 20.341633463389716,
+          "slow_speed_cm_s": 18.421690198320828,
+          "fast_jitter_rms_cm": 0.48183954503402193,
+          "net_disp_cm": 5.521636597772838,
+          "path_cm": 8.521468632678612
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2021,
+            "duration_s": 0.24717961405244931,
+            "mean_speed_cm_s": 26.85670336882242,
+            "slow_speed_cm_s": 24.587948872022686,
+            "fast_jitter_rms_cm": 0.48662603708419594,
+            "net_disp_cm": 3.563732824056342,
+            "path_cm": 4.609714174247998
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1251,
+            "duration_s": 0.8145083932853716,
+            "mean_speed_cm_s": 13.956614001908253,
+            "slow_speed_cm_s": 12.373337781238506,
+            "fast_jitter_rms_cm": 0.5118035287907856,
+            "net_disp_cm": 6.814486251902775,
+            "path_cm": 10.287815992402818
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 460,
+            "duration_s": 3.1935869565217394,
+            "mean_speed_cm_s": 9.082292305637136,
+            "slow_speed_cm_s": 7.779255620535012,
+            "fast_jitter_rms_cm": 0.3793211882663851,
+            "net_disp_cm": 10.6076553137826,
+            "path_cm": 20.903979966316204
+          }
+        }
+      }
+    }
+  },
+  "AE_reconstructed": {
+    "trans_freq_3state_per_s": 2.640230515916575,
+    "trans_freq_2state_per_s": 0.9549945115257958,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.18273108785698713,
+        "overall": {
+          "n_episodes": 1786,
+          "duration_s": 0.37122060470324747,
+          "mean_speed_cm_s": 214.7167154794896,
+          "slow_speed_cm_s": 206.094105914347,
+          "fast_jitter_rms_cm": 2.0559040670637754,
+          "net_disp_cm": 52.97433685241692,
+          "path_cm": 66.90637821352335
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1397,
+            "duration_s": 0.26249105225483177,
+            "mean_speed_cm_s": 214.49129005004608,
+            "slow_speed_cm_s": 208.20207795204516,
+            "fast_jitter_rms_cm": 1.5974037871030722,
+            "net_disp_cm": 44.74338512860322,
+            "path_cm": 47.049120841710405
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 367,
+            "duration_s": 0.6438692098092643,
+            "mean_speed_cm_s": 221.47204767937083,
+            "slow_speed_cm_s": 203.92290521911937,
+            "fast_jitter_rms_cm": 3.7708256315109883,
+            "net_disp_cm": 77.73293013509316,
+            "path_cm": 128.94037381273117
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 22,
+            "duration_s": 2.7272727272727275,
+            "mean_speed_cm_s": 116.34000673295145,
+            "slow_speed_cm_s": 108.45745675453986,
+            "fast_jitter_rms_cm": 2.562662110380859,
+            "net_disp_cm": 162.62141973539696,
+            "path_cm": 293.00238564595014
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.5998473948114236,
+        "overall": {
+          "n_episodes": 3508,
+          "duration_s": 0.6168472063854048,
+          "mean_speed_cm_s": 4.570496378275821,
+          "slow_speed_cm_s": 3.5750795161802724,
+          "fast_jitter_rms_cm": 0.08185245360582814,
+          "net_disp_cm": 0.6681855359262696,
+          "path_cm": 1.5338426574361526
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2272,
+            "duration_s": 0.21397447183098592,
+            "mean_speed_cm_s": 5.49841846020066,
+            "slow_speed_cm_s": 4.47813481163401,
+            "fast_jitter_rms_cm": 0.07604655580111085,
+            "net_disp_cm": 0.4781813097922164,
+            "path_cm": 0.7787070326468025
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 976,
+            "duration_s": 0.7852459016393443,
+            "mean_speed_cm_s": 3.148617426812298,
+            "slow_speed_cm_s": 2.0882400146991538,
+            "fast_jitter_rms_cm": 0.10050354349005775,
+            "net_disp_cm": 0.8734993578827086,
+            "path_cm": 2.222838490545528
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 260,
+            "duration_s": 3.5051923076923073,
+            "mean_speed_cm_s": 1.799399787872598,
+            "slow_speed_cm_s": 1.265132293775192,
+            "fast_jitter_rms_cm": 0.06257374624163436,
+            "net_disp_cm": 1.5578136572612118,
+            "path_cm": 5.546181912846357
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.21742151733158926,
+        "overall": {
+          "n_episodes": 3621,
+          "duration_s": 0.2000414250207125,
+          "mean_speed_cm_s": 40.600156461366915,
+          "slow_speed_cm_s": 38.27538114169942,
+          "fast_jitter_rms_cm": 0.4001947857309064,
+          "net_disp_cm": 5.436849075954544,
+          "path_cm": 6.3720025423244815
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 3449,
+            "duration_s": 0.17689185271093072,
+            "mean_speed_cm_s": 40.29608992127724,
+            "slow_speed_cm_s": 38.146113713663,
+            "fast_jitter_rms_cm": 0.37214130883035373,
+            "net_disp_cm": 4.653867036897153,
+            "path_cm": 5.274757968128373
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 171,
+            "duration_s": 0.6587719298245615,
+            "mean_speed_cm_s": 46.67223821470468,
+            "slow_speed_cm_s": 40.92223731679946,
+            "fast_jitter_rms_cm": 0.9588737584532305,
+            "net_disp_cm": 21.119742977016454,
+            "path_cm": 28.077961870741795
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 1,
+            "duration_s": 1.6,
+            "mean_speed_cm_s": 50.99967340989554,
+            "slow_speed_cm_s": 31.506334497207277,
+            "fast_jitter_rms_cm": 1.622532280219771,
+            "net_disp_cm": 24.16704470330763,
+            "path_cm": 79.04949378533809
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.8172689121430129,
+        "overall": {
+          "n_episodes": 3732,
+          "duration_s": 0.8005225080385853,
+          "mean_speed_cm_s": 21.153527695381445,
+          "slow_speed_cm_s": 18.737886939289194,
+          "fast_jitter_rms_cm": 0.500795733981091,
+          "net_disp_cm": 5.604655061268407,
+          "path_cm": 8.940988391592954
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2021,
+            "duration_s": 0.24717961405244931,
+            "mean_speed_cm_s": 27.908032038077035,
+            "slow_speed_cm_s": 25.020385663243,
+            "fast_jitter_rms_cm": 0.5117389692892036,
+            "net_disp_cm": 3.596830067173157,
+            "path_cm": 4.826048347466287
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1251,
+            "duration_s": 0.8145083932853716,
+            "mean_speed_cm_s": 14.524195487339986,
+            "slow_speed_cm_s": 12.54098420291891,
+            "fast_jitter_rms_cm": 0.525408216757586,
+            "net_disp_cm": 6.851315695236723,
+            "path_cm": 10.718919318573523
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 460,
+            "duration_s": 3.1935869565217394,
+            "mean_speed_cm_s": 9.50666099032075,
+            "slow_speed_cm_s": 7.988746509046984,
+            "fast_jitter_rms_cm": 0.38578161547872014,
+            "net_disp_cm": 11.035615626425232,
+            "path_cm": 22.18468891230448
+          }
+        }
+      }
+    }
+  },
+  "A_101k_raw": {
+    "trans_freq_3state_per_s": 3.1964873765093302,
+    "trans_freq_2state_per_s": 1.0853457738748629,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.266309679529104,
+        "overall": {
+          "n_episodes": 2036,
+          "duration_s": 0.47676817288801576,
+          "mean_speed_cm_s": 198.67687439632428,
+          "slow_speed_cm_s": 187.48549579702362,
+          "fast_jitter_rms_cm": 2.3202199151602736,
+          "net_disp_cm": 56.8275598486486,
+          "path_cm": 77.45826006458182
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1443,
+            "duration_s": 0.27875952875952875,
+            "mean_speed_cm_s": 206.78932406290008,
+            "slow_speed_cm_s": 199.14053773286787,
+            "fast_jitter_rms_cm": 1.8312525630830652,
+            "net_disp_cm": 46.32654515900577,
+            "path_cm": 49.01679985140519
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 527,
+            "duration_s": 0.724573055028463,
+            "mean_speed_cm_s": 184.65782377991835,
+            "slow_speed_cm_s": 164.48396307055847,
+            "fast_jitter_rms_cm": 3.5465182420971177,
+            "net_disp_cm": 71.32771251257131,
+            "path_cm": 120.39920895316345
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 66,
+            "duration_s": 2.8272727272727276,
+            "mean_speed_cm_s": 133.24921994143145,
+            "slow_speed_cm_s": 116.32765084890104,
+            "fast_jitter_rms_cm": 3.219017956852623,
+            "net_disp_cm": 170.63640444360826,
+            "path_cm": 356.41503314536004
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.1532455853499019,
+        "overall": {
+          "n_episodes": 2283,
+          "duration_s": 0.20284713096802454,
+          "mean_speed_cm_s": 3.765575509887654,
+          "slow_speed_cm_s": 3.173490050604811,
+          "fast_jitter_rms_cm": 0.04269103005564474,
+          "net_disp_cm": 0.36200705275961514,
+          "path_cm": 0.5857765685288023
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2129,
+            "duration_s": 0.16120244246124943,
+            "mean_speed_cm_s": 3.759687301957861,
+            "slow_speed_cm_s": 3.2081964508030674,
+            "fast_jitter_rms_cm": 0.03784979263759355,
+            "net_disp_cm": 0.3002483089652603,
+            "path_cm": 0.42798385082791773
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 145,
+            "duration_s": 0.6962068965517243,
+            "mean_speed_cm_s": 3.8630223947487186,
+            "slow_speed_cm_s": 2.691764026723222,
+            "fast_jitter_rms_cm": 0.11043695485026829,
+            "net_disp_cm": 1.1386839298881244,
+            "path_cm": 2.484738476989094
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 9,
+            "duration_s": 2.1055555555555556,
+            "mean_speed_cm_s": 3.588486218518273,
+            "slow_speed_cm_s": 2.7246397662428845,
+            "fast_jitter_rms_cm": 0.09645051536792809,
+            "net_disp_cm": 2.4582535365982374,
+            "path_cm": 7.3181342639111016
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.5804447351209941,
+        "overall": {
+          "n_episodes": 5770,
+          "duration_s": 0.3599826689774697,
+          "mean_speed_cm_s": 34.52580745805182,
+          "slow_speed_cm_s": 30.401019003023617,
+          "fast_jitter_rms_cm": 0.54417380412596,
+          "net_disp_cm": 6.670424771687907,
+          "path_cm": 9.965946235778901
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 4433,
+            "duration_s": 0.2308143469433792,
+            "mean_speed_cm_s": 35.71752364742619,
+            "slow_speed_cm_s": 31.98361451832779,
+            "fast_jitter_rms_cm": 0.48110422105467865,
+            "net_disp_cm": 4.881867818003031,
+            "path_cm": 6.2590701500194585
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1272,
+            "duration_s": 0.7290880503144654,
+            "mean_speed_cm_s": 30.670764448871868,
+            "slow_speed_cm_s": 25.261222801401214,
+            "fast_jitter_rms_cm": 0.7542061820603607,
+            "net_disp_cm": 12.14192747305716,
+            "path_cm": 20.64432481385297
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 65,
+            "duration_s": 1.9461538461538463,
+            "mean_speed_cm_s": 28.69098961467234,
+            "slow_speed_cm_s": 23.049862835643292,
+            "fast_jitter_rms_cm": 0.7353472967787641,
+            "net_disp_cm": 21.576909995431848,
+            "path_cm": 53.807240649031016
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.733690320470896,
+        "overall": {
+          "n_episodes": 3888,
+          "duration_s": 0.6894032921810699,
+          "mean_speed_cm_s": 37.27058002268854,
+          "slow_speed_cm_s": 31.88800188853397,
+          "fast_jitter_rms_cm": 0.7308489087036414,
+          "net_disp_cm": 9.40507046739122,
+          "path_cm": 17.220257954795304
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2200,
+            "duration_s": 0.26095454545454544,
+            "mean_speed_cm_s": 43.98632569300417,
+            "slow_speed_cm_s": 38.63786042810204,
+            "fast_jitter_rms_cm": 0.6924559046127111,
+            "net_disp_cm": 6.340701296241639,
+            "path_cm": 8.421826583338218
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1351,
+            "duration_s": 0.7990007401924499,
+            "mean_speed_cm_s": 30.44778493953391,
+            "slow_speed_cm_s": 24.660252219552145,
+            "fast_jitter_rms_cm": 0.8314812075703415,
+            "net_disp_cm": 12.157909437365118,
+            "path_cm": 22.276077907367174
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 337,
+            "duration_s": 3.0470326409495545,
+            "mean_speed_cm_s": 20.780834273868134,
+            "slow_speed_cm_s": 16.798984131099857,
+            "fast_jitter_rms_cm": 0.5780606987070094,
+            "net_disp_cm": 18.373992509214172,
+            "path_cm": 54.38980175681601
+          }
+        }
+      }
+    }
+  },
+  "A_101k_ema": {
+    "trans_freq_3state_per_s": 3.1536772777167945,
+    "trans_freq_2state_per_s": 1.0853457738748629,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.2674405929801613,
+        "overall": {
+          "n_episodes": 2029,
+          "duration_s": 0.48003942828979795,
+          "mean_speed_cm_s": 200.51680242518398,
+          "slow_speed_cm_s": 189.22445158663228,
+          "fast_jitter_rms_cm": 2.275124277341459,
+          "net_disp_cm": 57.538272150531476,
+          "path_cm": 78.17446794421011
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1450,
+            "duration_s": 0.27075862068965517,
+            "mean_speed_cm_s": 207.86293446197556,
+            "slow_speed_cm_s": 200.05525279409582,
+            "fast_jitter_rms_cm": 1.7488373529990475,
+            "net_disp_cm": 44.68804095540513,
+            "path_cm": 47.432550166306086
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 498,
+            "duration_s": 0.7483935742971889,
+            "mean_speed_cm_s": 189.6806847763583,
+            "slow_speed_cm_s": 169.47197059189426,
+            "fast_jitter_rms_cm": 3.63828285384665,
+            "net_disp_cm": 78.63447066710854,
+            "path_cm": 127.74461685888197
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 81,
+            "duration_s": 2.5765432098765433,
+            "mean_speed_cm_s": 135.6340263235468,
+            "slow_speed_cm_s": 116.78091806264932,
+            "fast_jitter_rms_cm": 3.3154090822416142,
+            "net_disp_cm": 157.8707211835911,
+            "path_cm": 323.7281299004348
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.1562568127316329,
+        "overall": {
+          "n_episodes": 2323,
+          "duration_s": 0.20721050365906157,
+          "mean_speed_cm_s": 3.7152817306618773,
+          "slow_speed_cm_s": 3.1793479758530467,
+          "fast_jitter_rms_cm": 0.04129228705059327,
+          "net_disp_cm": 0.36982257983754524,
+          "path_cm": 0.6045895200087483
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2151,
+            "duration_s": 0.15960018596001863,
+            "mean_speed_cm_s": 3.7062931108194324,
+            "slow_speed_cm_s": 3.2170714907125997,
+            "fast_jitter_rms_cm": 0.03588211165642089,
+            "net_disp_cm": 0.3045239583710356,
+            "path_cm": 0.4263584798125359
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 160,
+            "duration_s": 0.7259375,
+            "mean_speed_cm_s": 3.8458868134293405,
+            "slow_speed_cm_s": 2.720393298639985,
+            "fast_jitter_rms_cm": 0.1091053739037537,
+            "net_disp_cm": 1.1294195218361025,
+            "path_cm": 2.570085296821867
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 12,
+            "duration_s": 1.825,
+            "mean_speed_cm_s": 3.5850907338540634,
+            "slow_speed_cm_s": 2.5368036334522417,
+            "fast_jitter_rms_cm": 0.10689173508052018,
+            "net_disp_cm": 1.9466412510619768,
+            "path_cm": 6.345893117671573
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.5763025942882058,
+        "overall": {
+          "n_episodes": 5682,
+          "duration_s": 0.36280359028511083,
+          "mean_speed_cm_s": 34.97230121128428,
+          "slow_speed_cm_s": 30.89716387041187,
+          "fast_jitter_rms_cm": 0.5455157349655768,
+          "net_disp_cm": 6.89881096280341,
+          "path_cm": 10.082789822918855
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 4366,
+            "duration_s": 0.23354328905176364,
+            "mean_speed_cm_s": 36.29289505757578,
+            "slow_speed_cm_s": 32.57964813966144,
+            "fast_jitter_rms_cm": 0.4819785505358444,
+            "net_disp_cm": 4.9847229916736575,
+            "path_cm": 6.3707385664932925
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1252,
+            "duration_s": 0.735423322683706,
+            "mean_speed_cm_s": 30.72946578037846,
+            "slow_speed_cm_s": 25.43145235695186,
+            "fast_jitter_rms_cm": 0.7590629390905534,
+            "net_disp_cm": 12.717917777961807,
+            "path_cm": 21.01951167769695
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 64,
+            "duration_s": 1.89140625,
+            "mean_speed_cm_s": 27.883507876681662,
+            "slow_speed_cm_s": 23.043171609604784,
+            "fast_jitter_rms_cm": 0.7024258545865258,
+            "net_disp_cm": 23.639222671775173,
+            "path_cm": 49.36466518810376
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.7325594070198387,
+        "overall": {
+          "n_episodes": 3753,
+          "duration_s": 0.7131761257660538,
+          "mean_speed_cm_s": 37.946421021209964,
+          "slow_speed_cm_s": 32.544390686995044,
+          "fast_jitter_rms_cm": 0.7421533055880135,
+          "net_disp_cm": 9.858400473661918,
+          "path_cm": 17.724788108712893
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2127,
+            "duration_s": 0.26377527033380344,
+            "mean_speed_cm_s": 45.14427778022151,
+            "slow_speed_cm_s": 39.636959761976634,
+            "fast_jitter_rms_cm": 0.7117853386474833,
+            "net_disp_cm": 6.528475686094587,
+            "path_cm": 8.758523897421105
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1273,
+            "duration_s": 0.7994108405341712,
+            "mean_speed_cm_s": 30.73042983657951,
+            "slow_speed_cm_s": 25.040089623295795,
+            "fast_jitter_rms_cm": 0.8386869095657603,
+            "net_disp_cm": 12.638161248720657,
+            "path_cm": 22.63732219399901
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 353,
+            "duration_s": 3.110056657223796,
+            "mean_speed_cm_s": 20.59830615326951,
+            "slow_speed_cm_s": 16.870398708534076,
+            "fast_jitter_rms_cm": 0.5770127611654529,
+            "net_disp_cm": 19.898385052998858,
+            "path_cm": 54.03523594681038
+          }
+        }
+      }
+    }
+  },
+  "B_101k_raw": {
+    "trans_freq_3state_per_s": 3.1545005488474205,
+    "trans_freq_2state_per_s": 1.1451701427003294,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.2682444953128406,
+        "overall": {
+          "n_episodes": 2143,
+          "duration_s": 0.45545963602426504,
+          "mean_speed_cm_s": 200.28701909773997,
+          "slow_speed_cm_s": 188.38763071699557,
+          "fast_jitter_rms_cm": 2.3096473113620517,
+          "net_disp_cm": 56.64821410232117,
+          "path_cm": 75.50562119884269
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1510,
+            "duration_s": 0.27119205298013244,
+            "mean_speed_cm_s": 207.85211922792627,
+            "slow_speed_cm_s": 199.61952571185373,
+            "fast_jitter_rms_cm": 1.7922810718429536,
+            "net_disp_cm": 44.449658452673276,
+            "path_cm": 47.38213901153042
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 574,
+            "duration_s": 0.7225609756097561,
+            "mean_speed_cm_s": 184.9283040341599,
+            "slow_speed_cm_s": 164.68941864578505,
+            "fast_jitter_rms_cm": 3.522384705408316,
+            "net_disp_cm": 77.33643023291312,
+            "path_cm": 121.92466071388493
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 59,
+            "duration_s": 2.5728813559322035,
+            "mean_speed_cm_s": 156.09381994373473,
+            "slow_speed_cm_s": 131.4827542193515,
+            "fast_jitter_rms_cm": 3.752219472231237,
+            "net_disp_cm": 167.57673905161855,
+            "path_cm": 343.67391647354265
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.1656856333115326,
+        "overall": {
+          "n_episodes": 2215,
+          "duration_s": 0.23227990970654627,
+          "mean_speed_cm_s": 3.917429521971894,
+          "slow_speed_cm_s": 3.370370357759828,
+          "fast_jitter_rms_cm": 0.04092490645683063,
+          "net_disp_cm": 0.406740626139035,
+          "path_cm": 0.6848880039970482
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2039,
+            "duration_s": 0.15806768023540954,
+            "mean_speed_cm_s": 3.9365148691485787,
+            "slow_speed_cm_s": 3.4351071028523155,
+            "fast_jitter_rms_cm": 0.03549149930163753,
+            "net_disp_cm": 0.3104446218194588,
+            "path_cm": 0.4287320044792208
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 149,
+            "duration_s": 0.8124161073825503,
+            "mean_speed_cm_s": 3.7771363831351428,
+            "slow_speed_cm_s": 2.649905227805674,
+            "fast_jitter_rms_cm": 0.1063874971697602,
+            "net_disp_cm": 1.2490237523942977,
+            "path_cm": 2.834181256415684
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 27,
+            "duration_s": 2.6351851851851853,
+            "mean_speed_cm_s": 3.25034266246876,
+            "slow_speed_cm_s": 2.4574474362630276,
+            "fast_jitter_rms_cm": 0.08999124620543165,
+            "net_disp_cm": 3.0307171815309553,
+            "path_cm": 8.168494982014575
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.5660698713756268,
+        "overall": {
+          "n_episodes": 5688,
+          "duration_s": 0.35618846694796064,
+          "mean_speed_cm_s": 35.78702422167841,
+          "slow_speed_cm_s": 31.58392820768311,
+          "fast_jitter_rms_cm": 0.5550838517689296,
+          "net_disp_cm": 6.927531739578237,
+          "path_cm": 10.050656126271758
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 4404,
+            "duration_s": 0.2278156221616712,
+            "mean_speed_cm_s": 37.07829834799571,
+            "slow_speed_cm_s": 33.211226923639224,
+            "fast_jitter_rms_cm": 0.49011232942250377,
+            "net_disp_cm": 4.897022939820959,
+            "path_cm": 6.274647018417365
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1214,
+            "duration_s": 0.7349670510708401,
+            "mean_speed_cm_s": 31.610065559186594,
+            "slow_speed_cm_s": 26.23418831906021,
+            "fast_jitter_rms_cm": 0.7829375019642381,
+            "net_disp_cm": 13.341727717981271,
+            "path_cm": 21.52697017994952
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 70,
+            "duration_s": 1.8635714285714289,
+            "mean_speed_cm_s": 26.987832278301738,
+            "slow_speed_cm_s": 21.983366489360865,
+            "fast_jitter_rms_cm": 0.6910874671482771,
+            "net_disp_cm": 23.435057973146485,
+            "path_cm": 48.58349683807104
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.7317555046871593,
+        "overall": {
+          "n_episodes": 3871,
+          "duration_s": 0.6907388271764402,
+          "mean_speed_cm_s": 37.99505340836461,
+          "slow_speed_cm_s": 32.415456444264684,
+          "fast_jitter_rms_cm": 0.7607946847978241,
+          "net_disp_cm": 9.943519159553817,
+          "path_cm": 17.22175460974946
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2251,
+            "duration_s": 0.26503776099511334,
+            "mean_speed_cm_s": 44.92259866960477,
+            "slow_speed_cm_s": 39.134605188183194,
+            "fast_jitter_rms_cm": 0.7464102531703124,
+            "net_disp_cm": 6.503689491203044,
+            "path_cm": 8.78443786417955
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1281,
+            "duration_s": 0.7925058548009368,
+            "mean_speed_cm_s": 30.39441317440819,
+            "slow_speed_cm_s": 24.708679344006903,
+            "fast_jitter_rms_cm": 0.8370861988162472,
+            "net_disp_cm": 12.869236869708274,
+            "path_cm": 22.455467388938647
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 339,
+            "duration_s": 3.132890855457227,
+            "mean_speed_cm_s": 20.716338826201177,
+            "slow_speed_cm_s": 16.921585184293125,
+            "fast_jitter_rms_cm": 0.5680216055527771,
+            "net_disp_cm": 21.728805875629714,
+            "path_cm": 53.469583294517946
+          }
+        }
+      }
+    }
+  },
+  "B_101k_ema": {
+    "trans_freq_3state_per_s": 3.2132272228320526,
+    "trans_freq_2state_per_s": 1.1427003293084523,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.27323141486810554,
+        "overall": {
+          "n_episodes": 2154,
+          "duration_s": 0.4620473537604457,
+          "mean_speed_cm_s": 199.4950525107761,
+          "slow_speed_cm_s": 187.9042370841218,
+          "fast_jitter_rms_cm": 2.302265883224717,
+          "net_disp_cm": 54.60448634264163,
+          "path_cm": 74.95913801298309
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1532,
+            "duration_s": 0.27062663185378594,
+            "mean_speed_cm_s": 207.2928524936663,
+            "slow_speed_cm_s": 199.52665394708137,
+            "fast_jitter_rms_cm": 1.793366508451341,
+            "net_disp_cm": 44.19133546221234,
+            "path_cm": 47.06387064988828
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 561,
+            "duration_s": 0.7278966131907308,
+            "mean_speed_cm_s": 185.09124940857055,
+            "slow_speed_cm_s": 163.9787834073306,
+            "fast_jitter_rms_cm": 3.5717463286818982,
+            "net_disp_cm": 72.8898319687523,
+            "path_cm": 120.77216035984667
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 61,
+            "duration_s": 2.8245901639344257,
+            "mean_speed_cm_s": 136.1229863886387,
+            "slow_speed_cm_s": 116.04582525831505,
+            "fast_jitter_rms_cm": 3.4080906742301735,
+            "net_disp_cm": 147.96298228640507,
+            "path_cm": 354.21231938463484
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.1526596904294746,
+        "overall": {
+          "n_episodes": 2257,
+          "duration_s": 0.20558263181214,
+          "mean_speed_cm_s": 3.7173738996993806,
+          "slow_speed_cm_s": 3.1663451428069402,
+          "fast_jitter_rms_cm": 0.04127258434362844,
+          "net_disp_cm": 0.3617806024452516,
+          "path_cm": 0.5960115115787421
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2103,
+            "duration_s": 0.1563480741797432,
+            "mean_speed_cm_s": 3.7110839696119196,
+            "slow_speed_cm_s": 3.201597642416858,
+            "fast_jitter_rms_cm": 0.0364662630285745,
+            "net_disp_cm": 0.29050548150093386,
+            "path_cm": 0.4117997645478871
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 138,
+            "duration_s": 0.7630434782608695,
+            "mean_speed_cm_s": 3.8252054089892082,
+            "slow_speed_cm_s": 2.6817656829466006,
+            "fast_jitter_rms_cm": 0.10773479338766764,
+            "net_disp_cm": 1.2065901062969542,
+            "path_cm": 2.7099074083571004
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 16,
+            "duration_s": 1.86875,
+            "mean_speed_cm_s": 3.614059817945355,
+            "slow_speed_cm_s": 2.7123425666238012,
+            "fast_jitter_rms_cm": 0.09976688918619393,
+            "net_disp_cm": 2.443522340843087,
+            "path_cm": 6.575990902233427
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.5741088947024199,
+        "overall": {
+          "n_episodes": 5800,
+          "duration_s": 0.35425,
+          "mean_speed_cm_s": 34.860671912486474,
+          "slow_speed_cm_s": 30.563523157170206,
+          "fast_jitter_rms_cm": 0.5525819346929468,
+          "net_disp_cm": 6.583519892447389,
+          "path_cm": 9.802611005951972
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 4521,
+            "duration_s": 0.2305795178057952,
+            "mean_speed_cm_s": 36.05325324955653,
+            "slow_speed_cm_s": 32.124245132574025,
+            "fast_jitter_rms_cm": 0.4912318034513382,
+            "net_disp_cm": 4.8106332174104915,
+            "path_cm": 6.242878520550162
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1214,
+            "duration_s": 0.7318369028006589,
+            "mean_speed_cm_s": 30.879310386676533,
+            "slow_speed_cm_s": 25.24230667202665,
+            "fast_jitter_rms_cm": 0.7739580911126589,
+            "net_disp_cm": 12.378999589469009,
+            "path_cm": 20.990164403284464
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 65,
+            "duration_s": 1.903846153846154,
+            "mean_speed_cm_s": 26.27163602694038,
+            "slow_speed_cm_s": 21.393257959686878,
+            "fast_jitter_rms_cm": 0.6850940800742052,
+            "net_disp_cm": 21.652878441025354,
+            "path_cm": 48.44662242348954
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.7267685851318945,
+        "overall": {
+          "n_episodes": 3842,
+          "duration_s": 0.6910072878709006,
+          "mean_speed_cm_s": 38.01968186376786,
+          "slow_speed_cm_s": 32.374150892659,
+          "fast_jitter_rms_cm": 0.7541533427925211,
+          "net_disp_cm": 9.472719320647876,
+          "path_cm": 17.208096347141453
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2233,
+            "duration_s": 0.2581952530228392,
+            "mean_speed_cm_s": 45.03528968210813,
+            "slow_speed_cm_s": 39.33274874329653,
+            "fast_jitter_rms_cm": 0.7307930942344286,
+            "net_disp_cm": 6.425835407700449,
+            "path_cm": 8.669712361741533
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1268,
+            "duration_s": 0.789353312302839,
+            "mean_speed_cm_s": 30.391084085564636,
+            "slow_speed_cm_s": 24.427767285884546,
+            "fast_jitter_rms_cm": 0.8394853995108793,
+            "net_disp_cm": 12.238337668733955,
+            "path_cm": 22.181363450654654
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 341,
+            "duration_s": 3.1595307917888564,
+            "mean_speed_cm_s": 20.445516832705863,
+            "slow_speed_cm_s": 16.354987880683705,
+            "fast_jitter_rms_cm": 0.5898201671659602,
+            "net_disp_cm": 19.141011731904356,
+            "path_cm": 54.62777010709241
+          }
+        }
+      }
+    }
+  },
+  "C_101k_raw": {
+    "trans_freq_3state_per_s": 3.193743139407245,
+    "trans_freq_2state_per_s": 1.1292535675082327,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.26283518639633746,
+        "overall": {
+          "n_episodes": 2094,
+          "duration_s": 0.456614135625597,
+          "mean_speed_cm_s": 192.08930365465037,
+          "slow_speed_cm_s": 180.43922081702812,
+          "fast_jitter_rms_cm": 2.268524032031915,
+          "net_disp_cm": 54.82503087110635,
+          "path_cm": 73.85258206623874
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1461,
+            "duration_s": 0.2747775496235455,
+            "mean_speed_cm_s": 199.3732134123827,
+            "slow_speed_cm_s": 191.33436807950102,
+            "fast_jitter_rms_cm": 1.7700928920484729,
+            "net_disp_cm": 43.685379604391734,
+            "path_cm": 46.69241085549785
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 575,
+            "duration_s": 0.726,
+            "mean_speed_cm_s": 178.5539609160998,
+            "slow_speed_cm_s": 158.50761023144287,
+            "fast_jitter_rms_cm": 3.4236427976255133,
+            "net_disp_cm": 71.68672046812536,
+            "path_cm": 117.97438991157831
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 58,
+            "duration_s": 2.3663793103448274,
+            "mean_speed_cm_s": 142.79671604464352,
+            "slow_speed_cm_s": 123.41966799355619,
+            "fast_jitter_rms_cm": 3.3722241234024337,
+            "net_disp_cm": 168.26570298117736,
+            "path_cm": 320.59345495972457
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.18286734248964465,
+        "overall": {
+          "n_episodes": 2372,
+          "duration_s": 0.2434654300168634,
+          "mean_speed_cm_s": 3.812031716018583,
+          "slow_speed_cm_s": 3.2408752241070884,
+          "fast_jitter_rms_cm": 0.04352742575283765,
+          "net_disp_cm": 0.4111554601270335,
+          "path_cm": 0.7240331421588829
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2145,
+            "duration_s": 0.1603030303030303,
+            "mean_speed_cm_s": 3.8201827481062374,
+            "slow_speed_cm_s": 3.303573393324139,
+            "fast_jitter_rms_cm": 0.03699342545575917,
+            "net_disp_cm": 0.3088266210219223,
+            "path_cm": 0.434019738380572
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 198,
+            "duration_s": 0.7861111111111111,
+            "mean_speed_cm_s": 3.8071287146011743,
+            "slow_speed_cm_s": 2.675504799003067,
+            "fast_jitter_rms_cm": 0.10785896030636798,
+            "net_disp_cm": 1.2035292366359758,
+            "path_cm": 2.751879701397243
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 29,
+            "duration_s": 2.6896551724137927,
+            "mean_speed_cm_s": 3.2426120764540114,
+            "slow_speed_cm_s": 2.4634880241079133,
+            "fast_jitter_rms_cm": 0.08758903939540039,
+            "net_disp_cm": 2.5699607060474863,
+            "path_cm": 8.329727361996182
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.5542974711140178,
+        "overall": {
+          "n_episodes": 5625,
+          "duration_s": 0.3518488888888889,
+          "mean_speed_cm_s": 33.82035717775891,
+          "slow_speed_cm_s": 29.903574234392867,
+          "fast_jitter_rms_cm": 0.5214049846776345,
+          "net_disp_cm": 6.668368513287805,
+          "path_cm": 9.571425837568174
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 4357,
+            "duration_s": 0.22825338535689696,
+            "mean_speed_cm_s": 34.690093007002105,
+            "slow_speed_cm_s": 31.124430937784176,
+            "fast_jitter_rms_cm": 0.4576107009719263,
+            "net_disp_cm": 4.674758405939469,
+            "path_cm": 5.968520271247436
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1218,
+            "duration_s": 0.7335385878489327,
+            "mean_speed_cm_s": 30.97285768034786,
+            "slow_speed_cm_s": 25.824287856064313,
+            "fast_jitter_rms_cm": 0.743754397017509,
+            "net_disp_cm": 13.033899276370445,
+            "path_cm": 20.876151184225783
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 50,
+            "duration_s": 1.824,
+            "mean_speed_cm_s": 27.39666477443984,
+            "slow_speed_cm_s": 22.889537276957885,
+            "fast_jitter_rms_cm": 0.6640071821937018,
+            "net_disp_cm": 25.32722387892875,
+            "path_cm": 48.145507442178044
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.7371648136036625,
+        "overall": {
+          "n_episodes": 3814,
+          "duration_s": 0.7060959622443629,
+          "mean_speed_cm_s": 36.746382679766214,
+          "slow_speed_cm_s": 31.49106761499636,
+          "fast_jitter_rms_cm": 0.7186083944184686,
+          "net_disp_cm": 9.614513205900144,
+          "path_cm": 16.605242745225862
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2156,
+            "duration_s": 0.26356679035250463,
+            "mean_speed_cm_s": 44.42859200151624,
+            "slow_speed_cm_s": 38.902192247660885,
+            "fast_jitter_rms_cm": 0.7189919362823493,
+            "net_disp_cm": 6.427072483786709,
+            "path_cm": 8.578289071153966
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1306,
+            "duration_s": 0.7904287901990811,
+            "mean_speed_cm_s": 28.714705493250566,
+            "slow_speed_cm_s": 23.383174225535104,
+            "fast_jitter_rms_cm": 0.7710300470664527,
+            "net_disp_cm": 11.811796415865961,
+            "path_cm": 20.80314138901981
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 352,
+            "duration_s": 3.1036931818181817,
+            "mean_speed_cm_s": 19.49219832719911,
+            "slow_speed_cm_s": 16.180056417870492,
+            "fast_jitter_rms_cm": 0.5217629551662134,
+            "net_disp_cm": 20.985167537324028,
+            "path_cm": 50.195175962567085
+          }
+        }
+      }
+    }
+  },
+  "C_101k_ema": {
+    "trans_freq_3state_per_s": 3.1874313940724477,
+    "trans_freq_2state_per_s": 1.1333699231613612,
+    "regimes": {
+      "airborne": {
+        "coverage": 0.2746348375844779,
+        "overall": {
+          "n_episodes": 2128,
+          "duration_s": 0.4700422932330827,
+          "mean_speed_cm_s": 200.3080227917491,
+          "slow_speed_cm_s": 188.97878318065472,
+          "fast_jitter_rms_cm": 2.310855721652102,
+          "net_disp_cm": 55.95479602520243,
+          "path_cm": 76.18250480054074
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 1508,
+            "duration_s": 0.2739389920424403,
+            "mean_speed_cm_s": 208.51049621145813,
+            "slow_speed_cm_s": 201.06089953617223,
+            "fast_jitter_rms_cm": 1.8002066468686433,
+            "net_disp_cm": 45.18761927080088,
+            "path_cm": 48.01217790947692
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 553,
+            "duration_s": 0.7172694394213381,
+            "mean_speed_cm_s": 185.7523042259032,
+            "slow_speed_cm_s": 164.91462330509736,
+            "fast_jitter_rms_cm": 3.583818819633182,
+            "net_disp_cm": 72.86898821008069,
+            "path_cm": 119.90535900981293
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 67,
+            "duration_s": 2.843283582089552,
+            "mean_speed_cm_s": 135.83014891102547,
+            "slow_speed_cm_s": 115.66011074875621,
+            "fast_jitter_rms_cm": 3.2975752976210395,
+            "net_disp_cm": 158.6914268819166,
+            "path_cm": 349.34839396467135
+          }
+        }
+      },
+      "sticking": {
+        "coverage": 0.15894102899498583,
+        "overall": {
+          "n_episodes": 2296,
+          "duration_s": 0.21363240418118468,
+          "mean_speed_cm_s": 3.6302433172725728,
+          "slow_speed_cm_s": 3.051412680854978,
+          "fast_jitter_rms_cm": 0.04384004967906314,
+          "net_disp_cm": 0.3710849557951347,
+          "path_cm": 0.620677521872712
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2131,
+            "duration_s": 0.16069920225246365,
+            "mean_speed_cm_s": 3.620303710085376,
+            "slow_speed_cm_s": 3.080032638256073,
+            "fast_jitter_rms_cm": 0.03903674219061678,
+            "net_disp_cm": 0.2964242128217505,
+            "path_cm": 0.424840992362016
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 149,
+            "duration_s": 0.77248322147651,
+            "mean_speed_cm_s": 3.7702568755843444,
+            "slow_speed_cm_s": 2.6757905615893853,
+            "fast_jitter_rms_cm": 0.1064684699034965,
+            "net_disp_cm": 1.2169702936476583,
+            "path_cm": 2.6992733594607468
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 16,
+            "duration_s": 2.059375,
+            "mean_speed_cm_s": 3.6501984877389595,
+            "slow_speed_cm_s": 2.737573090157446,
+            "fast_jitter_rms_cm": 0.10035340245647582,
+            "net_disp_cm": 2.4376554518110995,
+            "path_cm": 7.34673155853996
+          }
+        }
+      },
+      "sliding": {
+        "coverage": 0.5664241334205363,
+        "overall": {
+          "n_episodes": 5716,
+          "duration_s": 0.354574877536739,
+          "mean_speed_cm_s": 34.207452992040196,
+          "slow_speed_cm_s": 30.17050500798513,
+          "fast_jitter_rms_cm": 0.5316857702523964,
+          "net_disp_cm": 6.510963514954975,
+          "path_cm": 9.601256251621805
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 4465,
+            "duration_s": 0.22973124300111983,
+            "mean_speed_cm_s": 35.42175829920709,
+            "slow_speed_cm_s": 31.71384556556096,
+            "fast_jitter_rms_cm": 0.47263668122138763,
+            "net_disp_cm": 4.765349738680429,
+            "path_cm": 6.095373176952713
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1181,
+            "duration_s": 0.7338272650296359,
+            "mean_speed_cm_s": 30.045464136407016,
+            "slow_speed_cm_s": 24.803605085450062,
+            "fast_jitter_rms_cm": 0.7453482904500871,
+            "net_disp_cm": 12.141411816847384,
+            "path_cm": 20.479606918204468
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 70,
+            "duration_s": 1.9192857142857143,
+            "mean_speed_cm_s": 26.970819306362923,
+            "slow_speed_cm_s": 22.27469384995421,
+            "fast_jitter_rms_cm": 0.6933821441092689,
+            "net_disp_cm": 22.862478751110856,
+            "path_cm": 49.69319612538435
+          }
+        }
+      },
+      "all_grounded": {
+        "coverage": 0.7253651624155222,
+        "overall": {
+          "n_episodes": 3823,
+          "duration_s": 0.6931336646612609,
+          "mean_speed_cm_s": 37.18463379456843,
+          "slow_speed_cm_s": 31.885650288817832,
+          "fast_jitter_rms_cm": 0.7276429682557037,
+          "net_disp_cm": 9.279993104115917,
+          "path_cm": 16.69947241930575
+        },
+        "by_duration": {
+          "short_lt_0.5s": {
+            "n_episodes": 2238,
+            "duration_s": 0.25844504021447723,
+            "mean_speed_cm_s": 44.07796653809147,
+            "slow_speed_cm_s": 38.632278799520215,
+            "fast_jitter_rms_cm": 0.7124400557335951,
+            "net_disp_cm": 6.321831633867156,
+            "path_cm": 8.443353006979214
+          },
+          "medium_0.5_to_1.5s": {
+            "n_episodes": 1246,
+            "duration_s": 0.7962279293739967,
+            "mean_speed_cm_s": 29.477817676759226,
+            "slow_speed_cm_s": 24.027033663800264,
+            "fast_jitter_rms_cm": 0.8020867289756267,
+            "net_disp_cm": 11.805799087374403,
+            "path_cm": 21.46857488715973
+          },
+          "long_ge_1.5s": {
+            "n_episodes": 339,
+            "duration_s": 3.183923303834808,
+            "mean_speed_cm_s": 20.002964776237107,
+            "slow_speed_cm_s": 16.230434087696768,
+            "fast_jitter_rms_cm": 0.5543898483956884,
+            "net_disp_cm": 19.525453621156167,
+            "path_cm": 53.675559645974545
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "C_101k_ema": {
+    "P0": {
+      "frozen": {
+        "grounded_speed_cm_s": 31.254839018573428,
+        "grounded_slow_drift_cm_s": 26.19663229690611,
+        "grounded_fast_jitter_cm": 0.6218257857207317,
+        "grounded_net_disp_cm": 6.945210223140211,
+        "grounded_net_disp_med_cm": 9.138956130454034,
+        "grounded_net_disp_long_cm": 12.921192660927773,
+        "sole_pen_mean_mm": 4.4099654071033,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.0,
+        "root_shift_cm": 0.0,
+        "joint_mpjpe_cm": 0.0,
+        "bone_max_diff_mm": 0.0
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 31.254839018573428,
+        "grounded_slow_drift_cm_s": 26.19663229690611,
+        "grounded_fast_jitter_cm": 0.6218257857207317,
+        "grounded_net_disp_cm": 6.945210223140211,
+        "grounded_net_disp_med_cm": 9.138956130454034,
+        "grounded_net_disp_long_cm": 12.921192660927773,
+        "sole_pen_mean_mm": 4.4099654071033,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.0,
+        "root_shift_cm": 0.0,
+        "joint_mpjpe_cm": 0.0,
+        "bone_max_diff_mm": 0.0
+      }
+    },
+    "P1": {
+      "frozen": {
+        "grounded_speed_cm_s": 32.016542318529446,
+        "grounded_slow_drift_cm_s": 26.797841615985202,
+        "grounded_fast_jitter_cm": 0.6810409602400295,
+        "grounded_net_disp_cm": 6.953959403967841,
+        "grounded_net_disp_med_cm": 9.085243759563927,
+        "grounded_net_disp_long_cm": 13.050550401210785,
+        "sole_pen_mean_mm": 1.7143034026958048,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.3658897598506883,
+        "root_shift_cm": 1.6034342837519944,
+        "joint_mpjpe_cm": 1.544935372658074,
+        "bone_max_diff_mm": 0.6470158696174622
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 31.161681513471233,
+        "grounded_slow_drift_cm_s": 25.13479451829106,
+        "grounded_fast_jitter_cm": 0.7450113426109043,
+        "grounded_net_disp_cm": 6.908213798147303,
+        "grounded_net_disp_med_cm": 9.505975764348753,
+        "grounded_net_disp_long_cm": 5.561605784628127,
+        "sole_pen_mean_mm": 2.5373171200044453,
+        "sticking_coverage": 0.13461417714614649,
+        "grounded_coverage": 0.672663602509008,
+        "airborne_ankle_shift_cm": 0.3774961514864117,
+        "root_shift_cm": 1.6034342837519944,
+        "joint_mpjpe_cm": 1.544935372658074,
+        "bone_max_diff_mm": 0.6470158696174622
+      }
+    },
+    "P2_hard": {
+      "frozen": {
+        "grounded_speed_cm_s": 8.71083635068369,
+        "grounded_slow_drift_cm_s": 7.943828056894413,
+        "grounded_fast_jitter_cm": 0.14373772937817827,
+        "grounded_net_disp_cm": 3.459398948734021,
+        "grounded_net_disp_med_cm": 5.400055403676533,
+        "grounded_net_disp_long_cm": 11.641453385353088,
+        "sole_pen_mean_mm": 1.7163154378067702,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.37703434412833303,
+        "root_shift_cm": 1.4034154592081904,
+        "joint_mpjpe_cm": 1.4197856280952692,
+        "bone_max_diff_mm": 0.7703833281993866
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 12.62655528408608,
+        "grounded_slow_drift_cm_s": 11.5476097748536,
+        "grounded_fast_jitter_cm": 0.289397085715432,
+        "grounded_net_disp_cm": 4.28406826074386,
+        "grounded_net_disp_med_cm": 6.8577956238618265,
+        "grounded_net_disp_long_cm": 6.955220540364583,
+        "sole_pen_mean_mm": 2.660589636070654,
+        "sticking_coverage": 0.35603528688509967,
+        "grounded_coverage": 0.6770745112890939,
+        "airborne_ankle_shift_cm": 0.3743497787218075,
+        "root_shift_cm": 1.4034154592081904,
+        "joint_mpjpe_cm": 1.4197856280952692,
+        "bone_max_diff_mm": 0.7703833281993866
+      }
+    },
+    "P2_soft": {
+      "frozen": {
+        "grounded_speed_cm_s": 12.312604363358805,
+        "grounded_slow_drift_cm_s": 11.448778787214575,
+        "grounded_fast_jitter_cm": 0.19650211108501267,
+        "grounded_net_disp_cm": 4.366260139604365,
+        "grounded_net_disp_med_cm": 6.521726124085994,
+        "grounded_net_disp_long_cm": 12.30713066458702,
+        "sole_pen_mean_mm": 1.7158629867481068,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.4133520321920514,
+        "root_shift_cm": 1.4409241871908307,
+        "joint_mpjpe_cm": 1.4552443474531174,
+        "bone_max_diff_mm": 0.6374403834342957
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 14.852860918196772,
+        "grounded_slow_drift_cm_s": 13.83881326101033,
+        "grounded_fast_jitter_cm": 0.302563531299889,
+        "grounded_net_disp_cm": 5.187929422892568,
+        "grounded_net_disp_med_cm": 8.222300284956292,
+        "grounded_net_disp_long_cm": 7.002107421557109,
+        "sole_pen_mean_mm": 2.683092246297747,
+        "sticking_coverage": 0.30391121280359046,
+        "grounded_coverage": 0.6833007145630455,
+        "airborne_ankle_shift_cm": 0.3874436658225022,
+        "root_shift_cm": 1.4409241871908307,
+        "joint_mpjpe_cm": 1.4552443474531174,
+        "bone_max_diff_mm": 0.6374403834342957
+      }
+    },
+    "P3_init": {
+      "frozen": {
+        "grounded_speed_cm_s": 10.388581802104502,
+        "grounded_slow_drift_cm_s": 7.593278377005888,
+        "grounded_fast_jitter_cm": 0.3314662223065395,
+        "grounded_net_disp_cm": 1.7625010382381494,
+        "grounded_net_disp_med_cm": 2.5618855682469794,
+        "grounded_net_disp_long_cm": 2.694205545820296,
+        "sole_pen_mean_mm": 1.7192568280734122,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.7196168892551214,
+        "root_shift_cm": 2.480957880616188,
+        "joint_mpjpe_cm": 2.54948983900249,
+        "bone_max_diff_mm": 2.4861983954906464
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 13.971091229459267,
+        "grounded_slow_drift_cm_s": 10.785699763762757,
+        "grounded_fast_jitter_cm": 0.4893301539515297,
+        "grounded_net_disp_cm": 2.786349769962464,
+        "grounded_net_disp_med_cm": 3.8650078535708903,
+        "grounded_net_disp_long_cm": 2.3883058888216815,
+        "sole_pen_mean_mm": 2.6681317627662793,
+        "sticking_coverage": 0.407711473013583,
+        "grounded_coverage": 0.6718804048003445,
+        "airborne_ankle_shift_cm": 0.842190258554183,
+        "root_shift_cm": 2.480957880616188,
+        "joint_mpjpe_cm": 2.54948983900249,
+        "bone_max_diff_mm": 2.4861983954906464
+      }
+    },
+    "P3_robust": {
+      "frozen": {
+        "grounded_speed_cm_s": 9.933850789963103,
+        "grounded_slow_drift_cm_s": 7.502946101600886,
+        "grounded_fast_jitter_cm": 0.31218734689871913,
+        "grounded_net_disp_cm": 1.6704595852231043,
+        "grounded_net_disp_med_cm": 2.289843165221144,
+        "grounded_net_disp_long_cm": 2.912788523361087,
+        "sole_pen_mean_mm": 1.7204409930855036,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.5749500379897654,
+        "root_shift_cm": 1.8824318749830127,
+        "joint_mpjpe_cm": 1.8959675030782819,
+        "bone_max_diff_mm": 1.5248969197273254
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 12.706414399163227,
+        "grounded_slow_drift_cm_s": 10.01350011804326,
+        "grounded_fast_jitter_cm": 0.43110582285979077,
+        "grounded_net_disp_cm": 2.5747657072303936,
+        "grounded_net_disp_med_cm": 3.5751768985956716,
+        "grounded_net_disp_long_cm": 3.919145684999724,
+        "sole_pen_mean_mm": 2.6778036350151524,
+        "sticking_coverage": 0.4086757420824146,
+        "grounded_coverage": 0.6742876668504637,
+        "airborne_ankle_shift_cm": 0.624933673243504,
+        "root_shift_cm": 1.8824318749830127,
+        "joint_mpjpe_cm": 1.8959675030782819,
+        "bone_max_diff_mm": 1.5248969197273254
+      }
+    },
+    "P4": {
+      "frozen": {
+        "grounded_speed_cm_s": 13.023228541707988,
+        "grounded_slow_drift_cm_s": 10.495648975579531,
+        "grounded_fast_jitter_cm": 0.33215340492008194,
+        "grounded_net_disp_cm": 2.365133098657272,
+        "grounded_net_disp_med_cm": 2.9669098809770675,
+        "grounded_net_disp_long_cm": 2.824430314823985,
+        "sole_pen_mean_mm": 1.7227036994881928,
+        "sticking_coverage": 0.13039841270956543,
+        "grounded_coverage": 0.6513049302775737,
+        "airborne_ankle_shift_cm": 0.5668594548478723,
+        "root_shift_cm": 1.9463312765583396,
+        "joint_mpjpe_cm": 1.9332132395356894,
+        "bone_max_diff_mm": 1.3932377099990845
+      },
+      "reinferred": {
+        "grounded_speed_cm_s": 16.031469047784586,
+        "grounded_slow_drift_cm_s": 12.989871422279752,
+        "grounded_fast_jitter_cm": 0.46631835969610513,
+        "grounded_net_disp_cm": 3.2654127091046092,
+        "grounded_net_disp_med_cm": 4.147610250246223,
+        "grounded_net_disp_long_cm": 3.7845637615149217,
+        "sole_pen_mean_mm": 2.6700235524913296,
+        "sticking_coverage": 0.4005379869803738,
+        "grounded_coverage": 0.6739177688912801,
+        "airborne_ankle_shift_cm": 0.5980109688243829,
+        "root_shift_cm": 1.9463312765583396,
+        "joint_mpjpe_cm": 1.9332132395356894,
+        "bone_max_diff_mm": 1.3932377099990845
+      }
+    }
+  },
+  "Recorded_ctrl": {
+    "P0": {
+      "grounded_speed_cm_s": 17.568815164418826,
+      "grounded_slow_drift_cm_s": 15.76289910710787,
+      "grounded_fast_jitter_cm": 0.4043656263093761,
+      "grounded_net_disp_cm": 5.067196059363295,
+      "grounded_net_disp_med_cm": 3.95076578678514,
+      "grounded_net_disp_long_cm": 11.816987782716751,
+      "sole_pen_mean_mm": 5.940356524661183,
+      "sticking_coverage": 0.6144579346974761,
+      "grounded_coverage": 0.8389613172006076,
+      "airborne_ankle_shift_cm": 0.0,
+      "root_shift_cm": 0.0,
+      "joint_mpjpe_cm": 0.0,
+      "bone_max_diff_mm": 0.0
+    },
+    "P3_robust": {
+      "grounded_speed_cm_s": 5.4279817036137405,
+      "grounded_slow_drift_cm_s": 4.541081370942672,
+      "grounded_fast_jitter_cm": 0.2006429165803318,
+      "grounded_net_disp_cm": 1.006710960234471,
+      "grounded_net_disp_med_cm": 0.9198952700272598,
+      "grounded_net_disp_long_cm": 1.3716822841929066,
+      "sole_pen_mean_mm": 2.2036432405002415,
+      "sticking_coverage": 0.6144579346974761,
+      "grounded_coverage": 0.8389613172006076,
+      "airborne_ankle_shift_cm": 0.9025302220834419,
+      "root_shift_cm": 2.5204685563221574,
+      "joint_mpjpe_cm": 2.5269493414089084,
+      "bone_max_diff_mm": 1.0021306574344635
+    }
+  },
+  "AE_ctrl": {
+    "P0": {
+      "grounded_speed_cm_s": 18.040758213779014,
+      "grounded_slow_drift_cm_s": 15.92089837862496,
+      "grounded_fast_jitter_cm": 0.421694367686665,
+      "grounded_net_disp_cm": 5.289599671304811,
+      "grounded_net_disp_med_cm": 3.9856710918208282,
+      "grounded_net_disp_long_cm": 12.63776609301567,
+      "sole_pen_mean_mm": 6.552172591909766,
+      "sticking_coverage": 0.6144579346974761,
+      "grounded_coverage": 0.8389613172006076,
+      "airborne_ankle_shift_cm": 0.0,
+      "root_shift_cm": 0.0,
+      "joint_mpjpe_cm": 0.0,
+      "bone_max_diff_mm": 0.0
+    },
+    "P3_robust": {
+      "grounded_speed_cm_s": 5.537660327579873,
+      "grounded_slow_drift_cm_s": 4.540211373103811,
+      "grounded_fast_jitter_cm": 0.204160683125059,
+      "grounded_net_disp_cm": 1.0182922418626994,
+      "grounded_net_disp_med_cm": 0.9276503841988938,
+      "grounded_net_disp_long_cm": 1.4238293795949881,
+      "sole_pen_mean_mm": 2.408273587934673,
+      "sticking_coverage": 0.6144579346974761,
+      "grounded_coverage": 0.8389613172006076,
+      "airborne_ankle_shift_cm": 0.8917992920032702,
+      "root_shift_cm": 2.612105142325163,
+      "joint_mpjpe_cm": 2.6110723381862044,
+      "bone_max_diff_mm": 1.0335113853216171
+    }
+  },
+  "runtime_s": 126.64399337768555
+}
