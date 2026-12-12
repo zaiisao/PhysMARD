@@ -287,7 +287,8 @@ class MARDM(nn.Module):
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False,
                          contact=None, mar_index=0, mar_steps=18, cfg_schedule=None,
-                         guidance_recorder=None):
+                         guidance_recorder=None, cfg_intervention=None,
+                         transition_callback=None):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -299,7 +300,7 @@ class MARDM(nn.Module):
         b_orig, l = latents.shape[:2]
         logits = self.forward(latents, cond_vector, padding_mask, mask=reorder_mask, contact=contact)
         scheduled = cfg_schedule is not None
-        paired = cfg != 1 or scheduled or guidance_recorder is not None
+        paired = cfg != 1 or scheduled or guidance_recorder is not None or cfg_intervention is not None
         if paired:
             aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask,
                                       contact=contact)
@@ -312,9 +313,18 @@ class MARDM(nn.Module):
             mixed_logits = (mixed_logits.reshape(b * l, d))[mask2]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
+        token_groups = None
+        if guidance_recorder is not None:
+            if mask is None:
+                token_groups = torch.arange(b_orig, device=latents.device).repeat_interleave(l)
+            else:
+                token_groups = torch.arange(b_orig, device=latents.device).unsqueeze(1).expand(b_orig, l)[mask]
         output = self.DiffMLPs.sample(mixed_logits, 1, cfg, mar_index=mar_index,
                                       mar_steps=mar_steps, cfg_schedule=cfg_schedule,
-                                      guidance_recorder=guidance_recorder)
+                                      guidance_recorder=guidance_recorder,
+                                      cfg_intervention=cfg_intervention,
+                                      transition_callback=transition_callback,
+                                      token_groups=token_groups)
         if paired:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
@@ -341,6 +351,8 @@ class MARDM(nn.Module):
                  cfg_schedule=None,
                  guidance_recorder=None,
                  iteration_callback=None,
+                 cfg_intervention=None,
+                 transition_callback=None,
                  ):
         if cfg_schedule is not None and cfg_schedule not in SCHEDULES:
             raise ValueError("unknown cfg_schedule: " + str(cfg_schedule))
@@ -382,7 +394,9 @@ class MARDM(nn.Module):
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder,
                                                   contact=contact, mar_index=iteration,
                                                   mar_steps=timesteps, cfg_schedule=cfg_schedule,
-                                                  guidance_recorder=guidance_recorder)
+                                                  guidance_recorder=guidance_recorder,
+                                                  cfg_intervention=cfg_intervention,
+                                                  transition_callback=transition_callback)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             if iteration_callback is not None:

@@ -62,20 +62,29 @@ class GuidanceBudgetRecorder:
     def __init__(self):
         self._stages = {}
 
-    def __call__(self, *, mar_index, reverse_index, scale, direction):
+    def __call__(self, *, mar_index, reverse_index, scale, direction, token_groups=None):
         if reverse_index is None:
             raise ValueError("reverse index is required for realized-budget accounting")
         key = (int(mar_index), int(reverse_index))
         norms = direction.float().norm(dim=-1)
+        group_sums = {}
+        if token_groups is not None:
+            groups = token_groups.detach().reshape(-1).to(device=norms.device)
+            if groups.numel() != norms.numel():
+                raise ValueError("token_groups must contain one id per guided token")
+            for group in groups.unique(sorted=True):
+                group_sums[int(group)] = norms[groups == group].sum()
         if key not in self._stages:
             self._stages[key] = {"scale": float(scale), "sum_direction_norm": norms.sum(),
-                                 "selected_tokens": int(norms.numel())}
+                                 "selected_tokens": int(norms.numel()), "group_sums": group_sums}
         else:
             entry = self._stages[key]
             if entry["scale"] != float(scale):
                 raise ValueError("scale changed within a MAR/DDPM stage")
             entry["sum_direction_norm"] = entry["sum_direction_norm"] + norms.sum()
             entry["selected_tokens"] += int(norms.numel())
+            for group, value in group_sums.items():
+                entry["group_sums"][group] = entry["group_sums"].get(group, 0) + value
 
     def summary(self):
         stages = []
@@ -84,9 +93,12 @@ class GuidanceBudgetRecorder:
             direction_norm = float(entry["sum_direction_norm"].detach().cpu())
             added = (entry["scale"] - 1.0) * direction_norm
             realized += added
+            per_group = {str(group): float((entry["scale"] - 1.0) * value.detach().cpu())
+                         for group, value in sorted(entry["group_sums"].items())}
             stages.append({"mar_index": mar_index, "reverse_index": reverse_index,
                            "scale": entry["scale"], "selected_tokens": entry["selected_tokens"],
                            "sum_direction_l2_per_token": direction_norm,
-                           "additional_cfg_displacement_sum": added})
+                           "additional_cfg_displacement_sum": added,
+                           "per_group_additional_cfg_displacement_sum": per_group})
         return {"norm_definition": "sum of L2 direction norms over valid selected-token vectors at each stage",
                 "realized_additional_cfg_displacement_sum": realized, "stages": stages}

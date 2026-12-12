@@ -418,7 +418,7 @@ class GaussianDiffusion:
             out["mean"] = self.condition_mean(cond_fn, out, x, t, model_kwargs=model_kwargs)
         # scale the noise by temperature
         sample = out["mean"] + nonzero_mask * th.exp(0.5 * out["log_variance"]) * noise * temperature
-        return {"sample": sample, "pred_xstart": out["pred_xstart"]}
+        return {"sample": sample, "pred_xstart": out["pred_xstart"], "mean": out["mean"]}
 
     def p_sample_loop(
         self,
@@ -433,6 +433,8 @@ class GaussianDiffusion:
         progress=False,
         temperature=1.0,
         cfg_schedule=None,
+        cfg_intervention=None,
+        transition_callback=None,
         mar_index=0,
         mar_steps=18,
     ):
@@ -468,6 +470,8 @@ class GaussianDiffusion:
             progress=progress,
             temperature=temperature,
             cfg_schedule=cfg_schedule,
+            cfg_intervention=cfg_intervention,
+            transition_callback=transition_callback,
             mar_index=mar_index,
             mar_steps=mar_steps,
         ):
@@ -487,6 +491,8 @@ class GaussianDiffusion:
         progress=False,
         temperature=1.0,
         cfg_schedule=None,
+        cfg_intervention=None,
+        transition_callback=None,
         mar_index=0,
         mar_steps=18,
     ):
@@ -513,10 +519,11 @@ class GaussianDiffusion:
         for reverse_index, i in enumerate(indices):
             t = th.tensor([i] * shape[0]).cuda()
             step_kwargs = model_kwargs
-            if cfg_schedule is not None or (model_kwargs or {}).get("guidance_recorder") is not None:
+            if cfg_schedule is not None or cfg_intervention is not None or (model_kwargs or {}).get("guidance_recorder") is not None:
                 step_kwargs = dict(model_kwargs or {})
                 step_kwargs.update(reverse_index=reverse_index,
                                    ddpm_steps=len(indices))
+            x_t = img
             with th.no_grad():
                 out = self.p_sample(
                     model,
@@ -528,6 +535,12 @@ class GaussianDiffusion:
                     model_kwargs=step_kwargs,
                     temperature=temperature,
                 )
+                if transition_callback is not None:
+                    transition_callback(mar_index=mar_index, reverse_index=reverse_index, timestep=int(i),
+                                        x_t=x_t.detach().clone(),
+                                        mean=out['mean'].detach().clone(),
+                                        sample=out['sample'].detach().clone(),
+                                        pred_xstart=out['pred_xstart'].detach().clone())
                 yield out
                 img = out["sample"]
 
