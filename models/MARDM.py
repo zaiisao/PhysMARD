@@ -9,6 +9,7 @@ from timm.models.vision_transformer import Mlp
 from models.DiffMLPs import DiffMLPs_models
 from utils.eval_utils import eval_decorator
 from utils.train_utils import lengths_to_mask, uniform, get_mask_subset_prob, cosine_schedule
+from experiments.from_scratch.scripts.cfg_schedule import SCHEDULES
 
 #################################################################################
 #                                      MARDM                                    #
@@ -285,7 +286,8 @@ class MARDM(nn.Module):
         return loss
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False,
-                         contact=None):
+                         contact=None, mar_index=0, mar_steps=18, cfg_schedule=None,
+                         guidance_recorder=None):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -294,8 +296,11 @@ class MARDM(nn.Module):
             return self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask,
                                 contact=contact)
 
+        b_orig, l = latents.shape[:2]
         logits = self.forward(latents, cond_vector, padding_mask, mask=reorder_mask, contact=contact)
-        if cfg != 1:
+        scheduled = cfg_schedule is not None
+        paired = cfg != 1 or scheduled or guidance_recorder is not None
+        if paired:
             aux_logits = self.forward(latents, cond_vector, padding_mask, force_mask=True, mask=reorder_mask,
                                       contact=contact)
             mixed_logits = torch.cat([logits, aux_logits], dim=0)
@@ -303,19 +308,21 @@ class MARDM(nn.Module):
             mixed_logits = logits
         b, l, d = mixed_logits.size()
         if mask is not None:
-            mask2 = torch.cat([mask, mask], dim=0).reshape(b * l)
+            mask2 = (torch.cat([mask, mask], dim=0) if paired else mask).reshape(b * l)
             mixed_logits = (mixed_logits.reshape(b * l, d))[mask2]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        output = self.DiffMLPs.sample(mixed_logits, 1, cfg)
-        if cfg != 1:
+        output = self.DiffMLPs.sample(mixed_logits, 1, cfg, mar_index=mar_index,
+                                      mar_steps=mar_steps, cfg_schedule=cfg_schedule,
+                                      guidance_recorder=guidance_recorder)
+        if paired:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
             scaled_logits = output
         if mask is not None:
-            latents = latents.reshape(b//2 * l, self.ae_dim)
-            latents[mask.reshape(b//2 * l)] = scaled_logits
-            scaled_logits = latents.reshape(b//2, l, self.ae_dim)
+            latents = latents.reshape(b_orig * l, self.ae_dim)
+            latents[mask.reshape(b_orig * l)] = scaled_logits
+            scaled_logits = latents.reshape(b_orig, l, self.ae_dim)
 
         return scaled_logits
     
@@ -331,7 +338,12 @@ class MARDM(nn.Module):
                  hard_pseudo_reorder=False,
                  geometry=None,
                  contact_states=None,
+                 cfg_schedule=None,
+                 guidance_recorder=None,
+                 iteration_callback=None,
                  ):
+        if cfg_schedule is not None and cfg_schedule not in SCHEDULES:
+            raise ValueError("unknown cfg_schedule: " + str(cfg_schedule))
         device = next(self.parameters()).device
         l = max(m_lens)
         b = len(m_lens)
@@ -357,7 +369,8 @@ class MARDM(nn.Module):
                           self.mask_latent.repeat(b, l, 1))
         masked_rand_schedule = torch.where(padding_mask, 1e5, torch.rand_like(padding_mask, dtype=torch.float))
 
-        for timestep, steps_until_x0 in zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps))):
+        for iteration, (timestep, steps_until_x0) in enumerate(zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps)))):
+            previous_mask = is_mask if iteration else torch.ones_like(padding_mask) & ~padding_mask
             rand_mask_prob = cosine_schedule(timestep)
             num_masked = torch.round(rand_mask_prob * m_lens).clamp(min=1)
             sorted_indices = masked_rand_schedule.argsort(dim=1)
@@ -367,8 +380,28 @@ class MARDM(nn.Module):
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), latents)
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder,
-                                                  contact=contact)
+                                                  contact=contact, mar_index=iteration,
+                                                  mar_steps=timesteps, cfg_schedule=cfg_schedule,
+                                                  guidance_recorder=guidance_recorder)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
+
+            if iteration_callback is not None:
+                newly_committed = previous_mask & ~is_mask & ~padding_mask
+                committed_mask = ~is_mask & ~padding_mask
+                if iteration == timesteps - 1:
+                    newly_committed = newly_committed | (is_mask & ~padding_mask)
+                    committed_mask = ~padding_mask
+                iteration_callback({
+                    'iteration': iteration,
+                    'timestep': float(timestep.item()),
+                    'latents': latents.detach().clone(),
+                    'mask': is_mask.detach().clone(),
+                    'newly_committed': newly_committed.detach().clone(),
+                    'previously_committed': (~previous_mask & ~padding_mask).detach().clone(),
+                    'committed_mask': committed_mask.detach().clone(),
+                    'valid_mask': (~padding_mask).detach().clone(),
+                    'token_order': sorted_indices.detach().clone() if iteration == 0 else None,
+                })
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
 

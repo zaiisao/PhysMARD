@@ -301,8 +301,7 @@ class GaussianDiffusion:
                     np.log(np.append(self.posterior_variance[1], self.betas[1:])),
                 ),
                 ModelVarType.FIXED_SMALL: (
-                    # Modified by JA: match the positive endpoint likelihood variance.
-                    np.append(self.posterior_variance[1], self.posterior_variance[1:]),
+                    self.posterior_variance,
                     self.posterior_log_variance_clipped,
                 ),
             }[self.model_var_type]
@@ -433,6 +432,9 @@ class GaussianDiffusion:
         device=None,
         progress=False,
         temperature=1.0,
+        cfg_schedule=None,
+        mar_index=0,
+        mar_steps=18,
     ):
         """
         Generate samples from the model.
@@ -465,6 +467,9 @@ class GaussianDiffusion:
             device=device,
             progress=progress,
             temperature=temperature,
+            cfg_schedule=cfg_schedule,
+            mar_index=mar_index,
+            mar_steps=mar_steps,
         ):
             final = sample
         return final["sample"]
@@ -481,6 +486,9 @@ class GaussianDiffusion:
         device=None,
         progress=False,
         temperature=1.0,
+        cfg_schedule=None,
+        mar_index=0,
+        mar_steps=18,
     ):
         """
         Generate samples from the model and yield intermediate samples from
@@ -502,8 +510,13 @@ class GaussianDiffusion:
 
             indices = tqdm(indices)
 
-        for i in indices:
+        for reverse_index, i in enumerate(indices):
             t = th.tensor([i] * shape[0]).cuda()
+            step_kwargs = model_kwargs
+            if cfg_schedule is not None or (model_kwargs or {}).get("guidance_recorder") is not None:
+                step_kwargs = dict(model_kwargs or {})
+                step_kwargs.update(reverse_index=reverse_index,
+                                   ddpm_steps=len(indices))
             with th.no_grad():
                 out = self.p_sample(
                     model,
@@ -512,7 +525,7 @@ class GaussianDiffusion:
                     clip_denoised=clip_denoised,
                     denoised_fn=denoised_fn,
                     cond_fn=cond_fn,
-                    model_kwargs=model_kwargs,
+                    model_kwargs=step_kwargs,
                     temperature=temperature,
                 )
                 yield out

@@ -95,12 +95,17 @@ class DiffMLPs_DDPM(nn.Module):
             reduced_steps, 0., diff_dict, model_pred_mode='x0' if self.prediction == 'xstart' else 'eps',
         )
 
-    def sample(self, z, temperature=1.0, cfg=1.0):
+    def sample(self, z, temperature=1.0, cfg=1.0, mar_index=0, mar_steps=18,
+               cfg_schedule=None, guidance_recorder=None):
         device = z.device
-        if not cfg == 1.0:
+        scheduled = cfg_schedule is not None
+        paired = scheduled or guidance_recorder is not None or not cfg == 1.0
+        if paired:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
             noise = torch.cat([noise, noise], dim=0)
-            model_kwargs = dict(c=z, cfg_scale=cfg)
+            model_kwargs = dict(c=z, cfg_scale=cfg, cfg_schedule=cfg_schedule,
+                                mar_index=mar_index, mar_steps=mar_steps,
+                                guidance_recorder=guidance_recorder)
             sample_fn = self.net.forward_with_cfg
         else:
             noise = torch.randn(z.shape[0], self.in_channels).to(device)
@@ -109,7 +114,10 @@ class DiffMLPs_DDPM(nn.Module):
 
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
             sample_fn, noise.shape, noise, clip_denoised=False, model_kwargs=model_kwargs, progress=False,
-            temperature=temperature
+            temperature=temperature, **({"cfg_schedule": cfg_schedule,
+                                         "mar_index": mar_index,
+                                         "mar_steps": mar_steps}
+                                        if paired else {}),
         )
 
         return sampled_token_latent
@@ -137,7 +145,10 @@ class DiffMLPs_SiT(nn.Module):
             loss = (loss * mask).sum() / mask.sum()
         return loss.mean()
 
-    def sample(self, z, temperature=1.0, cfg=1.0):
+    def sample(self, z, temperature=1.0, cfg=1.0, mar_index=0, mar_steps=18,
+               cfg_schedule=None, guidance_recorder=None):
+        if cfg_schedule is not None:
+            raise ValueError("scheduled CFG currently requires the DDPM sampler")
         device = z.device
         if not cfg == 1.0:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
@@ -352,12 +363,24 @@ class SimpleMLPAdaLN(nn.Module):
 
         return self.final_layer(x, y)
 
-    def forward_with_cfg(self, x, t, c, cfg_scale):
+    def forward_with_cfg(self, x, t, c, cfg_scale, cfg_schedule=None,
+                         mar_index=0, mar_steps=18, reverse_index=None, ddpm_steps=None,
+                         guidance_recorder=None):
         half = x[: len(x) // 2]
         combined = torch.cat([half, half], dim=0)
         model_out = self.forward(combined, t, c)
         eps, rest = model_out[:, :self.in_channels], model_out[:, self.in_channels:]
         cond_eps, uncond_eps = torch.split(eps, len(eps) // 2, dim=0)
+        scheduled = cfg_schedule is not None
+        if scheduled:
+            from experiments.from_scratch.scripts.cfg_schedule import guidance_scale
+            if reverse_index is None or ddpm_steps is None:
+                raise ValueError("scheduled CFG requires reverse_index and ddpm_steps")
+            cfg_scale = guidance_scale(cfg_schedule, mar_index, mar_steps,
+                                       reverse_index, ddpm_steps)
+        if guidance_recorder is not None:
+            guidance_recorder(mar_index=mar_index, reverse_index=reverse_index,
+                              scale=float(cfg_scale), direction=(cond_eps - uncond_eps).detach())
         half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)
         eps = torch.cat([half_eps, half_eps], dim=0)
         return torch.cat([eps, rest], dim=1)
