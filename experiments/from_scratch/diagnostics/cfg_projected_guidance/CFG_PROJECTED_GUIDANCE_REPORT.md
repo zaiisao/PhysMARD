@@ -99,6 +99,7 @@ These methods establish that iterative projection is not novel. Their projection
 - 256-item generation script: `experiments/from_scratch/scripts/run_cfg_projected_guidance_phase1.py`
 - Multi-GPU chunk merge and replay validation: `experiments/from_scratch/scripts/merge_cfg_projected_guidance_workers.py`
 - Synchronized CFG 1 versus CFG 4.5 visualizations: `experiments/from_scratch/scripts/render_cfg_projected_guidance_comparisons.py`
+- Evaluation chunk-padding regression check: `experiments/from_scratch/scripts/test_cfg_eval_chunk_padding.py`
 - 256-item evaluator: `experiments/from_scratch/scripts/eval_cfg_projected_guidance_phase1.py`
 - Local Jacobian/alpha analysis: `experiments/from_scratch/scripts/cfg_constraint_local_derivative.py`
 - Saved branch and population evidence reused from the prior audit: `../cfg_origin/`

@@ -41,7 +41,12 @@ def load_eval_cell(model,scale,seed,panel):
  for ci in range((len(panel)+63)//64):
   d=np.load(GEN/f'{model}_cfg{scale:g}_seed{seed}_chunk{ci}.npz',allow_pickle=False);arr.append((d['panel_indices'],d['eval_normalized_motions']))
  cat=sorted([(int(i),m[j]) for ids,m in arr for j,i in enumerate(ids)],key=lambda x:x[0])
- return np.stack([x[1] for x in cat]).astype(np.float32)
+ # Evaluation-normalized arrays are padded to each chunk's own maximum length.
+ # Restore one panel-wide time dimension before stacking chunks of different lengths.
+ max_frames=max(int(r['frames']) for r in panel)
+ out=np.zeros((len(panel),max_frames,67),np.float32)
+ for i,motion in cat:out[i,:min(max_frames,len(motion))]=motion[:max_frames]
+ return out
 
 def main():
  global OUT,GEN
