@@ -1,0 +1,26 @@
+{
+  "checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "total_it": 101000,
+  "cuda_device": "NVIDIA RTX A6000",
+  "inner_ddpm_steps": 50,
+  "outer_iterations": 1,
+  "cfg": 1.0,
+  "batch_lengths_tokens": [
+    17,
+    27
+  ],
+  "valid_token_count": 44,
+  "padding_token_count": 10,
+  "initial_mask_equals_valid_mask": true,
+  "previously_committed_token_count": 0,
+  "each_valid_token_newly_committed_once": true,
+  "padding_output_zero": true,
+  "cfg1_inner_forward_calls": 50,
+  "cfg1_inner_forward_batch_sizes": [
+    44
+  ],
+  "traced_equals_untraced_bitwise": true,
+  "text_conditioning": "active conditional forward (force_mask=False)",
+  "positional_conditioning": "active through MARDM.forward -> position_enc",
+  "diffusion_parameterization": "direct x0 prediction; no code or checkpoint changes"
+}

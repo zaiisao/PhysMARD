@@ -1,0 +1,402 @@
+{
+  "M0": [
+    {
+      "iteration": 1,
+      "fraction_committed": 0.0,
+      "n_previously_committed_tokens": 0,
+      "latent_change_mean_on_previous_context": null,
+      "decoded_feature_change_mean_on_previous_context": null,
+      "world_joint_displacement_cm_on_previous_context": null,
+      "root_displacement_cm_on_previous_context": null,
+      "foot_horizontal_displacement_cm_on_previous_context": null,
+      "fraction_previous_context_frames_world_shift_gt_1cm": null
+    },
+    {
+      "iteration": 2,
+      "fraction_committed": 0.0,
+      "n_previously_committed_tokens": 0,
+      "latent_change_mean_on_previous_context": null,
+      "decoded_feature_change_mean_on_previous_context": null,
+      "world_joint_displacement_cm_on_previous_context": null,
+      "root_displacement_cm_on_previous_context": null,
+      "foot_horizontal_displacement_cm_on_previous_context": null,
+      "fraction_previous_context_frames_world_shift_gt_1cm": null
+    },
+    {
+      "iteration": 3,
+      "fraction_committed": 0.01761744966442953,
+      "n_previously_committed_tokens": 0,
+      "latent_change_mean_on_previous_context": null,
+      "decoded_feature_change_mean_on_previous_context": null,
+      "world_joint_displacement_cm_on_previous_context": null,
+      "root_displacement_cm_on_previous_context": null,
+      "foot_horizontal_displacement_cm_on_previous_context": null,
+      "fraction_previous_context_frames_world_shift_gt_1cm": null
+    },
+    {
+      "iteration": 4,
+      "fraction_committed": 0.041107382550335574,
+      "n_previously_committed_tokens": 42,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.00854486304941253,
+      "world_joint_displacement_cm_on_previous_context": 64.74807422075953,
+      "root_displacement_cm_on_previous_context": 63.78864177413995,
+      "foot_horizontal_displacement_cm_on_previous_context": 63.92625024364818,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.9623015873015874
+    },
+    {
+      "iteration": 5,
+      "fraction_committed": 0.06333892617449664,
+      "n_previously_committed_tokens": 98,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.008170427868674892,
+      "world_joint_displacement_cm_on_previous_context": 45.32665893165094,
+      "root_displacement_cm_on_previous_context": 45.05182194238108,
+      "foot_horizontal_displacement_cm_on_previous_context": 45.52764458161208,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.9318356374807988
+    },
+    {
+      "iteration": 6,
+      "fraction_committed": 0.1040268456375839,
+      "n_previously_committed_tokens": 151,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.008149664348724984,
+      "world_joint_displacement_cm_on_previous_context": 42.56018980231602,
+      "root_displacement_cm_on_previous_context": 42.0442109767464,
+      "foot_horizontal_displacement_cm_on_previous_context": 43.22485945594963,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.9342757936507937
+    },
+    {
+      "iteration": 7,
+      "fraction_committed": 0.14513422818791946,
+      "n_previously_committed_tokens": 248,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.006498179555904832,
+      "world_joint_displacement_cm_on_previous_context": 28.91553330264287,
+      "root_displacement_cm_on_previous_context": 28.63428756718349,
+      "foot_horizontal_displacement_cm_on_previous_context": 29.142255859915167,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.917178199404762
+    },
+    {
+      "iteration": 8,
+      "fraction_committed": 0.20218120805369127,
+      "n_previously_committed_tokens": 346,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.006092805080603007,
+      "world_joint_displacement_cm_on_previous_context": 21.26464343891712,
+      "root_displacement_cm_on_previous_context": 20.960286134504713,
+      "foot_horizontal_displacement_cm_on_previous_context": 21.160477220837492,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.9017595840419501
+    },
+    {
+      "iteration": 9,
+      "fraction_committed": 0.26300335570469796,
+      "n_previously_committed_tokens": 482,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.005556334619419896,
+      "world_joint_displacement_cm_on_previous_context": 17.12814425700344,
+      "root_displacement_cm_on_previous_context": 16.833525309630204,
+      "foot_horizontal_displacement_cm_on_previous_context": 17.183236181153916,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8715325757038926
+    },
+    {
+      "iteration": 10,
+      "fraction_committed": 0.3271812080536913,
+      "n_previously_committed_tokens": 627,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.005018517282184984,
+      "world_joint_displacement_cm_on_previous_context": 15.470575565996114,
+      "root_displacement_cm_on_previous_context": 15.245271119783865,
+      "foot_horizontal_displacement_cm_on_previous_context": 15.352981637988705,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8975332599774564
+    },
+    {
+      "iteration": 11,
+      "fraction_committed": 0.3921979865771812,
+      "n_previously_committed_tokens": 780,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.004565458245521667,
+      "world_joint_displacement_cm_on_previous_context": 14.686878300562967,
+      "root_displacement_cm_on_previous_context": 14.481241218163632,
+      "foot_horizontal_displacement_cm_on_previous_context": 14.690134396369103,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8852222533584141
+    },
+    {
+      "iteration": 12,
+      "fraction_committed": 0.4702181208053691,
+      "n_previously_committed_tokens": 935,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.004166012772778706,
+      "world_joint_displacement_cm_on_previous_context": 9.711968455667375,
+      "root_displacement_cm_on_previous_context": 9.513994932785863,
+      "foot_horizontal_displacement_cm_on_previous_context": 9.642872509721201,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8601764335431641
+    },
+    {
+      "iteration": 13,
+      "fraction_committed": 0.5532718120805369,
+      "n_previously_committed_tokens": 1121,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.003451089787880549,
+      "world_joint_displacement_cm_on_previous_context": 9.25687416602159,
+      "root_displacement_cm_on_previous_context": 9.09774765605107,
+      "foot_horizontal_displacement_cm_on_previous_context": 9.30388259148458,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8467503955257807
+    },
+    {
+      "iteration": 14,
+      "fraction_committed": 0.6350671140939598,
+      "n_previously_committed_tokens": 1319,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0029154928781366237,
+      "world_joint_displacement_cm_on_previous_context": 8.228780385979917,
+      "root_displacement_cm_on_previous_context": 8.04985858121654,
+      "foot_horizontal_displacement_cm_on_previous_context": 8.204017028037924,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8425595416533711
+    },
+    {
+      "iteration": 15,
+      "fraction_committed": 0.7315436241610739,
+      "n_previously_committed_tokens": 1514,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0022848955029851434,
+      "world_joint_displacement_cm_on_previous_context": 5.30410424908041,
+      "root_displacement_cm_on_previous_context": 5.180421811019187,
+      "foot_horizontal_displacement_cm_on_previous_context": 5.356259457221313,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8001335156356222
+    },
+    {
+      "iteration": 16,
+      "fraction_committed": 0.8154362416107382,
+      "n_previously_committed_tokens": 1744,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0016775619575078913,
+      "world_joint_displacement_cm_on_previous_context": 4.2406792764268175,
+      "root_displacement_cm_on_previous_context": 4.162865162015805,
+      "foot_horizontal_displacement_cm_on_previous_context": 4.223712497696397,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.733530702063608
+    },
+    {
+      "iteration": 17,
+      "fraction_committed": 0.902265100671141,
+      "n_previously_committed_tokens": 1944,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.001013526499275974,
+      "world_joint_displacement_cm_on_previous_context": 2.5870799838230596,
+      "root_displacement_cm_on_previous_context": 2.519974572624051,
+      "foot_horizontal_displacement_cm_on_previous_context": 2.5820678278250853,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.5665477988135958
+    },
+    {
+      "iteration": 18,
+      "fraction_committed": 1.0,
+      "n_previously_committed_tokens": 2151,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.00043670548817481824,
+      "world_joint_displacement_cm_on_previous_context": 1.235582102663102,
+      "root_displacement_cm_on_previous_context": 1.2057634674874862,
+      "foot_horizontal_displacement_cm_on_previous_context": 1.226348291083923,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.33357310636403514
+    }
+  ],
+  "M2": [
+    {
+      "iteration": 1,
+      "fraction_committed": 0.0,
+      "n_previously_committed_tokens": 0,
+      "latent_change_mean_on_previous_context": null,
+      "decoded_feature_change_mean_on_previous_context": null,
+      "world_joint_displacement_cm_on_previous_context": null,
+      "root_displacement_cm_on_previous_context": null,
+      "foot_horizontal_displacement_cm_on_previous_context": null,
+      "fraction_previous_context_frames_world_shift_gt_1cm": null
+    },
+    {
+      "iteration": 2,
+      "fraction_committed": 0.0,
+      "n_previously_committed_tokens": 0,
+      "latent_change_mean_on_previous_context": null,
+      "decoded_feature_change_mean_on_previous_context": null,
+      "world_joint_displacement_cm_on_previous_context": null,
+      "root_displacement_cm_on_previous_context": null,
+      "foot_horizontal_displacement_cm_on_previous_context": null,
+      "fraction_previous_context_frames_world_shift_gt_1cm": null
+    },
+    {
+      "iteration": 3,
+      "fraction_committed": 0.01761744966442953,
+      "n_previously_committed_tokens": 0,
+      "latent_change_mean_on_previous_context": null,
+      "decoded_feature_change_mean_on_previous_context": null,
+      "world_joint_displacement_cm_on_previous_context": null,
+      "root_displacement_cm_on_previous_context": null,
+      "foot_horizontal_displacement_cm_on_previous_context": null,
+      "fraction_previous_context_frames_world_shift_gt_1cm": null
+    },
+    {
+      "iteration": 4,
+      "fraction_committed": 0.041107382550335574,
+      "n_previously_committed_tokens": 42,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.005105518681493247,
+      "world_joint_displacement_cm_on_previous_context": 46.399971116555946,
+      "root_displacement_cm_on_previous_context": 45.7459638236157,
+      "foot_horizontal_displacement_cm_on_previous_context": 46.601515374190754,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8869047619047619
+    },
+    {
+      "iteration": 5,
+      "fraction_committed": 0.06333892617449664,
+      "n_previously_committed_tokens": 98,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.004252439585764546,
+      "world_joint_displacement_cm_on_previous_context": 39.81577161579363,
+      "root_displacement_cm_on_previous_context": 39.302574547999086,
+      "foot_horizontal_displacement_cm_on_previous_context": 40.002294390222,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8742319508448542
+    },
+    {
+      "iteration": 6,
+      "fraction_committed": 0.1040268456375839,
+      "n_previously_committed_tokens": 151,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.004730059025094541,
+      "world_joint_displacement_cm_on_previous_context": 39.54288677050499,
+      "root_displacement_cm_on_previous_context": 38.994042738340795,
+      "foot_horizontal_displacement_cm_on_previous_context": 39.12721083761426,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8916170634920635
+    },
+    {
+      "iteration": 7,
+      "fraction_committed": 0.14513422818791946,
+      "n_previously_committed_tokens": 248,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.004322780002972689,
+      "world_joint_displacement_cm_on_previous_context": 35.95991702604806,
+      "root_displacement_cm_on_previous_context": 35.5605369033583,
+      "foot_horizontal_displacement_cm_on_previous_context": 35.65021045287722,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8684802827380953
+    },
+    {
+      "iteration": 8,
+      "fraction_committed": 0.20218120805369127,
+      "n_previously_committed_tokens": 346,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.00408563033127886,
+      "world_joint_displacement_cm_on_previous_context": 23.199859160376946,
+      "root_displacement_cm_on_previous_context": 22.896778459107736,
+      "foot_horizontal_displacement_cm_on_previous_context": 23.307603813736932,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8635381235827665
+    },
+    {
+      "iteration": 9,
+      "fraction_committed": 0.26300335570469796,
+      "n_previously_committed_tokens": 482,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0036810579104548857,
+      "world_joint_displacement_cm_on_previous_context": 14.477383470511995,
+      "root_displacement_cm_on_previous_context": 14.318270442890935,
+      "foot_horizontal_displacement_cm_on_previous_context": 14.470214810353355,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8483543113425926
+    },
+    {
+      "iteration": 10,
+      "fraction_committed": 0.3271812080536913,
+      "n_previously_committed_tokens": 627,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0035343055406929875,
+      "world_joint_displacement_cm_on_previous_context": 11.418840151600307,
+      "root_displacement_cm_on_previous_context": 11.252231900652987,
+      "foot_horizontal_displacement_cm_on_previous_context": 11.234487399633508,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.8409166055092394
+    },
+    {
+      "iteration": 11,
+      "fraction_committed": 0.3921979865771812,
+      "n_previously_committed_tokens": 780,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.003151543136333388,
+      "world_joint_displacement_cm_on_previous_context": 8.762422848667484,
+      "root_displacement_cm_on_previous_context": 8.652292040278553,
+      "foot_horizontal_displacement_cm_on_previous_context": 8.726115887839114,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.7979998924892897
+    },
+    {
+      "iteration": 12,
+      "fraction_committed": 0.4702181208053691,
+      "n_previously_committed_tokens": 935,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0027133200122369324,
+      "world_joint_displacement_cm_on_previous_context": 7.235685837076744,
+      "root_displacement_cm_on_previous_context": 7.106036807090277,
+      "foot_horizontal_displacement_cm_on_previous_context": 7.044829006190412,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.7773520336361334
+    },
+    {
+      "iteration": 13,
+      "fraction_committed": 0.5532718120805369,
+      "n_previously_committed_tokens": 1121,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0023276423298571724,
+      "world_joint_displacement_cm_on_previous_context": 6.505623790144455,
+      "root_displacement_cm_on_previous_context": 6.3707484459882835,
+      "foot_horizontal_displacement_cm_on_previous_context": 6.4216891274554655,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.7801001899730813
+    },
+    {
+      "iteration": 14,
+      "fraction_committed": 0.6350671140939598,
+      "n_previously_committed_tokens": 1319,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.001987164073612488,
+      "world_joint_displacement_cm_on_previous_context": 5.142805075956858,
+      "root_displacement_cm_on_previous_context": 5.025487106831861,
+      "foot_horizontal_displacement_cm_on_previous_context": 5.036573739016603,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.7335039048413348
+    },
+    {
+      "iteration": 15,
+      "fraction_committed": 0.7315436241610739,
+      "n_previously_committed_tokens": 1514,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0015857834307580372,
+      "world_joint_displacement_cm_on_previous_context": 4.298142683728656,
+      "root_displacement_cm_on_previous_context": 4.20645453978068,
+      "foot_horizontal_displacement_cm_on_previous_context": 4.2149983453782625,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.6968288027615575
+    },
+    {
+      "iteration": 16,
+      "fraction_committed": 0.8154362416107382,
+      "n_previously_committed_tokens": 1744,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0011859202589059757,
+      "world_joint_displacement_cm_on_previous_context": 2.765541289409157,
+      "root_displacement_cm_on_previous_context": 2.7133965790199,
+      "foot_horizontal_displacement_cm_on_previous_context": 2.7643469786198693,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.6092943819505584
+    },
+    {
+      "iteration": 17,
+      "fraction_committed": 0.902265100671141,
+      "n_previously_committed_tokens": 1944,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.0006263395829389851,
+      "world_joint_displacement_cm_on_previous_context": 1.7628463162509433,
+      "root_displacement_cm_on_previous_context": 1.720522024515958,
+      "foot_horizontal_displacement_cm_on_previous_context": 1.7463938756463904,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.49922213637003765
+    },
+    {
+      "iteration": 18,
+      "fraction_committed": 1.0,
+      "n_previously_committed_tokens": 2151,
+      "latent_change_mean_on_previous_context": 0.0,
+      "decoded_feature_change_mean_on_previous_context": 0.00023340796948915842,
+      "world_joint_displacement_cm_on_previous_context": 0.759560393726133,
+      "root_displacement_cm_on_previous_context": 0.7406441484249626,
+      "foot_horizontal_displacement_cm_on_previous_context": 0.7625295590969472,
+      "fraction_previous_context_frames_world_shift_gt_1cm": 0.22459413725734767
+    }
+  ]
+}

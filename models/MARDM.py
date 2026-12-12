@@ -215,7 +215,8 @@ class MARDM(nn.Module):
                  cond_scale: int,
                  temperature=1,
                  force_mask=False,
-                 hard_pseudo_reorder=False
+                 hard_pseudo_reorder=False,
+                 iteration_callback=None
                  ):
         device = next(self.parameters()).device
         l = max(m_lens)
@@ -237,7 +238,8 @@ class MARDM(nn.Module):
                           self.mask_latent.repeat(b, l, 1))
         masked_rand_schedule = torch.where(padding_mask, 1e5, torch.rand_like(padding_mask, dtype=torch.float))
 
-        for timestep, steps_until_x0 in zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps))):
+        previous_mask = torch.ones_like(padding_mask) & ~padding_mask
+        for iteration, (timestep, steps_until_x0) in enumerate(zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps)))):
             rand_mask_prob = cosine_schedule(timestep)
             num_masked = torch.round(rand_mask_prob * m_lens).clamp(min=1)
             sorted_indices = masked_rand_schedule.argsort(dim=1)
@@ -248,6 +250,28 @@ class MARDM(nn.Module):
             logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
                                                   cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
+
+            # Optional read-only observer used by inference diagnostics. With no callback,
+            # the native generation path and its random-number consumption are unchanged.
+            if iteration_callback is not None:
+                newly_committed = previous_mask & ~is_mask & ~padding_mask
+                committed_mask = ~is_mask & ~padding_mask
+                if iteration == timesteps - 1:
+                    # The final diffusion call outputs every remaining masked token.
+                    newly_committed = newly_committed | (is_mask & ~padding_mask)
+                    committed_mask = ~padding_mask
+                iteration_callback({
+                    'iteration': iteration,
+                    'timestep': float(timestep.item()),
+                    'latents': latents.detach().clone(),
+                    'mask': is_mask.detach().clone(),
+                    'newly_committed': newly_committed.detach().clone(),
+                    'previously_committed': (~previous_mask & ~padding_mask).detach().clone(),
+                    'committed_mask': committed_mask.detach().clone(),
+                    'valid_mask': (~padding_mask).detach().clone(),
+                    'token_order': sorted_indices.detach().clone() if iteration == 0 else None,
+                })
+            previous_mask = is_mask
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
 
