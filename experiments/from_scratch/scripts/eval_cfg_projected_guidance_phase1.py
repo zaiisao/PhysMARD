@@ -82,12 +82,12 @@ def main():
   train_mean,train_std=np.load('/disk4/jaehoon/HumanML3D/Mean.npy'),np.load('/disk4/jaehoon/HumanML3D/Std.npy')
   rec=np.zeros((len(rows),ref_eval.shape[1],67),np.float32);ae_phys=np.zeros_like(rec)
   rec[:]=ref_eval*eval_std+eval_mean
-  ae=AE_models['AE_Model'](input_width=67);ae.load_state_dict(torch.load('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar',map_location='cpu',weights_only=False)['ae']);ae.eval()
+  ae=AE_models['AE_Model'](input_width=67);ae.load_state_dict(torch.load('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar',map_location='cpu',weights_only=False)['ae']);ae.eval().to(device)
   with torch.no_grad():
    for i,row in enumerate(rows):
     L=int(row['frames']);x=(rec[i,:L]-train_mean)/train_std;pad=(-L)%4
     if pad:x=np.pad(x,((0,pad),(0,0)),mode='edge')
-    tensor=torch.as_tensor(x[None],dtype=torch.float32);lat=ae.encode(tensor);dec=ae.decode(lat).squeeze(0).cpu().numpy()[:L]
+    tensor=torch.as_tensor(x[None],dtype=torch.float32,device=device);lat=ae.encode(tensor);dec=ae.decode(lat).squeeze(0).cpu().numpy()[:L]
     ae_phys[i,:L]=dec*train_std+train_mean
   reference={}
   for name,motions in (('Recorded',rec),('AE_reconstruction',ae_phys)):

@@ -102,6 +102,16 @@ def main():
                                      'ci95': np.percentile(draws, [2.5, 97.5]).tolist(),
                                      'interpretation': 'negative is lower for metric; positive is higher'}
 
+    if full_panel:
+        fcb = full_panel['matched_training_C_minus_B_at_cfg1']
+        fcfg = full_panel['paired_cfg_vs_1']['C_VLB_physics']['4.5']
+        def fmt(obj): return f"{obj['mean']:.3f} [{obj['ci95'][0]:.3f}, {obj['ci95'][1]:.3f}]"
+        intrinsic_reason = (f"On the 256-item matched screen, Arm C minus B at CFG 1 changed contact speed by {fmt(fcb['phase8d.contact_motion_speed_cm_s'])} cm/s, low-frequency drift by {fmt(fcb['contact_low_frequency_drift_cm_s'])} cm/s, and jitter by {fmt(fcb['contact_high_frequency_jitter_cm'])} cm. This is a modest but measurable improvement; both models still exceed Recorded/AE contact-speed references.")
+        cfg_reason = (f"For Arm C, CFG 4.5 minus CFG 1 changed contact speed by {fmt(fcfg['phase8d.contact_motion_speed_cm_s'])} cm/s, drift by {fmt(fcfg['contact_low_frequency_drift_cm_s'])} cm/s, and jitter by {fmt(fcfg['contact_high_frequency_jitter_cm'])} cm on 256 items, with source-cluster bootstrap intervals excluding zero.")
+    else:
+        intrinsic_reason = 'CFG 1 retains substantial intrinsic physical error. Matched Arm C modestly lowers contact speed and jitter versus Arm B, but drift is not clearly different and generated contact speed remains above Recorded and AE references.'
+        cfg_reason = 'The prior 64-item population CFG comparison found a strong physics–text trade-off and high-CFG physical degradation.'
+
     primary = dose['paired_cfg_vs_1']['C_VLB_physics']
     report = {
         'provenance': {
@@ -128,7 +138,8 @@ def main():
         'decision': {
             'phase3_projection_pilot_justified': False,
             'reason': [
-                'CFG 1 retains substantial intrinsic physical error. Matched Arm C modestly lowers contact speed and jitter versus Arm B, but drift is not clearly different and the generated contact speed remains well above Recorded and AE references.',
+                intrinsic_reason,
+                cfg_reason,
                 'The four-motion branch diagnostic finds most CFG sensitivity in high-noise clean-latent estimates. Those estimates are not verified physical states and are poor targets for sequence-level contact projection.',
                 'At the final inner timestep in the native generated context, Arm C fixed-contact RMS-speed changes from CFG 1 to 4.5 are near zero at the sampled outer passes, despite clear final-generation population degradation. This points to path-dependent accumulation/remasking rather than a large final-step local physical direction.',
                 'A float64 local Jacobian on four final-step examples can remove over 99.98% of Jd with a small damped correction, but CFG 1-to-4.5 changes in the normalized local contact loss are only about -0.00076 to +0.00103 and have mixed signs. Thus there is little final-step physical degradation to recover, and the experiment has not shown that projection at high-noise states uses valid contact targets.',

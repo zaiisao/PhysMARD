@@ -6,6 +6,7 @@ import numpy as np
 import torch
 import matplotlib
 matplotlib.use('Agg')
+from mpl_toolkits.mplot3d import Axes3D  # registers the '3d' projection
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 
@@ -26,6 +27,7 @@ def get_motion(model,scale,panel_index):
     return d['physical_motions'][int(ix[0])]
 
 def trace(motion,b6,ui,cfg,panel_index):
+    if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
     from experiments.from_scratch.scripts.run_representation_diagnostic import recover_from_ric
     joints=recover_from_ric(motion.astype(np.float32));pot=ui.foot_potentials(b6,joints,samples=8,seed=928301+panel_index)
     post=ui.infer(pot,cfg); pts=pot['mean_points'].transpose(1,0,2,3).astype(np.float32)
@@ -38,7 +40,7 @@ def trace(motion,b6,ui,cfg,panel_index):
             'ground':ground.mean(1),'stick':stick.mean(1),'slide':slide.mean(1),'air':air.mean(1),'state':pr.argmax(-1).T}
 
 def render(name,row,traces):
-    fig=plt.figure(figsize=(14,9));gs=fig.add_gridspec(4,2,height_ratios=[1.15,1.15,.75,.75],hspace=.5,wspace=.2)
+    fig=plt.figure(figsize=(12,7.8));gs=fig.add_gridspec(4,2,height_ratios=[1.15,1.15,.75,.75],hspace=.5,wspace=.2)
     axes3=[fig.add_subplot(gs[0:2,i],projection='3d') for i in range(2)]
     axes=[fig.add_subplot(gs[r,:]) for r in (2,3)]
     cfgs=[1.,4.5];colors=['#2471a3','#c0392b'];bones=[];cursors=[]
@@ -63,8 +65,8 @@ def render(name,row,traces):
             for ln,(u,v) in zip(lines,EDGES):ln.set_data([q[u,0],q[v,0]],[q[u,2],q[v,2]]);ln.set_3d_properties([q[u,1],q[v,1]])
         for c in cursors:c.set_xdata([t[frame],t[frame]])
         return [ln for group in bones for ln in group]+cursors
-    anim=FuncAnimation(fig,update,frames=len(t),interval=50,blit=False)
-    OUT.mkdir(parents=True,exist_ok=True);path=OUT/f'armC_CFG1_vs_CFG4.5_{name}.gif';anim.save(path,writer=PillowWriter(fps=12));plt.close(fig)
+    anim=FuncAnimation(fig,update,frames=range(0,len(t),2),interval=125,blit=False)
+    OUT.mkdir(parents=True,exist_ok=True);path=OUT/f'armC_CFG1_vs_CFG4.5_{name}.gif';anim.save(path,writer=PillowWriter(fps=8),dpi=70);plt.close(fig)
     return path
 
 def main():
@@ -75,13 +77,17 @@ def main():
     spec=importlib.util.spec_from_file_location('cfg_guidance_visual_ui',UI_PATH);ui=importlib.util.module_from_spec(spec);sys.modules[spec.name]=ui;spec.loader.exec_module(ui)
     b6=load_model(device,checkpoint=B6_PATH).eval();b6.requires_grad_(False);cfg=ui.Config(name='cfg_guidance_visuals',arm='unrestricted')
     rows=sorted(json.loads(PANEL.read_text())['items'],key=lambda r:int(r['panel_index']))
-    selected=[r for r in rows if int(r['panel_index']) in (49,160)]
+    selected=[('walking',49),('stationary',160),('running_circle_turn',15),
+              ('leaping_turn',208),('ballet_pivot',63),('shuffle_step',197)]
     result=[]
-    for row in selected:
-        idx=int(row['panel_index']);traces={s:trace(get_motion('C_VLB_physics',s,idx),b6,ui,cfg,idx) for s in (1.,4.5)}
-        path=render('walking' if row['category']=='walking' else 'stationary',row,traces)
-        result.append({'panel_index':idx,'motion_id':row['motion_id'],'category':row['category'],'caption':row['caption'],'file':str(path.relative_to(ROOT))})
+    for name,panel_index in selected:
+        row=next(r for r in rows if int(r['panel_index'])==panel_index)
+        traces={s:trace(get_motion('C_VLB_physics',s,panel_index),b6,ui,cfg,panel_index) for s in (1.,4.5)}
+        path=render(name,row,traces)
+        result.append({'panel_index':panel_index,'motion_id':row['motion_id'],'category':row['category'],'caption':row['caption'],
+                       'b6_sliding_probability_cfg1':float(traces[1.]['slide'].mean()),
+                       'b6_sliding_probability_cfg4.5':float(traces[4.5]['slide'].mean()),'file':str(path.relative_to(ROOT))})
         print('rendered',path,flush=True)
-    (OUT/'cfg_comparison_animation_manifest.json').write_text(json.dumps({'device':torch.cuda.get_device_name(0),'cfg_scales':[1.,4.5],'model':'C_VLB_physics EMA','animations':result,'alignment_note':'same source caption and duration; generated clips are not assumed to share framewise temporal correspondence'},indent=2)+'\n')
+    (OUT/'cfg_comparison_animation_manifest.json').write_text(json.dumps({'device':torch.cuda.get_device_name(0),'cfg_scales':[1.,4.5],'model':'C_VLB_physics EMA','animation_fps':8,'render_dpi':70,'frame_stride':2,'animations':result,'alignment_note':'same source caption and duration; generated clips are not assumed to share framewise temporal correspondence. The shuffle and pivot examples are caption-selected qualitative controls; B6 sliding probability is not proof that the motion is physically valid.'},indent=2)+'\n')
 
 if __name__=='__main__':main()

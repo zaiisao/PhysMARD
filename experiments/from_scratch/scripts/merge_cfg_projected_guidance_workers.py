@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Merge disjoint GPU worker outputs into the canonical phase1_256 directory."""
-import argparse, json, shutil
+import argparse, hashlib, json, shutil
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[3]
 DEFAULT=ROOT/'experiments/from_scratch/diagnostics/cfg_projected_guidance/phase1_256'
+
+def sha256(path):
+    h=hashlib.sha256()
+    with path.open('rb') as f:
+        for block in iter(lambda:f.read(8*1024*1024),b''):h.update(block)
+    return h.hexdigest()
 
 def main():
     ap=argparse.ArgumentParser()
@@ -47,6 +53,8 @@ def main():
     actual_keys={(r['model'],float(r['cfg']),int(r['seed']),int(r['chunk'])) for r in merged['chunk_runs']}
     if actual_keys!=expected_keys:
         raise AssertionError(f'run-grid mismatch missing={sorted(expected_keys-actual_keys)} extra={sorted(actual_keys-expected_keys)}')
+    for row in merged['chunk_runs']:
+        row['artifact_sha256']=sha256(gen/row['file'])
     for row in merged['chunk_runs']:
         key=(int(row['seed']),int(row['chunk']))
         by_chunk.setdefault(key,set()).add((row['noise_bank_sha256'],row['token_order_sha256']))

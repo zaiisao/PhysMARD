@@ -1,0 +1,68 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "cfg_scales": [
+    1.0,
+    4.5
+  ],
+  "model": "C_VLB_physics EMA",
+  "animation_fps": 8,
+  "render_dpi": 70,
+  "frame_stride": 2,
+  "animations": [
+    {
+      "panel_index": 49,
+      "motion_id": "011641",
+      "category": "walking",
+      "caption": "a man walks forward, turns and look towards his right, and then turns around and walks back.",
+      "b6_sliding_probability_cfg1": 0.5414023134175099,
+      "b6_sliding_probability_cfg4.5": 0.614459697292055,
+      "file": "experiments/from_scratch/diagnostics/cfg_projected_guidance/representatives/armC_CFG1_vs_CFG4.5_walking.gif"
+    },
+    {
+      "panel_index": 160,
+      "motion_id": "000489",
+      "category": "stationary",
+      "caption": "a person stands still, then waves, then stands still",
+      "b6_sliding_probability_cfg1": 0.07711632546253461,
+      "b6_sliding_probability_cfg4.5": 0.33930889891713223,
+      "file": "experiments/from_scratch/diagnostics/cfg_projected_guidance/representatives/armC_CFG1_vs_CFG4.5_stationary.gif"
+    },
+    {
+      "panel_index": 15,
+      "motion_id": "012901",
+      "category": "running",
+      "caption": "a person walks in a clockwise circle then walks straight ahead, doing a little run from side to side before turning back around and walking in the other direction.",
+      "b6_sliding_probability_cfg1": 0.4774856080995383,
+      "b6_sliding_probability_cfg4.5": 0.5388417524274625,
+      "file": "experiments/from_scratch/diagnostics/cfg_projected_guidance/representatives/armC_CFG1_vs_CFG4.5_running_circle_turn.gif"
+    },
+    {
+      "panel_index": 208,
+      "motion_id": "M011622",
+      "category": "jumping",
+      "caption": "a person is leaping a few feet, turning direction, then leaping another few feet.",
+      "b6_sliding_probability_cfg1": 0.7125145339719595,
+      "b6_sliding_probability_cfg4.5": 0.5531227407351773,
+      "file": "experiments/from_scratch/diagnostics/cfg_projected_guidance/representatives/armC_CFG1_vs_CFG4.5_leaping_turn.gif"
+    },
+    {
+      "panel_index": 63,
+      "motion_id": "M007635",
+      "category": "dancing",
+      "caption": "the person just did a ballet twirl.",
+      "b6_sliding_probability_cfg1": 0.9136281995771014,
+      "b6_sliding_probability_cfg4.5": 0.6061162405549216,
+      "file": "experiments/from_scratch/diagnostics/cfg_projected_guidance/representatives/armC_CFG1_vs_CFG4.5_ballet_pivot.gif"
+    },
+    {
+      "panel_index": 197,
+      "motion_id": "011220",
+      "category": "other",
+      "caption": "plants off left foot and quick shuffle to their right.",
+      "b6_sliding_probability_cfg1": 0.9334171416180603,
+      "b6_sliding_probability_cfg4.5": 0.8090852037990239,
+      "file": "experiments/from_scratch/diagnostics/cfg_projected_guidance/representatives/armC_CFG1_vs_CFG4.5_shuffle_step.gif"
+    }
+  ],
+  "alignment_note": "same source caption and duration; generated clips are not assumed to share framewise temporal correspondence. The shuffle and pivot examples are caption-selected qualitative controls; B6 sliding probability is not proof that the motion is physically valid."
+}
