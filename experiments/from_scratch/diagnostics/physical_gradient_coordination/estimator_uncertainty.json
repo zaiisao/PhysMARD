@@ -1,0 +1,123 @@
+{
+  "checkpoint_total_it": 101000,
+  "gpu": "NVIDIA RTX A6000",
+  "method": "Native DDPM posterior transitions and deterministic eta=0 DDIM from the same q-sampled reference z_t; fixed all-mask Transformer context throughout reverse completion.",
+  "records": [
+    {
+      "motion_id": "001637",
+      "category": "stationary",
+      "timestep": 24,
+      "noise_seed": 922025,
+      "n_stochastic_completions": 8,
+      "same_noisy_state_all_completions": true,
+      "point_x0": {
+        "velocity_residual_sum_m2": 0.054319603983458364,
+        "velocity_residual_per_transition_m2": 0.0001810653466115279,
+        "contact_speed_mps": 0.22739842284936457,
+        "n_transitions": 300
+      },
+      "stochastic_ddpm": {
+        "mean_R": 0.000510687566411434,
+        "sd_R": 8.12359268825655e-05,
+        "mean_contact_speed_mps": 0.3773274845596946,
+        "sd_contact_speed_mps": 0.03039406840768864
+      },
+      "R_mean_latent_completion": 0.00017959404878032122,
+      "R_mean_decoded_completion": 0.000186029765833761,
+      "ddim_eta0": {
+        "velocity_residual_sum_m2": 0.11811307637253776,
+        "velocity_residual_per_transition_m2": 0.00039371025457512587,
+        "contact_speed_mps": 0.3380935845586161,
+        "n_transitions": 300
+      },
+      "interpretation": "R(E[Z0|Zt]) is approximated by decoding the sample-mean latent; E[R(Z0)|Zt] is the sample mean of decoded-completion residuals. Finite 8-sample estimates, conditional on one q-noised recorded state and fixed reference B6 path."
+    },
+    {
+      "motion_id": "001637",
+      "category": "stationary",
+      "timestep": 40,
+      "noise_seed": 922041,
+      "n_stochastic_completions": 8,
+      "same_noisy_state_all_completions": true,
+      "point_x0": {
+        "velocity_residual_sum_m2": 0.06194622782004444,
+        "velocity_residual_per_transition_m2": 0.0002064874260668148,
+        "contact_speed_mps": 0.2454088819772005,
+        "n_transitions": 300
+      },
+      "stochastic_ddpm": {
+        "mean_R": 0.0017044176590570712,
+        "sd_R": 0.0002597906288173617,
+        "mean_contact_speed_mps": 0.6862432365895559,
+        "sd_contact_speed_mps": 0.04806740016406447
+      },
+      "R_mean_latent_completion": 0.00041624337437800327,
+      "R_mean_decoded_completion": 0.00043123947879697275,
+      "ddim_eta0": {
+        "velocity_residual_sum_m2": 0.556025555008091,
+        "velocity_residual_per_transition_m2": 0.0018534185166936368,
+        "contact_speed_mps": 0.7316130378718178,
+        "n_transitions": 300
+      },
+      "interpretation": "R(E[Z0|Zt]) is approximated by decoding the sample-mean latent; E[R(Z0)|Zt] is the sample mean of decoded-completion residuals. Finite 8-sample estimates, conditional on one q-noised recorded state and fixed reference B6 path."
+    },
+    {
+      "motion_id": "M009433",
+      "category": "walking",
+      "timestep": 24,
+      "noise_seed": 922125,
+      "n_stochastic_completions": 8,
+      "same_noisy_state_all_completions": true,
+      "point_x0": {
+        "velocity_residual_sum_m2": 0.008396295286729583,
+        "velocity_residual_per_transition_m2": 8.481106350231902e-05,
+        "contact_speed_mps": 0.14190747689531005,
+        "n_transitions": 99
+      },
+      "stochastic_ddpm": {
+        "mean_R": 0.00018599136228256684,
+        "sd_R": 5.285677829143434e-05,
+        "mean_contact_speed_mps": 0.22001565755180302,
+        "sd_contact_speed_mps": 0.03175473916697772
+      },
+      "R_mean_latent_completion": 7.619120684338292e-05,
+      "R_mean_decoded_completion": 7.720134880116228e-05,
+      "ddim_eta0": {
+        "velocity_residual_sum_m2": 0.01651160660549067,
+        "velocity_residual_per_transition_m2": 0.00016678390510596635,
+        "contact_speed_mps": 0.2163548483654405,
+        "n_transitions": 99
+      },
+      "interpretation": "R(E[Z0|Zt]) is approximated by decoding the sample-mean latent; E[R(Z0)|Zt] is the sample mean of decoded-completion residuals. Finite 8-sample estimates, conditional on one q-noised recorded state and fixed reference B6 path."
+    },
+    {
+      "motion_id": "M009433",
+      "category": "walking",
+      "timestep": 40,
+      "noise_seed": 922141,
+      "n_stochastic_completions": 8,
+      "same_noisy_state_all_completions": true,
+      "point_x0": {
+        "velocity_residual_sum_m2": 0.05230529623804614,
+        "velocity_residual_per_transition_m2": 0.0005283363256368297,
+        "contact_speed_mps": 0.29741156600519186,
+        "n_transitions": 99
+      },
+      "stochastic_ddpm": {
+        "mean_R": 0.001252763250419656,
+        "sd_R": 0.0004423935641942167,
+        "mean_contact_speed_mps": 0.45920484845239595,
+        "sd_contact_speed_mps": 0.07779738414664111
+      },
+      "R_mean_latent_completion": 0.0006832756978727764,
+      "R_mean_decoded_completion": 0.0006886171465128134,
+      "ddim_eta0": {
+        "velocity_residual_sum_m2": 0.08491384882654529,
+        "velocity_residual_per_transition_m2": 0.0008577156447125787,
+        "contact_speed_mps": 0.4062988931275528,
+        "n_transitions": 99
+      },
+      "interpretation": "R(E[Z0|Zt]) is approximated by decoding the sample-mean latent; E[R(Z0)|Zt] is the sample mean of decoded-completion residuals. Finite 8-sample estimates, conditional on one q-noised recorded state and fixed reference B6 path."
+    }
+  ]
+}
