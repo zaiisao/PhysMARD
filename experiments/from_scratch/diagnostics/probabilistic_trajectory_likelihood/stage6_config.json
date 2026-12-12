@@ -1,0 +1,37 @@
+{
+  "status": "approved_after_stage5_gate",
+  "pilot_update_start": 101000,
+  "pilot_update_end": 101300,
+  "additional_updates": 300,
+  "arms": {
+    "A": "DDPM VLB only",
+    "B": "DDPM VLB plus existing B6 endpoint sticking NLL",
+    "C": "DDPM VLB plus normalized trajectory endpoint NLL",
+    "D": "DDPM VLB plus trajectory and existing B6 endpoint sticking NLL"
+  },
+  "arm_E": "deferred; no training",
+  "common_init_checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "checkpoint_total_it": 101000,
+  "checkpoint_contains": ["raw denoiser", "EMA denoiser", "AdamW state", "scheduler state", "data cursor", "RNG state"],
+  "initial_runtime_objective_uncertainty": "The checkpoint omitted endpoint_mode/sigma_vel_sq. All pilot arms fork from the same C-directory state, and the continuation objective is explicit in each new config.",
+  "same_across_arms": ["model tensors", "optimizer and scheduler", "dataset cursor/order", "RNG states", "AE/B6", "batch size", "DDPM schedule", "MAR masking", "CFG sampling for eval", "EMA decay", "update count"],
+  "resolved_objective": {
+    "endpoint_subset_size": 8,
+    "batch_size": 64,
+    "endpoint_probability": 0.125,
+    "endpoint_inverse_probability": 8,
+    "intermediate_inverse_probability": 56,
+    "sigma_vel_sq": 8.793241e-7,
+    "trajectory_alpha": 129.76040575127476,
+    "trajectory_beta": 92720.4348400563,
+    "trajectory_timestep": 0,
+    "norm_scale": 10240
+  },
+  "optimizer": "Loaded unchanged from common checkpoint; LR and AdamW moments continue from step 101000",
+  "ema_decay": 0.9999,
+  "output_root": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6",
+  "gpus": [0, 2],
+  "checkpoint_policy": "Saved raw and EMA state dicts inside each resumable .tar; separately exported as named .pt files after completion.",
+  "no_inference_corrections": true,
+  "generation": "native MARDM only; matched prompts/seeds, MAR=1 and representative MAR=18 diagnostic, CFG=1 and 4.5"
+}

@@ -17,6 +17,7 @@ import socket
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -69,6 +70,20 @@ def restore_rng(state, order_generator):
     order_generator.set_state(state['order_generator'])
 
 
+@contextmanager
+def preserve_non_cuda_rng():
+    """Keep frozen CPU teacher calls from shifting the matched training stream."""
+    py_state = random.getstate()
+    np_state = np.random.get_state()
+    cpu_state = torch.get_rng_state()
+    try:
+        yield
+    finally:
+        random.setstate(py_state)
+        np.random.set_state(np_state)
+        torch.set_rng_state(cpu_state)
+
+
 def atomic_save(obj, path):
     path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(path.name + f'.tmp.{os.getpid()}')
@@ -117,6 +132,10 @@ def main():
     p.add_argument('--init-checkpoint', type=Path, default=None)
     p.add_argument('--max-updates', type=int, default=TOTAL_UPDATES)
     p.add_argument('--endpoint-mode', choices=['A', 'B', 'C', 'D'], default='A')
+    p.add_argument('--probabilistic-mode', choices=['A','B','C','D','E'], default=None,
+                   help='Endpoint-only probabilistic trajectory objective; leaves legacy endpoint modes unchanged.')
+    p.add_argument('--trajectory-alpha', type=float, default=129.76040575127476)
+    p.add_argument('--trajectory-beta', type=float, default=92720.4348400563)
     p.add_argument('--endpoint-subset-size', type=int, default=8)
     p.add_argument('--sigma-vel-sq', type=float, default=8.793241e-7)
     p.add_argument('--vel-duration-mode', choices=['pooled', 'inverse_duration'], default='pooled')
@@ -192,6 +211,11 @@ def main():
         'driver_sha256': sha256(Path(__file__)),
         'model_source_sha256': {'MARDM.py':sha256(ROOT/'models/MARDM.py'),'DiffMLPs.py':sha256(ROOT/'models/DiffMLPs.py')},
         'source_commit': subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+        'endpoint_mode_resolved': args.endpoint_mode,
+        'probabilistic_mode_resolved': args.probabilistic_mode,
+        'sigma_vel_sq_resolved': args.sigma_vel_sq,
+        'trajectory_alpha_resolved': args.trajectory_alpha if args.probabilistic_mode else None,
+        'trajectory_beta_resolved': args.trajectory_beta if args.probabilistic_mode else None,
     }
     state['config'] = config; state['provenance'] = environment_info(args.device)
     state['epoch_order'] = torch.randperm(len(train_ds), generator=order_gen)
@@ -203,7 +227,9 @@ def main():
         optimizer.load_state_dict(ck['opt_mardm']); scheduler.load_state_dict(ck['scheduler'])
         state.update({k:ck[k] for k in ['epoch','total_it','cursor','epoch_order','metrics']})
         state['step'] = state.pop('total_it')
-        restore_rng(ck['rng'], order_gen); state['rng'] = ck['rng']
+        # Re-restore after objective/teacher construction below as those constructors
+        # can consume CPU RNG even though all arms resume identical model/optimizer state.
+        state['rng'] = ck['rng']
     elif (out/'latest.tar').exists():
         raise RuntimeError('latest.tar already exists; use --resume')
 
@@ -211,7 +237,23 @@ def main():
     b6_model = None
     ui_mod = None
     ui_cfg = None
-    if args.endpoint_mode != 'A':
+    if args.probabilistic_mode is not None:
+        assert args.arm == 'C_DDPM_Z0', 'Probabilistic endpoint modes require the direct-z0 DDPM model'
+        from models.probabilistic_endpoint_objective import ProbabilisticEndpointObjective
+        objective=ProbabilisticEndpointObjective(
+            model,ae=ae,train_mean=torch.from_numpy(mean).to(device=device,dtype=torch.float32),
+            train_std=torch.from_numpy(std).to(device=device,dtype=torch.float32),mode=args.probabilistic_mode,
+            alpha=args.trajectory_alpha,beta=args.trajectory_beta,sigma_vel_sq=args.sigma_vel_sq,
+            endpoint_subset_size=args.endpoint_subset_size).to(device)
+        if args.probabilistic_mode in ('B','D','E'):
+            b6_repo='/disk4/jaehoon/physmard_recovery_closeout_20261203/fatcat_import/data/ssd0/jaehoon/physmard_b6_historical_replay_20261127/git_sources/afd61a4cd23ebefe4e0068048c6a0cdaeed8970f'
+            b6_prov='/disk4/jaehoon/physmard_recovery_closeout_20261203/teacher_provenance';sys.path.extend([b6_repo,b6_prov])
+            from original_raw_B6_source.inference import load_model as load_b6_model
+            ui_path=Path('/home/sogang/jaehoon/MARDM/private/physmard_source_review/unrestricted_support_height_inference.py')
+            spec=importlib.util.spec_from_file_location('ui_prob_train',ui_path);ui_mod=importlib.util.module_from_spec(spec);sys.modules[spec.name]=ui_mod;spec.loader.exec_module(ui_mod)
+            b6_model=load_b6_model('cpu',checkpoint='/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt').eval();b6_model.requires_grad_(False)
+            ui_cfg=ui_mod.Config(name='probabilistic_train',arm='unrestricted')
+    elif args.endpoint_mode != 'A':
         assert args.arm == 'C_DDPM_Z0', 'Endpoint VLB/physical modes require C_DDPM_Z0'
         objective = EndpointPhysicalObjective(
             model,
@@ -236,6 +278,9 @@ def main():
             b6_model = load_b6_model('cpu', checkpoint='/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt').eval()
             b6_model.requires_grad_(False)
             ui_cfg = ui_mod.Config(name='b6_train', arm='unrestricted')
+
+    if args.resume or args.init_checkpoint is not None:
+        restore_rng(state['rng'], order_gen)
 
     # Update-zero resumption state references common initialized model tensors.
     (out/'config.json').write_text(json.dumps({**config, 'provenance':state['provenance']}, indent=2)+'\n')
@@ -299,7 +344,35 @@ def main():
         if state['step'] < 2000:
             update_lr_warm_up(state['step'], 2000, optimizer, 2e-4)
         optimizer.zero_grad(set_to_none=True)
-        if args.endpoint_mode == 'A':
+        if args.probabilistic_mode is not None:
+            b_cur=latent.shape[0];T_steps=model.DiffMLPs.train_diffusion.num_timesteps;k_ep=min(args.endpoint_subset_size,b_cur)
+            perm_b=torch.randperm(b_cur,device=device);ep_sel=perm_b[:k_ep];inter_sel=perm_b[k_ep:]
+            t_seq=torch.empty((b_cur,),dtype=torch.long,device=device);t_seq[ep_sel]=0;t_seq[inter_sel]=torch.randint(1,T_steps,(b_cur-k_ep,),device=device)
+            t_probs=torch.full((T_steps,),float(b_cur-k_ep)/float(b_cur*(T_steps-1)),device=device);t_probs[0]=float(k_ep)/float(b_cur)
+            sup_batch=None
+            if args.probabilistic_mode in ('B','D','E'):
+                sup_batch=[None]*b_cur;mean_t=torch.from_numpy(mean).to(device=motion.device,dtype=motion.dtype);std_t=torch.from_numpy(std).to(device=motion.device,dtype=motion.dtype)
+                with torch.no_grad():joints_ep=recover_from_ric_torch(motion[ep_sel]*std_t+mean_t).cpu().numpy()
+                for local_bi,bi in enumerate(ep_sel.tolist()):
+                    L_bi=int(lengths[bi].item())
+                    with preserve_non_cuda_rng():
+                        sup_batch[bi]=infer_coherent_b6_supervision(b6_model,ui_mod,joints_ep[local_bi,:L_bi],ui_cfg,seed=state['step']*BATCH+bi)
+            loss,obj_info=objective(latent,conds,lengths//4,recorded_motion=motion,supervision=sup_batch,t_seq=t_seq,timestep_probs=t_probs)
+            stream = hashlib.sha256()
+            stream.update(obj_info['t_seq'].cpu().numpy().tobytes())
+            stream.update(obj_info['mask'].cpu().numpy().astype(np.uint8).tobytes())
+            stream.update(obj_info['noise_seq'][:, ::4, ::16].contiguous().cpu().numpy().tobytes())
+            if sup_batch is not None:
+                for sup in sup_batch:
+                    if sup is None:
+                        stream.update(b'none')
+                        continue
+                    stream.update(sup['geom'].detach().cpu().numpy().tobytes())
+                    for key in ('episodes_left', 'episodes_right'):
+                        stream.update(repr(sup[key]).encode('utf-8'))
+            with open(out/'stochastic_stream.sha256','a') as sf:
+                sf.write(f'{state["step"]} {stream.hexdigest()}\n')
+        elif args.endpoint_mode == 'A':
             loss = model.forward_loss(latent, conds, lengths // 4)
         else:
             b_cur = latent.shape[0]
