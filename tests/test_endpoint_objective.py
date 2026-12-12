@@ -483,6 +483,56 @@ def test_21_validation_determinism_rng_preservation_and_sha256():
     assert "Recorded" in ref and "AE_reconstructed" in ref and "ae_vs_rec_joint_mpjpe_mm" in ref["AE_reconstructed"]
 
 
+def test_22_flatten_ik_and_hml67_roundtrip():
+    """Verify flatten_ik synthetic guarantees, support_points parity, infeasible failure, and 67-dim round-trip."""
+    from models.flatten_ik import GEOM, STAIRS, flatten, joints_to_hml67_from_reference, support_points, synthetic_stairs
+    from models.endpoint_reconstruction import recover_from_ric_torch, support_point_positions_torch
+
+    for name, levels, down in [("ascent", STAIRS, False), ("descent", STAIRS, True), ("flat", np.zeros(5), False), ("raised_flat", np.full(5, 0.18), False)]:
+        X, S, H = synthetic_stairs(levels, down)
+        Y, info, _ = flatten(X, S, GEOM, H)
+        assert info["contact_lowest_max_abs_mm"] < 1e-4
+        assert info["all_sole_max_pen_mm"] < 1e-4
+        assert info["bone_length_max_change_mm"] < 1e-4
+        assert info["foot_xz_max_change_mm"] < 1e-4
+        if name == "flat":
+            assert np.max(np.abs(Y - X)) < 1e-6
+        if name == "raised_flat":
+            assert np.max(np.abs(Y - X + np.array([0.0, 0.18, 0.0]))) < 1e-6
+
+        # Parity with support_point_positions_torch
+        pts_np = support_points(Y, GEOM)
+        jt = torch.from_numpy(Y).float()
+        pts_th = support_point_positions_torch(
+            jt[:, [7, 8]].permute(1, 0, 2), jt[:, [10, 11]].permute(1, 0, 2), torch.from_numpy(GEOM).float()
+        ).permute(1, 0, 2, 3).numpy()
+        np.testing.assert_allclose(pts_np, pts_th, atol=1e-5)
+
+    # 67-dim round-trip with non-zero yaw and knee rotation
+    torch.manual_seed(23)
+    T = 40
+    orig_67 = torch.randn(1, T, 67) * 0.02
+    orig_67[0, :, 0] = 0.03
+    orig_67[0, :, 3] = 0.85
+    joints_orig = recover_from_ric_torch(orig_67).squeeze(0).numpy()
+    joints_mod = joints_orig.copy()
+    joints_mod[:, 4, 0] += 0.02  # knee X shift
+    joints_mod[:, :, 1] -= 0.05  # vertical shift
+    back_67 = joints_to_hml67_from_reference(orig_67.squeeze(0).numpy(), joints_mod)
+    joints_rec = recover_from_ric_torch(torch.from_numpy(back_67)[None]).squeeze(0).numpy()
+    np.testing.assert_allclose(joints_rec, joints_mod, atol=1e-5)
+
+    # Explicit infeasible horizontal reach check
+    X_bad, S_bad, _ = synthetic_stairs(np.zeros(5), False)
+    X_bad[5, 7, 0] += 2.0  # stretch ankle 2m away from hip
+    try:
+        flatten(X_bad, S_bad, GEOM)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Expected ValueError for infeasible horizontal reach")
+
+
 if __name__ == "__main__":
     test_1_kl_equals_direct_z0_weighted_squared_error()
     test_2_endpoint_indexing_and_finite_all_timesteps()
@@ -499,4 +549,5 @@ if __name__ == "__main__":
     test_19_endpoint_validation_separation()
     test_20_padding_exclusion_and_per_trans_stratification()
     test_21_validation_determinism_rng_preservation_and_sha256()
-    print("ALL 21 VERIFICATION CHECKS PASSED.")
+    test_22_flatten_ik_and_hml67_roundtrip()
+    print("ALL 22 VERIFICATION CHECKS PASSED.")
