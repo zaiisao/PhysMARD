@@ -1,0 +1,878 @@
+{
+  "B": {
+    "partial": {
+      "0": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.2171128638585185,
+        "trajectory_ratio_mean": 0.38383489621664846,
+        "trajectory_ratio_p95": 0.8912037867607341,
+        "trajectory_ratio_bootstrap95": [
+          0.06293921747027373,
+          0.7093047323227083
+        ],
+        "physics_ratio_median": 0.03078990551697096,
+        "physics_ratio_mean": 0.05459032501430985,
+        "physics_ratio_p95": 0.11080073825607345,
+        "trajectory_cosine_mean": 0.050027601035795,
+        "trajectory_cosine_sd": 0.031111109325514596,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.03838677624820778,
+        "physics_cosine_sd": 0.03923950121279474,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 832889.85625,
+          "transformer": 69107.1193359375,
+          "diffusion_mlp": 365780.8859375,
+          "prediction_output": 739755.16875,
+          "input_context_projection": 84376.39140625
+        }
+      },
+      "1": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.07773720886142763,
+        "trajectory_ratio_mean": 0.11654374862463682,
+        "trajectory_ratio_p95": 0.27983727800886493,
+        "trajectory_ratio_bootstrap95": [
+          0.02326316850939662,
+          0.22116129542200796
+        ],
+        "physics_ratio_median": 0.009573549811684278,
+        "physics_ratio_mean": 0.015167031571587946,
+        "physics_ratio_p95": 0.03038254648297842,
+        "trajectory_cosine_mean": 0.04983873920413397,
+        "trajectory_cosine_sd": 0.0245268578417916,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.025675439199959443,
+        "physics_cosine_sd": 0.04206337751135525,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 2906216.6,
+          "transformer": 266619.3015625,
+          "diffusion_mlp": 1269831.46875,
+          "prediction_output": 2579047.925,
+          "input_context_projection": 317318.7359375
+        }
+      },
+      "4": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 1.7714860468577096,
+        "trajectory_ratio_mean": 2.497603922716766,
+        "trajectory_ratio_p95": 5.970535605302097,
+        "trajectory_ratio_bootstrap95": [
+          0.5942165084102666,
+          4.682639079340724
+        ],
+        "physics_ratio_median": 0.18276383496906531,
+        "physics_ratio_mean": 0.2610091934155079,
+        "physics_ratio_p95": 0.5102490086529741,
+        "trajectory_cosine_mean": 0.049477618233822844,
+        "trajectory_cosine_sd": 0.03121449424562757,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.02827088215986221,
+        "physics_cosine_sd": 0.05191322844321293,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 161397.0234375,
+          "transformer": 20083.394921875,
+          "diffusion_mlp": 71390.390625,
+          "prediction_output": 140783.484375,
+          "input_context_projection": 24768.8568359375
+        }
+      },
+      "9": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 12.956150762772166,
+        "trajectory_ratio_mean": 15.543760716922492,
+        "trajectory_ratio_p95": 38.36375700417378,
+        "trajectory_ratio_bootstrap95": [
+          4.50909980431651,
+          30.31217847135654
+        ],
+        "physics_ratio_median": 1.4096702801478986,
+        "physics_ratio_mean": 1.900900708981246,
+        "physics_ratio_p95": 3.6628267269113226,
+        "trajectory_cosine_mean": 0.05329914491721124,
+        "trajectory_cosine_sd": 0.0332223236145397,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.050656983617420846,
+        "physics_cosine_sd": 0.06840414504750761,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 22502.85859375,
+          "transformer": 4112.549340820313,
+          "diffusion_mlp": 11870.233203125,
+          "prediction_output": 17873.53203125,
+          "input_context_projection": 5156.603515625
+        }
+      },
+      "14": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 39.72424338992781,
+        "trajectory_ratio_mean": 42.25504261382279,
+        "trajectory_ratio_p95": 97.61145816954063,
+        "trajectory_ratio_bootstrap95": [
+          13.665279516005024,
+          76.52425522872785
+        ],
+        "physics_ratio_median": 4.233265063399518,
+        "physics_ratio_mean": 6.31737706243312,
+        "physics_ratio_p95": 11.7985038628015,
+        "trajectory_cosine_mean": 0.06760081112015566,
+        "trajectory_cosine_sd": 0.039269975115110364,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.076662013364413,
+        "physics_cosine_sd": 0.08059505148233893,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 7525.627734375,
+          "transformer": 1662.050048828125,
+          "diffusion_mlp": 4301.064965820313,
+          "prediction_output": 5515.35224609375,
+          "input_context_projection": 2105.745959472656
+        }
+      },
+      "24": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 112.5538805565118,
+        "trajectory_ratio_mean": 127.20573595220708,
+        "trajectory_ratio_p95": 271.89991492310946,
+        "trajectory_ratio_bootstrap95": [
+          48.22875817812282,
+          221.5179377080533
+        ],
+        "physics_ratio_median": 19.390927045040453,
+        "physics_ratio_mean": 29.58273757539025,
+        "physics_ratio_p95": 53.782810417747235,
+        "trajectory_cosine_mean": 0.08887160623018474,
+        "trajectory_cosine_sd": 0.07215119967138395,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.09049222401988488,
+        "physics_cosine_sd": 0.08723272741510364,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 2007.0850219726562,
+          "transformer": 520.1928344726563,
+          "diffusion_mlp": 1241.5282836914062,
+          "prediction_output": 1301.4011596679688,
+          "input_context_projection": 675.3395385742188
+        }
+      },
+      "39": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 606.805109487936,
+        "trajectory_ratio_mean": 532.3311606690498,
+        "trajectory_ratio_p95": 953.7538200414002,
+        "trajectory_ratio_bootstrap95": [
+          227.26354101647502,
+          837.3987803216247
+        ],
+        "physics_ratio_median": 155.24220724476396,
+        "physics_ratio_mean": 183.09687196387367,
+        "physics_ratio_p95": 339.16431127605006,
+        "trajectory_cosine_mean": 0.08794191419381225,
+        "trajectory_cosine_sd": 0.07447019791544454,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.15889284933398945,
+        "physics_cosine_sd": 0.22948034596520417,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 519.7885528564453,
+          "transformer": 154.12254180908204,
+          "diffusion_mlp": 332.82701110839844,
+          "prediction_output": 286.0413391113281,
+          "input_context_projection": 208.68596878051758
+        }
+      },
+      "49": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 18989.890371614787,
+        "trajectory_ratio_mean": 14925.741467076296,
+        "trajectory_ratio_p95": 25958.52354608341,
+        "trajectory_ratio_bootstrap95": [
+          6096.204143922365,
+          23755.27879023023
+        ],
+        "physics_ratio_median": 4185.872617575048,
+        "physics_ratio_mean": 5449.971433292503,
+        "physics_ratio_p95": 12032.190390206917,
+        "trajectory_cosine_mean": 0.07831206517355375,
+        "trajectory_cosine_sd": 0.04926171593512381,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.1906623640405825,
+        "physics_cosine_sd": 0.31508732054660304,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 24.30523052215576,
+          "transformer": 7.216327166557312,
+          "diffusion_mlp": 15.228279113769531,
+          "prediction_output": 13.678999900817871,
+          "input_context_projection": 9.64498791694641
+        }
+      }
+    },
+    "all_mask": {
+      "0": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.21421708945629786,
+        "trajectory_ratio_mean": 0.38070244695839983,
+        "trajectory_ratio_p95": 1.1132383800156824,
+        "trajectory_ratio_bootstrap95": [
+          0.08352126623444919,
+          0.8629078020794632
+        ],
+        "physics_ratio_median": 0.018566040995998435,
+        "physics_ratio_mean": 0.04217099884502297,
+        "physics_ratio_p95": 0.087672709507355,
+        "trajectory_cosine_mean": 0.06095656494233982,
+        "trajectory_cosine_sd": 0.05706178130977739,
+        "trajectory_negative_fraction": 0.2,
+        "physics_cosine_mean": 0.05760786989565549,
+        "physics_cosine_sd": 0.07095467903708971,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 1706145.8,
+          "transformer": 111337.534375,
+          "diffusion_mlp": 771083.8,
+          "prediction_output": 1490393.4125,
+          "input_context_projection": 233160.115625
+        }
+      },
+      "1": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.09561201793792229,
+        "trajectory_ratio_mean": 0.12688667616369378,
+        "trajectory_ratio_p95": 0.3139210425555152,
+        "trajectory_ratio_bootstrap95": [
+          0.037594334492923445,
+          0.24959075581831086
+        ],
+        "physics_ratio_median": 0.006617923630709382,
+        "physics_ratio_mean": 0.013438705285787606,
+        "physics_ratio_p95": 0.02702313392843329,
+        "trajectory_cosine_mean": 0.06680276374087799,
+        "trajectory_cosine_sd": 0.05180045378748254,
+        "trajectory_negative_fraction": 0.2,
+        "physics_cosine_mean": 0.0773523065979885,
+        "physics_cosine_sd": 0.11283958259034056,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 5727479.65,
+          "transformer": 425712.3,
+          "diffusion_mlp": 2606995.35,
+          "prediction_output": 4947771.35,
+          "input_context_projection": 945566.975
+        }
+      },
+      "4": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 1.7693329138734961,
+        "trajectory_ratio_mean": 2.9135224084389852,
+        "trajectory_ratio_p95": 7.436401026530987,
+        "trajectory_ratio_bootstrap95": [
+          0.9635839975674241,
+          5.860112453388048
+        ],
+        "physics_ratio_median": 0.15694110240536444,
+        "physics_ratio_mean": 0.23951504641951665,
+        "physics_ratio_p95": 0.43541072872034436,
+        "trajectory_cosine_mean": 0.0754462292932074,
+        "trajectory_cosine_sd": 0.06902885359849206,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.04213769264235452,
+        "physics_cosine_sd": 0.1260793406640885,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 325860.690625,
+          "transformer": 28817.71328125,
+          "diffusion_mlp": 146103.16875,
+          "prediction_output": 279932.8125,
+          "input_context_projection": 67163.66171875
+        }
+      },
+      "9": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 18.723268246178463,
+        "trajectory_ratio_mean": 25.59043731468646,
+        "trajectory_ratio_p95": 60.69520607696501,
+        "trajectory_ratio_bootstrap95": [
+          8.710293503400148,
+          49.83766707285578
+        ],
+        "physics_ratio_median": 1.353270322772262,
+        "physics_ratio_mean": 1.733615312480137,
+        "physics_ratio_p95": 2.9467107909939756,
+        "trajectory_cosine_mean": 0.08921089888726455,
+        "trajectory_cosine_sd": 0.08040597573623323,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.0833885158762306,
+        "physics_cosine_sd": 0.17366241580302577,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 48620.84296875,
+          "transformer": 6091.8470703125,
+          "diffusion_mlp": 24458.778515625,
+          "prediction_output": 38898.894921875,
+          "input_context_projection": 13221.2314453125
+        }
+      },
+      "14": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 68.1494917118464,
+        "trajectory_ratio_mean": 80.97138854803586,
+        "trajectory_ratio_p95": 174.82378551921428,
+        "trajectory_ratio_bootstrap95": [
+          32.98904916955678,
+          145.8289475246706
+        ],
+        "physics_ratio_median": 5.632828070933464,
+        "physics_ratio_mean": 6.095949812050284,
+        "physics_ratio_p95": 9.767530545142053,
+        "trajectory_cosine_mean": 0.09134920594850653,
+        "trajectory_cosine_sd": 0.08688398479840373,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.15827915957413347,
+        "physics_cosine_sd": 0.18319426897651414,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 17036.7435546875,
+          "transformer": 2746.38984375,
+          "diffusion_mlp": 9724.838671875,
+          "prediction_output": 12124.428515625,
+          "input_context_projection": 5676.730322265625
+        }
+      },
+      "24": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 259.02195712662984,
+        "trajectory_ratio_mean": 274.9846469146845,
+        "trajectory_ratio_p95": 511.57345161026217,
+        "trajectory_ratio_bootstrap95": [
+          133.90901285983563,
+          436.2532520686247
+        ],
+        "physics_ratio_median": 40.934389251170174,
+        "physics_ratio_mean": 42.61580778399005,
+        "physics_ratio_p95": 83.94286605060701,
+        "trajectory_cosine_mean": 0.07722338835673109,
+        "trajectory_cosine_sd": 0.19941954777730775,
+        "trajectory_negative_fraction": 0.6,
+        "physics_cosine_mean": 0.26795996632603886,
+        "physics_cosine_sd": 0.23267535754920096,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 5509.95439453125,
+          "transformer": 1180.984033203125,
+          "diffusion_mlp": 3657.676220703125,
+          "prediction_output": 2761.97265625,
+          "input_context_projection": 2633.03798828125
+        }
+      },
+      "39": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 1815.1998271013238,
+        "trajectory_ratio_mean": 1660.9374389871439,
+        "trajectory_ratio_p95": 2968.7826094810644,
+        "trajectory_ratio_bootstrap95": [
+          715.7596285348822,
+          2561.9728071728687
+        ],
+        "physics_ratio_median": 227.32800591552703,
+        "physics_ratio_mean": 251.7253317743063,
+        "physics_ratio_p95": 464.8109905695935,
+        "trajectory_cosine_mean": 0.15109385678276857,
+        "trajectory_cosine_sd": 0.3514629279980143,
+        "trajectory_negative_fraction": 0.4,
+        "physics_cosine_mean": 0.4429121433566137,
+        "physics_cosine_sd": 0.37799753929604635,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 2254.323278808594,
+          "transformer": 580.2266235351562,
+          "diffusion_mlp": 1235.6889709472657,
+          "prediction_output": 626.7132446289063,
+          "input_context_projection": 1635.3447692871093
+        }
+      },
+      "49": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 48577.35618842422,
+        "trajectory_ratio_mean": 48754.85764220683,
+        "trajectory_ratio_p95": 81765.56792432514,
+        "trajectory_ratio_bootstrap95": [
+          22665.563997625293,
+          74460.62873586427
+        ],
+        "physics_ratio_median": 1560.2183562111175,
+        "physics_ratio_mean": 4475.580392588758,
+        "physics_ratio_p95": 13292.104578684583,
+        "trajectory_cosine_mean": 0.13997398677500786,
+        "trajectory_cosine_sd": 0.4293380110173389,
+        "trajectory_negative_fraction": 0.4,
+        "physics_cosine_mean": 0.039443844465039235,
+        "physics_cosine_sd": 0.28234050070383176,
+        "physics_negative_fraction": 0.6,
+        "mean_parameter_group_norms": {
+          "all": 116.02669906616211,
+          "transformer": 29.812101364135742,
+          "diffusion_mlp": 52.84680023193359,
+          "prediction_output": 30.90993003845215,
+          "input_context_projection": 91.67660522460938
+        }
+      }
+    }
+  },
+  "C": {
+    "partial": {
+      "0": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.2104260386123982,
+        "trajectory_ratio_mean": 0.3471272535068983,
+        "trajectory_ratio_p95": 0.7741892664477972,
+        "trajectory_ratio_bootstrap95": [
+          0.061656197231820156,
+          0.6325983097819765
+        ],
+        "physics_ratio_median": 0.028897186894081304,
+        "physics_ratio_mean": 0.05030373110848056,
+        "physics_ratio_p95": 0.10199580908161451,
+        "trajectory_cosine_mean": 0.04648662159730402,
+        "trajectory_cosine_sd": 0.027900417165697175,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.030612817317430752,
+        "physics_cosine_sd": 0.03840747701014285,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 838084.48125,
+          "transformer": 70309.9525390625,
+          "diffusion_mlp": 368780.44375,
+          "prediction_output": 743873.73125,
+          "input_context_projection": 85841.1046875
+        }
+      },
+      "1": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.07666549901033709,
+        "trajectory_ratio_mean": 0.11158112901811527,
+        "trajectory_ratio_p95": 0.2636178728989487,
+        "trajectory_ratio_bootstrap95": [
+          0.023219011549641976,
+          0.20880949713354297
+        ],
+        "physics_ratio_median": 0.009197459534084795,
+        "physics_ratio_mean": 0.014324516858767063,
+        "physics_ratio_p95": 0.02870151250369389,
+        "trajectory_cosine_mean": 0.046689259704754606,
+        "trajectory_cosine_sd": 0.023946565122510612,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.019644606853237746,
+        "physics_cosine_sd": 0.044138581714162815,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 2911613.05,
+          "transformer": 267075.4375,
+          "diffusion_mlp": 1270566.04375,
+          "prediction_output": 2584583.7,
+          "input_context_projection": 318367.0515625
+        }
+      },
+      "4": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 1.796792070876542,
+        "trajectory_ratio_mean": 2.4075382550233497,
+        "trajectory_ratio_p95": 5.658011664385369,
+        "trajectory_ratio_bootstrap95": [
+          0.600489679751868,
+          4.4491142846762255
+        ],
+        "physics_ratio_median": 0.17901479799542686,
+        "physics_ratio_mean": 0.2548117437215503,
+        "physics_ratio_p95": 0.4998449685902147,
+        "trajectory_cosine_mean": 0.048710745135067846,
+        "trajectory_cosine_sd": 0.03147565423522575,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.028047289264039425,
+        "physics_cosine_sd": 0.05052421641307044,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 161311.1875,
+          "transformer": 20005.670703125,
+          "diffusion_mlp": 71144.5078125,
+          "prediction_output": 140819.96328125,
+          "input_context_projection": 24680.3591796875
+        }
+      },
+      "9": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 12.927053692277571,
+        "trajectory_ratio_mean": 14.883156058006653,
+        "trajectory_ratio_p95": 36.12592479875496,
+        "trajectory_ratio_bootstrap95": [
+          4.473739071205243,
+          28.602890043142423
+        ],
+        "physics_ratio_median": 1.40621437015139,
+        "physics_ratio_mean": 1.8815934782603947,
+        "physics_ratio_p95": 3.631418530002181,
+        "trajectory_cosine_mean": 0.05260211084872916,
+        "trajectory_cosine_sd": 0.03285546359981274,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.05058811763477626,
+        "physics_cosine_sd": 0.0673139975070625,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 22493.68046875,
+          "transformer": 4107.802465820312,
+          "diffusion_mlp": 11854.092578125,
+          "prediction_output": 17875.857421875,
+          "input_context_projection": 5149.071630859375
+        }
+      },
+      "14": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 39.59472769333436,
+        "trajectory_ratio_mean": 40.518464656569236,
+        "trajectory_ratio_p95": 92.49413321149434,
+        "trajectory_ratio_bootstrap95": [
+          13.071219414221115,
+          73.08679451923834
+        ],
+        "physics_ratio_median": 4.20823783203149,
+        "physics_ratio_mean": 6.4808359132407585,
+        "physics_ratio_p95": 11.949934294041187,
+        "trajectory_cosine_mean": 0.06705463442145859,
+        "trajectory_cosine_sd": 0.03895746508589055,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.074810045680296,
+        "physics_cosine_sd": 0.07948007443468674,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 7522.689453125,
+          "transformer": 1662.6893188476563,
+          "diffusion_mlp": 4297.4201171875,
+          "prediction_output": 5515.205419921875,
+          "input_context_projection": 2103.459338378906
+        }
+      },
+      "24": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 93.53981926862602,
+        "trajectory_ratio_mean": 120.06887147544145,
+        "trajectory_ratio_p95": 258.4726400324097,
+        "trajectory_ratio_bootstrap95": [
+          44.53619020928237,
+          207.44177329592245
+        ],
+        "physics_ratio_median": 19.26863446590539,
+        "physics_ratio_mean": 29.350254607707093,
+        "physics_ratio_p95": 53.443283798854665,
+        "trajectory_cosine_mean": 0.09559652785313724,
+        "trajectory_cosine_sd": 0.08300158265803118,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.09197455545679188,
+        "physics_cosine_sd": 0.08525306019117383,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 2006.4111694335938,
+          "transformer": 520.2069305419922,
+          "diffusion_mlp": 1240.9620422363282,
+          "prediction_output": 1301.006884765625,
+          "input_context_projection": 674.0984497070312
+        }
+      },
+      "39": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 635.8460361854894,
+        "trajectory_ratio_mean": 526.377266341842,
+        "trajectory_ratio_p95": 907.545098358283,
+        "trajectory_ratio_bootstrap95": [
+          234.70003626896295,
+          818.0544964147209
+        ],
+        "physics_ratio_median": 154.49786313333203,
+        "physics_ratio_mean": 176.20329488679917,
+        "physics_ratio_p95": 314.0287349905624,
+        "trajectory_cosine_mean": 0.08596194853651232,
+        "trajectory_cosine_sd": 0.07418225449659709,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.15215173823185055,
+        "physics_cosine_sd": 0.22043568658194718,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 516.5904907226562,
+          "transformer": 152.6951759338379,
+          "diffusion_mlp": 330.40056762695315,
+          "prediction_output": 285.7264602661133,
+          "input_context_projection": 206.55323638916016
+        }
+      },
+      "49": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 18563.387784226772,
+        "trajectory_ratio_mean": 15231.429215511696,
+        "trajectory_ratio_p95": 26518.986294407165,
+        "trajectory_ratio_bootstrap95": [
+          6325.454726893104,
+          24511.95885651801
+        ],
+        "physics_ratio_median": 4143.56713265614,
+        "physics_ratio_mean": 5503.485964470706,
+        "physics_ratio_p95": 12317.842233885776,
+        "trajectory_cosine_mean": 0.07876534577628,
+        "trajectory_cosine_sd": 0.045813661473109245,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.19531469306178692,
+        "physics_cosine_sd": 0.323549706797113,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 24.533268928527832,
+          "transformer": 7.349578332901001,
+          "diffusion_mlp": 15.410037422180176,
+          "prediction_output": 13.660953330993653,
+          "input_context_projection": 9.793581914901733
+        }
+      }
+    },
+    "all_mask": {
+      "0": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.19523589484546866,
+        "trajectory_ratio_mean": 0.3612900738000602,
+        "trajectory_ratio_p95": 1.0821478958493072,
+        "trajectory_ratio_bootstrap95": [
+          0.07280873722551329,
+          0.8374279500351536
+        ],
+        "physics_ratio_median": 0.017825171734650654,
+        "physics_ratio_mean": 0.040065020391268094,
+        "physics_ratio_p95": 0.08220119068259692,
+        "trajectory_cosine_mean": 0.06275914139666768,
+        "trajectory_cosine_sd": 0.05567522783504277,
+        "trajectory_negative_fraction": 0.2,
+        "physics_cosine_mean": 0.0453149879780303,
+        "physics_cosine_sd": 0.07035164633684433,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 1707163.0,
+          "transformer": 111697.9640625,
+          "diffusion_mlp": 765193.86875,
+          "prediction_output": 1496190.225,
+          "input_context_projection": 233195.534375
+        }
+      },
+      "1": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 0.09288238693951585,
+        "trajectory_ratio_mean": 0.1213218457233943,
+        "trajectory_ratio_p95": 0.3081955361883075,
+        "trajectory_ratio_bootstrap95": [
+          0.03463438809486421,
+          0.24426702105390102
+        ],
+        "physics_ratio_median": 0.00640506333782339,
+        "physics_ratio_mean": 0.01279527140535101,
+        "physics_ratio_p95": 0.02567108205233678,
+        "trajectory_cosine_mean": 0.0658490161504565,
+        "trajectory_cosine_sd": 0.05103411910768213,
+        "trajectory_negative_fraction": 0.2,
+        "physics_cosine_mean": 0.06888360504498783,
+        "physics_cosine_sd": 0.10765238280486945,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 5738123.5,
+          "transformer": 426590.41875,
+          "diffusion_mlp": 2597937.15,
+          "prediction_output": 4968943.2,
+          "input_context_projection": 945322.425
+        }
+      },
+      "4": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 1.520533708930112,
+        "trajectory_ratio_mean": 2.8644705844797893,
+        "trajectory_ratio_p95": 7.421877340302469,
+        "trajectory_ratio_bootstrap95": [
+          0.9200214097309066,
+          5.793262575244336
+        ],
+        "physics_ratio_median": 0.1530058282166488,
+        "physics_ratio_mean": 0.23140855024962015,
+        "physics_ratio_p95": 0.41775342126393583,
+        "trajectory_cosine_mean": 0.07552658957651304,
+        "trajectory_cosine_sd": 0.0693712741124577,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.039570479465878904,
+        "physics_cosine_sd": 0.12296475514951935,
+        "physics_negative_fraction": 0.4,
+        "mean_parameter_group_norms": {
+          "all": 325845.55625,
+          "transformer": 28770.340625,
+          "diffusion_mlp": 145649.328125,
+          "prediction_output": 280301.0,
+          "input_context_projection": 66773.05234375
+        }
+      },
+      "9": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 18.584211082597353,
+        "trajectory_ratio_mean": 25.62971728722328,
+        "trajectory_ratio_p95": 60.612375095973256,
+        "trajectory_ratio_bootstrap95": [
+          8.654191330098508,
+          49.877236382500236
+        ],
+        "physics_ratio_median": 1.3412301877539285,
+        "physics_ratio_mean": 1.696825043100198,
+        "physics_ratio_p95": 2.882525315082378,
+        "trajectory_cosine_mean": 0.08944365408490354,
+        "trajectory_cosine_sd": 0.08062906837244986,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.08563372114748147,
+        "physics_cosine_sd": 0.1678191477199905,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 48528.68828125,
+          "transformer": 6094.2693359375,
+          "diffusion_mlp": 24358.832421875,
+          "prediction_output": 38857.14140625,
+          "input_context_projection": 13185.4466796875
+        }
+      },
+      "14": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 68.77084783795028,
+        "trajectory_ratio_mean": 81.4913176127304,
+        "trajectory_ratio_p95": 175.38434208759193,
+        "trajectory_ratio_bootstrap95": [
+          33.005696930043264,
+          146.5606367708046
+        ],
+        "physics_ratio_median": 5.607833562510808,
+        "physics_ratio_mean": 6.0658849007073865,
+        "physics_ratio_p95": 9.686037381669731,
+        "trajectory_cosine_mean": 0.09259414285651588,
+        "trajectory_cosine_sd": 0.08723976118488704,
+        "trajectory_negative_fraction": 0.0,
+        "physics_cosine_mean": 0.15995515984923508,
+        "physics_cosine_sd": 0.18279873752274664,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 17014.7359375,
+          "transformer": 2748.6788330078125,
+          "diffusion_mlp": 9709.53076171875,
+          "prediction_output": 12113.815625,
+          "input_context_projection": 5666.00888671875
+        }
+      },
+      "24": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 256.45624253660975,
+        "trajectory_ratio_mean": 277.4840792481226,
+        "trajectory_ratio_p95": 515.1928615060625,
+        "trajectory_ratio_bootstrap95": [
+          134.5415469810104,
+          439.2769466823249
+        ],
+        "physics_ratio_median": 41.383789446909795,
+        "physics_ratio_mean": 42.83318036879632,
+        "physics_ratio_p95": 83.99890509198991,
+        "trajectory_cosine_mean": 0.07750318812612048,
+        "trajectory_cosine_sd": 0.19873989537236894,
+        "trajectory_negative_fraction": 0.6,
+        "physics_cosine_mean": 0.26901940246237743,
+        "physics_cosine_sd": 0.234617353704142,
+        "physics_negative_fraction": 0.2,
+        "mean_parameter_group_norms": {
+          "all": 5501.02236328125,
+          "transformer": 1179.7426513671876,
+          "diffusion_mlp": 3654.1779296875,
+          "prediction_output": 2761.718359375,
+          "input_context_projection": 2624.2774658203125
+        }
+      },
+      "39": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 1803.6360131656365,
+        "trajectory_ratio_mean": 1653.1584676816415,
+        "trajectory_ratio_p95": 2942.932849900673,
+        "trajectory_ratio_bootstrap95": [
+          718.5668083053603,
+          2536.2617748492385
+        ],
+        "physics_ratio_median": 228.3406725096708,
+        "physics_ratio_mean": 250.1565375238187,
+        "physics_ratio_p95": 460.92078806142035,
+        "trajectory_cosine_mean": 0.15596738378244437,
+        "trajectory_cosine_sd": 0.346940413313519,
+        "trajectory_negative_fraction": 0.4,
+        "physics_cosine_mean": 0.44337553499602755,
+        "physics_cosine_sd": 0.3786123522106716,
+        "physics_negative_fraction": 0.0,
+        "mean_parameter_group_norms": {
+          "all": 2257.7531005859373,
+          "transformer": 582.0461669921875,
+          "diffusion_mlp": 1235.2863647460938,
+          "prediction_output": 627.8143005371094,
+          "input_context_projection": 1639.6210388183595
+        }
+      },
+      "49": {
+        "n": 5,
+        "n_motion_clusters": 5,
+        "trajectory_ratio_median": 49075.503566892934,
+        "trajectory_ratio_mean": 49121.36764679907,
+        "trajectory_ratio_p95": 81677.57851663615,
+        "trajectory_ratio_bootstrap95": [
+          23026.620684249563,
+          74959.15387118733
+        ],
+        "physics_ratio_median": 1458.5497585639962,
+        "physics_ratio_mean": 4444.797997207831,
+        "physics_ratio_p95": 13201.457910899488,
+        "trajectory_cosine_mean": 0.1407999811843579,
+        "trajectory_cosine_sd": 0.4270870003618061,
+        "trajectory_negative_fraction": 0.4,
+        "physics_cosine_mean": 0.03673596306134511,
+        "physics_cosine_sd": 0.2692706577578727,
+        "physics_negative_fraction": 0.6,
+        "mean_parameter_group_norms": {
+          "all": 115.97649688720703,
+          "transformer": 29.85100555419922,
+          "diffusion_mlp": 52.65156860351563,
+          "prediction_output": 30.85977973937988,
+          "input_context_projection": 91.74792861938477
+        }
+      }
+    }
+  }
+}

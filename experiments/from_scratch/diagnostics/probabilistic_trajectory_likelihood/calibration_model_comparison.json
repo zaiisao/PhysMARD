@@ -1,0 +1,141 @@
+{
+  "heldout_unit": "source motion; two context conditions averaged within each source",
+  "paired_context_specific_minus_pooled_mean_nll_delta": -117.91635424127111,
+  "bootstrap95_source_motion": [
+    -327.0658509607831,
+    46.072410980046214
+  ],
+  "n_source_motions": 16,
+  "n_bootstrap": 5000,
+  "per_motion": [
+    {
+      "motion_id": "M014280",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": 178.4619156350709,
+        "all_mask": -396.56140832248093
+      },
+      "mean_delta": -109.04974634370501
+    },
+    {
+      "motion_id": "M005441",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -164.51632392593092,
+        "all_mask": 114.46491082567081
+      },
+      "mean_delta": -25.025706550130053
+    },
+    {
+      "motion_id": "M006150",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -1075.0806588780688,
+        "all_mask": 871.9143647894089
+      },
+      "mean_delta": -101.58314704432996
+    },
+    {
+      "motion_id": "008984",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": 269.76222474423776,
+        "all_mask": -329.1743068113574
+      },
+      "mean_delta": -29.706041033559814
+    },
+    {
+      "motion_id": "M008454",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -208.4351936847088,
+        "all_mask": 163.83570360792874
+      },
+      "mean_delta": -22.29974503839003
+    },
+    {
+      "motion_id": "M010275",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -265.03288648801754,
+        "all_mask": 242.80814562299565
+      },
+      "mean_delta": -11.112370432510943
+    },
+    {
+      "motion_id": "002558",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": 249.1309501756914,
+        "all_mask": -1308.188579721973
+      },
+      "mean_delta": -529.5288147731408
+    },
+    {
+      "motion_id": "012296",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -294.28980414399484,
+        "all_mask": 151.83841139900323
+      },
+      "mean_delta": -71.2256963724958
+    },
+    {
+      "motion_id": "M002558",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": 3501.771026065864,
+        "all_mask": -2405.2745542634802
+      },
+      "mean_delta": 548.248235901192
+    },
+    {
+      "motion_id": "004784",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -952.9743288255486,
+        "all_mask": 580.9203405551962
+      },
+      "mean_delta": -186.0269941351762
+    },
+    {
+      "motion_id": "M005235",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -756.2751782961059,
+        "all_mask": -2013.917876589985
+      },
+      "mean_delta": -1385.0965274430455
+    },
+    {
+      "motion_id": "011622",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": 2655.0589566236667,
+        "all_mask": -2723.2096523674554
+      },
+      "mean_delta": -34.07534787189434
+    },
+    {
+      "motion_id": "M012263",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": 16.594554184666777,
+        "all_mask": 152.74304138246953
+      },
+      "mean_delta": 84.66879778356815
+    },
+    {
+      "motion_id": "M002107",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -167.29949799714086,
+        "all_mask": 361.815338562119
+      },
+      "mean_delta": 97.25792028248907
+    },
+    {
+      "motion_id": "M009125",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -765.5727398567105,
+        "all_mask": 648.1302187141628
+      },
+      "mean_delta": -58.72126057127389
+    },
+    {
+      "motion_id": "014330",
+      "context_deltas_contextspecific_minus_pooled": {
+        "partial": -511.42242982955577,
+        "all_mask": 404.6519813936866
+      },
+      "mean_delta": -53.38522421793459
+    }
+  ],
+  "decision": "context-specific likelihood is not selected because the paired source-bootstrap interval includes zero; pooled parameters are the simpler fixed model"
+}

@@ -1,0 +1,90 @@
+{
+  "checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "step": 101000,
+  "batch_size": 8,
+  "timestep": "all t=0; weight 1 for this focused equivalence fixture",
+  "sigma_vel_sq": 8.793241e-07,
+  "device": "NVIDIA RTX A6000",
+  "results": {
+    "legacy_vlb_only": {
+      "legacy_loss": -2.819869041442871,
+      "new_loss": -2.819869041442871,
+      "absolute_loss_difference": 0.0,
+      "gradient_relative_l2_difference": 0.0,
+      "gradient_cosine": 1.0,
+      "gradient_max_abs_difference": 0.0,
+      "legacy_info": {
+        "loss": -2.819869041442871,
+        "vlb_nats": -28875.458984375,
+        "phys_nats": 0.0,
+        "n_endpoint_seqs": 8.0,
+        "total_masked_dims": 111104.0,
+        "norm_scale": 10240.0
+      },
+      "new_info": {
+        "loss": -2.819869041442871,
+        "vlb_nats": -28875.458984375,
+        "trajectory_nll": 0.0,
+        "physics_nll": 0.0,
+        "n_endpoint_seqs": 8.0
+      }
+    },
+    "legacy_vlb_physics": {
+      "legacy_loss": -2.9171128273010254,
+      "new_loss": -2.9171128273010254,
+      "absolute_loss_difference": 0.0,
+      "gradient_relative_l2_difference": 0.0,
+      "gradient_cosine": 1.0,
+      "gradient_max_abs_difference": 0.0,
+      "legacy_info": {
+        "loss": -2.9171128273010254,
+        "vlb_nats": -28875.458984375,
+        "phys_nats": -995.7750244140625,
+        "n_endpoint_seqs": 8.0,
+        "total_masked_dims": 111104.0,
+        "norm_scale": 10240.0
+      },
+      "new_info": {
+        "loss": -2.9171128273010254,
+        "vlb_nats": -28875.458984375,
+        "trajectory_nll": 0.0,
+        "physics_nll": -995.7750244140625,
+        "n_endpoint_seqs": 8.0
+      }
+    },
+    "new_mode_C": {
+      "loss": -7.127236366271973,
+      "finite_loss": true,
+      "finite_gradient_norm": true,
+      "gradient_norm": 58.016944885253906,
+      "components": {
+        "vlb_nats": -28875.458984375,
+        "trajectory_nll": -44107.44140625,
+        "physics_nll": 0.0
+      }
+    },
+    "new_mode_D": {
+      "loss": -7.224479675292969,
+      "finite_loss": true,
+      "finite_gradient_norm": true,
+      "gradient_norm": 57.955562591552734,
+      "components": {
+        "vlb_nats": -28875.458984375,
+        "trajectory_nll": -44107.44140625,
+        "physics_nll": -995.7750244140625
+      }
+    },
+    "new_mode_E": {
+      "loss": -4.404611110687256,
+      "finite_loss": true,
+      "finite_gradient_norm": true,
+      "gradient_norm": 57.82758331298828,
+      "components": {
+        "vlb_nats": 0.0001220703125,
+        "trajectory_nll": -44107.44140625,
+        "physics_nll": -995.7750244140625
+      }
+    }
+  },
+  "pass": true
+}
