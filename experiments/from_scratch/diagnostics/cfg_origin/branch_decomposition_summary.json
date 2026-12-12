@@ -1,0 +1,26 @@
+{
+  "representative_motions": [
+    {"motion_id":"M014280","activity":"jumping"},
+    {"motion_id":"M012187","activity":"dancing"},
+    {"motion_id":"004489","activity":"running"},
+    {"motion_id":"M007440","activity":"deliberate_foot_lift"}
+  ],
+  "native_generated_context_pass18_t0": {
+    "Original_pretrained": {
+      "mean_state_posterior_TV_cond_vs_uncond": 0.004468,
+      "mean_argmax_state_disagreement": 0.007155,
+      "fixed_mask_contact_RMS_speed_mps_by_CFG": {"0":0.633186,"1":0.633276,"2":0.633392,"3":0.633505,"4.5":0.633762}
+    },
+    "C_VLB_physics": {
+      "mean_state_posterior_TV_cond_vs_uncond": 0.001806,
+      "mean_argmax_state_disagreement": 0.002551,
+      "fixed_mask_contact_RMS_speed_mps_by_CFG": {"0":0.559631,"1":0.559738,"2":0.559785,"3":0.559673,"4.5":0.559728}
+    }
+  },
+  "native_generated_context_pass18_timestep49_high_noise": {
+    "Original_pretrained": {
+      "fixed_mask_contact_RMS_speed_mps_by_CFG": {"0":3.385582,"1":3.328992,"2":3.996670,"3":5.365676,"4.5":8.410866}
+    }
+  },
+  "interpretation": "Four-motion, fixed-context diagnostic only. Inner reverse index 0 corresponds to t=49 (high noise), index 24 to t=25, and index 49 to t=0. High-noise model predictions are guidance-sensitive; near-clean contact residuals and branch contact-state disagreement are small in these samples. These values are not final-trajectory metrics or population estimates."
+}

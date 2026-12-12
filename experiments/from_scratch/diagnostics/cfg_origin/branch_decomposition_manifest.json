@@ -1,0 +1,122 @@
+{
+  "representative_rows": [
+    {
+      "motion_key": "M014280",
+      "caption": "a person jumping up with both knees high to their chest",
+      "frames": 68,
+      "reference_crop_start": 1,
+      "category": "jumping",
+      "panel_index": 0,
+      "paired_generation_seed": 730000,
+      "motion_id": "M014280",
+      "tokens": [
+        "a/DET",
+        "person/NOUN",
+        "jump/VERB",
+        "up/ADP",
+        "with/ADP",
+        "both/DET",
+        "knee/NOUN",
+        "high/ADJ",
+        "to/ADP",
+        "their/DET",
+        "chest/NOUN"
+      ],
+      "generation_batch": 0
+    },
+    {
+      "motion_key": "M012187",
+      "caption": "the person is doing the salsa dance.",
+      "frames": 196,
+      "reference_crop_start": 3,
+      "category": "dancing",
+      "panel_index": 5,
+      "paired_generation_seed": 730000,
+      "motion_id": "M012187",
+      "tokens": [
+        "the/DET",
+        "person/NOUN",
+        "is/AUX",
+        "do/VERB",
+        "the/DET",
+        "salsa/NOUN",
+        "dance/NOUN"
+      ],
+      "generation_batch": 0
+    },
+    {
+      "motion_key": "004489",
+      "caption": "person runs a third of a circle clockwise",
+      "frames": 44,
+      "reference_crop_start": 1,
+      "category": "running",
+      "panel_index": 146,
+      "paired_generation_seed": 730018,
+      "motion_id": "004489",
+      "tokens": [
+        "person/NOUN",
+        "run/VERB",
+        "a/DET",
+        "third/NOUN",
+        "of/ADP",
+        "a/DET",
+        "circle/NOUN",
+        "clockwise/NOUN"
+      ],
+      "generation_batch": 18
+    },
+    {
+      "motion_key": "M007440",
+      "caption": "a person, in a fighting pose, backs up, then punches while moving forward, before backing up and kicking.",
+      "frames": 196,
+      "reference_crop_start": 0,
+      "category": "deliberate_foot_lift",
+      "panel_index": 253,
+      "paired_generation_seed": 730031,
+      "motion_id": "M007440",
+      "tokens": [
+        "a/DET",
+        "person/NOUN",
+        "in/ADP",
+        "a/DET",
+        "fighting/NOUN",
+        "pose/NOUN",
+        "back/VERB",
+        "up/ADP",
+        "then/ADV",
+        "punch/NOUN",
+        "while/SCONJ",
+        "move/VERB",
+        "forward/ADV",
+        "before/ADP",
+        "back/VERB",
+        "up/ADP",
+        "and/CCONJ",
+        "kick/VERB"
+      ],
+      "generation_batch": 31
+    }
+  ],
+  "outer_passes": [
+    1,
+    4,
+    8,
+    18
+  ],
+  "reverse_indices": [
+    0,
+    24,
+    49
+  ],
+  "guidance_scales": [
+    0.0,
+    1.0,
+    2.0,
+    3.0,
+    4.5
+  ],
+  "seed": 712046,
+  "inner_steps": 50,
+  "context_definitions": "recorded: clean reference unmasked MAR context; generated: native CFG4.5 MARDM intermediate context captured before each actual outer inner-DDPM call",
+  "fixed_noise": "same q_sample epsilon across each conditional/unconditional branch at matched recorded context; generated branch values captured from same native noisy state and MAR context"
+}

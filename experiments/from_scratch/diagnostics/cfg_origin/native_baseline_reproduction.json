@@ -1,0 +1,18 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "checkpoint_sha256": "f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706",
+  "seed": 712046,
+  "outer_MAR_iterations": 18,
+  "inner_DDPM_steps": 50,
+  "CFG": 4.5,
+  "same_motion_ids": true,
+  "same_panel_indices": true,
+  "latents_bitwise_equal": false,
+  "train_normalized_motion_max_abs_error": 33.591033935546875,
+  "train_normalized_motion_mean_abs_error": 0.5131602883338928,
+  "current_native_latent_sha256": "436db4bb34fae7915a03cfc376cfcce68d23fd8dd7c41dcd6084fdcc258b3bfe",
+  "historical_train_normalized_sha256": "bb77d4c78738cfe9ca95d63fb71eae6dbffec76121e593ba5daca93c45e558c7",
+  "historical_source": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/mar_cfg_ablation/generations/M0_final.npz",
+  "note": "Native random stream without the matched cross-model replay bank; this check isolates generation parity from the matched-noise dose-response sweep."
+}
