@@ -1,0 +1,888 @@
+{
+  "provenance": {
+    "source": "saved actual_predictions_C.npz; Stage 5 C-directory EMA at update 101000",
+    "checkpoint_sha256": "f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706",
+    "panel_ids": [
+      "M014280",
+      "M005441",
+      "M009433",
+      "M012187",
+      "004469",
+      "M014432",
+      "M001653",
+      "M006542",
+      "001637",
+      "M010711",
+      "M006150",
+      "M004986",
+      "007654",
+      "000317",
+      "008984",
+      "M008454",
+      "M010275",
+      "002558",
+      "M011754",
+      "012296",
+      "M002558",
+      "004784",
+      "M009606",
+      "003464",
+      "004387",
+      "M005235",
+      "011622",
+      "M012263",
+      "012640",
+      "M002107",
+      "M009125",
+      "014330"
+    ],
+    "calibration_indices": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11,
+      12,
+      13,
+      18,
+      22,
+      23,
+      24,
+      28
+    ],
+    "evaluation_indices": [
+      0,
+      1,
+      10,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21,
+      25,
+      26,
+      27,
+      29,
+      30,
+      31
+    ],
+    "split_seed": 58107,
+    "contexts": [
+      "partial",
+      "all_mask"
+    ],
+    "sequence_units": "world-space metres; differences per frame, no FPS scaling",
+    "fit": "isotropic Gaussian maximum likelihood, pooled over the two fixed contexts and calibration source motions",
+    "caveat": "Velocity and root-relative acceleration are deterministic transforms of the same trajectory residual; these are separately calibrated marginal objectives, not independent observations."
+  },
+  "calibrations": {
+    "world_velocity": {
+      "variance": 6.498516929237361e-06,
+      "standard_deviation": 0.002549218886097732,
+      "variance_unit": "m^2/frame^2",
+      "residual_definition": "D1(world-space joint position error), all 22 joints including root, XYZ",
+      "fit_source_motion_count": 16,
+      "fit_context_observations": 32,
+      "fit_squared_error_sum": 2.1170608511392306,
+      "fit_scalar_count": 325776,
+      "calibration_mean_nll_per_source_context": -46352.11939746204,
+      "heldout_mean_nll_per_source_context": -43085.4424666346,
+      "calibration_per_motion_context": [
+        {
+          "panel_index": 2,
+          "n_coordinates_or_stencils": 6270,
+          "squared_error_sum": 0.03051701077817827,
+          "nll_nats": -29334.4984515798
+        },
+        {
+          "panel_index": 3,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.03348887595344545,
+          "nll_nats": -62455.83763447684
+        },
+        {
+          "panel_index": 4,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.024962141907729746,
+          "nll_nats": -63111.889941377296
+        },
+        {
+          "panel_index": 5,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.04247610784222852,
+          "nll_nats": -61764.35433246767
+        },
+        {
+          "panel_index": 6,
+          "n_coordinates_or_stencils": 9438,
+          "squared_error_sum": 0.015462467868905361,
+          "nll_nats": -46500.80275500576
+        },
+        {
+          "panel_index": 7,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.03952570696318324,
+          "nll_nats": -61991.36004093718
+        },
+        {
+          "panel_index": 8,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.0376452255742447,
+          "nll_nats": -62136.04546758261
+        },
+        {
+          "panel_index": 9,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.3408595155190076,
+          "nll_nats": -38806.54634905474
+        },
+        {
+          "panel_index": 11,
+          "n_coordinates_or_stencils": 9702,
+          "squared_error_sum": 0.013342541055240591,
+          "nll_nats": -47997.91111868932
+        },
+        {
+          "panel_index": 12,
+          "n_coordinates_or_stencils": 6534,
+          "squared_error_sum": 0.016783400821800687,
+          "nll_nats": -31725.170936829458
+        },
+        {
+          "panel_index": 13,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.061729212234174054,
+          "nll_nats": -60283.008311399055
+        },
+        {
+          "panel_index": 18,
+          "n_coordinates_or_stencils": 3894,
+          "squared_error_sum": 0.042306639726164996,
+          "nll_nats": -16421.398256108834
+        },
+        {
+          "panel_index": 22,
+          "n_coordinates_or_stencils": 8910,
+          "squared_error_sum": 0.018091062859269882,
+          "nll_nats": -43630.557285581795
+        },
+        {
+          "panel_index": 23,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.02629747630065827,
+          "nll_nats": -63009.14846917148
+        },
+        {
+          "panel_index": 24,
+          "n_coordinates_or_stencils": 5214,
+          "squared_error_sum": 0.025705766686002093,
+          "nll_nats": -24368.67919417402
+        },
+        {
+          "panel_index": 28,
+          "n_coordinates_or_stencils": 9966,
+          "squared_error_sum": 0.05642650512743261,
+          "nll_nats": -46017.00354596125
+        },
+        {
+          "panel_index": 2,
+          "n_coordinates_or_stencils": 6270,
+          "squared_error_sum": 0.025956208721465326,
+          "nll_nats": -29685.409444532168
+        },
+        {
+          "panel_index": 3,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.053624372099379924,
+          "nll_nats": -60906.599834130175
+        },
+        {
+          "panel_index": 4,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.03958790717112307,
+          "nll_nats": -61986.57431762391
+        },
+        {
+          "panel_index": 5,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.070507193825779,
+          "nll_nats": -59607.6248595139
+        },
+        {
+          "panel_index": 6,
+          "n_coordinates_or_stencils": 9438,
+          "squared_error_sum": 0.11025514013244268,
+          "nll_nats": -39207.394636219666
+        },
+        {
+          "panel_index": 7,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.048966128220975465,
+          "nll_nats": -61265.008062432746
+        },
+        {
+          "panel_index": 8,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.052290836581132774,
+          "nll_nats": -61009.202899781005
+        },
+        {
+          "panel_index": 9,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.5225950895250191,
+          "nll_nats": -24823.696416913437
+        },
+        {
+          "panel_index": 11,
+          "n_coordinates_or_stencils": 9702,
+          "squared_error_sum": 0.05980512473632817,
+          "nll_nats": -44423.05056304095
+        },
+        {
+          "panel_index": 12,
+          "n_coordinates_or_stencils": 6534,
+          "squared_error_sum": 0.032156545050278894,
+          "nll_nats": -30542.35150311273
+        },
+        {
+          "panel_index": 13,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.08002783164450732,
+          "nll_nats": -58875.10096810922
+        },
+        {
+          "panel_index": 18,
+          "n_coordinates_or_stencils": 3894,
+          "squared_error_sum": 0.04951846078224763,
+          "nll_nats": -15866.51618573705
+        },
+        {
+          "panel_index": 22,
+          "n_coordinates_or_stencils": 8910,
+          "squared_error_sum": 0.020691273927125012,
+          "nll_nats": -43430.49540252687
+        },
+        {
+          "panel_index": 23,
+          "n_coordinates_or_stencils": 12870,
+          "squared_error_sum": 0.04687414614554168,
+          "nll_nats": -61425.96648557863
+        },
+        {
+          "panel_index": 24,
+          "n_coordinates_or_stencils": 5214,
+          "squared_error_sum": 0.03616975547855128,
+          "nll_nats": -23563.57328258742
+        },
+        {
+          "panel_index": 28,
+          "n_coordinates_or_stencils": 9966,
+          "squared_error_sum": 0.042415179879666934,
+          "nll_nats": -47095.04376654816
+        }
+      ]
+    },
+    "root_relative_acceleration": {
+      "variance": 1.0124493196252296e-05,
+      "standard_deviation": 0.003181900877816953,
+      "variance_unit": "m^2/frame^4",
+      "residual_definition": "D2(root-relative non-root joint position error), 21 joints, XYZ",
+      "fit_source_motion_count": 16,
+      "fit_context_observations": 32,
+      "fit_squared_error_sum": 3.1279824219685395,
+      "fit_scalar_count": 308952,
+      "calibration_mean_nll_per_source_context": -41817.98523933704,
+      "heldout_mean_nll_per_source_context": -40550.64136498633,
+      "calibration_per_motion_context": [
+        {
+          "panel_index": 2,
+          "n_coordinates_or_stencils": 5922,
+          "squared_error_sum": 0.018438438671944054,
+          "nll_nats": -27700.597681653406
+        },
+        {
+          "panel_index": 3,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.043309150809283936,
+          "nll_nats": -56909.782080510005
+        },
+        {
+          "panel_index": 4,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.028308303379802318,
+          "nll_nats": -57650.60175112001
+        },
+        {
+          "panel_index": 5,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.054112910269053974,
+          "nll_nats": -56376.236388377525
+        },
+        {
+          "panel_index": 6,
+          "n_coordinates_or_stencils": 8946,
+          "squared_error_sum": 0.022941319390946627,
+          "nll_nats": -42088.18808373356
+        },
+        {
+          "panel_index": 7,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.026756929505638176,
+          "nll_nats": -57727.216641568964
+        },
+        {
+          "panel_index": 8,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.0388153660813681,
+          "nll_nats": -57131.708484173316
+        },
+        {
+          "panel_index": 9,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.8386260521008222,
+          "nll_nats": -17632.907382923448
+        },
+        {
+          "panel_index": 11,
+          "n_coordinates_or_stencils": 9198,
+          "squared_error_sum": 0.02109096083039764,
+          "nll_nats": -43397.06555687945
+        },
+        {
+          "panel_index": 12,
+          "n_coordinates_or_stencils": 6174,
+          "squared_error_sum": 0.02026167273950425,
+          "nll_nats": -28828.05409218901
+        },
+        {
+          "panel_index": 13,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.03597658036401877,
+          "nll_nats": -57271.90245054391
+        },
+        {
+          "panel_index": 18,
+          "n_coordinates_or_stencils": 3654,
+          "squared_error_sum": 0.0447506261155364,
+          "nll_nats": -15443.690848074664
+        },
+        {
+          "panel_index": 22,
+          "n_coordinates_or_stencils": 8442,
+          "squared_error_sum": 0.021062372848509026,
+          "nll_nats": -39745.98587649648
+        },
+        {
+          "panel_index": 23,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.03822722375789813,
+          "nll_nats": -57160.75400339435
+        },
+        {
+          "panel_index": 24,
+          "n_coordinates_or_stencils": 4914,
+          "squared_error_sum": 0.03433470199801792,
+          "nll_nats": -22045.569057652163
+        },
+        {
+          "panel_index": 28,
+          "n_coordinates_or_stencils": 9450,
+          "squared_error_sum": 0.04548992676187103,
+          "nll_nats": -43409.61520485879
+        },
+        {
+          "panel_index": 2,
+          "n_coordinates_or_stencils": 5922,
+          "squared_error_sum": 0.020325997828036145,
+          "nll_nats": -27607.380217850336
+        },
+        {
+          "panel_index": 3,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.06472837659982467,
+          "nll_nats": -55851.98958782162
+        },
+        {
+          "panel_index": 4,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.04331534255936334,
+          "nll_nats": -56909.47629976823
+        },
+        {
+          "panel_index": 5,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.07262371939826229,
+          "nll_nats": -55462.076599319626
+        },
+        {
+          "panel_index": 6,
+          "n_coordinates_or_stencils": 8946,
+          "squared_error_sum": 0.04188269218840676,
+          "nll_nats": -41152.764826968894
+        },
+        {
+          "panel_index": 7,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.051455013791274144,
+          "nll_nats": -56507.497105643044
+        },
+        {
+          "panel_index": 8,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.056844153352959934,
+          "nll_nats": -56241.3534351786
+        },
+        {
+          "panel_index": 9,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 1.104365948775575,
+          "nll_nats": -4509.292623958536
+        },
+        {
+          "panel_index": 11,
+          "n_coordinates_or_stencils": 9198,
+          "squared_error_sum": 0.0592324042748119,
+          "nll_nats": -41513.44320141514
+        },
+        {
+          "panel_index": 12,
+          "n_coordinates_or_stencils": 6174,
+          "squared_error_sum": 0.023695361183021187,
+          "nll_nats": -28658.48074283914
+        },
+        {
+          "panel_index": 13,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.03957933228187435,
+          "nll_nats": -57093.97986972825
+        },
+        {
+          "panel_index": 18,
+          "n_coordinates_or_stencils": 3654,
+          "squared_error_sum": 0.05183548306168685,
+          "nll_nats": -15093.80385576709
+        },
+        {
+          "panel_index": 22,
+          "n_coordinates_or_stencils": 8442,
+          "squared_error_sum": 0.023613635628433147,
+          "nll_nats": -39619.99128444774
+        },
+        {
+          "panel_index": 23,
+          "n_coordinates_or_stencils": 12222,
+          "squared_error_sum": 0.05650451257204316,
+          "nll_nats": -56258.12665899994
+        },
+        {
+          "panel_index": 24,
+          "n_coordinates_or_stencils": 4914,
+          "squared_error_sum": 0.04146089413921293,
+          "nll_nats": -21693.640718965897
+        },
+        {
+          "panel_index": 28,
+          "n_coordinates_or_stencils": 9450,
+          "squared_error_sum": 0.04401701870914075,
+          "nll_nats": -43482.3550459639
+        }
+      ]
+    }
+  },
+  "heldout": {
+    "world_velocity": [
+      {
+        "panel_index": 0,
+        "n_coordinates_or_stencils": 4422,
+        "squared_error_sum": 0.03185884694259951,
+        "nll_nats": -19893.257745958115
+      },
+      {
+        "panel_index": 1,
+        "n_coordinates_or_stencils": 7062,
+        "squared_error_sum": 0.04017531214357379,
+        "nll_nats": -32593.382204028825
+      },
+      {
+        "panel_index": 10,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.003950385301055115,
+        "nll_nats": -64728.54777542409
+      },
+      {
+        "panel_index": 14,
+        "n_coordinates_or_stencils": 6006,
+        "squared_error_sum": 0.05533503057469652,
+        "nll_nats": -26090.984467197388
+      },
+      {
+        "panel_index": 15,
+        "n_coordinates_or_stencils": 5478,
+        "squared_error_sum": 0.022191618360641298,
+        "nll_nats": -25973.05984220167
+      },
+      {
+        "panel_index": 16,
+        "n_coordinates_or_stencils": 6534,
+        "squared_error_sum": 0.03229048604368755,
+        "nll_nats": -30532.04599842088
+      },
+      {
+        "panel_index": 17,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.11993893438071654,
+        "nll_nats": -55804.3154973008
+      },
+      {
+        "panel_index": 19,
+        "n_coordinates_or_stencils": 5214,
+        "squared_error_sum": 0.013105132081530402,
+        "nll_nats": -25338.17998502219
+      },
+      {
+        "panel_index": 20,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.20435633707623224,
+        "nll_nats": -49309.18717689012
+      },
+      {
+        "panel_index": 21,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.015244438421917918,
+        "nll_nats": -63859.57618976507
+      },
+      {
+        "panel_index": 25,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.018276295527856326,
+        "nll_nats": -63626.30318771303
+      },
+      {
+        "panel_index": 26,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.3371316210462718,
+        "nll_nats": -39093.37290604682
+      },
+      {
+        "panel_index": 27,
+        "n_coordinates_or_stencils": 11286,
+        "squared_error_sum": 0.0881064568254114,
+        "nll_nats": -50249.52731220757
+      },
+      {
+        "panel_index": 29,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.01717268997541195,
+        "nll_nats": -63711.21529646504
+      },
+      {
+        "panel_index": 30,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.021466056237563348,
+        "nll_nats": -63380.88098258219
+      },
+      {
+        "panel_index": 31,
+        "n_coordinates_or_stencils": 6798,
+        "squared_error_sum": 0.0070999132616251905,
+        "nll_nats": -33804.22444498758
+      },
+      {
+        "panel_index": 0,
+        "n_coordinates_or_stencils": 4422,
+        "squared_error_sum": 0.06545687609806995,
+        "nll_nats": -17308.204146704556
+      },
+      {
+        "panel_index": 1,
+        "n_coordinates_or_stencils": 7062,
+        "squared_error_sum": 0.04730921621915932,
+        "nll_nats": -32044.495115384838
+      },
+      {
+        "panel_index": 10,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.01243892040733853,
+        "nll_nats": -64075.43451906765
+      },
+      {
+        "panel_index": 14,
+        "n_coordinates_or_stencils": 6006,
+        "squared_error_sum": 0.07648881326719659,
+        "nll_nats": -24463.399056337912
+      },
+      {
+        "panel_index": 15,
+        "n_coordinates_or_stencils": 5478,
+        "squared_error_sum": 0.03191489566473571,
+        "nll_nats": -25224.94474071224
+      },
+      {
+        "panel_index": 16,
+        "n_coordinates_or_stencils": 6534,
+        "squared_error_sum": 0.033677716523661895,
+        "nll_nats": -30425.311608476222
+      },
+      {
+        "panel_index": 17,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.2758766890753187,
+        "nll_nats": -43806.366088796116
+      },
+      {
+        "panel_index": 19,
+        "n_coordinates_or_stencils": 5214,
+        "squared_error_sum": 0.03511699863757286,
+        "nll_nats": -23644.57305933971
+      },
+      {
+        "panel_index": 20,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.1706762687595107,
+        "nll_nats": -51900.552921064154
+      },
+      {
+        "panel_index": 21,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.04362822854506866,
+        "nll_nats": -61675.709437379635
+      },
+      {
+        "panel_index": 25,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.06902969184566383,
+        "nll_nats": -59721.30479573656
+      },
+      {
+        "panel_index": 26,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.4621418484383937,
+        "nll_nats": -29475.006996304357
+      },
+      {
+        "panel_index": 27,
+        "n_coordinates_or_stencils": 11286,
+        "squared_error_sum": 0.09325858311577492,
+        "nll_nats": -49853.11945896465
+      },
+      {
+        "panel_index": 29,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.05175716658204208,
+        "nll_nats": -61050.26380682348
+      },
+      {
+        "panel_index": 30,
+        "n_coordinates_or_stencils": 12870,
+        "squared_error_sum": 0.02875940824673799,
+        "nll_nats": -62819.7258691469
+      },
+      {
+        "panel_index": 31,
+        "n_coordinates_or_stencils": 6798,
+        "squared_error_sum": 0.014203288038836756,
+        "nll_nats": -33257.68629985689
+      }
+    ],
+    "root_relative_acceleration": [
+      {
+        "panel_index": 0,
+        "n_coordinates_or_stencils": 4158,
+        "squared_error_sum": 0.07094042214093502,
+        "nll_nats": -16585.297182919836
+      },
+      {
+        "panel_index": 1,
+        "n_coordinates_or_stencils": 6678,
+        "squared_error_sum": 0.05474412166202175,
+        "nll_nats": -29560.12620461066
+      },
+      {
+        "panel_index": 10,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.0029319082832865015,
+        "nll_nats": -58903.81979397025
+      },
+      {
+        "panel_index": 14,
+        "n_coordinates_or_stencils": 5670,
+        "squared_error_sum": 0.09846535588482788,
+        "nll_nats": -22530.95616150945
+      },
+      {
+        "panel_index": 15,
+        "n_coordinates_or_stencils": 5166,
+        "squared_error_sum": 0.027058897709957494,
+        "nll_nats": -23622.383188087708
+      },
+      {
+        "panel_index": 16,
+        "n_coordinates_or_stencils": 6174,
+        "squared_error_sum": 0.03306089123994645,
+        "nll_nats": -28195.962280167252
+      },
+      {
+        "panel_index": 17,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.15367917745123827,
+        "nll_nats": -51459.13756415984
+      },
+      {
+        "panel_index": 19,
+        "n_coordinates_or_stencils": 4914,
+        "squared_error_sum": 0.019868832663643653,
+        "nll_nats": -22759.968734454207
+      },
+      {
+        "panel_index": 20,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.1792178731082607,
+        "nll_nats": -50197.9042776149
+      },
+      {
+        "panel_index": 21,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.018821019198335627,
+        "nll_nats": -58119.133064123336
+      },
+      {
+        "panel_index": 25,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.029033768486596036,
+        "nll_nats": -57614.774520426516
+      },
+      {
+        "panel_index": 26,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.32206470157626776,
+        "nll_nats": -43143.38679713086
+      },
+      {
+        "panel_index": 27,
+        "n_coordinates_or_stencils": 10710,
+        "squared_error_sum": 0.10706372126806904,
+        "nll_nats": -46456.26762543757
+      },
+      {
+        "panel_index": 29,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.014020733838971164,
+        "nll_nats": -58356.19605909583
+      },
+      {
+        "panel_index": 30,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.013939653297735171,
+        "nll_nats": -58360.2002368687
+      },
+      {
+        "panel_index": 31,
+        "n_coordinates_or_stencils": 6426,
+        "squared_error_sum": 0.00947926452501869,
+        "nll_nats": -30578.04251680666
+      },
+      {
+        "panel_index": 0,
+        "n_coordinates_or_stencils": 4158,
+        "squared_error_sum": 0.1220234036206376,
+        "nll_nats": -14062.554538447934
+      },
+      {
+        "panel_index": 1,
+        "n_coordinates_or_stencils": 6678,
+        "squared_error_sum": 0.06409267468339658,
+        "nll_nats": -29098.446156031277
+      },
+      {
+        "panel_index": 10,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.008645908062690798,
+        "nll_nats": -58621.6328405769
+      },
+      {
+        "panel_index": 14,
+        "n_coordinates_or_stencils": 5670,
+        "squared_error_sum": 0.12750475502052644,
+        "nll_nats": -21096.839975503823
+      },
+      {
+        "panel_index": 15,
+        "n_coordinates_or_stencils": 5166,
+        "squared_error_sum": 0.0397031117534877,
+        "nll_nats": -22997.946300312888
+      },
+      {
+        "panel_index": 16,
+        "n_coordinates_or_stencils": 6174,
+        "squared_error_sum": 0.03369446335208703,
+        "nll_nats": -28164.673202291477
+      },
+      {
+        "panel_index": 17,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.20097639796242528,
+        "nll_nats": -49123.35543687792
+      },
+      {
+        "panel_index": 19,
+        "n_coordinates_or_stencils": 4914,
+        "squared_error_sum": 0.029086834515630593,
+        "nll_nats": -22304.735979919933
+      },
+      {
+        "panel_index": 20,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.1917540202692444,
+        "nll_nats": -49578.804293152265
+      },
+      {
+        "panel_index": 21,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.04036611224136509,
+        "nll_nats": -57055.12459350652
+      },
+      {
+        "panel_index": 25,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.07741643968523793,
+        "nll_nats": -55225.38720686936
+      },
+      {
+        "panel_index": 26,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.3286781870690458,
+        "nll_nats": -42816.77857267049
+      },
+      {
+        "panel_index": 27,
+        "n_coordinates_or_stencils": 10710,
+        "squared_error_sum": 0.11082010178101534,
+        "nll_nats": -46270.75806756969
+      },
+      {
+        "panel_index": 29,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.053689475134839945,
+        "nll_nats": -56397.14781209061
+      },
+      {
+        "panel_index": 30,
+        "n_coordinates_or_stencils": 12222,
+        "squared_error_sum": 0.019889017897160848,
+        "nll_nats": -58066.389747587724
+      },
+      {
+        "panel_index": 31,
+        "n_coordinates_or_stencils": 6426,
+        "squared_error_sum": 0.015182386845441048,
+        "nll_nats": -30296.3927487702
+      }
+    ]
+  }
+}

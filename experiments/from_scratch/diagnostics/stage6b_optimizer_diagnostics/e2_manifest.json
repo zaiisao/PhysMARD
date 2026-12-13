@@ -1,0 +1,724 @@
+{
+  "result_file_external": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/stage6b_replay_results.json",
+  "tensor_archive_directory_external": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives",
+  "tensor_archive_count": 128,
+  "tensor_archive_total_bytes": 387984021,
+  "max_tensor_archive_bytes": 3687327,
+  "all_tensor_archives_below_18MB": true,
+  "tensor_archives": [
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows00-08.zip",
+      "bytes": 3171683,
+      "sha256": "a4f4371f79e50f86ebfd83325a03021bb0b21faa690df8e876fe52c0afe81769"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows08-16.zip",
+      "bytes": 2765348,
+      "sha256": "2192ea891f02f65fd3a7ae5f2456ab6ee9daa1556abfa8b6c290399d1a4c3f96"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows16-24.zip",
+      "bytes": 2808739,
+      "sha256": "581808c27a3307e3b2173743487623f856434294083df53c79844497f7f4b818"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows24-32.zip",
+      "bytes": 3102604,
+      "sha256": "f62d5f7b91f90a263ac5774558a10542539178af39f67b2ccbd68c701d353d8e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows32-40.zip",
+      "bytes": 2971553,
+      "sha256": "586ae0acc53e8428788039c65b24fc2afdccc98eaf81078822ff5fab7955a207"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows40-48.zip",
+      "bytes": 2820621,
+      "sha256": "6f6fe19aea8328e40494ca99c07fbb61307042caecc707b86769d18c5fbcfa1c"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows48-56.zip",
+      "bytes": 2890355,
+      "sha256": "0b4d572de96b1ff67c720ea70ff20827eb4b748b471cf5b7a45a18ed963964c3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101001_rows56-64.zip",
+      "bytes": 2832690,
+      "sha256": "25167937d7dc09b536a90b86240d40b1da402d7aa357b22ca8fb4897e3996d83"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows00-08.zip",
+      "bytes": 2663742,
+      "sha256": "08d7ef671097e40abd734bfca4f65ed4d15f1a768baf7aa0fdf64a8cd0f94d22"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows08-16.zip",
+      "bytes": 3068885,
+      "sha256": "fde9cdcf8925dc89b65f658aa1c8bdd5e9c4757e6be4784c826d9b55e977ece4"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows16-24.zip",
+      "bytes": 3107419,
+      "sha256": "11ea18aebe49328955c546d2f606b2d994ba607282f39949b3fa7fe5822ce029"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows24-32.zip",
+      "bytes": 2890165,
+      "sha256": "c49a57b51b485a05f45f3ddc3a66e714c0b3b4c6c59250077272629976f9b906"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows32-40.zip",
+      "bytes": 2953703,
+      "sha256": "e2ddcb848b8a1d2c20a75509a3ed2c9703bf029f938f7ddf91b19493cc89d36e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows40-48.zip",
+      "bytes": 2877639,
+      "sha256": "cc3472e4600f2bf3431a6c5b2e0cf7c4181c832d583e6fd324d89e84c73ab468"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows48-56.zip",
+      "bytes": 3428072,
+      "sha256": "ac2679ded17b5656bb23b7cb00d9963c6f8034342947d6fc8a5002d2b3887b04"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101002_rows56-64.zip",
+      "bytes": 2634707,
+      "sha256": "8782edf2dc790006c5aface6b936cb814d7b247cb526de22ee84af671bd18512"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows00-08.zip",
+      "bytes": 2839617,
+      "sha256": "369a9f0942b6acd7e4eee0057acaae4cd986b5499a7eb1503a1a3ce02ae50d94"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows08-16.zip",
+      "bytes": 2722963,
+      "sha256": "5fee58c2afebfd3b3366c9de48d91c2dc38ac0f67f847702229915b386c19200"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows16-24.zip",
+      "bytes": 3023080,
+      "sha256": "a9011ecc7aaedc18806aa8c581867f46b9990ca9a8af75ad547ce6064eb62711"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows24-32.zip",
+      "bytes": 2961387,
+      "sha256": "6d28c0d12386e2485d32a5c3a76d431f42e67b2275abe83cd8ead59233692fbd"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows32-40.zip",
+      "bytes": 3598772,
+      "sha256": "1bc8370c9a14c40bd5152e003cb69d9fdd406d3ee77215a09f0b06b50e3a3bf3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows40-48.zip",
+      "bytes": 2950404,
+      "sha256": "ad42d2ccbcf2fe07cb5b68266a8eb88aa530b7bd05696eac314aa54ada9b9928"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows48-56.zip",
+      "bytes": 3544230,
+      "sha256": "1e66184066cd4acc16ecef309ce94f49a6c1db0595847a1c62f901c7d818c87a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101003_rows56-64.zip",
+      "bytes": 3077003,
+      "sha256": "0070cdb1d461a8032192fb77c8a2cde4b7740d86abba384653ce23bfa1393967"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows00-08.zip",
+      "bytes": 2871307,
+      "sha256": "144fb776e37d5e5cfd51516791aa9d8384563691563d389f7bfb61330ceb8407"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows08-16.zip",
+      "bytes": 3033546,
+      "sha256": "198f5b2b3882b10781dcbdfaed49b0335bab13038908b8c18718d138dddbaf30"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows16-24.zip",
+      "bytes": 2815998,
+      "sha256": "18f30772acbab149e994ad6f2d2ea2cfff67310de7e55b11d2c5d2559c7770cc"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows24-32.zip",
+      "bytes": 2681824,
+      "sha256": "418033361c4261c9fb3e1036b3b139a93a26dc7d3d80644a270f45aac257c2c2"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows32-40.zip",
+      "bytes": 3687327,
+      "sha256": "ed87482410568926079092d681f3e2d028cf10b7993c1b17dc3a77641ec85d34"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows40-48.zip",
+      "bytes": 3084758,
+      "sha256": "4accf3abde050382dc77401f3c665eda1e39cd6174550c40361d3e8331358387"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows48-56.zip",
+      "bytes": 3399856,
+      "sha256": "55f6cdca227beaa81023d8ac8c3c6e1c714e54f4100be6985ee04781b5738d61"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101004_rows56-64.zip",
+      "bytes": 3262631,
+      "sha256": "9aa1bc60399e2164cef55835ddcc87e0493ddd03fb7693392b18eca6fe97d3dc"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows00-08.zip",
+      "bytes": 3153595,
+      "sha256": "3be6feaaf75016643583edb64066110b4b52fc07cfbe81d1f57b07ffd6a21376"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows08-16.zip",
+      "bytes": 2906200,
+      "sha256": "1f61fa339e618112c28c095c320e7f94a37df23946152df18c0636ab7768d1e8"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows16-24.zip",
+      "bytes": 2720571,
+      "sha256": "7d3f04956c454cb8fa2974ac9a0b4937320b046a7f0e4c7892093e88bbaec622"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows24-32.zip",
+      "bytes": 2925921,
+      "sha256": "e4c1cc8a540eee307a71200b2f954f06cc974260c6aebcf1523703fe54ae8846"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows32-40.zip",
+      "bytes": 2730889,
+      "sha256": "50a7df98b03f87d5429a09a90a8c8cab06045dc3a579edbbc6608a6f7ea086b9"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows40-48.zip",
+      "bytes": 2703153,
+      "sha256": "fb947f0c9dcad33d66ff142217527b31b36aa6c64635dca0fca558d566f05f9c"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows48-56.zip",
+      "bytes": 2994655,
+      "sha256": "b427d1457315123f06d9545d2667ddfde588d244992fad1ca672adceb2fa01f3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101005_rows56-64.zip",
+      "bytes": 2559751,
+      "sha256": "c40a79f25ac4787f3bc73a9f7b5a159d1dcadb32e9c9e9f32ac51c72c82e823d"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows00-08.zip",
+      "bytes": 2933653,
+      "sha256": "a1dfc067662fe1f54be23c00d8ada6833b5e862b5b268dbb45af69288202df8a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows08-16.zip",
+      "bytes": 2909985,
+      "sha256": "3da132e9d6a8c5ce61d4827d3a8dfc70dec0e4608d5c6cc4b6745c81daf67156"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows16-24.zip",
+      "bytes": 3009143,
+      "sha256": "f1321a3b39e082b5a70ec50c29f3287eb08c6f40666c84714d2e90c573abddf6"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows24-32.zip",
+      "bytes": 3150613,
+      "sha256": "7fd088b06637eb6ac93e42af45ea55608772e505d71245695ea0b616b595d591"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows32-40.zip",
+      "bytes": 3450440,
+      "sha256": "ae654af5c73cdde13a726c585795c4bffc81c60affa11aeefa692585448c994e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows40-48.zip",
+      "bytes": 3306607,
+      "sha256": "5070f9e0be97e7d071248c67594fdac804a89510a8578b0e2b2ee9df8136499f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows48-56.zip",
+      "bytes": 3380371,
+      "sha256": "87f61634a5471df8f1ffe978f93ec64fa490b8baca3979cf62f5845d621ff189"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101006_rows56-64.zip",
+      "bytes": 3287957,
+      "sha256": "70872b482b279a13a073aa14fd44813f133474ab9fc6a1f3edd8f94716b7cb86"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows00-08.zip",
+      "bytes": 2819300,
+      "sha256": "a4ce87462fdaa8da8b1ed4dfd30b97ea7c3370bf25eeac34882a92317d35f17f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows08-16.zip",
+      "bytes": 3291482,
+      "sha256": "a01e0db5142912845ebde0320c8e251c77b66b6be15c6061eed4f8c02f0046a7"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows16-24.zip",
+      "bytes": 3000084,
+      "sha256": "e78981830bae135acd5a5c99ef57068ffd15433e94d8f17b0872b105368788b1"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows24-32.zip",
+      "bytes": 2813368,
+      "sha256": "a804b5931e25d798eac76c26a92d2096602ef37f76f5f218adad7b9fcff075e7"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows32-40.zip",
+      "bytes": 3118826,
+      "sha256": "ab69df01805fc998b48f4434ffa7c8eb3531858b01cbc717474d73e14ff3f3b3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows40-48.zip",
+      "bytes": 2911197,
+      "sha256": "2e827089d8567dc988e97cf90756d93257d5323df21b5a2251d76f7779cbb98e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows48-56.zip",
+      "bytes": 2724539,
+      "sha256": "0269eb423cb967af270e93de44a7cd9ba9c1736026c3072b51b11b446777880f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101007_rows56-64.zip",
+      "bytes": 3032856,
+      "sha256": "c2c03da809072d5856ede1da5ad236c67d281b18e94e106b443d7ac51e08b8b1"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows00-08.zip",
+      "bytes": 2844611,
+      "sha256": "babff943f1b0580817de2bb9fa33dedc947a440682c2f7868571a087a1b18923"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows08-16.zip",
+      "bytes": 2830954,
+      "sha256": "8aa22e124e70bf706799affe4448bb121fc59700e272f480faf95c5386da7312"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows16-24.zip",
+      "bytes": 3104132,
+      "sha256": "bbb0930bd152254e5ba52897e704b6c7e4b9631d82c17ddeea2bbc02296daf2b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows24-32.zip",
+      "bytes": 3301026,
+      "sha256": "5371632069c5e062682f4258106018b546c88dbdb38a943a69be0d3db5279518"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows32-40.zip",
+      "bytes": 3070013,
+      "sha256": "9c15482307f5480759a0948a29a5cc280986298db05aabe4f5eeb56f847ea4b8"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows40-48.zip",
+      "bytes": 2814246,
+      "sha256": "b9cc957a760103bfac2e84106fc009247b34fb611af24ec7af5b81c063a580ce"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows48-56.zip",
+      "bytes": 2994066,
+      "sha256": "507d2d6810aaded2a6caf1f513c5c2f4780480b47ec47f5514fd462e5ca958e3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101008_rows56-64.zip",
+      "bytes": 2922784,
+      "sha256": "508c58b3bb0aad8844017dac3b493121faf8174eb4bff5126fb175d74b84419f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows00-08.zip",
+      "bytes": 2854994,
+      "sha256": "a9c0dbae50cc4ca3223e63e58e6843c94de92e862133d384b94a6e80b609564c"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows08-16.zip",
+      "bytes": 3154874,
+      "sha256": "b59ca5a674117673822a95f0ebb58f945faf8d3abaf4aec1387901099744c46a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows16-24.zip",
+      "bytes": 3067364,
+      "sha256": "3221fc46a5f1961a53c15522285dcfeb466838f3b7751402f0fba161a307be75"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows24-32.zip",
+      "bytes": 2620001,
+      "sha256": "8c273952d56835cd8cb79f8b1a3777279e4330dddf2ce2e1b15649286511a089"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows32-40.zip",
+      "bytes": 3034203,
+      "sha256": "898d9869168a4e3bd18db9ff42f59f780cd14d5e0553d6137347bab70620fcf6"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows40-48.zip",
+      "bytes": 3015572,
+      "sha256": "d22e2901f4b5f649fb802e31e073829556a5a3ad8573d70c833594d04b0e2d97"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows48-56.zip",
+      "bytes": 3121735,
+      "sha256": "1257266bab83385cc497ed8904478140efd38a7bccb6b2b64c4d1be434e95308"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101009_rows56-64.zip",
+      "bytes": 3318026,
+      "sha256": "56e2cfa790244830d89e73ee752e1585da793ff39d4e6a5f270c777bb8354590"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows00-08.zip",
+      "bytes": 2881244,
+      "sha256": "1b03aa10d8aa0352596fa4e95054fbe321e62fefacc00aad9158273009ed9480"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows08-16.zip",
+      "bytes": 2974553,
+      "sha256": "cee98711199152f0d080276dd669d5d8c53ae2e1855082997be8ed7766e9e21d"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows16-24.zip",
+      "bytes": 3458977,
+      "sha256": "4e73ce5cd0896d3c0ecc0dd103d6d2280e103b26417278d80d8fbeef16ce71f3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows24-32.zip",
+      "bytes": 2848020,
+      "sha256": "81fcad03380f57a98b572e3e8ec39eae9be1a47d1d60d28d1ce4d869f0032f54"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows32-40.zip",
+      "bytes": 3429490,
+      "sha256": "8fa3091be6a44895115f663c82fbe83066d50129168506209683dbdff34fbc33"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows40-48.zip",
+      "bytes": 2995408,
+      "sha256": "5bdbef98856704b431815431dccce4611f94d225459c922d43b5bb643cfc0af4"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows48-56.zip",
+      "bytes": 3005080,
+      "sha256": "221ed6c23f764bd1476b989b058ea75e72f56d9e987ce9416c5b12a7bc00993e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101010_rows56-64.zip",
+      "bytes": 3041939,
+      "sha256": "15ff6a25e1088ebb9e508c15a562dc158fe5bd5029fc79cd5b17eb423bcf7242"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows00-08.zip",
+      "bytes": 3498590,
+      "sha256": "0cdc342a1e3b92785e7a7afb3ed2258f819c79748d366a7408bedbdeb7fd66d5"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows08-16.zip",
+      "bytes": 2760556,
+      "sha256": "d89203bddd85faf665420600b1e23945baef31d0306b7fd6d046c4e90a4da676"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows16-24.zip",
+      "bytes": 3034057,
+      "sha256": "87d2630c813f2c42958a2f92d249af23992c9705bfebe242269f4501bfae54ff"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows24-32.zip",
+      "bytes": 3103354,
+      "sha256": "640ae25a9083fbf2dd338c853d5262f6671e86d4b3835e23de8342ad9874b5bb"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows32-40.zip",
+      "bytes": 2973784,
+      "sha256": "4e8599007a85d6ea445d71afea8dd47bec0fea65abd2fe1543ec8c2548a6426a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows40-48.zip",
+      "bytes": 2688007,
+      "sha256": "9009c7b867a1ceb3afcce05127f94c90a700dcf3e8313adc8893de1a252aad4b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows48-56.zip",
+      "bytes": 3095941,
+      "sha256": "9cf7955014c1bcc12a4d43207576409426fe28db785faa8c5065f9091af47b73"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101011_rows56-64.zip",
+      "bytes": 3188637,
+      "sha256": "e90baa3a1b9d857331eb602c1de93c73114bac3af43e97189bd8028f16b2d62b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows00-08.zip",
+      "bytes": 2941353,
+      "sha256": "5dfa53fcb65affc3192786a4d5ab268fc0e7f057d07bf907dbc585ecd8f2f499"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows08-16.zip",
+      "bytes": 2753453,
+      "sha256": "4087274c7a8335726394aef2224b0dc80403de242eb288d9d0f56418a5a0cef0"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows16-24.zip",
+      "bytes": 3353437,
+      "sha256": "39f5c87dd980d84fdc3a788d6eec3122545484b98192bff6b8c1180bb03e6397"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows24-32.zip",
+      "bytes": 2987112,
+      "sha256": "e258260c91d1a8e07ee3efef81239b0619ba663a3f2d61ae4fcdca6724d0fb09"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows32-40.zip",
+      "bytes": 3164482,
+      "sha256": "ad4c292a6f9937398e78f1655db2f08b1ea740914ad8665795f4f2d9baff32aa"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows40-48.zip",
+      "bytes": 2926002,
+      "sha256": "adfc764bf0d6e7bec5c9f001a1cb60ef2cd1720eeffecf159c2fc1fb19f38809"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows48-56.zip",
+      "bytes": 2891880,
+      "sha256": "d8e2827dc0e6edec190f1da4033461ca952940b478d0842bb4c091a3d5f29bd3"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101012_rows56-64.zip",
+      "bytes": 3353117,
+      "sha256": "fab0b44a7cd0ccb427ce5e7537b744f68fe761b908821d0f805e9eed59ed39cd"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows00-08.zip",
+      "bytes": 2941692,
+      "sha256": "0e515230a53f559b6521834d304c11a6c447af713d7fb65b93fb492f45eda5ce"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows08-16.zip",
+      "bytes": 3243690,
+      "sha256": "ad172999839ac5b541f273d5a5de5d0316e9cb4fd42d2a0ebb0806383e51c63d"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows16-24.zip",
+      "bytes": 3087765,
+      "sha256": "a6df4c238821989668f2eb3a257f033a1a0cc7a0c012425ba30038cbee30b37e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows24-32.zip",
+      "bytes": 2952487,
+      "sha256": "0bfdc222ac77908817b3991966fe8e3e32f58cd7199f4e0c051900c5963a6935"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows32-40.zip",
+      "bytes": 3188093,
+      "sha256": "940ffe56379c4c981ad0bd9601ff05f1c4136eae7889cf6f564bfdfd6952c17e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows40-48.zip",
+      "bytes": 3175791,
+      "sha256": "15bf900bde35bb76892a6e7c4698deff3c46e1fcc2c2c3e034cfb231b2747f94"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows48-56.zip",
+      "bytes": 2905816,
+      "sha256": "d417576587617125b8c7f47832f4e298dc7ef7640f11487f780b5c39b182d55b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101013_rows56-64.zip",
+      "bytes": 2971225,
+      "sha256": "81b7923ff0004cced181b339eb844fd4af204b17dbb2be5658343f177aea901c"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows00-08.zip",
+      "bytes": 3080661,
+      "sha256": "949a2b9233692ad0764ef40a27391e63afa0f315aec7d6e100949697a51ba0bc"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows08-16.zip",
+      "bytes": 3320187,
+      "sha256": "2028b8875be44257dadd529f5406b894ef1496e0ecde02c95d316e33a2d7b0ee"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows16-24.zip",
+      "bytes": 3141452,
+      "sha256": "62a90c3d413ccc8b1df6121d1f5f2f2085c47f61e1d9cb5e3a3473c52b7d1d9f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows24-32.zip",
+      "bytes": 3007036,
+      "sha256": "edb8fd52c16abd910b545c8c374531d372883db7268c03db7d8b816bc18fde65"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows32-40.zip",
+      "bytes": 2929359,
+      "sha256": "c9234e2384d9ad12c09452d615f7fc1b273ead6e255cc09e50568324f9ce3b1d"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows40-48.zip",
+      "bytes": 3330892,
+      "sha256": "1f2c5a2c23c0e536e511e54a1c2315584f06cb4e8ccd48dc95da1c8644dab8cd"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows48-56.zip",
+      "bytes": 3134668,
+      "sha256": "2199d0151177af0915f8d749ee3834952fe0e4eed3f5d1fa30529fc8386d750f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101014_rows56-64.zip",
+      "bytes": 2996459,
+      "sha256": "aa0de8d957317f886169684a14c49d649c1f62df932e2a5636482ae177c479d7"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows00-08.zip",
+      "bytes": 2869815,
+      "sha256": "98e57840aa614154789db0e805d1b036f9ecb7b4e10cfab45dd18593a6bf136b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows08-16.zip",
+      "bytes": 3027928,
+      "sha256": "622f7d66d156ef7b047570f9da1dbff2f26318fb97b40b9aebcbe3d445b7934f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows16-24.zip",
+      "bytes": 2994467,
+      "sha256": "bcf02d922acd86a84ce701932e63e929b4ded326b3030ba0117670f27e2eac26"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows24-32.zip",
+      "bytes": 2939017,
+      "sha256": "c65254b90217a78e836952ad3e5321a0cc446e17f83bf07757d31eb2129ab7d5"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows32-40.zip",
+      "bytes": 3142934,
+      "sha256": "0a5bce556e8a87ac13cf04eae6bb3fbfc24f9e887ec949e5c5136e17cc42ad14"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows40-48.zip",
+      "bytes": 2905260,
+      "sha256": "02c7744a4dc610558f16f3e6666277dd072d07631910ab4afc82277b1d31a712"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows48-56.zip",
+      "bytes": 2757992,
+      "sha256": "f218ae745c715c442ec66d1c422da4fe7e2b44bf69f74eebe6fa6ddd2fb468d1"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101015_rows56-64.zip",
+      "bytes": 3535823,
+      "sha256": "452760563ab04ed7880e7f0a4ce769c18f39b63500c0a14f5fa362d593434c2a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows00-08.zip",
+      "bytes": 3463592,
+      "sha256": "7ff848718828197b7aa7db527c5b63ef83bf7e95ab8531694a0a57b50c88fc42"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows08-16.zip",
+      "bytes": 3269135,
+      "sha256": "8e9b7298d1a78e08cc5b10cd13114977125ef7e781581e0d6ac7d3c18b6b805b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows16-24.zip",
+      "bytes": 2989976,
+      "sha256": "1189fb982e2641fc5e9f9764fa428c3237f87010012042290e844c3d3e0849b9"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows24-32.zip",
+      "bytes": 3019283,
+      "sha256": "8f96c0b1a129269f7aeffd7c9a410166a15ea2181b921c0a457cb1885aca5e38"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows32-40.zip",
+      "bytes": 2981913,
+      "sha256": "bedb1501b7f706190db3c0c3517811558347821e6e80a340734ec8f2e7283861"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows40-48.zip",
+      "bytes": 2795481,
+      "sha256": "83373a7343843460e39f1dc8a2199c6c037ed1ede0580ef9758af9d8d9bc7a6b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows48-56.zip",
+      "bytes": 3038635,
+      "sha256": "6808485d6e3f20d5af210d9ad6d00580dea06d42e79e60aeb2a8c1cdbbee665a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/stage6b_optimizer_diagnostics/tensor_archives/stage6b_step101016_rows56-64.zip",
+      "bytes": 3050639,
+      "sha256": "5080943ef122c800ec76dba14036a05804460540e74c506619b25d29b71390a8"
+    }
+  ],
+  "result_sha256": "9bdd2d951c1bb5ee5a99426fcfb85cf25d13dd66db0c4a9b0d1d596c10515579",
+  "source_commit": "be9b7371d0d45ee13b56e0a1924aef0e72d11271",
+  "checkpoint_path": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "checkpoint_total_it": 101000,
+  "arm_A_control_streams_match_C_first16": {
+    "sample": true,
+    "stochastic": true
+  },
+  "replay_sample_and_noise_streams_match_historical_C_first16": true,
+  "objective_configuration": {
+    "parameterization": "direct_z0",
+    "joint_trajectory_mode": "existing normalized position plus root-relative acceleration",
+    "alpha": 129.76040575127476,
+    "beta": 92720.4348400563,
+    "batch_size": 64,
+    "endpoint_samples_per_batch": 8,
+    "normalization_scale": 10240.0,
+    "replay_batches": 16
+  },
+  "checkpoint_sha256": "f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706",
+  "ae_checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "calibration_motion_ids": [
+    "M009433",
+    "M012187",
+    "004469",
+    "M014432",
+    "M001653",
+    "M006542",
+    "001637",
+    "M010711",
+    "M004986",
+    "007654",
+    "000317",
+    "M011754",
+    "M009606",
+    "003464",
+    "004387",
+    "012640"
+  ],
+  "heldout_motion_ids": [
+    "M014280",
+    "M005441",
+    "M006150",
+    "008984",
+    "M008454",
+    "M010275",
+    "002558",
+    "012296",
+    "M002558",
+    "004784",
+    "M005235",
+    "011622",
+    "M012263",
+    "M002107",
+    "M009125",
+    "014330"
+  ],
+  "normalization_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "normalization_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "derivative_variances": {
+    "world_velocity_m2_per_frame2": 6.498516929237361e-06,
+    "root_relative_acceleration_m2_per_frame4": 1.0124493196252296e-05
+  },
+  "actual_vs_reversible_joint_update_equivalence": {
+    "reversible_delta_norm": 0.07012030961693409,
+    "recorded_training_delta_norm": 0.0700812688459027,
+    "difference_norm": 0.0019438034467871433,
+    "difference_over_recorded_norm": 0.02773641914305591,
+    "cosine": 0.9996157485596927
+  },
+  "actual_vs_reversible_gradient_cosine": 1.0,
+  "summary_file": "e2_numerical_summary.json",
+  "contains_full_model_weights": false,
+  "tensor_precision": "float16 exports; gradients were computed in float32"
+}
