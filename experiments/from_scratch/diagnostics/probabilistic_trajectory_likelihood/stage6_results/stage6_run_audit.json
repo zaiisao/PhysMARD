@@ -1,0 +1,300 @@
+{
+  "pilot_updates": {
+    "start": 101000,
+    "end": 101300,
+    "additional": 300
+  },
+  "arms": {
+    "A": {
+      "complete": true,
+      "step": 101300,
+      "additional_updates": 300,
+      "train_log_rows": 6,
+      "first_logged_window_end": 101050,
+      "last_logged_window_end": 101300,
+      "final_train_record": {
+        "step": 101300,
+        "epoch": 264,
+        "train_loss_mean50": -1.806485891342163,
+        "grad_norm_mean50": 3.578670024871826,
+        "lr": 1.999000499750125e-05,
+        "updates_per_sec": 4.535003091125569,
+        "gpu_memory_peak_bytes": 10216823296
+      },
+      "validation_records": [
+        {
+          "step": 101112,
+          "epoch": 263,
+          "loss": 0.007019492048446251
+        }
+      ],
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "sample_stream_matches_all_arms": true,
+      "checkpoint_tar_sha256": "e1fb5171a568fcfc6888750bc704afe26d0a7244aebe8090e73aa74d43623530",
+      "raw_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_A/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "1f5830a2aa888cf030b88c535162cf6b960efb28a330eec1e94661f53697a127",
+        "verified_against_file": true
+      },
+      "ema_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_A/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "903a8a7e64b1e7295a47618eb08c4ed2908de35b3d56b09194817dfeb702cb09",
+        "verified_against_file": true
+      },
+      "resolved_objective": {
+        "endpoint_mode": "A",
+        "probabilistic_mode": "A",
+        "sigma_vel_sq": 8.793241e-07,
+        "trajectory_alpha": 129.76040575127476,
+        "trajectory_beta": 92720.4348400563
+      },
+      "gpu": "NVIDIA RTX A6000",
+      "training_torch": "2.2.0"
+    },
+    "B": {
+      "complete": true,
+      "step": 101300,
+      "additional_updates": 300,
+      "train_log_rows": 6,
+      "first_logged_window_end": 101050,
+      "last_logged_window_end": 101300,
+      "final_train_record": {
+        "step": 101300,
+        "epoch": 264,
+        "train_loss_mean50": -1.9106392860412598,
+        "grad_norm_mean50": 4.355052471160889,
+        "lr": 1.999000499750125e-05,
+        "updates_per_sec": 1.6827129979114448,
+        "gpu_memory_peak_bytes": 10299861504
+      },
+      "validation_records": [
+        {
+          "step": 101112,
+          "epoch": 263,
+          "loss": 0.006791919895002376
+        }
+      ],
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "sample_stream_matches_all_arms": true,
+      "checkpoint_tar_sha256": "347079337b7bdd1ba96b917949a1537cceb31ce0b0965c197332742bc1e6fe1c",
+      "raw_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_B/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "552c62f63373c99ed86350866bd94cb1d102a29a07f055c39147f93296db6ec0",
+        "verified_against_file": true
+      },
+      "ema_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_B/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "1c7d2d6e9ac2056a2a63142bba299823217302d5d3b88dcc477bdc143953d677",
+        "verified_against_file": true
+      },
+      "resolved_objective": {
+        "endpoint_mode": "A",
+        "probabilistic_mode": "B",
+        "sigma_vel_sq": 8.793241e-07,
+        "trajectory_alpha": 129.76040575127476,
+        "trajectory_beta": 92720.4348400563
+      },
+      "gpu": "NVIDIA RTX A6000",
+      "training_torch": "2.2.0"
+    },
+    "C": {
+      "complete": true,
+      "step": 101300,
+      "additional_updates": 300,
+      "train_log_rows": 6,
+      "first_logged_window_end": 101050,
+      "last_logged_window_end": 101300,
+      "final_train_record": {
+        "step": 101300,
+        "epoch": 264,
+        "train_loss_mean50": -4.815684795379639,
+        "grad_norm_mean50": 135.2301788330078,
+        "lr": 1.999000499750125e-05,
+        "updates_per_sec": 4.2471211992336695,
+        "gpu_memory_peak_bytes": 10299907584
+      },
+      "validation_records": [
+        {
+          "step": 101112,
+          "epoch": 263,
+          "loss": 0.007049662708912207
+        }
+      ],
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "sample_stream_matches_all_arms": true,
+      "checkpoint_tar_sha256": "63ec0e64bcbd7c25cdff122b78bd59291a91f38e3fb10ab1d3e8db508975b50e",
+      "raw_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_C/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "a9399c1404c5f674d38df7edb220ab464d24c999ff77d62163118be15f1be133",
+        "verified_against_file": true
+      },
+      "ema_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_C/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "cb160c8100e2d1177d3d4553ef5807d9e8682dfe192921b791f95bddc327de09",
+        "verified_against_file": true
+      },
+      "resolved_objective": {
+        "endpoint_mode": "A",
+        "probabilistic_mode": "C",
+        "sigma_vel_sq": 8.793241e-07,
+        "trajectory_alpha": 129.76040575127476,
+        "trajectory_beta": 92720.4348400563
+      },
+      "gpu": "NVIDIA RTX A6000",
+      "training_torch": "2.2.0"
+    },
+    "D": {
+      "complete": true,
+      "step": 101300,
+      "additional_updates": 300,
+      "train_log_rows": 6,
+      "first_logged_window_end": 101050,
+      "last_logged_window_end": 101300,
+      "final_train_record": {
+        "step": 101300,
+        "epoch": 264,
+        "train_loss_mean50": -5.51540994644165,
+        "grad_norm_mean50": 88.44084930419922,
+        "lr": 1.999000499750125e-05,
+        "updates_per_sec": 1.7271037376254925,
+        "gpu_memory_peak_bytes": 10299908608
+      },
+      "validation_records": [
+        {
+          "step": 101112,
+          "epoch": 263,
+          "loss": 0.00702378089013307
+        }
+      ],
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "sample_stream_matches_all_arms": true,
+      "checkpoint_tar_sha256": "12922bc0535d9f5049c4e678d6225d69e37592eaa31158fe4a7184695f9b6936",
+      "raw_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_D/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "ad9bf0d660d578cff5a0509ac22b190eef12e8342e8d8ecf7db708fa152e7a8e",
+        "verified_against_file": true
+      },
+      "ema_export": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_D/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "cd8aeb2a2bae52a657ec0f6982df79f337a8d9c7bfea2e3e47a702077a873af1",
+        "verified_against_file": true
+      },
+      "resolved_objective": {
+        "endpoint_mode": "A",
+        "probabilistic_mode": "D",
+        "sigma_vel_sq": 8.793241e-07,
+        "trajectory_alpha": 129.76040575127476,
+        "trajectory_beta": 92720.4348400563
+      },
+      "gpu": "NVIDIA RTX A6000",
+      "training_torch": "2.2.0"
+    }
+  },
+  "generation_conditions": {
+    "mar1_cfg1": {
+      "outer_mar_iterations": 1,
+      "cfg": 1.0,
+      "inner_ddpm_steps": 50,
+      "seed": 3407,
+      "device": "NVIDIA RTX A6000",
+      "python": "3.11.7",
+      "torch": "2.1.1",
+      "torch_cuda": "11.8",
+      "all_baseline_arm_raw_ema_outputs_present": true,
+      "evaluated_tags": [
+        "A_101300_ema_mardm",
+        "A_101300_mardm",
+        "B_101300_ema_mardm",
+        "B_101300_mardm",
+        "C_101300_ema_mardm",
+        "C_101300_mardm",
+        "D_101300_ema_mardm",
+        "D_101300_mardm",
+        "baseline_101000_ema_mardm",
+        "baseline_101000_mardm"
+      ],
+      "run_log_present": true
+    },
+    "mar1_cfg4.5": {
+      "outer_mar_iterations": 1,
+      "cfg": 4.5,
+      "inner_ddpm_steps": 50,
+      "seed": 3407,
+      "device": "NVIDIA RTX A6000",
+      "python": "3.11.7",
+      "torch": "2.1.1",
+      "torch_cuda": "11.8",
+      "all_baseline_arm_raw_ema_outputs_present": true,
+      "evaluated_tags": [
+        "A_101300_ema_mardm",
+        "A_101300_mardm",
+        "B_101300_ema_mardm",
+        "B_101300_mardm",
+        "C_101300_ema_mardm",
+        "C_101300_mardm",
+        "D_101300_ema_mardm",
+        "D_101300_mardm",
+        "baseline_101000_ema_mardm",
+        "baseline_101000_mardm"
+      ],
+      "run_log_present": true
+    },
+    "mar18_cfg1": {
+      "outer_mar_iterations": 18,
+      "cfg": 1.0,
+      "inner_ddpm_steps": 50,
+      "seed": 3407,
+      "device": "NVIDIA RTX A6000",
+      "python": "3.11.7",
+      "torch": "2.1.1",
+      "torch_cuda": "11.8",
+      "all_baseline_arm_raw_ema_outputs_present": true,
+      "evaluated_tags": [
+        "A_101300_ema_mardm",
+        "A_101300_mardm",
+        "B_101300_ema_mardm",
+        "B_101300_mardm",
+        "C_101300_ema_mardm",
+        "C_101300_mardm",
+        "D_101300_ema_mardm",
+        "D_101300_mardm",
+        "baseline_101000_ema_mardm",
+        "baseline_101000_mardm"
+      ],
+      "run_log_present": false
+    },
+    "mar18_cfg4.5": {
+      "outer_mar_iterations": 18,
+      "cfg": 4.5,
+      "inner_ddpm_steps": 50,
+      "seed": 3407,
+      "device": "NVIDIA RTX A6000",
+      "python": "3.11.7",
+      "torch": "2.1.1",
+      "torch_cuda": "11.8",
+      "all_baseline_arm_raw_ema_outputs_present": true,
+      "evaluated_tags": [
+        "A_101300_ema_mardm",
+        "A_101300_mardm",
+        "B_101300_ema_mardm",
+        "B_101300_mardm",
+        "C_101300_ema_mardm",
+        "C_101300_mardm",
+        "D_101300_ema_mardm",
+        "D_101300_mardm",
+        "baseline_101000_ema_mardm",
+        "baseline_101000_mardm"
+      ],
+      "run_log_present": false
+    }
+  },
+  "checkpoint_export_manifest_sha256": "ec18990d3ba988c03fbd4edbc4762d3d0829211aae868c64fe6b19a172cb68e6"
+}

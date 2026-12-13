@@ -1,0 +1,53 @@
+{
+  "arm": "C_DDPM_Z0",
+  "model_name": "MARDM-DDPM-XL",
+  "parameterization": "clean_latent",
+  "seed": 3407,
+  "batch_size": 64,
+  "dataset_records": 24546,
+  "updates_per_epoch": 383,
+  "target_updates": 191500,
+  "lr": 0.0002,
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "weight_decay": 1e-05,
+  "warmup_updates": 2000,
+  "scheduler": "MultiStepLR milestone 50000 gamma 0.1; step each update",
+  "ema_decay": 0.9999,
+  "ema_initialized_from": "same random initialization as raw model",
+  "diffmlps_batch_mul": 4,
+  "precision": "fp32; TF32 allowed",
+  "gradient_clipping": null,
+  "num_workers": 0,
+  "loader_note": "manual official-loader indexing with saved epoch permutation/cursor for exact resume; same population and marginals, different worker/RNG mechanics",
+  "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+  "val_split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+  "normalization_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+  "normalization_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+  "frozen_ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+  "driver_sha256": "ba743b7bdf4d0a3cee6fe2f941d3f688c25dd35125b79c65f3d98ae020e9546a",
+  "model_source_sha256": {
+    "MARDM.py": "48e032117e8c1d3611486c700bfe7a4ef684a6e2c923caba66b3937dfa3b95f5",
+    "DiffMLPs.py": "57c6ab017743057bbe0fa932b9fe612824029d05eb06ed36c421f042ce0ce6aa"
+  },
+  "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe",
+  "endpoint_mode_resolved": "A",
+  "probabilistic_mode_resolved": "A",
+  "sigma_vel_sq_resolved": 8.793241e-07,
+  "trajectory_alpha_resolved": 129.76040575127476,
+  "trajectory_beta_resolved": 92720.4348400563,
+  "provenance": {
+    "hostname": "S3",
+    "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+    "torch": "2.2.0",
+    "torch_cuda": "12.1",
+    "gpu": "NVIDIA RTX A6000",
+    "gpu_logical_index": 0,
+    "cuda_visible_devices": "all host-visible GPUs",
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "configuration": "mar1_cfg4.5",
+  "outer_mar_iterations": 1,
+  "cfg": 4.5,
+  "inner_ddpm_steps": 50,
+  "device": "NVIDIA RTX A6000",
+  "device_index": 0,
+  "python_version": "3.11.7",
+  "torch_version": "2.1.1",
+  "torch_cuda_version": "11.8",
+  "seed": 3407,
+  "effective_existing_evaluator_seed": 3407,
+  "temperature": 1.0,
+  "hard_pseudo_reorder": false,
+  "checkpoint_tags": [
+    "baseline_101000_mardm",
+    "baseline_101000_ema_mardm",
+    "A_101300_mardm",
+    "A_101300_ema_mardm",
+    "B_101300_mardm",
+    "B_101300_ema_mardm",
+    "C_101300_mardm",
+    "C_101300_ema_mardm",
+    "D_101300_mardm",
+    "D_101300_ema_mardm"
+  ],
+  "primary_outputs": "native MARDM generation; no guidance or geometry correction beyond requested CFG and MAR settings",
+  "evaluation_panel": "established stratified 64-motion development subset",
+  "physical_evaluator_note": "existing Phase 6 B6 probability and motion metric implementation; corrected coherent FFBS trajectory scoring is run separately"
+}

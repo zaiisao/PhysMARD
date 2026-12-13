@@ -1,0 +1,26 @@
+{
+  "arm": "C_DDPM_Z0",
+  "step": 101300,
+  "epoch": 264,
+  "latest_checkpoint": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_B/latest.tar",
+  "gpu": "NVIDIA RTX A6000",
+  "recent_train": [
+    {
+      "step": 101300,
+      "epoch": 264,
+      "train_loss_mean50": -1.9106392860412598,
+      "grad_norm_mean50": 4.355052471160889,
+      "lr": 1.999000499750125e-05,
+      "updates_per_sec": 1.6827129979114448,
+      "gpu_memory_peak_bytes": 10299861504
+    }
+  ],
+  "recent_validation": [
+    {
+      "step": 101112,
+      "epoch": 263,
+      "loss": 0.006791919895002376
+    }
+  ],
+  "storage": "/dev/nvme0n1p1  1.8T  125G  1.6T   8% /disk2"
+}

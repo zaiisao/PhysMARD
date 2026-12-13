@@ -96,6 +96,26 @@ def paired_bootstrap_ci(rows_a, rows_b, key, cat_filter=None, n_boot=4000, seed=
     }
 
 
+def stable_psd_frechet(mu1, sigma1, mu2, sigma2):
+    """PSD-safe Fréchet distance for small development panels.
+
+    The legacy sqrtm(sigma1 @ sigma2) can produce large imaginary components
+    for nearly singular 64-sample covariances. The equivalent symmetric form
+    sqrt(C1) C2 sqrt(C1) is eigendecomposed after symmetrization and roundoff
+    negative eigenvalues are clipped to zero.
+    """
+    s1 = (np.asarray(sigma1, dtype=np.float64) + np.asarray(sigma1, dtype=np.float64).T) * 0.5
+    s2 = (np.asarray(sigma2, dtype=np.float64) + np.asarray(sigma2, dtype=np.float64).T) * 0.5
+    e1, v1 = np.linalg.eigh(s1)
+    sqrt1 = (v1 * np.sqrt(np.clip(e1, 0.0, None))) @ v1.T
+    middle = sqrt1 @ s2 @ sqrt1
+    middle = (middle + middle.T) * 0.5
+    em = np.linalg.eigvalsh(middle)
+    trace_sqrt = np.sqrt(np.clip(em, 0.0, None)).sum()
+    diff = np.asarray(mu1, dtype=np.float64) - np.asarray(mu2, dtype=np.float64)
+    value = diff @ diff + np.trace(s1) + np.trace(s2) - 2.0 * trace_sqrt
+    return float(max(value, 0.0))
+
 def main():
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -202,7 +222,7 @@ def main():
             gm, gc = calculate_activation_statistics(gen_emb_all)
             random.seed(EVAL_SEED); np.random.seed(EVAL_SEED)
             quality = {
-                'fid': float(calculate_frechet_distance(rm, rc, gm, gc)),
+                'fid': stable_psd_frechet(rm, rc, gm, gc),
                 'r_precision_top1_top2_top3': np.concatenate(r_prec).mean(0).tolist(),
                 'matching_distance': float(np.concatenate(match_d).mean()),
                 'diversity': float(calculate_diversity(gen_emb_all, 30)),

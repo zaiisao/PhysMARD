@@ -1,0 +1,282 @@
+{
+  "A": {
+    "source": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_A/latest.tar",
+    "source_sha256": "e1fb5171a568fcfc6888750bc704afe26d0a7244aebe8090e73aa74d43623530",
+    "total_it": 101300,
+    "weights": {
+      "raw": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_A/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "1f5830a2aa888cf030b88c535162cf6b960efb28a330eec1e94661f53697a127"
+      },
+      "ema": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_A/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "903a8a7e64b1e7295a47618eb08c4ed2908de35b3d56b09194817dfeb702cb09"
+      }
+    },
+    "config": {
+      "arm": "C_DDPM_Z0",
+      "model_name": "MARDM-DDPM-XL",
+      "parameterization": "clean_latent",
+      "seed": 3407,
+      "batch_size": 64,
+      "dataset_records": 24546,
+      "updates_per_epoch": 383,
+      "target_updates": 191500,
+      "lr": 0.0002,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "weight_decay": 1e-05,
+      "warmup_updates": 2000,
+      "scheduler": "MultiStepLR milestone 50000 gamma 0.1; step each update",
+      "ema_decay": 0.9999,
+      "ema_initialized_from": "same random initialization as raw model",
+      "diffmlps_batch_mul": 4,
+      "precision": "fp32; TF32 allowed",
+      "gradient_clipping": null,
+      "num_workers": 0,
+      "loader_note": "manual official-loader indexing with saved epoch permutation/cursor for exact resume; same population and marginals, different worker/RNG mechanics",
+      "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+      "val_split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+      "normalization_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "normalization_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "frozen_ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "driver_sha256": "ba743b7bdf4d0a3cee6fe2f941d3f688c25dd35125b79c65f3d98ae020e9546a",
+      "model_source_sha256": {
+        "MARDM.py": "48e032117e8c1d3611486c700bfe7a4ef684a6e2c923caba66b3937dfa3b95f5",
+        "DiffMLPs.py": "57c6ab017743057bbe0fa932b9fe612824029d05eb06ed36c421f042ce0ce6aa"
+      },
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe",
+      "endpoint_mode_resolved": "A",
+      "probabilistic_mode_resolved": "A",
+      "sigma_vel_sq_resolved": 8.793241e-07,
+      "trajectory_alpha_resolved": 129.76040575127476,
+      "trajectory_beta_resolved": 92720.4348400563
+    },
+    "provenance": {
+      "hostname": "S3",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "torch": "2.2.0",
+      "torch_cuda": "12.1",
+      "gpu": "NVIDIA RTX A6000",
+      "gpu_logical_index": 0,
+      "cuda_visible_devices": "all host-visible GPUs",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe"
+    }
+  },
+  "B": {
+    "source": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_B/latest.tar",
+    "source_sha256": "347079337b7bdd1ba96b917949a1537cceb31ce0b0965c197332742bc1e6fe1c",
+    "total_it": 101300,
+    "weights": {
+      "raw": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_B/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "552c62f63373c99ed86350866bd94cb1d102a29a07f055c39147f93296db6ec0"
+      },
+      "ema": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_B/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "1c7d2d6e9ac2056a2a63142bba299823217302d5d3b88dcc477bdc143953d677"
+      }
+    },
+    "config": {
+      "arm": "C_DDPM_Z0",
+      "model_name": "MARDM-DDPM-XL",
+      "parameterization": "clean_latent",
+      "seed": 3407,
+      "batch_size": 64,
+      "dataset_records": 24546,
+      "updates_per_epoch": 383,
+      "target_updates": 191500,
+      "lr": 0.0002,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "weight_decay": 1e-05,
+      "warmup_updates": 2000,
+      "scheduler": "MultiStepLR milestone 50000 gamma 0.1; step each update",
+      "ema_decay": 0.9999,
+      "ema_initialized_from": "same random initialization as raw model",
+      "diffmlps_batch_mul": 4,
+      "precision": "fp32; TF32 allowed",
+      "gradient_clipping": null,
+      "num_workers": 0,
+      "loader_note": "manual official-loader indexing with saved epoch permutation/cursor for exact resume; same population and marginals, different worker/RNG mechanics",
+      "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+      "val_split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+      "normalization_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "normalization_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "frozen_ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "driver_sha256": "ba743b7bdf4d0a3cee6fe2f941d3f688c25dd35125b79c65f3d98ae020e9546a",
+      "model_source_sha256": {
+        "MARDM.py": "48e032117e8c1d3611486c700bfe7a4ef684a6e2c923caba66b3937dfa3b95f5",
+        "DiffMLPs.py": "57c6ab017743057bbe0fa932b9fe612824029d05eb06ed36c421f042ce0ce6aa"
+      },
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe",
+      "endpoint_mode_resolved": "A",
+      "probabilistic_mode_resolved": "B",
+      "sigma_vel_sq_resolved": 8.793241e-07,
+      "trajectory_alpha_resolved": 129.76040575127476,
+      "trajectory_beta_resolved": 92720.4348400563
+    },
+    "provenance": {
+      "hostname": "S3",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "torch": "2.2.0",
+      "torch_cuda": "12.1",
+      "gpu": "NVIDIA RTX A6000",
+      "gpu_logical_index": 2,
+      "cuda_visible_devices": "all host-visible GPUs",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe"
+    }
+  },
+  "C": {
+    "source": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_C/latest.tar",
+    "source_sha256": "63ec0e64bcbd7c25cdff122b78bd59291a91f38e3fb10ab1d3e8db508975b50e",
+    "total_it": 101300,
+    "weights": {
+      "raw": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_C/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "a9399c1404c5f674d38df7edb220ab464d24c999ff77d62163118be15f1be133"
+      },
+      "ema": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_C/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "cb160c8100e2d1177d3d4553ef5807d9e8682dfe192921b791f95bddc327de09"
+      }
+    },
+    "config": {
+      "arm": "C_DDPM_Z0",
+      "model_name": "MARDM-DDPM-XL",
+      "parameterization": "clean_latent",
+      "seed": 3407,
+      "batch_size": 64,
+      "dataset_records": 24546,
+      "updates_per_epoch": 383,
+      "target_updates": 191500,
+      "lr": 0.0002,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "weight_decay": 1e-05,
+      "warmup_updates": 2000,
+      "scheduler": "MultiStepLR milestone 50000 gamma 0.1; step each update",
+      "ema_decay": 0.9999,
+      "ema_initialized_from": "same random initialization as raw model",
+      "diffmlps_batch_mul": 4,
+      "precision": "fp32; TF32 allowed",
+      "gradient_clipping": null,
+      "num_workers": 0,
+      "loader_note": "manual official-loader indexing with saved epoch permutation/cursor for exact resume; same population and marginals, different worker/RNG mechanics",
+      "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+      "val_split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+      "normalization_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "normalization_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "frozen_ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "driver_sha256": "ba743b7bdf4d0a3cee6fe2f941d3f688c25dd35125b79c65f3d98ae020e9546a",
+      "model_source_sha256": {
+        "MARDM.py": "48e032117e8c1d3611486c700bfe7a4ef684a6e2c923caba66b3937dfa3b95f5",
+        "DiffMLPs.py": "57c6ab017743057bbe0fa932b9fe612824029d05eb06ed36c421f042ce0ce6aa"
+      },
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe",
+      "endpoint_mode_resolved": "A",
+      "probabilistic_mode_resolved": "C",
+      "sigma_vel_sq_resolved": 8.793241e-07,
+      "trajectory_alpha_resolved": 129.76040575127476,
+      "trajectory_beta_resolved": 92720.4348400563
+    },
+    "provenance": {
+      "hostname": "S3",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "torch": "2.2.0",
+      "torch_cuda": "12.1",
+      "gpu": "NVIDIA RTX A6000",
+      "gpu_logical_index": 0,
+      "cuda_visible_devices": "all host-visible GPUs",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe"
+    }
+  },
+  "D": {
+    "source": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_D/latest.tar",
+    "source_sha256": "12922bc0535d9f5049c4e678d6225d69e37592eaa31158fe4a7184695f9b6936",
+    "total_it": 101300,
+    "weights": {
+      "raw": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_D/raw_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "ad9bf0d660d578cff5a0509ac22b190eef12e8342e8d8ecf7db708fa152e7a8e"
+      },
+      "ema": {
+        "path": "/disk2/janine/endpoint_recon_preflight/probabilistic_trajectory_stage6/arm_D/ema_101300.pt",
+        "bytes": 1183797086,
+        "sha256": "cd8aeb2a2bae52a657ec0f6982df79f337a8d9c7bfea2e3e47a702077a873af1"
+      }
+    },
+    "config": {
+      "arm": "C_DDPM_Z0",
+      "model_name": "MARDM-DDPM-XL",
+      "parameterization": "clean_latent",
+      "seed": 3407,
+      "batch_size": 64,
+      "dataset_records": 24546,
+      "updates_per_epoch": 383,
+      "target_updates": 191500,
+      "lr": 0.0002,
+      "betas": [
+        0.9,
+        0.99
+      ],
+      "weight_decay": 1e-05,
+      "warmup_updates": 2000,
+      "scheduler": "MultiStepLR milestone 50000 gamma 0.1; step each update",
+      "ema_decay": 0.9999,
+      "ema_initialized_from": "same random initialization as raw model",
+      "diffmlps_batch_mul": 4,
+      "precision": "fp32; TF32 allowed",
+      "gradient_clipping": null,
+      "num_workers": 0,
+      "loader_note": "manual official-loader indexing with saved epoch permutation/cursor for exact resume; same population and marginals, different worker/RNG mechanics",
+      "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+      "val_split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+      "normalization_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "normalization_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "frozen_ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "common_initialization_sha256": "19f83253fac49f3aa643c9572d239760d743a1cbc58ef8d5571f18ad0b7f4d44",
+      "driver_sha256": "ba743b7bdf4d0a3cee6fe2f941d3f688c25dd35125b79c65f3d98ae020e9546a",
+      "model_source_sha256": {
+        "MARDM.py": "48e032117e8c1d3611486c700bfe7a4ef684a6e2c923caba66b3937dfa3b95f5",
+        "DiffMLPs.py": "57c6ab017743057bbe0fa932b9fe612824029d05eb06ed36c421f042ce0ce6aa"
+      },
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe",
+      "endpoint_mode_resolved": "A",
+      "probabilistic_mode_resolved": "D",
+      "sigma_vel_sq_resolved": 8.793241e-07,
+      "trajectory_alpha_resolved": 129.76040575127476,
+      "trajectory_beta_resolved": 92720.4348400563
+    },
+    "provenance": {
+      "hostname": "S3",
+      "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+      "torch": "2.2.0",
+      "torch_cuda": "12.1",
+      "gpu": "NVIDIA RTX A6000",
+      "gpu_logical_index": 2,
+      "cuda_visible_devices": "all host-visible GPUs",
+      "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+      "source_commit": "de2175f9a0de9ccc619aca77cacf7766e0f887fe"
+    }
+  }
+}
