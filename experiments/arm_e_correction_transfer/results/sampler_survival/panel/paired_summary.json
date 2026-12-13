@@ -1,0 +1,366 @@
+{
+  "experiment": "tiny matched sampler correction-survival panel",
+  "motion_indices": [
+    0,
+    4,
+    12,
+    16
+  ],
+  "motions": {
+    "0": {
+      "motion_id": "M009606",
+      "panel_index": 92,
+      "caption": "a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.",
+      "length_frames": 136
+    },
+    "12": {
+      "motion_id": "M002301",
+      "panel_index": 150,
+      "caption": "a person does the \"chicken part\" of the chicken dance.",
+      "length_frames": 64
+    },
+    "16": {
+      "motion_id": "005275",
+      "panel_index": 19,
+      "caption": "a man jumps up with his whole body.",
+      "length_frames": 64
+    },
+    "4": {
+      "motion_id": "012296",
+      "panel_index": 82,
+      "caption": "the person is walking on a balance beam holding on with his left hand.",
+      "length_frames": 80
+    }
+  },
+  "seeds": [
+    712046,
+    712047
+  ],
+  "stages": {
+    "early": 2,
+    "middle": 8,
+    "late": 15
+  },
+  "mar_steps": 18,
+  "cfg": 1.0,
+  "temperature": 1.0,
+  "pairing": "for each source motion, seed and stage, baseline and guided runs start from identical RNG; terminal metrics are within-pair differences; two seeds averaged within each source motion, then motions given equal weight",
+  "contact_noop_policy": "if the pre-injection complete clean estimate has zero coherent B6 sticking transitions, no latent replacement occurs; stage retained with exact-zero paired deltas and intervention_applied=false",
+  "stage_summary_equal_motion": {
+    "early": {
+      "n_motion_clusters": 4,
+      "n_intervention_seed_rows": 6,
+      "n_no_contact_seed_rows": 2,
+      "delta_fixed_path_speed_m_s": {
+        "equal_motion_mean": -0.16842119535431266,
+        "equal_motion_median": -0.0008414685726165771,
+        "per_motion_values": [
+          0.003291720524430275,
+          -0.6752935647964478,
+          -0.0009317174553871155,
+          -0.0007512196898460388
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_fixed_path_nll_nats": {
+        "equal_motion_mean": -3399.5307202339172,
+        "equal_motion_median": 2.513392448425293,
+        "per_motion_values": [
+          19.06175994873047,
+          -13622.21142578125,
+          11.164669036865234,
+          -6.137884140014648
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_root_travel_m": {
+        "equal_motion_mean": -0.03306481055915356,
+        "equal_motion_median": -0.014345478266477585,
+        "per_motion_values": [
+          -0.047569893300533295,
+          -0.12409377098083496,
+          0.020525485277175903,
+          0.018878936767578125
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_mean_foot_speed_m_s": {
+        "equal_motion_mean": 0.010420757345855236,
+        "equal_motion_median": 0.0016688015311956406,
+        "per_motion_values": [
+          0.0006341934204101562,
+          -0.08031529188156128,
+          0.002703409641981125,
+          0.11866071820259094
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_penetration_fraction": {
+        "equal_motion_mean": -0.0002297794126207009,
+        "equal_motion_median": 0.0,
+        "per_motion_values": [
+          -0.0009191176504828036,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_penetration_depth_m": {
+        "equal_motion_mean": -9.905705837809364e-07,
+        "equal_motion_median": -2.2999299744697055e-06,
+        "per_motion_values": [
+          -1.5614200492564123e-06,
+          -3.0384398996829987e-06,
+          -3.281877434346825e-05,
+          3.3456351957283914e-05
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_bone_length_temporal_sd_m": {
+        "equal_motion_mean": 0.0002173716202378273,
+        "equal_motion_median": 0.0001369379460811615,
+        "per_motion_values": [
+          -2.0042061805725098e-06,
+          0.0002758800983428955,
+          -4.1794031858444214e-05,
+          0.0006374046206474304
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "terminal_root_deviation_m": {
+        "equal_motion_mean": 0.13023814850021154,
+        "equal_motion_median": 0.08674008958041668,
+        "per_motion_values": [
+          0.018082365859299898,
+          0.3293900489807129,
+          0.02450498566031456,
+          0.1489751935005188
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "terminal_foot_deviation_m": {
+        "equal_motion_mean": 0.07319157005986199,
+        "equal_motion_median": 0.03803053102456033,
+        "per_motion_values": [
+          0.0076084735337644815,
+          0.2090967446565628,
+          0.019244480412453413,
+          0.05681658163666725
+        ],
+        "n_motion_clusters_with_effect": 4
+      }
+    },
+    "middle": {
+      "n_motion_clusters": 4,
+      "n_intervention_seed_rows": 8,
+      "n_no_contact_seed_rows": 0,
+      "delta_fixed_path_speed_m_s": {
+        "equal_motion_mean": -0.00037734536454081535,
+        "equal_motion_median": -0.000592806376516819,
+        "per_motion_values": [
+          -0.0020086783915758133,
+          0.011722095310688019,
+          0.0008230656385421753,
+          -0.012045864015817642
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_fixed_path_nll_nats": {
+        "equal_motion_mean": -3.1814595460891724,
+        "equal_motion_median": -2.0206546783447266,
+        "per_motion_values": [
+          -38.50238037109375,
+          29.817851543426514,
+          -3.898202896118164,
+          -0.14310646057128906
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_root_travel_m": {
+        "equal_motion_mean": 0.02806493267416954,
+        "equal_motion_median": 0.002814851701259613,
+        "per_motion_values": [
+          -0.004664286971092224,
+          0.13050436973571777,
+          0.01029399037361145,
+          -0.023874342441558838
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_mean_foot_speed_m_s": {
+        "equal_motion_mean": 0.016491325572133064,
+        "equal_motion_median": 0.016098175197839737,
+        "per_motion_values": [
+          -0.0008081495761871338,
+          0.03457710146903992,
+          0.007272772490978241,
+          0.024923577904701233
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_penetration_fraction": {
+        "equal_motion_mean": -0.001206341912620701,
+        "equal_motion_median": -0.0014361213252414018,
+        "per_motion_values": [
+          -0.0009191176504828036,
+          0.0,
+          -0.001953125,
+          -0.001953125
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_penetration_depth_m": {
+        "equal_motion_mean": -1.2947055296308463e-05,
+        "equal_motion_median": -7.3751577360781084e-06,
+        "per_motion_values": [
+          -4.206958124086668e-06,
+          -2.1271989680826664e-06,
+          -3.491070674499497e-05,
+          -1.0543357348069549e-05
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_bone_length_temporal_sd_m": {
+        "equal_motion_mean": -7.260497659444809e-05,
+        "equal_motion_median": -9.681470692157745e-05,
+        "per_motion_values": [
+          2.8602778911590576e-05,
+          -8.505955338478088e-05,
+          -0.00010856986045837402,
+          -0.00012539327144622803
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "terminal_root_deviation_m": {
+        "equal_motion_mean": 0.048787712352350354,
+        "equal_motion_median": 0.04934415384195745,
+        "per_motion_values": [
+          0.005568069871515036,
+          0.0819338858127594,
+          0.0167544218711555,
+          0.09089447185397148
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "terminal_foot_deviation_m": {
+        "equal_motion_mean": 0.023021271801553667,
+        "equal_motion_median": 0.021235712803900242,
+        "per_motion_values": [
+          0.003881968092173338,
+          0.045731693506240845,
+          0.010239854454994202,
+          0.03223157115280628
+        ],
+        "n_motion_clusters_with_effect": 4
+      }
+    },
+    "late": {
+      "n_motion_clusters": 4,
+      "n_intervention_seed_rows": 8,
+      "n_no_contact_seed_rows": 0,
+      "delta_fixed_path_speed_m_s": {
+        "equal_motion_mean": -0.011773302219808102,
+        "equal_motion_median": -0.011658514849841595,
+        "per_motion_values": [
+          -0.006420359015464783,
+          -0.016896670684218407,
+          -0.005083644762635231,
+          -0.018692534416913986
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_fixed_path_nll_nats": {
+        "equal_motion_mean": -48.881184577941895,
+        "equal_motion_median": -29.76259422302246,
+        "per_motion_values": [
+          -122.7933349609375,
+          -13.206214904785156,
+          -39.80555725097656,
+          -19.71963119506836
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_root_travel_m": {
+        "equal_motion_mean": -0.0016538780182600021,
+        "equal_motion_median": 0.0001473464071750641,
+        "per_motion_values": [
+          0.005007505416870117,
+          -0.011917710304260254,
+          -0.00015660375356674194,
+          0.0004512965679168701
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_mean_foot_speed_m_s": {
+        "equal_motion_mean": -0.003818510565906763,
+        "equal_motion_median": -0.002162940800189972,
+        "per_motion_values": [
+          -0.0009070206433534622,
+          -0.0033504068851470947,
+          -0.010041140019893646,
+          -0.0009754747152328491
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_penetration_fraction": {
+        "equal_motion_mean": -0.0014361213252414018,
+        "equal_motion_median": -0.0018956801504828036,
+        "per_motion_values": [
+          -0.0018382353009656072,
+          0.0,
+          -0.001953125,
+          -0.001953125
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_penetration_depth_m": {
+        "equal_motion_mean": -9.24287105874555e-06,
+        "equal_motion_median": -1.1632375390036032e-05,
+        "per_motion_values": [
+          -1.2962531002358446e-05,
+          -7.442024525516899e-07,
+          -1.2468808563426137e-05,
+          -1.0795942216645926e-05
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "delta_bone_length_temporal_sd_m": {
+        "equal_motion_mean": -4.89652156829834e-05,
+        "equal_motion_median": -5.320459604263306e-05,
+        "per_motion_values": [
+          4.5124441385269165e-05,
+          -1.50240957736969e-05,
+          -0.00013457611203193665,
+          -9.138509631156921e-05
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "terminal_root_deviation_m": {
+        "equal_motion_mean": 0.006394122683559544,
+        "equal_motion_median": 0.004587930627167225,
+        "per_motion_values": [
+          0.002062688407022506,
+          0.014337941072881222,
+          0.003143014502711594,
+          0.006032846751622856
+        ],
+        "n_motion_clusters_with_effect": 4
+      },
+      "terminal_foot_deviation_m": {
+        "equal_motion_mean": 0.004154752765316516,
+        "equal_motion_median": 0.0028508036048151553,
+        "per_motion_values": [
+          0.00179733254481107,
+          0.009120071306824684,
+          0.002312391879968345,
+          0.0033892153296619654
+        ],
+        "n_motion_clusters_with_effect": 4
+      }
+    }
+  },
+  "limitations": "4 source motions and 2 seeds; small descriptive panel only; B6 path re-inferred and frozen separately at each stage; direct correction is an Arm-E-style proxy, not the missing historical implementation; no confidence claim/generalization; does not test CFG>1",
+  "device_schedule": "GPU0 and GPU2, two concurrent processes per pair",
+  "checkpoint": "official MARDM-DDPM-XL EMA; individual run manifests contain checkpoint hashes"
+}

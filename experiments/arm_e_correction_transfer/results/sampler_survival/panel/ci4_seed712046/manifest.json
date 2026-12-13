@@ -1,0 +1,20 @@
+{
+  "method": "paired native MARDM MAR replay; direct 25% coordinate proxy at one complete-sequence transition; B6 geometry/path frozen at intervention; corrected complete latent sequence AE-encoded before continuing",
+  "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+  "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "weight_key": "ema_mardm",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "b6_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+  "seed": 712046,
+  "mar_steps": 18,
+  "cfg": 1.0,
+  "temperature": 1.0,
+  "device": "cuda:0",
+  "motion_id": "012296",
+  "coordinate_array_index": 4,
+  "panel_index": 82,
+  "caption": "the person is walking on a balance beam holding on with his left hand.",
+  "length_frames": 80,
+  "forward_normalization": "HumanML3D training Mean.npy/Std.npy",
+  "limitations": "one generated motion and one seed; contact path inferred from pre-correction clean estimate; target is an explicit Arm-E-style proxy, not historical Arm E; no model weights changed"
+}

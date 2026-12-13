@@ -2,7 +2,7 @@
 
 ## Status
 
-The dedicated branch `research/arm-e-correction-transfer` now contains the historical reconciliation, RD vector reconstruction, coordinate/AE transfer, latent feasibility, decoder Jacobian, reversible AdamW, and a one-motion sampler-survival screen. A broader reversible update panel is running. No persistent training has been launched.
+The dedicated branch `research/arm-e-correction-transfer` contains the historical reconciliation, RD vector reconstruction, coordinate/AE transfer, latent feasibility, decoder Jacobian, reversible AdamW, and a four-motion/two-seed sampler-survival screen. No persistent training has been launched.
 
 ## Current conclusion
 
@@ -44,11 +44,21 @@ For correction distillation, the exact native epsilon relation is `L_z0 = ((1−
 
 ### Native sampler survival
 
-A paired native MAR replay was run with official EMA MARDM-DDPM-XL, 18 MAR steps, CFG=1, temperature=1, seed 712046, and the held-out 136-frame M009606 standing/hammer-curl prompt. At MAR indices 2, 8, and 15, the current sequence had been initialized and updated from the all-token first step, so every valid token had a clean latent value before decoding. A fixed B6 geometry/contact path was inferred once from the current full sequence. The 25% direct coordinate proxy was then applied, projected through AE encode/decode, injected as a complete latent state, and the sampler continued with the same random draws as its paired native trajectory. No unresolved mask token was decoded as a complete sequence.
+The paired native MAR replay used official EMA MARDM-DDPM-XL, 18 MAR steps, CFG=1, temperature=1, and seeds 712046/712047 on four held-out prompts (M009606 hammer curl, 012296 balance-beam walk, M002301 chicken dance, and 005275 jump). Independent paired runs injected the 25% direct-coordinate proxy at MAR indices 2, 8, or 15, after the full sequence had valid latent values. At each intervention, B6 geometry/contact states were inferred from that clean estimate and frozen for the paired terminal comparison. The corrected full feature sequence was AE-projected, injected as a complete latent state, and sampling continued with matched stochastic draws. No unresolved mask token was decoded as a complete sequence.
 
-The immediate AE-projected support-speed reductions were 14.2%, 22.6%, and 22.2%, respectively, showing partial loss at the AE boundary. At the terminal output, the early intervention reversed: fixed-path speed rose from 0.07197 to 0.07725 m/s and NLL worsened by 35.6 nats. The middle intervention partly survived: speed fell 0.04703 to 0.04528 m/s and NLL improved by 43.9 nats. The late intervention retained more improvement: speed fell 0.03914 to 0.03403 m/s and NLL improved by 78.0 nats. Terminal root/foot deviations from the paired baseline were 11.9/6.3 mm early, 3.9/3.4 mm middle, and 2.3/2.0 mm late. Root travel and bone metrics did not show movement collapse in this one example. This suggests a strong timing dependence, but one prompt/seed cannot establish a sampler-window rule.
+Across four motion clusters (two seeds averaged within each motion), terminal fixed-path support-speed changes (guided minus native) were:
 
-The existing `MARDM.forward_with_CFG` masking path errors at CFG=1 because it duplicates the mask while not duplicating conditional logits. The replay therefore used the mathematically intended conditional-only `forward` plus the existing `DiffMLPs.sample(cfg=1)` and scattered predictions only to currently selected tokens. The model implementation was not modified. The replay script, per-stage CSV, matched full motions, manifest, and plot are in `results/sampler_survival/`.
+| Injection MAR index | Mean change (m/s) | Median change (m/s) | Terminal root / foot deviation | Interpretation |
+|---|---:|---:|---:|---|
+| Early, 2 | −0.1684 | −0.00084 | 130 / 73 mm | Mean is dominated by one balance-beam run with strong movement suppression; two seed cases had no sticking transitions and were exact no-ops. |
+| Middle, 8 | −0.00038 | −0.00059 | 49 / 23 mm | Mixed per-motion direction, small average speed change. |
+| Late, 15 | −0.01177 | −0.01166 | 6.4 / 4.2 mm | Speed decreased for all four motion-level seed averages; small descriptive panel only. |
+
+Late injection therefore retains a modest fixed-path speed reduction in these examples, while early injection is unstable and can cause large global changes. This does not establish broad generalization, improved independent physical metrics, or a preferred intervention window. NLL means are highly outlier-sensitive; inspect per-motion paired rows rather than treating their aggregate as robust. The result is evidence that sampler erasure is not inevitable, but the correction can be attenuated, reversed, or accompanied by movement suppression depending on stage and prompt.
+
+Two early motion-seed cases with zero coherent sticking transitions are exact no-ops: no encode/decode replacement is applied. Full per-run output, matched motion arrays and manifests are in `results/sampler_survival/panel/`; paired records are `per_seed_paired.csv` and `per_motion_stage_seedmean.csv`, with aggregation details in `paired_summary.json`. The initial one-motion run is retained in the parent `results/sampler_survival/` directory.
+
+The existing `MARDM.forward_with_CFG` masking path errors at CFG=1 because it duplicates the mask while not duplicating conditional logits. The replay therefore used the mathematically intended conditional-only `forward` plus the existing `DiffMLPs.sample(cfg=1)` and scattered predictions only to currently selected tokens. The model implementation was not modified.
 
 This screen has not yet achieved the requested matched 10%, 25%, and 50% correction Pareto for every latent method; only the direct coordinate proxy is explicitly line-searched to these targets. Gradient/Jacobian alignment, penetration and independent geometry checks for optimized latent methods remain to be added before treating C1–C4 as a complete feasibility study.
 
@@ -57,7 +67,7 @@ This screen has not yet achieved the requested matched 10%, 25%, and 50% correct
 1. **History / RD:** reproduced supplied RMSE error-energy cancellation from 12 committed files and reran all five saved RD milestones, raw/EMA, t0/t24, partial/all masks on the same 32-motion panel. Exact arithmetic and paired source-motion bootstrap contrasts are saved in `results/rd_vector_reconstruction32/`.
 2. **Coordinate correction / AE:** proxy correction and frozen-AE encode/decode were run with fixed contact geometry/path; per-motion correction retention and collateral metrics are in `results/coordinate_transfer/`.
 3. **Latent feasibility:** C1/C2/C3/C4 plus the AE-projected corrected target were tested on eight held-out motions. The compact tensor archive is `results/latent_feasibility/latent_feasibility_arrays.npz`.
-4. **Still required:** broaden the sampler screen beyond one prompt/seed; add the requested module-level gradient cosine and correction-distillation timestep weighting equivalence. The actual-parameter response now covers five calibration and five held-out motions but remains only one stochastic input per motion.
+4. **Remaining limitations:** module-level gradient cosine was unavailable in the saved reversible-update instrumentation; the requested 10/25/50% latent Pareto is incomplete for C1–C4. The actual-parameter response uses five calibration and five held-out motions, one stochastic input per motion. The sampler screen covers four prompts/two seeds only, and no persistent training was run by design.
 
 The official pretrained MARDM-DDPM-XL, frozen AE, and RD milestones are present under local server storage. The original vanilla checkpoint SHA-256 and training configuration are recorded in the RD provenance manifest. GPU access was verified in the project environment (4 RTX A6000 devices); offline inference used GPU2. No checkpoints were written or training launched.
 
