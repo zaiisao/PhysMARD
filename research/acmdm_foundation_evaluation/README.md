@@ -1,5 +1,7 @@
 # ACMDM Foundation Evaluation
 
+See `ACMDM_EXECUTIVE_SUMMARY.md` for current findings and `ACMDM_FOUNDATION_EVALUATION_REPORT.md` for the full technical report. The report is updated after the two running standard HumanML3D test evaluations complete.
+
 This is the isolated inference-only ACMDM evaluation branch. No model training or fine-tuning is authorized or used.
 
 ## Current progress
