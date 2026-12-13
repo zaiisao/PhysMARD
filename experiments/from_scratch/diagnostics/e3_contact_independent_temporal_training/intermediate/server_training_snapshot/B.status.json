@@ -1,0 +1,48 @@
+{
+  "arm": "B",
+  "relative_update": 10000,
+  "total_it": 111000,
+  "checkpoint": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B/B/update010000.tar",
+  "gpu": "NVIDIA RTX A6000",
+  "recent": [
+    {
+      "step": 110900,
+      "relative_update": 9900,
+      "epoch": 289,
+      "loss_mean50": -6.184504861831665,
+      "grad_norm_mean50": 38.062525935173035,
+      "grad_norm_p95_window": 124.6322067260742,
+      "largest_parameter_grad_norm_last": 10.229533195495605,
+      "endpoint_nll_mean_last": -42974.890625,
+      "lr": 2e-06,
+      "updates_per_sec": 4.10536319485063,
+      "gpu_memory_peak_bytes": 11446630912
+    },
+    {
+      "step": 110950,
+      "relative_update": 9950,
+      "epoch": 289,
+      "loss_mean50": -5.988778405189514,
+      "grad_norm_mean50": 42.326691060066224,
+      "grad_norm_p95_window": 138.250537109375,
+      "largest_parameter_grad_norm_last": 29.276371002197266,
+      "endpoint_nll_mean_last": -40678.1796875,
+      "lr": 2e-06,
+      "updates_per_sec": 4.070653661550593,
+      "gpu_memory_peak_bytes": 11446630912
+    },
+    {
+      "step": 111000,
+      "relative_update": 10000,
+      "epoch": 289,
+      "loss_mean50": -5.994245710372925,
+      "grad_norm_mean50": 37.09892144680023,
+      "grad_norm_p95_window": 144.3725189208984,
+      "largest_parameter_grad_norm_last": 26.2622127532959,
+      "endpoint_nll_mean_last": -36480.7421875,
+      "lr": 2e-06,
+      "updates_per_sec": 4.08766148990914,
+      "gpu_memory_peak_bytes": 11446630912
+    }
+  ]
+}

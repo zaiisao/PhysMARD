@@ -20,7 +20,9 @@ def main():
     ev.REF_NPZ=Path('/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz')
     ckbase=Path('/disk2/janine/endpoint_recon_preflight/arm_B_96500/latest.tar')
     ckroot=Path('/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B')
-    ev.MODELS_TO_EVAL={'shared_initializer_101000':ckbase,**{f'{arm}_plus{a.relative_update}':ckroot/arm/f'update{a.relative_update:06d}.tar' for arm in 'ABC'}}
+    # eval_phase6_64.py uses this exact tag to build paired contrasts against
+    # the common initializer in its per-motion bootstrap code.
+    ev.MODELS_TO_EVAL={'baseline_101000':ckbase,**{f'{arm}_plus{a.relative_update}':ckroot/arm/f'update{a.relative_update:06d}.tar' for arm in 'ABC'}}
     factory=ev.MARDM_models['MARDM-DDPM-XL']
     def wrapped(*args,**kwargs):
         m=factory(*args,**kwargs); native=m.generate

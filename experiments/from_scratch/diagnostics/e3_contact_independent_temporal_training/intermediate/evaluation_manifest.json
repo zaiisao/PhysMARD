@@ -1,0 +1,72 @@
+{
+  "experiment": "PhysMARD E3 intermediate checkpoint evaluation",
+  "created": "2026-12-13",
+  "training_branch": "research/contact-independent-temporal-training",
+  "initializer": {
+    "label": "shared mature direct-z0 B-directory checkpoint at total_it=101000",
+    "path_on_server": "/disk2/janine/endpoint_recon_preflight/arm_B_96500/latest.tar",
+    "sha256_prefix": "9eb626d",
+    "ancestry_status": "exploratory continuation; complete B6-free lineage unresolved"
+  },
+  "arms": {
+    "A": "DDPM VLB only",
+    "B": "DDPM VLB + normalized world-space velocity reconstruction NLL",
+    "C": "DDPM VLB + normalized root-relative acceleration reconstruction NLL"
+  },
+  "training": {
+    "relative_updates_completed": [0, 300, 1000, 3000, 10000],
+    "latest_total_it": 111000,
+    "learning_rate": 2e-6,
+    "matched_sample_streams": true,
+    "matched_stochastic_streams": true,
+    "stream_audit": "training/training_summary.json",
+    "gpu": "NVIDIA RTX A6000",
+    "checkpoint_storage": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B"
+  },
+  "reconstruction_evaluation": {
+    "milestones": [1000, 3000],
+    "weights": ["raw", "EMA"],
+    "contexts": ["partial-mask t=0", "all-mask t=0", "all-mask t=24"],
+    "heldout_motion_count": 16,
+    "outputs": [
+      "../reconstruction_u001000_u003000.json",
+      "../reconstruction_paired_u001000_u003000.json",
+      "reconstruction_learning_curves.png"
+    ]
+  },
+  "native_generation": {
+    "milestones": [1000, 3000],
+    "weights": ["raw", "EMA"],
+    "panel_size": 64,
+    "seeds": [712046, 712047],
+    "sampler": {"MAR": 18, "DDPM": 50, "CFG": 1.0, "temperature": 1.0},
+    "existing_original_pretrained_generations_reused": true,
+    "outputs": [
+      "native64_u01000_seeds712046_712047.json",
+      "native64_u03000_seeds712046_712047.json",
+      "quality_per_motion.json",
+      "u01000_geometric_paired_two_seeds.json",
+      "u03000_geometric_paired_two_seeds.json",
+      "original_pretrained_reference_geometry.json",
+      "native_reference_conditions.json",
+      "native_generation_learning_curves.png"
+    ],
+    "partial_plus300_reuse": "u00300_geometric_reuse.json; no complete +300 native metric package or C EMA result"
+  },
+  "statistics": {
+    "bootstrap": "paired source-motion cluster resampling; mirrored HumanML3D IDs grouped; seed pairing retained",
+    "reconstruction_clusters": 15,
+    "native_clusters": 61,
+    "confidence_interval": "95% percentile"
+  },
+  "units_and_normalization": {
+    "world_coordinates": "HumanML3D RIC, metres, Y-up, support plane y=0, 20 FPS",
+    "derivatives": "finite differences per frame; no FPS conversion",
+    "velocity_variance": 6.498516929237361e-6,
+    "velocity_variance_units": "m^2/frame^2",
+    "root_relative_acceleration_variance": 1.0124493196252296e-5,
+    "acceleration_variance_units": "m^2/frame^4",
+    "gaussian_normalization": "retained"
+  },
+  "saved_tensor_policy": "Model checkpoints and generated motion tensors remain on server storage; compact per-motion numeric metrics and provenance are committed."
+}

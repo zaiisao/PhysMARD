@@ -1,0 +1,289 @@
+{
+  "run_root": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B",
+  "arms": {
+    "A": {
+      "training_rows": 200,
+      "last_training_row": {
+        "step": 111000,
+        "relative_update": 10000,
+        "epoch": 289,
+        "loss_mean50": -1.9905799531936645,
+        "grad_norm_mean50": 2.8625586450099947,
+        "grad_norm_p95_window": 4.668108272552489,
+        "largest_parameter_grad_norm_last": 0.7514135837554932,
+        "endpoint_nll_mean_last": 0.0,
+        "lr": 2e-06,
+        "updates_per_sec": 4.442158968326271,
+        "gpu_memory_peak_bytes": 11365835264
+      },
+      "milestones": [
+        {
+          "relative_update": 0,
+          "total_it": 101000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0,
+          "ema_cumulative_relative_displacement": 0.0,
+          "raw_ema_relative_divergence": 0.030465050705027003,
+          "adam_exp_avg_l2": 0.9551369718347356,
+          "adam_exp_avg_sq_mean": 7.105502396938442e-08,
+          "adam_exp_avg_sq_rms": 1.918365183499286e-05,
+          "adam_state_step_max": 101000
+        },
+        {
+          "relative_update": 300,
+          "total_it": 101300,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0008903280583581729,
+          "ema_cumulative_relative_displacement": 0.000902563256203278,
+          "raw_ema_relative_divergence": 0.029609825347259516,
+          "adam_exp_avg_l2": 0.7299554501264686,
+          "adam_exp_avg_sq_mean": 5.146572352380624e-08,
+          "adam_exp_avg_sq_rms": 1.1477902281445014e-05,
+          "adam_state_step_max": 101300
+        },
+        {
+          "relative_update": 1000,
+          "total_it": 102000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0016800010826354607,
+          "ema_cumulative_relative_displacement": 0.002911929540584604,
+          "raw_ema_relative_divergence": 0.02774616196032418,
+          "adam_exp_avg_l2": 0.960541684808383,
+          "adam_exp_avg_sq_mean": 3.8271333062369355e-08,
+          "adam_exp_avg_sq_rms": 6.101147544475032e-06,
+          "adam_state_step_max": 102000
+        },
+        {
+          "relative_update": 3000,
+          "total_it": 104000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0031096626537991602,
+          "ema_cumulative_relative_displacement": 0.007988450589118748,
+          "raw_ema_relative_divergence": 0.023165843839795742,
+          "adam_exp_avg_l2": 0.7406883714341992,
+          "adam_exp_avg_sq_mean": 4.4631934699405306e-08,
+          "adam_exp_avg_sq_rms": 4.08702105858502e-06,
+          "adam_state_step_max": 104000
+        },
+        {
+          "relative_update": 10000,
+          "total_it": 111000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0067791166033422294,
+          "ema_cumulative_relative_displacement": 0.020156709175017395,
+          "raw_ema_relative_divergence": 0.013106377598526106,
+          "adam_exp_avg_l2": 0.5783135929077995,
+          "adam_exp_avg_sq_mean": 3.2893425166894715e-08,
+          "adam_exp_avg_sq_rms": 3.0757505742875998e-06,
+          "adam_state_step_max": 111000
+        }
+      ],
+      "nonfinite_loss_rows": [],
+      "nonfinite_gradient_rows": []
+    },
+    "B": {
+      "training_rows": 200,
+      "last_training_row": {
+        "step": 111000,
+        "relative_update": 10000,
+        "epoch": 289,
+        "loss_mean50": -5.994245710372925,
+        "grad_norm_mean50": 37.09892144680023,
+        "grad_norm_p95_window": 144.3725189208984,
+        "largest_parameter_grad_norm_last": 26.2622127532959,
+        "endpoint_nll_mean_last": -36480.7421875,
+        "lr": 2e-06,
+        "updates_per_sec": 4.08766148990914,
+        "gpu_memory_peak_bytes": 11446630912
+      },
+      "milestones": [
+        {
+          "relative_update": 0,
+          "total_it": 101000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0,
+          "ema_cumulative_relative_displacement": 0.0,
+          "raw_ema_relative_divergence": 0.030465050705027003,
+          "adam_exp_avg_l2": 0.9551369718347356,
+          "adam_exp_avg_sq_mean": 7.105502396938442e-08,
+          "adam_exp_avg_sq_rms": 1.918365183499286e-05,
+          "adam_state_step_max": 101000
+        },
+        {
+          "relative_update": 300,
+          "total_it": 101300,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0009556648877867836,
+          "ema_cumulative_relative_displacement": 0.0009024776806719531,
+          "raw_ema_relative_divergence": 0.029599886888771045,
+          "adam_exp_avg_l2": 13.9735207736987,
+          "adam_exp_avg_sq_mean": 1.0212284185935067e-05,
+          "adam_exp_avg_sq_rms": 0.01713563395622639,
+          "adam_state_step_max": 101300
+        },
+        {
+          "relative_update": 1000,
+          "total_it": 102000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.001629544367125475,
+          "ema_cumulative_relative_displacement": 0.0029088953139503413,
+          "raw_ema_relative_divergence": 0.027668301788596222,
+          "adam_exp_avg_l2": 6.066275153273577,
+          "adam_exp_avg_sq_mean": 1.191768887891544e-05,
+          "adam_exp_avg_sq_rms": 0.019518312721951574,
+          "adam_state_step_max": 102000
+        },
+        {
+          "relative_update": 3000,
+          "total_it": 104000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.002996867144647855,
+          "ema_cumulative_relative_displacement": 0.007952259910301365,
+          "raw_ema_relative_divergence": 0.022907441152320553,
+          "adam_exp_avg_l2": 37.77418601577565,
+          "adam_exp_avg_sq_mean": 3.4819850706457474e-05,
+          "adam_exp_avg_sq_rms": 0.04412950527602988,
+          "adam_state_step_max": 104000
+        },
+        {
+          "relative_update": 10000,
+          "total_it": 111000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.005880963271458349,
+          "ema_cumulative_relative_displacement": 0.019749108489516727,
+          "raw_ema_relative_divergence": 0.01229352270307266,
+          "adam_exp_avg_l2": 4.995946826960822,
+          "adam_exp_avg_sq_mean": 1.754993333239896e-05,
+          "adam_exp_avg_sq_rms": 0.02905047422248905,
+          "adam_state_step_max": 111000
+        }
+      ],
+      "nonfinite_loss_rows": [],
+      "nonfinite_gradient_rows": []
+    },
+    "C": {
+      "training_rows": 200,
+      "last_training_row": {
+        "step": 111000,
+        "relative_update": 10000,
+        "epoch": 289,
+        "loss_mean50": -5.672937664985657,
+        "grad_norm_mean50": 5.659169285297394,
+        "grad_norm_p95_window": 12.451392889022822,
+        "largest_parameter_grad_norm_last": 0.9357272386550903,
+        "endpoint_nll_mean_last": -33491.83203125,
+        "lr": 2e-06,
+        "updates_per_sec": 4.181773066101044,
+        "gpu_memory_peak_bytes": 11446630912
+      },
+      "milestones": [
+        {
+          "relative_update": 0,
+          "total_it": 101000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0,
+          "ema_cumulative_relative_displacement": 0.0,
+          "raw_ema_relative_divergence": 0.030465050705027003,
+          "adam_exp_avg_l2": 0.9551369718347356,
+          "adam_exp_avg_sq_mean": 7.105502396938442e-08,
+          "adam_exp_avg_sq_rms": 1.918365183499286e-05,
+          "adam_state_step_max": 101000
+        },
+        {
+          "relative_update": 300,
+          "total_it": 101300,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.001037404651747794,
+          "ema_cumulative_relative_displacement": 0.0009026729551126461,
+          "raw_ema_relative_divergence": 0.029617479221444646,
+          "adam_exp_avg_l2": 1.3203246198220906,
+          "adam_exp_avg_sq_mean": 1.89766551838843e-07,
+          "adam_exp_avg_sq_rms": 0.00014831977050063977,
+          "adam_state_step_max": 101300
+        },
+        {
+          "relative_update": 1000,
+          "total_it": 102000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0018302641987067727,
+          "ema_cumulative_relative_displacement": 0.0029120401612824287,
+          "raw_ema_relative_divergence": 0.02773896436585767,
+          "adam_exp_avg_l2": 1.0920055524407206,
+          "adam_exp_avg_sq_mean": 1.6913357335109288e-07,
+          "adam_exp_avg_sq_rms": 0.00016539022493399492,
+          "adam_state_step_max": 102000
+        },
+        {
+          "relative_update": 3000,
+          "total_it": 104000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.0033995132914739455,
+          "ema_cumulative_relative_displacement": 0.00798451551673852,
+          "raw_ema_relative_divergence": 0.023141590259541874,
+          "adam_exp_avg_l2": 3.0478613004389374,
+          "adam_exp_avg_sq_mean": 2.4476239090977317e-07,
+          "adam_exp_avg_sq_rms": 0.00020030488122639432,
+          "adam_state_step_max": 104000
+        },
+        {
+          "relative_update": 10000,
+          "total_it": 111000,
+          "lr": 2e-06,
+          "parameter_count": 290816512,
+          "raw_cumulative_relative_displacement": 0.00699891878084109,
+          "ema_cumulative_relative_displacement": 0.020097467833203816,
+          "raw_ema_relative_divergence": 0.012969096119317004,
+          "adam_exp_avg_l2": 2.258554725046801,
+          "adam_exp_avg_sq_mean": 3.976528914679628e-07,
+          "adam_exp_avg_sq_rms": 0.0003634183946250121,
+          "adam_state_step_max": 111000
+        }
+      ],
+      "nonfinite_loss_rows": [],
+      "nonfinite_gradient_rows": []
+    }
+  },
+  "matched_stream_audit": {
+    "sample_stream": {
+      "line_counts": {
+        "A": 10000,
+        "B": 10000,
+        "C": 10000
+      },
+      "common_prefix_rows": 10000,
+      "common_prefix_exact": true,
+      "all_complete_streams_exact": true
+    },
+    "stochastic_stream": {
+      "line_counts": {
+        "A": 10000,
+        "B": 10000,
+        "C": 10000
+      },
+      "common_prefix_rows": 10000,
+      "common_prefix_exact": true,
+      "all_complete_streams_exact": true
+    }
+  },
+  "milestone_relative_updates": [
+    0,
+    300,
+    1000,
+    3000,
+    10000
+  ]
+}
