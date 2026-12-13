@@ -1,0 +1,15 @@
+{
+  "status": "completed_screening",
+  "panel": "/home/sogang/jaehoon/MARDM/physical_gradient_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+  "panel_count": 64,
+  "seed": 712046,
+  "mar_iterations": 18,
+  "cfg": 4.5,
+  "temperature": 1.0,
+  "checkpoint_tags": ["step000000 EMA initializer", "step001000 EMA Arm RD"],
+  "generated_arrays": [
+    "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step000000_ema_mardm_seed712046_n64.npz",
+    "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step001000_ema_mardm_seed712046_n64.npz"
+  ],
+  "interpretation_limit": "one seed, 64-motion screening; no semantic metrics; contact-weighted foot speed uses B6 state probabilities on ankle/toe joint proxies rather than posterior support-surface geometry"
+}

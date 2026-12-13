@@ -1,0 +1,9 @@
+{
+  "attempt": "initial process exited without a traceback file or milestone checkpoint after step 1000",
+  "last_logged_step": 1716,
+  "last_saved_checkpoint_step": 1000,
+  "resume_from": "checkpoints/step001000.tar",
+  "replay_policy": "replay from saved optimizer/sampler/RNG state at update 1000; uncheckpointed updates were not retained",
+  "preserved_log": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/results/training_attempt0_interrupted.jsonl",
+  "authoritative_log_after_truncation": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/results/training.jsonl"
+}
