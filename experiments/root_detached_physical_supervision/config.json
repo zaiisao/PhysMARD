@@ -1,0 +1,87 @@
+{
+  "experiment": "root-detached-physical-supervision",
+  "arm": "RD",
+  "seed": 3407,
+  "device": "cuda:0",
+  "dataset": {
+    "name": "t2m",
+    "root": "/disk4/jaehoon",
+    "subdirectory": "HumanML3D",
+    "max_motion_length": 196,
+    "unit_length": 4,
+    "minimum_length": 40,
+    "num_workers": 0
+  },
+  "model": {
+    "name": "MARDM-DDPM-XL",
+    "parameterization": "epsilon",
+    "diffusion_objective": "original MARDM DDPM MSE",
+    "use_kl": false,
+    "contact_conditioning": false,
+    "diffmlps_batch_mul": 4,
+    "initializer_weights": "ema_mardm",
+    "raw_and_ema_step_zero_are_identical": true
+  },
+  "checkpoints": {
+    "mardm": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "autoencoder": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "b6_contact": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt"
+  },
+  "optimization": {
+    "updates": 10000,
+    "checkpoints": [
+      0,
+      300,
+      1000,
+      3000,
+      10000
+    ],
+    "batch_size_per_microbatch": 4,
+    "gradient_accumulation_steps": 2,
+    "effective_batch_size": 8,
+    "optimizer": "AdamW",
+    "optimizer_initialization": "fresh; pretrained model initialized from original EMA weights",
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "epsilon": 1e-08,
+    "learning_rate": 2e-06,
+    "weight_decay": 1e-05,
+    "scheduler": "constant",
+    "gradient_clipping": null,
+    "ema_decay": 0.9999,
+    "lambda_phys": 9.866765622197239e-07,
+    "lambda_source": "preflight.json, selected once from measured restricted physical-to-native gradient ratio"
+  },
+  "physical_likelihood": {
+    "name": "B6 sticking-contact horizontal support-point displacement NLL",
+    "variance_m2_per_frame2": 7.743428307878377e-07,
+    "variance_source": "1,024-motion pooled validation of the existing endpoint B6 likelihood",
+    "gaussian_normalization": true,
+    "endpoint_timestep": 0,
+    "endpoint_sampling_probability": 1.0,
+    "endpoint_monte_carlo_weight": 1.0,
+    "contact_geometry_and_path": "one coherent B6 posterior draw from each clean reference, fixed within the loss",
+    "root_feature_detach": [
+      "root_yaw_increment",
+      "root_x_increment",
+      "root_z_increment",
+      "root_height"
+    ]
+  },
+  "evaluation": {
+    "mar_iterations": 18,
+    "cfg_primary": 4.5,
+    "cfg_secondary": 1.0,
+    "temperature": 1.0,
+    "seeds": [
+      712046,
+      712047
+    ],
+    "screening_motions": 64,
+    "final_motions": 256,
+    "panel_source": "/home/sogang/jaehoon/MARDM/physical_gradient_workspace/experiments/from_scratch/manifests/dev_panel_256.json"
+  },
+  "output_root": "/disk4/jaehoon/MARDM/root_detached_physical_supervision"
+}

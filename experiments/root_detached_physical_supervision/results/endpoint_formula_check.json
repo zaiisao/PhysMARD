@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "prediction_parameterization": "epsilon",
+  "num_timesteps": 50,
+  "alpha_bar_0": 0.9982524864661346,
+  "formula_vs_native_pred_xstart_max_abs": 1.2069940567016602e-06,
+  "formula_vs_known_clean_latent_max_abs": 1.2069940567016602e-06,
+  "finite": true
+}

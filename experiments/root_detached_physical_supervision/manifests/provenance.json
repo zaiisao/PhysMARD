@@ -1,0 +1,80 @@
+{
+  "branch": "research/root-detached-physical-supervision",
+  "base_branch": "main",
+  "base_commit": "eb7980a",
+  "model": {
+    "name": "MARDM-DDPM-XL",
+    "checkpoint_path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "checkpoint_id": "official pretrained vanilla MARDM-DDPM-XL",
+    "raw_weights_present": true,
+    "ema_weights_present": true,
+    "initialization_choice": "ema_mardm copied identically into trainable raw model and new EMA shadow at update 0",
+    "parameterization": "epsilon prediction",
+    "training_objective": "original repository DDPM MSE epsilon objective; use_kl=false; no direct-z0/VLB replacement",
+    "schedule": "cosine; 50 training timesteps; alpha_bar[0]=0.9982524864661346",
+    "architecture": {
+      "mar_width": 1024,
+      "mar_ff_size": 4096,
+      "mar_layers": 1,
+      "mar_heads": 16,
+      "denoiser": "DiffMLPs DDPM-XL",
+      "denoiser_width": 1792,
+      "denoiser_depth": 16,
+      "learned_variance": false,
+      "contact_conditioning": false
+    }
+  },
+  "autoencoder": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "architecture": "AE_Model, input width 67, latent width 512, temporal compression 4",
+    "training": "frozen; decoder graph retained only to backpropagate into the predicted latent"
+  },
+  "b6": {
+    "path": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+    "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+    "inference_source": "models/foot_contact/inference.py::sample_support_height_posterior",
+    "states": ["AIR", "FLAT_STICK", "FLAT_SLIDE", "FORE_STICK", "FORE_SLIDE", "TIP_STICK", "TIP_SLIDE"],
+    "support_geometry": "posterior-sampled foot geometry; coherent bilateral state/support path; fixed within each physical loss",
+    "sticking_variance_m2_per_frame2": 7.743428307878377e-7,
+    "variance_calibration_source": "/home/sogang/jaehoon/MARDM/endpoint_recon_workspace/experiments/from_scratch/diagnostics/optimization_preflight/calibrated_variances.json",
+    "calibration_summary": "pooled MLE from 1,024 source motions and 11,342 episodes"
+  },
+  "humanml3d": {
+    "root": "/disk4/jaehoon/HumanML3D",
+    "representation": "67D HumanML3D RIC features; normalized with the original training Mean.npy and Std.npy",
+    "frame_rate_hz": 20,
+    "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+    "train_split_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+    "loader": "repository utils.datasets.Text2MotionDataset, unit length 4, max length 196, random caption/crop, drop-last"
+  },
+  "optimization": {
+    "optimizer_state": "fresh AdamW; original pretrained optimizer moments are not inherited",
+    "optimizer": "AdamW(betas=(0.9,0.99), eps=1e-8, weight_decay=1e-5)",
+    "learning_rate": 2e-6,
+    "schedule": "constant",
+    "ema_decay": 0.9999,
+    "batch_size": 8,
+    "microbatch_size": 4,
+    "gradient_accumulation_steps": 2,
+    "seed": 3407,
+    "lambda_phys": 9.866765622197239e-7,
+    "lambda_selection": "two representative training batches; selected so median weighted restricted physical parameter-gradient norm is 5% of native diffusion gradient norm",
+    "endpoint_sampling_probability": 1.0,
+    "endpoint_monte_carlo_weight": 1.0
+  },
+  "runtime": {
+    "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm",
+    "python": "3.10",
+    "pytorch": "2.2.0+cu121",
+    "cuda_visible_for_preflight": "GPU 0 only",
+    "gpu": "NVIDIA RTX A6000",
+    "host_driver": "550.90.07",
+    "host_cuda": "12.4",
+    "output_root": "/disk4/jaehoon/MARDM/root_detached_physical_supervision",
+    "free_disk_at_setup": {"disk4_gb": 289, "disk1_gb": 83}
+  },
+  "artifact_policy": "large checkpoints and generated arrays remain outside Git; Git holds scripts, compact JSON, manifests, reports, and visualizations"
+}

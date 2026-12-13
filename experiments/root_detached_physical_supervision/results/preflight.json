@@ -1,0 +1,359 @@
+{
+  "status": "passed",
+  "device": "NVIDIA RTX A6000",
+  "torch_version": "2.2.0",
+  "batch_size": 2,
+  "endpoint_sigma_velocity_sq_m2_per_frame2": 7.743428307878377e-07,
+  "lambda_zero_exact_loss_and_gradient_match": true,
+  "representative_batches": [
+    {
+      "batch_size": 2,
+      "frame_lengths": [
+        80,
+        88
+      ],
+      "contact_coverage": {
+        "episodes": 7,
+        "transitions": 297
+      },
+      "diffusion_loss_native": 0.023355260491371155,
+      "physical_nll_forward": -911.78125,
+      "diffusion_gradient_norm": 0.18143209820341025,
+      "unrestricted_physical_gradient_norm": 6783.971854605616,
+      "restricted_physical_gradient_norm": 6278.433975459847,
+      "unrestricted_physical_to_diffusion_gradient_ratio": 37391.244006889305,
+      "restricted_physical_to_diffusion_gradient_ratio": 34604.8689158677,
+      "unrestricted_data_physical_alignment": {
+        "cosine": 0.17013991493175798,
+        "reference_norm": 0.18143209820341025,
+        "other_norm": 6783.971854605616,
+        "groups": {
+          "input_conditioning": {
+            "cosine": 0.027979729339832365,
+            "reference_norm": 0.03187057123437315,
+            "other_norm": 1027.025843511421
+          },
+          "MARTransformer": {
+            "cosine": 0.07331902839209464,
+            "reference_norm": 0.02392270282230513,
+            "other_norm": 896.2398451313594
+          },
+          "DiffMLPs": {
+            "cosine": 0.1759144016408908,
+            "reference_norm": 0.1770016306065069,
+            "other_norm": 6645.618570219007
+          }
+        }
+      },
+      "restricted_data_physical_alignment": {
+        "cosine": 0.15619552138562304,
+        "reference_norm": 0.18143209820341025,
+        "other_norm": 6278.433975459847,
+        "groups": {
+          "input_conditioning": {
+            "cosine": -0.02559529313904546,
+            "reference_norm": 0.03187057123437315,
+            "other_norm": 997.9876771706267
+          },
+          "MARTransformer": {
+            "cosine": 0.022813013960176362,
+            "reference_norm": 0.02392270282230513,
+            "other_norm": 842.583342572037
+          },
+          "DiffMLPs": {
+            "cosine": 0.16401220951019493,
+            "reference_norm": 0.1770016306065069,
+            "other_norm": 6141.075401853021
+          }
+        }
+      },
+      "decoded_root_feature_gradient_norm_restricted": 0.0,
+      "decoded_root_feature_gradient_norm_unrestricted": 35945.2109375,
+      "decoded_local_foot_feature_gradient_norm_restricted": 37590.56640625,
+      "decoded_local_foot_feature_gradient_norm_unrestricted": 37590.56640625,
+      "endpoint_timestep": 0,
+      "training_schedule_timesteps": 50,
+      "endpoint_sampling_probability": 1.0,
+      "endpoint_monte_carlo_weight": 1.0,
+      "motion_metrics_before_step": {
+        "joint_xyz_rmse_m": {
+          "mean": 0.009404529817402363,
+          "per_motion": [
+            0.010024779476225376,
+            0.00878428015857935
+          ]
+        },
+        "root_xyz_rmse_m": {
+          "mean": 0.016305264085531235,
+          "per_motion": [
+            0.01594771258533001,
+            0.01666281558573246
+          ]
+        },
+        "feet_xyz_rmse_m": {
+          "mean": 0.006872751750051975,
+          "per_motion": [
+            0.00785037036985159,
+            0.005895133130252361
+          ]
+        },
+        "upper_body_xyz_rmse_m": {
+          "mean": 0.010032435413450003,
+          "per_motion": [
+            0.01065049972385168,
+            0.009414371103048325
+          ]
+        },
+        "root_path_length_m": {
+          "mean": 0.7437287867069244,
+          "per_motion": [
+            1.1240171194076538,
+            0.36344045400619507
+          ]
+        },
+        "root_horizontal_speed_m_per_frame": {
+          "mean": 0.00920277088880539,
+          "per_motion": [
+            0.014228065498173237,
+            0.004177476279437542
+          ]
+        }
+      },
+      "root_detached_vs_unrestricted_forward_max_abs": 0.0
+    },
+    {
+      "batch_size": 2,
+      "frame_lengths": [
+        192,
+        96
+      ],
+      "contact_coverage": {
+        "episodes": 16,
+        "transitions": 494
+      },
+      "diffusion_loss_native": 0.030130788683891296,
+      "physical_nll_forward": -1376.4649658203125,
+      "diffusion_gradient_norm": 0.1315428076542729,
+      "unrestricted_physical_gradient_norm": 9243.064068704627,
+      "restricted_physical_gradient_norm": 8779.885991219173,
+      "unrestricted_physical_to_diffusion_gradient_ratio": 70266.58647120936,
+      "restricted_physical_to_diffusion_gradient_ratio": 66745.46596492671,
+      "unrestricted_data_physical_alignment": {
+        "cosine": 0.016991009289034013,
+        "reference_norm": 0.1315428076542729,
+        "other_norm": 9243.064068704627,
+        "groups": {
+          "input_conditioning": {
+            "cosine": 0.546518194605139,
+            "reference_norm": 0.04246363959154474,
+            "other_norm": 1589.8215763407175
+          },
+          "MARTransformer": {
+            "cosine": 0.4053555868387332,
+            "reference_norm": 0.028581898323580036,
+            "other_norm": 1415.8330473213978
+          },
+          "DiffMLPs": {
+            "cosine": -0.02994737663384299,
+            "reference_norm": 0.1211751816438868,
+            "other_norm": 8994.560440382433
+          }
+        }
+      },
+      "restricted_data_physical_alignment": {
+        "cosine": 0.009578808661866566,
+        "reference_norm": 0.1315428076542729,
+        "other_norm": 8779.885991219173,
+        "groups": {
+          "input_conditioning": {
+            "cosine": 0.49563528054538547,
+            "reference_norm": 0.04246363959154474,
+            "other_norm": 1466.6831918223195
+          },
+          "MARTransformer": {
+            "cosine": 0.3855221249600759,
+            "reference_norm": 0.028581898323580036,
+            "other_norm": 1337.3775475688913
+          },
+          "DiffMLPs": {
+            "cosine": -0.033330245164718,
+            "reference_norm": 0.1211751816438868,
+            "other_norm": 8552.582050403913
+          }
+        }
+      },
+      "decoded_root_feature_gradient_norm_restricted": 0.0,
+      "decoded_root_feature_gradient_norm_unrestricted": 48095.26171875,
+      "decoded_local_foot_feature_gradient_norm_restricted": 52581.796875,
+      "decoded_local_foot_feature_gradient_norm_unrestricted": 52581.796875,
+      "endpoint_timestep": 0,
+      "training_schedule_timesteps": 50,
+      "endpoint_sampling_probability": 1.0,
+      "endpoint_monte_carlo_weight": 1.0,
+      "motion_metrics_before_step": {
+        "joint_xyz_rmse_m": {
+          "mean": 0.014571191743016243,
+          "per_motion": [
+            0.02234380505979061,
+            0.006798578426241875
+          ]
+        },
+        "root_xyz_rmse_m": {
+          "mean": 0.021999618038535118,
+          "per_motion": [
+            0.027378493919968605,
+            0.01662074215710163
+          ]
+        },
+        "feet_xyz_rmse_m": {
+          "mean": 0.01345612108707428,
+          "per_motion": [
+            0.022635648027062416,
+            0.0042765941470861435
+          ]
+        },
+        "upper_body_xyz_rmse_m": {
+          "mean": 0.013887467328459024,
+          "per_motion": [
+            0.021207883954048157,
+            0.006567050702869892
+          ]
+        },
+        "root_path_length_m": {
+          "mean": 1.5643191635608673,
+          "per_motion": [
+            0.6566053032875061,
+            2.4720330238342285
+          ]
+        },
+        "root_horizontal_speed_m_per_frame": {
+          "mean": 0.014729562331922352,
+          "per_motion": [
+            0.003437724197283387,
+            0.026021400466561317
+          ]
+        }
+      },
+      "root_detached_vs_unrestricted_forward_max_abs": 0.0
+    }
+  ],
+  "lambda_selection": {
+    "criterion": "median weighted restricted physical parameter-gradient norm equals 5% of native diffusion gradient norm",
+    "target_ratio": 0.05,
+    "measured_unweighted_ratio_median": 50675.16744039721,
+    "selected_lambda_phys": 9.866765622197239e-07
+  },
+  "reversible_actual_model_optimizer_update": {
+    "lambda_phys": 9.866765622197239e-07,
+    "diffusion_loss_before_after": [
+      0.03226965293288231,
+      0.03079087659716606
+    ],
+    "physical_nll_before_after": [
+      -934.9783325195312,
+      -942.4176025390625
+    ],
+    "parameter_update_relative_rms": 5.54166253322564e-05,
+    "parameter_update_relative_rms_by_group": {
+      "input_conditioning": 3.583941446966859e-06,
+      "MARTransformer": 1.4745941972425914e-05,
+      "DiffMLPs": 5.329835759445354e-05
+    },
+    "decoded_motion_before_step": {
+      "joint_xyz_rmse_m": {
+        "mean": 0.007788063492625952,
+        "per_motion": [
+          0.008472982794046402,
+          0.0071031441912055016
+        ]
+      },
+      "root_xyz_rmse_m": {
+        "mean": 0.01697672065347433,
+        "per_motion": [
+          0.017021818086504936,
+          0.016931623220443726
+        ]
+      },
+      "feet_xyz_rmse_m": {
+        "mean": 0.005535438656806946,
+        "per_motion": [
+          0.007002303376793861,
+          0.00406857393682003
+        ]
+      },
+      "upper_body_xyz_rmse_m": {
+        "mean": 0.0075735063292086124,
+        "per_motion": [
+          0.008018234744668007,
+          0.007128777913749218
+        ]
+      },
+      "root_path_length_m": {
+        "mean": 0.7434464693069458,
+        "per_motion": [
+          1.1379828453063965,
+          0.3489100933074951
+        ]
+      },
+      "root_horizontal_speed_m_per_frame": {
+        "mean": 0.009207653580233455,
+        "per_motion": [
+          0.014404846355319023,
+          0.004010460805147886
+        ]
+      }
+    },
+    "decoded_motion_after_step": {
+      "joint_xyz_rmse_m": {
+        "mean": 0.0077346921898424625,
+        "per_motion": [
+          0.008395103737711906,
+          0.007074280641973019
+        ]
+      },
+      "root_xyz_rmse_m": {
+        "mean": 0.016949227079749107,
+        "per_motion": [
+          0.01699279062449932,
+          0.016905663534998894
+        ]
+      },
+      "feet_xyz_rmse_m": {
+        "mean": 0.0054761727806180716,
+        "per_motion": [
+          0.006915003526955843,
+          0.0040373420342803
+        ]
+      },
+      "upper_body_xyz_rmse_m": {
+        "mean": 0.007506601745262742,
+        "per_motion": [
+          0.007923034019768238,
+          0.007090169470757246
+        ]
+      },
+      "root_path_length_m": {
+        "mean": 0.7434508204460144,
+        "per_motion": [
+          1.1378884315490723,
+          0.34901320934295654
+        ]
+      },
+      "root_horizontal_speed_m_per_frame": {
+        "mean": 0.009207648690789938,
+        "per_motion": [
+          0.014403651468455791,
+          0.0040116459131240845
+        ]
+      }
+    },
+    "root_world_change_rms_m": 0.0002938026445917785,
+    "local_foot_world_change_rms_m": 0.0002985448227263987,
+    "restoration": {
+      "all_model_parameters_and_buffers_exact": true,
+      "optimizer_state_exact": true,
+      "rng_state_exact": true
+    }
+  },
+  "selected_lambda_phys": 9.866765622197239e-07
+}
