@@ -1,0 +1,42 @@
+{
+  "experiment": "E3 contact-independent temporal reconstruction continuation",
+  "arms": {
+    "A": "DDPM direct-z0 VLB only",
+    "B": "DDPM direct-z0 VLB + normalized world-space velocity reconstruction NLL",
+    "C": "DDPM direct-z0 VLB + normalized root-relative acceleration reconstruction NLL"
+  },
+  "initial_checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "initial_total_it": 101000,
+  "initial_ancestry": "Exploratory continuation: historical C-directory checkpoint B6 ancestry is unresolved in the E2 audit.",
+  "additional_updates": 10000,
+  "relative_checkpoints": [0, 300, 1000, 3000, 10000],
+  "learning_rate": 2e-6,
+  "learning_rate_status": "Common conservative experimental starting point motivated by E2; not an established optimum.",
+  "optimizer": "Inherited AdamW moments and scheduler state from shared checkpoint; common LR override for all arms.",
+  "ema_decay": 0.9999,
+  "batch_size": 64,
+  "endpoint_sequences_per_batch": 8,
+  "sequence_normalization": "Sequence-summed VLB and likelihood, batch mean, divided by 10240.",
+  "likelihoods": {
+    "velocity": {
+      "residual": "First difference of world-space joint reconstruction residual across all 22 joints and XYZ.",
+      "variance": 6.498516929237361e-6,
+      "units": "m^2/frame^2",
+      "gaussian_normalizer": true,
+      "fps_conversion": false
+    },
+    "acceleration": {
+      "residual": "Second difference of root-relative reconstruction residual for 21 non-root joints and XYZ.",
+      "variance": 1.0124493196252296e-5,
+      "units": "m^2/frame^4",
+      "gaussian_normalizer": true,
+      "fps_conversion": false
+    }
+  },
+  "likelihood_timestep": 0,
+  "endpoint_inverse_sampling_weight": 8,
+  "additional_objectives": [],
+  "frozen_autoencoder": true,
+  "dataset": "/disk4/jaehoon/HumanML3D",
+  "checkpoint_storage": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training"
+}
