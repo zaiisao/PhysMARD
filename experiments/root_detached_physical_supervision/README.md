@@ -28,6 +28,13 @@ The scripts record RNG, sampler, optimizer, scheduler, raw weights, EMA
 weights, and milestone hashes. Do not use direct-z0 or contact-conditioned
 checkpoint weights for this experiment.
 
+For paired fixed-panel raw/EMA generation, use `generate_panel.py` with the
+same checkpoint, panel prefix, seed list, and native MAR/CFG settings for each
+checkpoint. It saves denormalized HumanML3D physical features `[N,196,67]`
+and panel metadata to the configured server results directory. Pass the GPU
+as `--device cuda:0` together with the desired physical ID in
+`CUDA_VISIBLE_DEVICES`.
+
 ## Contact semantics
 
 B6 state ids are AIR=0, FLAT_STICK=1, FLAT_SLIDE=2, FORE_STICK=3,
