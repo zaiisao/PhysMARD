@@ -64,14 +64,15 @@ def main():
     std = torch.as_tensor(np.load(Path(config["dataset"]["root"]) / "HumanML3D" / "Std.npy"), device=device)
     outputs = np.zeros((len(panel), 196, 67), dtype=np.float32)
     lengths = np.asarray([int(row["frames"]) for row in panel], dtype=np.int32)
+    # One RNG stream per complete panel/seed, matching the established panel
+    # evaluation convention; keep batch boundaries identical across arms.
+    torch.manual_seed(args.seed)
+    torch.cuda.manual_seed_all(args.seed)
     for start in range(0, len(panel), args.batch_size):
         rows = panel[start:start + args.batch_size]
         caps = [r["caption"] for r in rows]
         frames = [int(r["frames"]) for r in rows]
         token_lengths = torch.tensor([f // 4 for f in frames], dtype=torch.long, device=device)
-        batch_seed = int(args.seed + start // args.batch_size)
-        torch.manual_seed(batch_seed)
-        torch.cuda.manual_seed_all(batch_seed)
         with torch.no_grad():
             latent = model.generate(
                 caps, token_lengths, timesteps=args.mar_iterations,
@@ -83,7 +84,7 @@ def main():
         for j, length in enumerate(frames):
             outputs[start + j, :length] = array[j, :length]
         print(json.dumps({"done": min(start + len(rows), len(panel)), "total": len(panel),
-                          "seed": batch_seed}), flush=True)
+                          "panel_seed": args.seed}), flush=True)
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     digest = sha256_file(args.checkpoint)
