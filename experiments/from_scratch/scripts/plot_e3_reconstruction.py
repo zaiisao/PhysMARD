@@ -12,7 +12,7 @@ COLORS={'A':'#333333','B':'#2878B5','C':'#D65F00'}
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
- d=json.loads(a.input.read_text());s=d['summary'];steps=[0,1000,3000]
+ d=json.loads(a.input.read_text());s=d.get('summary');steps=[0,1000,3000,10000]
  fig,axs=plt.subplots(3,3,figsize=(13,10),sharex=True)
  for i,(metric,title) in enumerate(METRICS):
   for j,(ctx,ctitle) in enumerate(CONTEXTS):
@@ -21,8 +21,15 @@ def main():
     for weight,ls,labelw in [('raw','-','raw'),('ema','--','EMA')]:
      ys=[]
      for u in steps:
-      tag='initializer_'+weight if u==0 else f'{arm}_u{u}_{weight}'
-      ys.append(s[tag][ctx][metric]['mean'] if tag in s else float('nan'))
+       tag='initializer_'+weight if u==0 else f'{arm}_u{u}_{weight}'
+       if s is not None:
+        val=s[tag][ctx][metric]['mean'] if tag in s and ctx in s[tag] and metric in s[tag][ctx] else float('nan')
+       else:
+        rows=d.get('per_motion',{}).get(tag,[])
+        context,timestep={'partial_t0':('partial',0),'all_mask_t0':('all_mask',0),'all_mask_t24':('all_mask',24)}[ctx]
+        vals=[r[metric] for r in rows if r['context']==context and r['timestep']==timestep and r.get(metric) is not None]
+        val=float(sum(vals)/len(vals)) if vals else float('nan')
+       ys.append(val)
      ax.plot(steps,ys,marker='o',color=COLORS[arm],linestyle=ls,label=f'{arm} {labelw}')
    ax.set_title(f'{title}\n{ctitle}');ax.grid(alpha=.25)
    if i==2:ax.set_xlabel('Additional updates')

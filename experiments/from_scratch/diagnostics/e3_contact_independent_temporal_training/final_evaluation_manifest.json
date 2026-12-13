@@ -1,0 +1,83 @@
+{
+  "experiment": "PhysMARD E3 final evaluation",
+  "branch": "research/contact-independent-temporal-training",
+  "starting_commit": "75fd46b032dcf6e567dbafb5047eb28c9c654e56",
+  "training": {
+    "all_arms_completed_relative_update": 10000,
+    "total_it": 111000,
+    "initializer_path": "/disk2/janine/endpoint_recon_preflight/arm_B_96500/latest.tar",
+    "initializer_sha256": "9eb626d6697d16d602737338d5267185ad015f42b5ded2d051c180d5e3147419",
+    "ancestry": "Exploratory continuation; complete historical B6-free lineage unresolved.",
+    "arms": {
+      "A": "Direct-z0 DDPM VLB only",
+      "B": "Direct-z0 DDPM VLB + calibrated world-space velocity reconstruction NLL",
+      "C": "Direct-z0 DDPM VLB + calibrated root-relative acceleration reconstruction NLL"
+    }
+  },
+  "final_checkpoints": {
+    "A": {"path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B/A/update010000.tar", "sha256": "d4ee8f2e9d54468988b1631b16d535eed654023c1618bb83e9768a7f01f610bb", "total_it": 111000},
+    "B": {"path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B/B/update010000.tar", "sha256": "cdc1ac6849db0c51c2b703cd3d9b3298ddfb8fed655cc0f7175bd2d29c0d66d9", "total_it": 111000},
+    "C": {"path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B/C/update010000.tar", "sha256": "2c4529879f7a21c3a5055df045291fd0f9765f6ca55a801b40e432706e4a435f", "total_it": 111000}
+  },
+  "other_frozen_checkpoints": {
+    "AE": {"path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar", "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"},
+    "original_pretrained_MARDM": {"path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar", "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526", "parameterization": "Original noise-prediction configuration; the E3 continuation uses direct-z0 prediction."},
+    "frozen_B6": {"path": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt", "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f"}
+  },
+  "panel": {
+    "manifest": "experiments/from_scratch/manifests/dev_panel_256.json",
+    "manifest_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "split_sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17",
+    "motion_count": 256,
+    "unique_motion_ids": 247,
+    "seeds": [712046, 712047],
+    "alignment_validation": "All 22 generation/reference arrays had matching motion IDs, captions, lengths and order; feature arrays were [256,196,67]."
+  },
+  "native_generation": {
+    "sampler": {"MAR": 18, "DDPM": 50, "CFG": 1.0, "temperature": 1.0},
+    "weights": ["raw", "EMA"],
+    "models": ["shared initializer", "A", "B", "C", "original pretrained MARDM"],
+    "paired_randomness": "Sampler seeds reset per 64-item panel batch using requested seed plus batch start; identical panel order, captions, lengths, and seed schedule across compared models.",
+    "generation_tensor_storage": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256",
+    "reference_array_storage": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/reference_conditions/seed0",
+    "evaluation_device_map": {"seed_712046_direct_z0": "GPU 2", "seed_712047_direct_z0": "GPU 0", "seed_712046_original": "GPU 1", "seed_712047_original": "GPU 3"},
+    "postprocessing_device_map": {"B6_physics": ["GPU 0", "GPU 2"], "B6-independent_geometry_and_AE_reference": "GPU 3", "semantic_scores": "GPU 1"},
+    "process_policy": "VLLM processes on GPUs 1 and 3 remained running. No unrelated process was stopped or restarted."
+  },
+  "reconstruction_evaluation": {
+    "heldout_panel": "Identical Stage-5 held-out panel, source examples, masks, noise, timesteps and normalization used at +1000/+3000.",
+    "contexts": ["partial-mask t=0", "all-mask t=0", "all-mask t=24"],
+    "checkpoint_weights": ["raw", "EMA"],
+    "output": "reconstruction_final_all_milestones.json"
+  },
+  "likelihoods": {
+    "velocity_variance": 6.498516929237361e-6,
+    "velocity_units": "m^2/frame^2",
+    "root_relative_acceleration_variance": 1.0124493196252296e-5,
+    "acceleration_units": "m^2/frame^4",
+    "gaussian_normalizers_retained": true,
+    "FPS_conversion": false,
+    "world_coordinate_convention": "HumanML3D RIC, metres, Y-up; 20 frames/s."
+  },
+  "statistics": {
+    "native_bootstrap": "10,000 paired source-motion cluster resamples; pair exact seed and motion first; mirrored IDs and repeated caption clips share a cluster.",
+    "reconstruction_bootstrap": "10,000 paired source-motion cluster resamples, same motion/context/timestep; mirrored variants grouped.",
+    "FID": "Per-seed finite-panel estimates; no motion-level FID confidence interval is claimed."
+  },
+  "results": {
+    "reconstruction": "reconstruction_final_all_milestones.json",
+    "native_combined_per_motion_and_paired": "native256_final_paired_results.json.gz",
+    "native_B6_independent_geometric_raw": "native256_geometric.json.gz",
+    "native_semantics_raw": "native256_semantics.json.gz",
+    "training_progress": "intermediate/training/training_summary.json",
+    "training_stream_hashes": "intermediate/server_training_snapshot/"
+  },
+  "visualizations": [
+    "visualizations/representative_matched_trajectories.png",
+    "visualizations/native256_physical_comparison.png",
+    "visualizations/native256_semantic_comparison.png",
+    "intermediate/native_generation_learning_curves.png",
+    "intermediate/reconstruction_learning_curves_all_milestones.png"
+  ],
+  "legacy_evaluator_note": "Generation arrays were saved for all conditions. The old Phase-7 end-of-run pair-summary block expected historical tag names and raised KeyError after scoring. Final per-motion physical/geometry/semantic records and all paired contrasts were recomputed from those exact saved arrays; no resampling was repeated. The absent-tag guard is included in the updated evaluator source."
+}

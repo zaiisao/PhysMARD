@@ -13,6 +13,7 @@ def main():
     p.add_argument('--device',type=int,default=2);p.add_argument('--run-root',type=Path,required=True);a=p.parse_args()
     src=ROOT/'experiments/from_scratch/scripts/eval_phase7_256.py'
     spec=importlib.util.spec_from_file_location('e3_native256_base',src);ev=importlib.util.module_from_spec(spec);sys.modules[spec.name]=ev;spec.loader.exec_module(ev)
+    ev.DEVICE_ID=a.device
     run=a.run_root/f'{a.mode}_seed{a.seed}'
     ev.ROOT=ROOT;ev.OUT_DIR=run;ev.GEN_DIR=run/'generations'
     ev.PANEL_PATH=ROOT/'experiments/from_scratch/manifests/dev_panel_256.json'

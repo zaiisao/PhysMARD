@@ -40,6 +40,7 @@ SUBSET64_PATH = ROOT / 'experiments/from_scratch/diagnostics/representation_diag
 REF_NPZ = Path('/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz')
 OUT_DIR = ROOT / 'experiments/from_scratch/diagnostics/phase7_pilot'
 GEN_DIR = OUT_DIR / 'generations'
+DEVICE_ID = 2
 
 MODELS_TO_EVAL = {
     'init_96000': Path('/home/sogang/jaehoon/MARDM/repro_workspace/experiments/from_scratch/runs/C_DDPM_Z0/update096000.tar'),
@@ -140,8 +141,8 @@ def main():
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     GEN_DIR.mkdir(parents=True, exist_ok=True)
-    device = torch.device('cuda:2')
-    torch.cuda.set_device(2)
+    device = torch.device(f'cuda:{DEVICE_ID}')
+    torch.cuda.set_device(DEVICE_ID)
 
     panel_obj = json.loads(PANEL_PATH.read_text())
     rows = panel_obj['items']
@@ -358,6 +359,10 @@ def main():
             (f'C_minus_A_{sk}', f'C_101000_{sk}', f'A_101000_{sk}'),
             (f'B_minus_A_{sk}', f'B_101000_{sk}', f'A_101000_{sk}'),
         ]:
+            # Some evaluation calls contain only a reference model or a new
+            # milestone naming scheme. Skip unavailable historical pairs.
+            if a_tag not in per_motion_all or b_tag not in per_motion_all:
+                continue
             comparisons[pair_name] = {
                 cat_lbl: {
                     k: paired_bootstrap_ci(
