@@ -1,0 +1,57 @@
+{
+  "C1_unrestricted": {
+    "speed_reduction_fraction": 0.2836612132874838,
+    "fixed_b6_nll": -1638.534659249442,
+    "foot_target_rmse_m": 0.007359555656356415,
+    "root_displacement_rmse_m": 0.013543496773179042,
+    "noncontact_displacement_rmse_m": 0.007958543154277927,
+    "bone_length_max_change_m": 0.008085734077862285,
+    "latent_delta_rms": 0.014646048657596071,
+    "n_total": 8,
+    "n_with_contacts": 7
+  },
+  "C2_root_detached": {
+    "speed_reduction_fraction": 0.2908120363667052,
+    "fixed_b6_nll": -1638.3392072405134,
+    "foot_target_rmse_m": 0.008558306177811928,
+    "root_displacement_rmse_m": 0.008144758508673699,
+    "noncontact_displacement_rmse_m": 0.004834299640996057,
+    "bone_length_max_change_m": 0.007865382092339586,
+    "latent_delta_rms": 0.015251246280968142,
+    "n_total": 8,
+    "n_with_contacts": 7
+  },
+  "C3_ae_projected_target": {
+    "speed_reduction_fraction": 0.09905602076897553,
+    "fixed_b6_nll": -1545.8576398577009,
+    "foot_target_rmse_m": 0.0061946895106562,
+    "root_displacement_rmse_m": 0.00024226360671618952,
+    "noncontact_displacement_rmse_m": 0.00014659005059259597,
+    "bone_length_max_change_m": 0.0007266891854149571,
+    "latent_delta_rms": 0.0016081445418031717,
+    "n_total": 8,
+    "n_with_contacts": 7
+  },
+  "C3_armE_target": {
+    "speed_reduction_fraction": -1.1296521615770134,
+    "fixed_b6_nll": -494.5992758614676,
+    "foot_target_rmse_m": 0.002582487018246686,
+    "root_displacement_rmse_m": 0.009436110766338398,
+    "noncontact_displacement_rmse_m": 0.005638667182730714,
+    "bone_length_max_change_m": 0.008128677095685643,
+    "latent_delta_rms": 0.03105031193367067,
+    "n_total": 8,
+    "n_with_contacts": 7
+  },
+  "C4_preserve": {
+    "speed_reduction_fraction": -2.297748099394451,
+    "fixed_b6_nll": 662.1416604178293,
+    "foot_target_rmse_m": 0.0061468508626733006,
+    "root_displacement_rmse_m": 0.001575994912335343,
+    "noncontact_displacement_rmse_m": 0.0018397564334528287,
+    "bone_length_max_change_m": 0.009314794625554729,
+    "latent_delta_rms": 0.03115937938647607,
+    "n_total": 8,
+    "n_with_contacts": 7
+  }
+}

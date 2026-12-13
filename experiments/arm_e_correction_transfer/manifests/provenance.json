@@ -1,0 +1,51 @@
+{
+  "branch": "research/arm-e-correction-transfer",
+  "historical_base": "research/root-detached-physical-supervision",
+  "original_model": {
+    "name": "official pretrained vanilla MARDM-DDPM-XL",
+    "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "parameterization": "native epsilon prediction",
+    "schedule": "repository cosine DDPM, 50 training timesteps",
+    "raw_and_ema_available": true
+  },
+  "root_detached_checkpoints": {
+    "storage": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/checkpoints/",
+    "sha256": {
+      "step000000.tar": "3f5e7cfa2418b28893955bc272a64819a259d16b66a84517635852736ffb72b6",
+      "step000300.tar": "80027d470de2f37915e13307193df985471a17c589b6eb4c79c7edbb5f408226",
+      "step001000.tar": "8bb10e56bf403e94bf51a5ac3dcfa344c4ea46fbd8fa4f5df5a4957ba81a1032",
+      "step003000.tar": "635b339d117446302907efe1817671ab8b9d2d741e9ccac4e11b9f68b0926e1e",
+      "step010000.tar": "74904883acb57a66f7d3c1a3ca8882a774ce2c5f85dff1b19df0059c0bfb8ff0"
+    },
+    "raw_and_ema_available": true
+  },
+  "frozen_autoencoder": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "architecture": "AE_Model, 67D input/output, 512D latent channels, temporal stride 4"
+  },
+  "b6": {
+    "path": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+    "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+    "variance_m2_per_frame2": 7.743428307878377e-7,
+    "support_points": "posterior geometry; ankle-toe support point positions; pad/toe-tip paths"
+  },
+  "motion_data": {
+    "source": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+    "features": "HumanML3D RIC 67D; physical reconstruction uses canonical recover_from_ric_torch",
+    "rate_hz": 20,
+    "coordinate_unit": "metres",
+    "training_normalization": "/disk4/jaehoon/HumanML3D/{Mean.npy,Std.npy}",
+    "evaluation_normalization": "utils/eval_mean_std/t2m/{eval_mean.npy,eval_std.npy}"
+  },
+  "compute": {
+    "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm",
+    "python": "3.10",
+    "pytorch": "2.2.0+cu121",
+    "gpu": "NVIDIA RTX A6000",
+    "device_used_for_current_offline_inference": "cuda:2",
+    "no_training_launched": true
+  },
+  "historical_arm_e": "Original code/config/raw correction result unavailable in inspected history; new coordinate correction is a labeled reconstruction, not an exact replay."
+}

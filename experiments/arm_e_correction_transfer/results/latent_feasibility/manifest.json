@@ -1,0 +1,8 @@
+{
+  "method": "offline frozen AE latent optimization, heldout-only screen",
+  "steps": 120,
+  "lr": 0.01,
+  "gpu": "cuda:2",
+  "inputs": "/disk4/jaehoon/MARDM/arm_e_correction_transfer/coordinate_transfer/coordinate_transfer_arrays.npz",
+  "metrics": "fixed B6 paths/geometries; no weights trained"
+}
