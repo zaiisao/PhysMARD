@@ -255,7 +255,7 @@ class DirectionIntervention:
    self.events.append(record)
 
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--device',default='cuda:0');ap.add_argument('--models',default='B_VLB,C_VLB_physics');ap.add_argument('--seeds',default='712046,712047');ap.add_argument('--phase',choices=('prepare','intervene'),default='prepare');ap.add_argument('--method',choices=METHODS);ap.add_argument('--reverse',type=int,choices=REVERSE);ap.add_argument('--resume',action='store_true');args=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('--device',default='cuda:0');ap.add_argument('--models',default='B_VLB,C_VLB_physics');ap.add_argument('--seeds',default='712046,712047');ap.add_argument('--phase',choices=('prepare','intervene'),default='prepare');ap.add_argument('--method',choices=METHODS);ap.add_argument('--reverse',type=int,choices=REVERSE);ap.add_argument('--resume',action='store_true');ap.add_argument('--profile-memory',action='store_true');args=ap.parse_args()
  if not torch.cuda.is_available():raise RuntimeError('CUDA unavailable; do not silently use CPU')
  torch.set_num_threads(4);device=torch.device(args.device);assert torch.cuda.get_device_name(device).startswith('NVIDIA RTX A6000')
  sys.path.insert(0,str(BUNDLE/'source'))
@@ -324,14 +324,17 @@ def main():
     for reverse in selected_reverses:
      for method in selected_methods:
       label=f'{method}_reverse_{reverse}';key=f'{model_name}|{label}|seed{seed}'
-      if any(c['key']==key and c.get('propagation_file') and Path(c['propagation_file']).exists() for c in manifest['cells']):continue
+      if not args.profile_memory and any(c['key']==key and c.get('propagation_file') and Path(c['propagation_file']).exists() for c in manifest['cells']):continue
       cb=DirectionIntervention(method,reverse,rows,lengths,ae,fc,em,es,device,prep=False);cb.bind_helpers(infer,support_point_positions,chain_marginals,recover_from_ric_torch);cb.cache=cached['cache'];cb.base_traj=cached['base_traj']
       for rr,trace in cached['base_traj'].items():
        positions=[]
        for ii in range(len(rows)):
         for tt in cached['cache'][(ii,reverse)]['positions'].cpu().numpy().tolist():positions.append((ii,int(tt)))
        cb.reference_events[int(rr)]={**trace,'selected_positions':np.asarray(positions,dtype=np.int64)}
+      memory_before=int(torch.cuda.memory_allocated(device))
+      if args.profile_memory:torch.cuda.reset_peak_memory_stats(device)
       t0=time.time();latent=run(label,cb,new_noise_bank('replay',bank,device),seed);elapsed=time.time()-t0
+      memory_peak=int(torch.cuda.max_memory_allocated(device)) if args.profile_memory else None
       path=OUT/f'{model_name}_{label}_seed{seed}.npz'
       with torch.no_grad(): decoded=ae.decode(torch.from_numpy(latent).to(device).transpose(1,2)).float().cpu().numpy()
       train_mean=np.load('/disk4/jaehoon/HumanML3D/Mean.npy');train_std=np.load('/disk4/jaehoon/HumanML3D/Std.npy')
@@ -364,6 +367,8 @@ def main():
       prop_path=OUT/f'{model_name}_{label}_seed{seed}_propagation.json';prop_path.write_text(json.dumps(cb.propagation,indent=2)+'\n')
       manifest['cells']=[old for old in manifest['cells'] if old.get('key')!=key]
       cell={'key':key,'model':model_name,'seed':seed,'label':label,'reverse_index':reverse,'method':method,'file':str(path),'propagation_file':str(prop_path),'seconds':elapsed,'noise_hash':noise_hash,'token_order_sha256':orderhash,'checkpoint':meta,'local_intervention':cached['local']}
+      if args.profile_memory:cell.update({'allocated_before_bytes':memory_before,'peak_allocated_bytes':memory_peak,
+        'additional_peak_allocated_bytes':max(0,memory_peak-memory_before)})
       manifest['cells'].append(cell);manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')
       print('saved',key,'seconds',round(elapsed,2),flush=True)
    manifest['models'][model_name]=meta;manifest['seeds']=sorted(set(manifest['seeds'])|{seed});manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')

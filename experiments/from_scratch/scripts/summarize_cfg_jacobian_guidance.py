@@ -156,6 +156,41 @@ def main():
             if not any(metric in r for r in group):continue
             trace_summary.append({'model':model,'condition':condition,'target_reverse_index':target,
                 'reverse_index':rev,'metric':metric,**boot(group,metric,seed=571+len(condition)+len(metric))})
+    g2_native_seconds=[float(c['seconds']) for c in g2manifest['cells'] if c['label']=='native_prepare']
+    g2_branch_seconds=[float(c['seconds']) for c in g2manifest['cells'] if c['label']!='native_prepare']
+    g3_branch_seconds=[float(c['seconds']) for c in g3m['cells'] if c['label']!='native_prepare' and c.get('seconds') is not None]
+    profiled=[c for c in g3m['cells'] if c.get('additional_peak_allocated_bytes') is not None]
+    runtime={'device':g2manifest.get('device'),
+      'g2_native_prepare_seconds':{'median':float(np.median(g2_native_seconds)),'range':[float(min(g2_native_seconds)),float(max(g2_native_seconds))]},
+      'g2_single_transition_branch_seconds':{'median':float(np.median(g2_branch_seconds)),'p95':float(np.percentile(g2_branch_seconds,95))},
+      'g3_traced_branch_seconds':{'median':float(np.median(g3_branch_seconds)),'p95':float(np.percentile(g3_branch_seconds,95))},
+      'g3_representative_memory_measurement':None}
+    if profiled:
+      c=profiled[0];runtime['g3_representative_memory_measurement']={
+        'cell':c['key'],'allocated_before_bytes':int(c['allocated_before_bytes']),
+        'peak_allocated_bytes':int(c['peak_allocated_bytes']),
+        'additional_peak_allocated_bytes':int(c['additional_peak_allocated_bytes']),
+        'peak_total_gib':float(c['peak_allocated_bytes']/2**30),
+        'additional_peak_gib':float(c['additional_peak_allocated_bytes']/2**30),
+        'scope':'single B checkpoint, seed 712046, GN equal-norm, reverse index 8; includes model, AE, B6, sampler, and trace callback'}
+    native_cells=[c for c in g2manifest['cells'] if c['label']=='native_prepare']
+    config={'reference_commit':'44d8b065528637d4952ebc35a5e8f33723a31e71',
+      'task_branch':'research/cfg-jacobian-guidance','training_or_finetuning':False,
+      'models':g2manifest['models'],'ae_checkpoint_sha256':g2manifest.get('ae_checkpoint_sha256'),
+      'b6_checkpoint_sha256':g2manifest.get('b6_checkpoint_sha256'),
+      'device':g2manifest.get('device'),'panel_size':len(g2manifest['panel_ids']),
+      'panel_ids':g2manifest['panel_ids'],'seeds':[712046,712047],'mar_iterations':1,
+      'ddpm_steps':50,'cfg_scale':2.75,'temperature':1.0,
+      'reverse_index_order':'0 is highest-noise diffusion timestep 49; reverse index increases toward terminal timestep 0; diffusion_timestep=49-reverse_index',
+      'intervention_reverse_indices':[8,24,41],
+      'intervention_methods':['no_additional','native_reduced_gn_norm','first_order_equal','gn_equal','gn_unnormalized'],
+      'primary_method':'gn_equal','relative_regularization_strength':1.0,'krylov_dimension':7,
+      'posterior_mean_budget':'sum over selected tokens of norm(a_t * actual_clean_latent_direction); a_t is saved direct-z0 DDPM posterior_mean_coef1',
+      'selected_token_counts_total_per_cell':int(sum(x['selected_tokens'] for x in budgets if x['model']=='B_VLB' and x['seed']==712046 and x['condition']=='gn_equal_reverse_8')),
+      'normalization':g2manifest.get('normalization'),
+      'noise_bank_sha256':{str(s):next(c['noise_hash'] for c in native_cells if int(c['seed'])==s) for s in (712046,712047)},
+      'token_order_sha256':{str(s):next(c['token_order_sha256'] for c in native_cells if int(c['seed'])==s) for s in (712046,712047)}}
+    (OUT/'experiment_config.json').write_text(json.dumps(config,indent=2,allow_nan=False)+'\n')
 
     # Compact aggregate summary, retaining G2 paired tests and response profiles.
     selected=[]
@@ -182,6 +217,7 @@ def main():
     summary={'n_panel':g2['n_panel'],'source_cluster_count':g2['source_cluster_count'],
        'device':g2['device'],'checkpoint_provenance':g2['checkpoint_provenance'],
        'noise_bank_hashes':g2['noise_bank_hashes'],'fid_note':g2['fid_note'],
+       'experiment_configuration':config,
        'fid_descriptive':[x for x in g2['contrasts'] if x['metric']=='fid'],
        'actual_posterior_mean_guidance_budgets':[{'model':c['model'],'condition':c['label'],'seed':c['seed'],
          'reverse_index':int(c['label'].rsplit('_',1)[1]),**c['_budget']}
@@ -189,6 +225,7 @@ def main():
        'terminal_paired_contrasts':selected,'direct_method_comparisons':direct,
        'immediate_fixed_contact_contrasts':immediate_summary,
        'propagation_trace_contrasts':trace_summary,
+       'runtime_and_memory':runtime,
        'g3_cells_complete':sum(bool(c.get('propagation_file') and Path(c['propagation_file']).exists()) for c in g3m['cells']),
        'g3_cells_expected':60}
     (OUT/'paired_summary.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n')
@@ -214,17 +251,18 @@ def main():
     ax.legend(fontsize=7,ncol=2);fig.tight_layout();fig.savefig(OUT/'terminal_physical_semantic_tradeoff.png',dpi=180);plt.close(fig)
 
     # Local versus final response for equal-norm GN interventions.
-    fig,axes=plt.subplots(1,3,figsize=(13,4),sharex=True,sharey=True)
+    fig,axes=plt.subplots(1,3,figsize=(13,4.8),sharex=True,sharey=True)
     for ax,rev in zip(axes,(8,24,41)):
         for model in colors:
             a=next((z for z in immediate_summary if z['model']==model and z['condition']==f'gn_equal_reverse_{rev}' and z['metric']=='sticking_speed_mm'),None)
             b=next((z for z in selected if z['model']==model and z.get('contrast')==f'gn_equal_reverse_{rev}_minus_native_prepare' and z['metric']=='contact_speed_cm_s'),None)
             if a and b:ax.errorbar(a['mean'],b['mean'],xerr=[[a['mean']-a['ci95'][0]],[a['ci95'][1]-a['mean']]],
                 yerr=[[b['mean']-b['ci95'][0]],[b['ci95'][1]-b['mean']],],fmt='o',color=colors[model],capsize=3,label=model)
-        ax.axvline(0,color='0.5',lw=.8);ax.axhline(0,color='0.5',lw=.8);ax.set_title(f'reverse index {rev}')
+        ax.axvline(0,color='0.5',lw=.8);ax.axhline(0,color='0.5',lw=.8);ax.set_title(f'reverse index {rev}',fontsize=11)
         ax.set_xlabel('Immediate sticking-speed change (mm; modified − native)')
     axes[0].set_ylabel('Terminal B6 contact-speed change (cm/s)')
-    axes[-1].legend(fontsize=8);fig.suptitle('Local correction versus terminal response');fig.tight_layout();fig.savefig(OUT/'local_to_terminal_response.png',dpi=180);plt.close(fig)
+    axes[-1].legend(fontsize=8);fig.suptitle('Immediate local correction versus terminal response',fontsize=13)
+    fig.tight_layout(rect=[0,0,1,.92]);fig.savefig(OUT/'local_to_terminal_response.png',dpi=180);plt.close(fig)
 
     fig,axes=plt.subplots(3,2,figsize=(11,10),sharex='col')
     for row,rev in enumerate((8,24,41)):
@@ -237,15 +275,15 @@ def main():
         xs=[z['reverse_index'] for z in points];ys=[z['mean'] for z in points]
         lo=[y-z['ci95'][0] for y,z in zip(ys,points)];hi=[z['ci95'][1]-y for y,z in zip(ys,points)]
         ax.errorbar(xs,ys,yerr=[lo,hi],marker='o',capsize=3,color=colors[model],label=model)
-       ax.axhline(0,color='0.5',lw=.8);ax.set_title(f'intervention reverse {rev}: '+('decoded joint RMS (mm)' if col==0 else 'fixed sticking displacement change (mm)'))
+       ax.axhline(0,color='0.5',lw=.8);ax.set_title(f'target r={rev} | '+('decoded joint RMS (mm)' if col==0 else 'fixed sticking displacement change (mm)'),fontsize=10)
        ax.set_ylabel('RMS (mm)' if col==0 else 'Modified − native (mm)')
        if row==2:ax.set_xlabel('Reverse index (increases toward terminal step)')
        if row==0 and col==1:ax.legend(fontsize=8)
-    fig.suptitle('Single-step GN intervention propagation; paired native trajectories')
-    fig.tight_layout();fig.savefig(OUT/'propagation_response_by_stage.png',dpi=180);plt.close(fig)
+    fig.suptitle('Single-step GN propagation on paired native trajectories',fontsize=13)
+    fig.tight_layout(rect=[0,0,1,.97],h_pad=2.2);fig.savefig(OUT/'propagation_response_by_stage.png',dpi=180);plt.close(fig)
 
     # Save G1 and compact G2/G3 tables plus figures in a portable archive.
-    files=[G1,OUT/'paired_summary.json',OUT/'g2_terminal_per_motion.csv.gz',OUT/'g2_immediate_per_motion.csv.gz',OUT/'g2_guidance_budget_per_motion.csv.gz',
+    files=[G1,OUT/'experiment_config.json',OUT/'paired_summary.json',OUT/'g2_terminal_per_motion.csv.gz',OUT/'g2_immediate_per_motion.csv.gz',OUT/'g2_guidance_budget_per_motion.csv.gz',
            OUT/'g3_propagation_per_motion.csv.gz',OUT/'terminal_physical_semantic_tradeoff.png',OUT/'local_to_terminal_response.png',
            OUT/'propagation_response_by_stage.png']
     with zipfile.ZipFile(OUT/'cfg_jacobian_guidance_results.zip','w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
