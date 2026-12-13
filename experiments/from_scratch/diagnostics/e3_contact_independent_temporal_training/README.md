@@ -51,6 +51,9 @@ guidance, CFG alteration, position NLL, or architecture change enters training.
   temperature=1.
 * `../../scripts/run_e3_native256.py` — final 256-motion native pipeline,
   supporting both direct-z0 arms and the original epsilon-prediction model.
+* `../../scripts/eval_e3_geometric.py` — B6-independent world-joint,
+  near-ground, root/foot cancellation and temporal metrics for generated
+  motions, plus recorded and frozen-AE reference distributions.
 
 The E2 audit Markdown includes the lightweight numeric reconciliation against
 `e2_numerical_summary.json`; the first-batch `0.0701` update norm is distinct
