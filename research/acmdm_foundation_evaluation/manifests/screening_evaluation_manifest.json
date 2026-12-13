@@ -1,0 +1,866 @@
+{
+  "study": "ACMDM Foundation Evaluation screening",
+  "panel_manifest": "research/acmdm_foundation_evaluation/manifests/screening_panel_128.json",
+  "panel_sha256": "ed2a8c38df3ea74ccbfa552ec36b108ec3889a2ee0372014fc6188c665313769",
+  "panel_count": 128,
+  "source_256_manifest_sha256": "see provenance manifest",
+  "acmdm_runs": [
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 1.0,
+      "seed": 712046,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712046,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712054,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712062,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712070,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712078,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712086,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712094,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712102,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712110,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712118,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712126,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712134,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712142,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712150,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712158,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712166,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg1_seed712046.npz",
+      "output_sha256": "f13e434fe2df178ddebb51c7d350d46db7307b3cb9aabd392bdb76c63ed0f4ba",
+      "generation_seconds": 15.840710163116455,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg1_seed712046_manifest.json",
+      "manifest_sha256": "de68ef554be72dc778aedefd9983f625e13411352adf9ff8a7f636110fcb2f74"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 1.0,
+      "seed": 712047,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712047,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712055,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712063,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712071,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712079,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712087,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712095,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712103,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712111,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712119,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712127,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712135,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712143,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712151,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712159,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712167,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg1_seed712047.npz",
+      "output_sha256": "8c44faddd3fdba2b7123394cd64b1c86edde2d8ffbb03ec36b95e27ef103d64b",
+      "generation_seconds": 15.401394844055176,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg1_seed712047_manifest.json",
+      "manifest_sha256": "4a9c264e4ee5a60accfe45923661dadf4a326c9602eb05d9ffe9ce89ecbf7dc0"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 2.0,
+      "seed": 712046,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712046,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712054,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712062,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712070,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712078,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712086,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712094,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712102,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712110,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712118,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712126,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712134,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712142,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712150,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712158,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712166,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg2_seed712046.npz",
+      "output_sha256": "4d0a6b5697fc181887b5ac3e51a0dd543f65ceb807ab5bce2d76818fa97ac2db",
+      "generation_seconds": 22.24449396133423,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg2_seed712046_manifest.json",
+      "manifest_sha256": "f51d4f1100336d5bb49618f1e3dd8507b32d9c015bd150c1ba5832e62c672fbd"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 2.0,
+      "seed": 712047,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712047,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712055,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712063,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712071,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712079,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712087,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712095,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712103,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712111,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712119,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712127,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712135,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712143,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712151,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712159,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712167,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg2_seed712047.npz",
+      "output_sha256": "b40f19ea6547c401dbd6aacbfdc36fcc06da7f2d16a639c6c94e3eed50e61ece",
+      "generation_seconds": 22.034204483032227,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "0",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg2_seed712047_manifest.json",
+      "manifest_sha256": "181a91403dd8b63235fc79cad8324dda2dc67a3b2bef95098467bb343c712e51"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 3.0,
+      "seed": 712046,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712046,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712054,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712062,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712070,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712078,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712086,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712094,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712102,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712110,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712118,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712126,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712134,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712142,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712150,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712158,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712166,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg3_seed712046.npz",
+      "output_sha256": "10cb525af1100841ba6819597ea45fafe9892e0333a7ec1434e0ae8f274ddea9",
+      "generation_seconds": 24.039673566818237,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "2",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg3_seed712046_manifest.json",
+      "manifest_sha256": "4d82befea7e3583431cb0ff2271dab1d1777a76fe50809d6f5b23258bf241659"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 3.0,
+      "seed": 712047,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712047,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712055,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712063,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712071,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712079,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712087,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712095,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712103,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712111,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712119,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712127,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712135,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712143,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712151,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712159,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712167,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg3_seed712047.npz",
+      "output_sha256": "b92a67977a96e65658e6fac7608c1449874ab419aaa3c521df9f73c8cb14162c",
+      "generation_seconds": 23.025754928588867,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "2",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg3_seed712047_manifest.json",
+      "manifest_sha256": "f7b21354594d80880000fd80eca9e57826fbcb2c9241f72e9dc6f70fd27ab776"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 4.5,
+      "seed": 712046,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712046,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712054,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712062,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712070,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712078,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712086,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712094,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712102,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712110,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712118,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712126,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712134,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712142,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712150,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712158,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712166,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg4.5_seed712046.npz",
+      "output_sha256": "079cdbb3b59ac94cd1a07a876cd8672867b0c366d450c30fd6995567e5e7d697",
+      "generation_seconds": 27.154338598251343,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "2",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg4.5_seed712046_manifest.json",
+      "manifest_sha256": "9d79097a8e3e2909514a4ccea3033b187b60c03cc900e1400093f1b3a8276459"
+    },
+    {
+      "condition": "ACMDM-S-PS22",
+      "cfg_scale": 4.5,
+      "seed": 712047,
+      "weight": "EMA",
+      "panel_count": 128,
+      "batch_size": 8,
+      "batch_seeds": [
+        {
+          "panel_start": 0,
+          "seed": 712047,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 8,
+          "seed": 712055,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 16,
+          "seed": 712063,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 24,
+          "seed": 712071,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 32,
+          "seed": 712079,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 40,
+          "seed": 712087,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 48,
+          "seed": 712095,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 56,
+          "seed": 712103,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 64,
+          "seed": 712111,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 72,
+          "seed": 712119,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 80,
+          "seed": 712127,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 88,
+          "seed": 712135,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 96,
+          "seed": 712143,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 104,
+          "seed": 712151,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 112,
+          "seed": 712159,
+          "batch_size": 8
+        },
+        {
+          "panel_start": 120,
+          "seed": 712167,
+          "batch_size": 8
+        }
+      ],
+      "sampler": "official linear flow-matching probability path; ODE/Dopri5 from ACMDM.generate; atol=1e-6 rtol=1e-3 per upstream defaults",
+      "xyz_normalization": "author 22x3_mean/std applied before/after causal AE; AE post-mean/std applied around latent flow model",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "ae_checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "output": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/ACMDM_S_cfg4.5_seed712047.npz",
+      "output_sha256": "434eef913370c66632a5c8dd0bffab8592145749de1a7e9332431618a6c1b51d",
+      "generation_seconds": 27.2668936252594,
+      "max_cuda_memory_gib": 0.754936695098877,
+      "device": "NVIDIA RTX A6000",
+      "logical_gpu_index": 0,
+      "CUDA_VISIBLE_DEVICES": "2",
+      "manifest_path": "research/acmdm_foundation_evaluation/artifacts/generated/acmdm_s/cfg4.5_seed712047_manifest.json",
+      "manifest_sha256": "3adaa7b8840419365b3cb3eb92628210883e891c5b196340733377684db40bf8"
+    }
+  ],
+  "reused_mardm_and_reference_arrays": [
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/original_pretrained_seed712046/generations/original_pretrained_ema_mardm_256.npz",
+      "sha256": "0f11ded8e1b010d3ce4df29d9a269ef4e88ec1a66ad0ea7585a537677b9ebb44",
+      "bytes": 21746324
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/original_pretrained_seed712047/generations/original_pretrained_ema_mardm_256.npz",
+      "sha256": "cf88e588cfee8accc680a61327edd926fbbb8b2036d6c1728b318034f2051109",
+      "bytes": 21743730
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/reference_conditions/seed0/recorded_256.npz",
+      "sha256": "8d42e13679c6b47c90f0ca8812734430c33a625d80fa89e27ebbf5725111e252",
+      "bytes": 18437781
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/reference_conditions/seed0/frozen_AE_reconstruction_256.npz",
+      "sha256": "e5d89fdaa30c9b9fe3ba1cd44aad471f776ac056a28740b4cac6cbea4189d23d",
+      "bytes": 21793894
+    }
+  ],
+  "text_evaluator_results": "results/text_motion_metrics_screen.json",
+  "geometric_results": "results/screening_geometric_metrics.json",
+  "b6_auxiliary_results": "results/b6_auxiliary_metrics.json",
+  "reconstruction_results": "results/reconstruction_comparison.json",
+  "coordinate_verification_results": "results/representation_verification.json",
+  "official_test_evaluation": {
+    "command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 ./.conda_env_acmdm/bin/python research/acmdm_foundation_evaluation/scripts/run_official_test_evaluation.py --dataset_dir /disk4/jaehoon --checkpoints_dir ./checkpoints --name ACMDM_Flow_S_PatchSize22 --cfg 3 --seed 712046 --num_workers 2",
+    "upstream_repeats": 20,
+    "output": "third_party/ACMDM/checkpoints/t2m/ACMDM_Flow_S_PatchSize22/eval/eval.log",
+    "status": "running at time of manifest creation; final aggregate appended to report after completion"
+  }
+}

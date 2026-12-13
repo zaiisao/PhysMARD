@@ -1,0 +1,69 @@
+{
+  "coordinate_note": "MARDM and GT recovered through evaluation-normalized HumanML3D 67D features; ACMDM raw canonical XYZ; no smoothing, locking, IK or framewise correction. Shared axes per clip.",
+  "items": [
+    {
+      "file": "research/acmdm_foundation_evaluation/figures/representative_motions/stationary_001637_seed712046.gif",
+      "panel_index": 29,
+      "motion_id": "001637",
+      "motion_key": "001637",
+      "category": "stationary",
+      "caption": "person is standing and both arms start to spasm back and forth and the person begins to stumble around back and forth.",
+      "seed": 712046,
+      "cfg": 3,
+      "frames": 196,
+      "models": [
+        "Recorded HumanML3D",
+        "Original MARDM EMA",
+        "ACMDM-S EMA CFG 3"
+      ]
+    },
+    {
+      "file": "research/acmdm_foundation_evaluation/figures/representative_motions/walking_M009433_seed712046.gif",
+      "panel_index": 3,
+      "motion_id": "M009433",
+      "motion_key": "M009433",
+      "category": "walking",
+      "caption": "a person walks casually forward.",
+      "seed": 712046,
+      "cfg": 3,
+      "frames": 96,
+      "models": [
+        "Recorded HumanML3D",
+        "Original MARDM EMA",
+        "ACMDM-S EMA CFG 3"
+      ]
+    },
+    {
+      "file": "research/acmdm_foundation_evaluation/figures/representative_motions/dancing_M012187_seed712046.gif",
+      "panel_index": 5,
+      "motion_id": "M012187",
+      "motion_key": "M012187",
+      "category": "dancing",
+      "caption": "the person is doing the salsa dance.",
+      "seed": 712046,
+      "cfg": 3,
+      "frames": 196,
+      "models": [
+        "Recorded HumanML3D",
+        "Original MARDM EMA",
+        "ACMDM-S EMA CFG 3"
+      ]
+    },
+    {
+      "file": "research/acmdm_foundation_evaluation/figures/representative_motions/jumping_M014280_seed712046.gif",
+      "panel_index": 0,
+      "motion_id": "M014280",
+      "motion_key": "M014280",
+      "category": "jumping",
+      "caption": "a person jumping up with both knees high to their chest",
+      "seed": 712046,
+      "cfg": 3,
+      "frames": 68,
+      "models": [
+        "Recorded HumanML3D",
+        "Original MARDM EMA",
+        "ACMDM-S EMA CFG 3"
+      ]
+    }
+  ]
+}
