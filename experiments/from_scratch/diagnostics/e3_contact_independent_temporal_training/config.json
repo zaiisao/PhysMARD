@@ -5,9 +5,9 @@
     "B": "DDPM direct-z0 VLB + normalized world-space velocity reconstruction NLL",
     "C": "DDPM direct-z0 VLB + normalized root-relative acceleration reconstruction NLL"
   },
-  "initial_checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "initial_checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_B_96500/latest.tar",
   "initial_total_it": 101000,
-  "initial_ancestry": "Exploratory continuation: historical C-directory checkpoint B6 ancestry is unresolved in the E2 audit.",
+  "initial_ancestry": "Exploratory continuation: selected historical B-directory VLB-only checkpoint; E2 could not certify full prehistory as B6-free.",
   "additional_updates": 10000,
   "relative_checkpoints": [0, 300, 1000, 3000, 10000],
   "learning_rate": 2e-6,

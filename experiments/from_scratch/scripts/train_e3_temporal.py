@@ -19,7 +19,7 @@ from models.endpoint_reconstruction import compute_ddpm_vlb_terms, recover_from_
 from utils.datasets import Text2MotionDataset
 from utils.train_utils import update_ema
 
-INIT = Path('/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar')
+INIT = Path('/disk2/janine/endpoint_recon_preflight/arm_B_96500/latest.tar')
 DATA = Path('/disk4/jaehoon/HumanML3D')
 AE_PATH = Path('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar')
 BATCH, NORM, K_ENDPOINTS = 64, 10240.0, 8
