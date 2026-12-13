@@ -1,0 +1,57 @@
+{
+  "experiment": "root-detached-physical-supervision",
+  "evaluation": {
+    "motions": 256,
+    "seeds": [
+      712046,
+      712047
+    ],
+    "mar": 18,
+    "ddpm_steps": 50,
+    "cfg": 4.5,
+    "temperature": 1.0,
+    "step_zero_reference": "exact original EMA checkpoint",
+    "final_checkpoints": [
+      "raw",
+      "ema"
+    ],
+    "device": "CUDA; NVIDIA RTX A6000 host used for model training and evaluation"
+  },
+  "artifacts": [
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step000000_ema_mardm_seed712046_n256.npz",
+      "size_bytes": 9239301,
+      "sha256": "d77ad004a278758ef44457261fbd62e5ed6a816609b58eaffb50e30d9a4b4334"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step000000_ema_mardm_seed712047_n256.npz",
+      "size_bytes": 9239922,
+      "sha256": "b718b9a6c131225c2a230243c71680257efa3bc4e744a15dc944fa466ccf8af5"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step010000_ema_mardm_seed712046_n256.npz",
+      "size_bytes": 9238504,
+      "sha256": "92b22b0ed8656c0fd189cc4024be045de84f2cd2a24e100f9c3371d24d1e901b"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step010000_ema_mardm_seed712047_n256.npz",
+      "size_bytes": 9238630,
+      "sha256": "08cac58c07a15aea72c7924b42bf3a195e6f295bd45a8aad57eed42c3bc49ad9"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step010000_mardm_seed712046_n256.npz",
+      "size_bytes": 9237866,
+      "sha256": "731aa9789b275d03e65fb45329bc500110d0fd46b602a33656426b5659682a7c"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step010000_mardm_seed712047_n256.npz",
+      "size_bytes": 9238735,
+      "sha256": "04b640de16f0517d510aaa07a1082dbe756714d22eead71dcc9e16843c4f9698"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/checkpoints/step010000.tar",
+      "size_bytes": 4694360894,
+      "sha256": "74904883acb57a66f7d3c1a3ca8882a774ce2c5f85dff1b19df0059c0bfb8ff0"
+    }
+  ]
+}

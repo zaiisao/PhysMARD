@@ -1,0 +1,15 @@
+{
+  "step": 3000,
+  "stream_sha256": "ef4e48ca33b7cf02c223110b5aadd3688859568573d97250b18e4133fd4fcbfa",
+  "raw_displacement_rms_relative": 0.006408604471495908,
+  "raw_ema_parameter_rms_relative": 0.005254674548171829,
+  "raw_displacement_by_module_rms": {
+    "mask_latent": 5.400567194026985e-06,
+    "input_process": 0.00045199609942650964,
+    "MARTransformer": 0.0015346263292196891,
+    "cond_emb": 0.0002471159154310026,
+    "DiffMLPs": 0.0062007852233455845
+  },
+  "adam_exp_avg_l2": 0.011455764993528395,
+  "adam_exp_avg_sq_rms": 2.7044179717724343e-06
+}
