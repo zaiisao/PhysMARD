@@ -49,11 +49,14 @@ def metrics(pred,target,length,pred_features,target_features):
       'root_foot_cancellation_efficiency':cancel}
 
 def bootstrap(rows,key,seed=3407,n=5000):
-    vals={r['motion_id']:[] for r in rows}
-    for r in rows: vals[r['motion_id']].append(float(r[key]))
+    vals={}
+    for r in rows:
+        mid=r['motion_id']; cluster=mid[1:] if len(mid)==7 and mid.startswith('M') and mid[1:].isdigit() else mid
+        vals.setdefault(cluster,[]).append(float(r[key]))
     ids=sorted(vals); means=np.asarray([np.mean(vals[i]) for i in ids]); rng=np.random.default_rng(seed)
     sample=means[rng.integers(0,len(ids),(n,len(ids)))].mean(1)
-    return {'mean':float(means.mean()),'ci95':np.percentile(sample,[2.5,97.5]).tolist(),'n_source_motion_clusters':len(ids)}
+    return {'mean':float(means.mean()),'ci95':np.percentile(sample,[2.5,97.5]).tolist(),
+      'n_source_motion_clusters':len(ids),'cluster_rule':'remove leading M from six-digit HumanML3D IDs to pair mirrored variants; repeated motion IDs/subclips remain in the same source cluster'}
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--checkpoint',action='append',nargs=2,metavar=('LABEL','PATH'),required=True)
