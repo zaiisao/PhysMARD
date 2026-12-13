@@ -15,11 +15,11 @@ resolved paths and hashes. Generated checkpoints and motion arrays are stored
 outside Git under `/disk4/jaehoon/MARDM/root_detached_physical_supervision/`.
 
 ```bash
-CUDA_VISIBLE_DEVICES=0 /home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python \
+PYTHONPATH=. CUDA_VISIBLE_DEVICES=0 /home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python \
   experiments/root_detached_physical_supervision/preflight.py \
   --config experiments/root_detached_physical_supervision/config.json
 
-CUDA_VISIBLE_DEVICES=0 /home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python \
+PYTHONPATH=. CUDA_VISIBLE_DEVICES=0 /home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python \
   experiments/root_detached_physical_supervision/train.py \
   --config experiments/root_detached_physical_supervision/config.json
 ```

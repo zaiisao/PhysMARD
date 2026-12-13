@@ -254,8 +254,17 @@ def main():
         restore_rng(saved["rng_state"])
         step = int(saved["total_it"])
         stream_hash = StreamHasher(saved.get("stream_sha256", "0" * 64))
-        initial_state = saved.get("initial_trainable_state", initial_state)
         del saved
+        # Keep displacement summaries anchored to the common update-zero
+        # initialization, including after an interrupted run is resumed.
+        initial_path = ckpt_dir / "step000000.tar"
+        initial_saved = torch.load(initial_path, map_location="cpu", weights_only=False)
+        trainable_names = {name for name, parameter in model.named_parameters() if parameter.requires_grad}
+        initial_state = {
+            name: value for name, value in initial_saved["mardm"].items()
+            if name in trainable_names
+        }
+        del initial_saved
     else:
         init_path = ckpt_dir / "step000000.tar"
         digest = save_checkpoint(init_path, model, ema, optimizer, batcher, 0, config, stream_hash)
