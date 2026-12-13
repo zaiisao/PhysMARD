@@ -209,8 +209,8 @@ def main():
         aux_mean=0.0
         if a.arm in ('B','C'):
           coherent=torch.where(mar_mask[...,None],pred,target); coherent=torch.where(valid[...,None],coherent,torch.zeros_like(coherent))
-          rec=ae.decode(coherent[ep].permute(0,2,1))*torch.from_numpy(std).to(dev).view(1,67,1)+torch.from_numpy(mean).to(dev).view(1,67,1)
-          rec=rec.permute(0,2,1)
+          # AE.decode returns [B, frames, 67].
+          rec=ae.decode(coherent[ep].permute(0,2,1))*torch.from_numpy(std).to(dev).view(1,1,67)+torch.from_numpy(mean).to(dev).view(1,1,67)
           target_phys=motion[ep]*torch.from_numpy(std).to(dev).view(1,1,67)+torch.from_numpy(mean).to(dev).view(1,1,67)
           rec_j=recover_from_ric_torch(rec); target_j=recover_from_ric_torch(target_phys)
           nframes=(lengths[ep]//4)*4
