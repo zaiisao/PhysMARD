@@ -14,6 +14,6 @@
 
 ## Main limits
 
-The paired generation panel is a screening panel, and identical seed labels do not produce bitwise-matched noise across distinct samplers. The two pretrained systems differ in objective, AE, normalization, and model architecture. Direct-XYZ pretrained weights and ACMDM-XL weights were unavailable. The physical decoder probe uses nine motions; denoiser-level noise-dependent gradients and a controlled representation ablation remain outstanding.
+The paired generation panel is a screening panel, and identical seed labels do not produce bitwise-matched noise across distinct samplers. It also contrasts raw original MARDM with EMA ACMDM; the standard test runs use EMA for both. The two pretrained systems differ in objective, AE, normalization, and model architecture. Direct-XYZ pretrained weights and ACMDM-XL weights were unavailable. The physical decoder probe uses nine motions; denoiser-level noise-dependent gradients and a controlled representation ablation remain outstanding.
 
 See [the full report](ACMDM_FOUNDATION_EVALUATION_REPORT.md), compact per-motion results, source scripts and manifests in this directory. No training or fine-tuning was performed.

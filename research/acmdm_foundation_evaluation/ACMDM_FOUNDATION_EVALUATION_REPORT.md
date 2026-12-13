@@ -58,6 +58,8 @@ Summary (128 reference panel, 256 generated samples per two-seed condition):
 | E3 velocity EMA | 3.822 | 0.078 | 0.215 | 4.135 | 0.567 | 10.77 | 4.18 |
 | E3 acceleration EMA | 3.917 | 0.094 | 0.207 | 4.127 | 0.568 | 10.79 | 4.21 |
 
+Weight provenance matters: the screen uses ACMDM EMA outputs but the reused original MARDM **raw** outputs at CFG 1. Treat those cross-model screen deltas as descriptive. The official standard test evaluation running below uses EMA weights for both systems and their native CFG settings.
+
 Paired source-cluster contrasts are in the JSON. For example CFG3 vs original MARDM matching-distance delta is −1.212 (95% CI [−1.565,−0.834]), R@3 +0.137 [0.071,0.205], MotionCLIP cosine +0.110 [0.079,0.143]. CFG3 vs E3 acceleration EMA matching-distance delta is −1.241 [−1.586,−0.915], R@3 +0.148 [0.063,0.236], cosine +0.102 [0.074,0.132]. These show stronger evaluator alignment on this panel, not broad semantic superiority.
 
 For CFG1 vs original MARDM, root net travel is lower by 24.2 cm, while pose amplitude difference is unresolved; acceleration, high-frequency residual, joint-centre penetration frequency and temporal bone variation are higher. For CFG3 vs original MARDM, root travel is unresolved, but high-frequency residual is higher by 0.300 cm [0.240,0.363], joint acceleration by 1.825 m/s² [1.478,2.197], and pose amplitude by 6.51 cm [3.02,10.28]. This indicates that reduced travel at CFG1 should not be described as a physical improvement, and increased movement at CFG3 does not improve these temporal proxies.
