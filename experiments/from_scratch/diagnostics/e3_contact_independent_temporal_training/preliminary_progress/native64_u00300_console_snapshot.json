@@ -1,0 +1,23 @@
+{
+  "status": "interrupted before evaluator summary; values are captured console output only",
+  "protocol": {
+    "relative_update": 300,
+    "panel_size": 64,
+    "seed": 712046,
+    "outer_MAR_iterations": 18,
+    "inner_DDPM_steps": 50,
+    "CFG": 1.0,
+    "temperature": 1.0
+  },
+  "metrics": {
+    "shared_initializer_101000_mardm": {"fid": 3.253, "r_precision_top1": 0.672, "contact_motion_speed_cm_s": 19.11, "fast_jitter_cm": 0.510},
+    "shared_initializer_101000_ema_mardm": {"fid": 3.565, "r_precision_top1": 0.609, "contact_motion_speed_cm_s": 19.59, "fast_jitter_cm": 0.517},
+    "A_plus300_mardm": {"fid": 4.036, "r_precision_top1": 0.656, "contact_motion_speed_cm_s": 19.44, "fast_jitter_cm": 0.530},
+    "A_plus300_ema_mardm": {"fid": 3.640, "r_precision_top1": 0.625, "contact_motion_speed_cm_s": 19.54, "fast_jitter_cm": 0.509},
+    "B_plus300_mardm": {"fid": 3.987, "r_precision_top1": 0.625, "contact_motion_speed_cm_s": 19.38, "fast_jitter_cm": 0.511},
+    "B_plus300_ema_mardm": {"fid": 3.609, "r_precision_top1": 0.625, "contact_motion_speed_cm_s": 19.53, "fast_jitter_cm": 0.509},
+    "C_plus300_mardm": {"fid": 3.748, "r_precision_top1": 0.656, "contact_motion_speed_cm_s": 19.74, "fast_jitter_cm": 0.527}
+  },
+  "missing": ["C_plus300_ema_mardm"],
+  "limitations": ["single seed", "small panel", "C EMA incomplete", "no paired intervals", "screen interrupted before summary file"]
+}

@@ -1,0 +1,53 @@
+{
+  "config": {
+    "experiment": "E3 contact-independent temporal reconstruction",
+    "arm": "B",
+    "objective": "DDPM direct-z0 VLB + normalized world-space velocity reconstruction NLL at t=0",
+    "variance": {
+      "world_velocity_m2_per_frame2": 6.498516929237361e-06,
+      "root_relative_acceleration_m2_per_frame4": 1.0124493196252296e-05
+    },
+    "gaussian_normalizer": "retained; 0.5 * n_dof * log(2*pi*sigma^2)",
+    "fps_conversion": "none",
+    "endpoint_mc": {
+      "batch_size": 64,
+      "endpoint_sequences": 8,
+      "inverse_probability": 8.0,
+      "likelihood_multiplier": 8.0
+    },
+    "sequence_reduction": "sequence sums; batch mean; /10240",
+    "initial_total_it": 101000,
+    "additional_updates": 10000,
+    "learning_rate": 2e-06,
+    "inherited_optimizer": "AdamW state preserved from common Stage 6B checkpoint; lr overridden equally for E3",
+    "scheduler": "inherited MultiStepLR state; milestone 50000 gamma .1",
+    "ema_decay": 0.9999,
+    "batch_size": 64,
+    "dataset_order": "checkpoint saved permutation/cursor and RNG; identical fork per arm",
+    "mask_t_noise_caption_rng": "restored from identical common checkpoint RNG; objective likelihood is deterministic",
+    "normalization": "HumanML3D Mean.npy / Std.npy; decoder input denormalized before world-joint conversion",
+    "context": "existing MAR corruption and selected-token VLB mask; additional NLL only on t=0 endpoint subset",
+    "checkpoint_ancestry": "exploratory continuation; historical C-directory checkpoint B6 ancestry unresolved per E2 audit"
+  },
+  "provenance": {
+    "hostname": "S3",
+    "python": "3.10.13 (main, Sep 11 2023, 13:44:35) [GCC 11.2.0]",
+    "torch": "2.2.0",
+    "torch_cuda": "12.1",
+    "gpu": "NVIDIA RTX A6000",
+    "cuda_visible_devices": null,
+    "platform": "Linux-5.15.0-139-generic-x86_64-with-glibc2.31",
+    "source_commit": "15d05a9b1e589f2fdba84c3f25827a8df49d470e",
+    "init_checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_B_96500/latest.tar",
+    "init_checkpoint_sha256": "9eb626d6697d16d602737338d5267185ad015f42b5ded2d051c180d5e3147419",
+    "init_total_it": 101000,
+    "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "ae_checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+    "train_list_sha256": "e3e6975099b19964ee085db3e1d1160365a27e275f4f2b3d37c8ef24cccf4ce9",
+    "train_source_sha256": "00e8c1e9dc5fb237a983d560100a4102a7b8173574ac3744479386ab6ec5792f",
+    "mardm_source_sha256": "48e032117e8c1d3611486c700bfe7a4ef684a6e2c923caba66b3937dfa3b95f5",
+    "diffmlps_source_sha256": "57c6ab017743057bbe0fa932b9fe612824029d05eb06ed36c421f042ce0ce6aa"
+  }
+}
