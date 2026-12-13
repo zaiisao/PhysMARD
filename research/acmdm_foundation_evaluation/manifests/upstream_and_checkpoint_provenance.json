@@ -64,5 +64,71 @@
       "native_screening_reference": "existing generation arrays, seeds 712046 and 712047; MARDM CFG1, MAR18, DDPM50, temperature1 per E3 final manifest",
       "standard_test_evaluation": "evaluation_MARDM.py; native test run CFG4.5, MAR18, temperature1, 20 repeats"
     }
+  },
+  "normalization_arrays": {
+    "HumanML3D_train_mean": {
+      "path": "/disk4/jaehoon/HumanML3D/Mean.npy",
+      "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "shape": [
+        67
+      ],
+      "dtype": "float64"
+    },
+    "HumanML3D_train_std": {
+      "path": "/disk4/jaehoon/HumanML3D/Std.npy",
+      "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "shape": [
+        67
+      ],
+      "dtype": "float64"
+    },
+    "HumanML3D_evaluation_mean": {
+      "path": "utils/eval_mean_std/t2m/eval_mean.npy",
+      "sha256": "1f866545af58e1d603b649fbf47680ffdcbf2856f8a3771c7e8aadb1098d560f",
+      "shape": [
+        67
+      ],
+      "dtype": "float32"
+    },
+    "HumanML3D_evaluation_std": {
+      "path": "utils/eval_mean_std/t2m/eval_std.npy",
+      "sha256": "7898ab84360e67ef06046df9e39001b02182d3aeae2ae4e3a3f46277bd748045",
+      "shape": [
+        67
+      ],
+      "dtype": "float32"
+    },
+    "ACMDM_absolute_xyz_mean": {
+      "path": "third_party/ACMDM/utils/22x3_mean_std/t2m/22x3_mean.npy",
+      "sha256": "ebfe87efeb6828b33c69f9df88d7a0373b9af7ac546496a4c7701112a748f12f",
+      "shape": [
+        3
+      ],
+      "dtype": "float32"
+    },
+    "ACMDM_absolute_xyz_std": {
+      "path": "third_party/ACMDM/utils/22x3_mean_std/t2m/22x3_std.npy",
+      "sha256": "4733059903169bc95993999fde322d8e84fb95f3e6ff1b277c283a0eb877d0c5",
+      "shape": [
+        3
+      ],
+      "dtype": "float32"
+    },
+    "ACMDM_AE_post_mean": {
+      "path": "third_party/ACMDM/checkpoints/t2m/AE_2D_Causal/AE_2D_Causal_Post_Mean.npy",
+      "sha256": "49354ec5e7cfc75121d3d4ddf323364debd86e8815e9a153176c9d538b1fbf17",
+      "shape": [
+        4
+      ],
+      "dtype": "float32"
+    },
+    "ACMDM_AE_post_std": {
+      "path": "third_party/ACMDM/checkpoints/t2m/AE_2D_Causal/AE_2D_Causal_Post_Std.npy",
+      "sha256": "b2177734e42141c5c27f6b262b0e379df12bd664ec4a3986fd35d1933ccce4b8",
+      "shape": [
+        4
+      ],
+      "dtype": "float32"
+    }
   }
 }

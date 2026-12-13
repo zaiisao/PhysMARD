@@ -850,6 +850,36 @@
       "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/reference_conditions/seed0/frozen_AE_reconstruction_256.npz",
       "sha256": "e5d89fdaa30c9b9fe3ba1cd44aad471f776ac056a28740b4cac6cbea4189d23d",
       "bytes": 21793894
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/original_pretrained_seed712046/generations/original_pretrained_mardm_256.npz",
+      "sha256": "45b86ce7659928bb1a0e8e9cf017216774877bbd13f8f3c18b84ca5bff42e833",
+      "bytes": 21749404
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/direct_z0_seed712046/generations/B_plus10000_ema_mardm_256.npz",
+      "sha256": "581a8b6304aa59f05ddf58edf58d84122c3a5c4fa6ffeb76dace619388c106b5",
+      "bytes": 21748067
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/direct_z0_seed712046/generations/C_plus10000_ema_mardm_256.npz",
+      "sha256": "2c99a88debfe12d1eab59911c77f6533cc770382b45351f95cc6c0766a295c7d",
+      "bytes": 21748584
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/original_pretrained_seed712047/generations/original_pretrained_mardm_256.npz",
+      "sha256": "40a67a8fea741490275547f8876ac62ed2ffe07e4611c52fc89939c68f2fde90",
+      "bytes": 21745672
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/direct_z0_seed712047/generations/B_plus10000_ema_mardm_256.npz",
+      "sha256": "f27028ebbed6b22634d8d880b46763fdab8f4996d458b8bb47c8ea34f9580004",
+      "bytes": 21746623
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/direct_z0_seed712047/generations/C_plus10000_ema_mardm_256.npz",
+      "sha256": "3791250f0112cd18c4291399dd1c5d841d90cac4390e9edf9a3f3086fcfca3e1",
+      "bytes": 21747828
     }
   ],
   "text_evaluator_results": "results/text_motion_metrics_screen.json",
@@ -881,5 +911,6 @@
     "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
     "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
     "model": "MARDM-DDPM-XL; cosine DDPM noise prediction; 50 inner reverse steps"
-  }
+  },
+  "reused_mardm_and_reference_arrays_note": "The 128-motion text/geometric baseline uses the raw original_pretrained_mardm_256.npz arrays. E3 B/C comparators use their +10000 EMA arrays. The matched 256-panel E3 report also provides separately named original_pretrained_ema_mardm_256.npz arrays; the standard MARDM test script loads EMA weights."
 }
