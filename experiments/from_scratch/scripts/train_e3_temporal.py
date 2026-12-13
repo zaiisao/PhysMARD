@@ -110,7 +110,7 @@ def main():
     torch.cuda.set_device(a.device); dev=torch.device('cuda',a.device)
     torch.backends.cudnn.benchmark=False; torch.backends.cuda.matmul.allow_tf32=True; torch.backends.cudnn.allow_tf32=True
     seed=3407; random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
-    mean=np.load(DATA/'Mean.npy'); std=np.load(DATA/'Std.npy')
+    mean=np.load(DATA/'Mean.npy').astype(np.float32); std=np.load(DATA/'Std.npy').astype(np.float32)
     train=Text2MotionDataset(mean,std,str(DATA/'train.txt'),'t2m',str(DATA/'new_joint_vecs'),str(DATA/'texts'),4,196,20,evaluation=False)
     val=Text2MotionDataset(mean,std,str(DATA/'val.txt'),'t2m',str(DATA/'new_joint_vecs'),str(DATA/'texts'),4,196,20,evaluation=False)
     assert len(train)==24546
