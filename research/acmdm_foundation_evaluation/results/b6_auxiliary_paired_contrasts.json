@@ -1,0 +1,201 @@
+{
+  "source": "research/acmdm_foundation_evaluation/results/b6_auxiliary_metrics.json",
+  "metrics": [
+    "posterior_sticking_coverage",
+    "factorized_sticking_transition_probability_mean",
+    "B6_posterior_weighted_support_speed_m_s",
+    "hard_state_change_count",
+    "posterior_weighted_support_penetration_mm"
+  ],
+  "comparisons": {
+    "ACMDM_CFG1_minus_MARDM_original": {
+      "posterior_sticking_coverage": {
+        "left_minus_right_mean": 0.10844761719601337,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07821542406115681,
+          0.14124223733471156
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "factorized_sticking_transition_probability_mean": {
+        "left_minus_right_mean": 0.08848660987602504,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.057389255251695116,
+          0.12364884814897648
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "B6_posterior_weighted_support_speed_m_s": {
+        "left_minus_right_mean": -0.014521792756908972,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.02599144861912975,
+          -0.006024034839571447
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "hard_state_change_count": {
+        "left_minus_right_mean": -0.94921875,
+        "source_motion_cluster_bootstrap_95ci": [
+          -2.185113188976378,
+          0.20969488188976396
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "posterior_weighted_support_penetration_mm": {
+        "left_minus_right_mean": 0.5333042145027775,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.058352829151425686,
+          1.1143255308072055
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_MARDM_original": {
+      "posterior_sticking_coverage": {
+        "left_minus_right_mean": 0.00999590529328046,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.017340985582319744,
+          0.041313171854888454
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "factorized_sticking_transition_probability_mean": {
+        "left_minus_right_mean": -0.006513813652576872,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.033189178609983584,
+          0.02557475886858495
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "B6_posterior_weighted_support_speed_m_s": {
+        "left_minus_right_mean": 0.01170199363034814,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.004288597745972012,
+          0.03192028877713113
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "hard_state_change_count": {
+        "left_minus_right_mean": 0.212890625,
+        "source_motion_cluster_bootstrap_95ci": [
+          -1.0906003937007875,
+          1.3849901574803154
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "posterior_weighted_support_penetration_mm": {
+        "left_minus_right_mean": 0.6658224609259378,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.008164500599182997,
+          1.4267178374049978
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_E3_velocity": {
+      "posterior_sticking_coverage": {
+        "left_minus_right_mean": 0.05477346179406354,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.027934586308338945,
+          0.08264538915677482
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "factorized_sticking_transition_probability_mean": {
+        "left_minus_right_mean": 0.04405386599632192,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.016455042770419568,
+          0.07132628689738116
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "B6_posterior_weighted_support_speed_m_s": {
+        "left_minus_right_mean": 0.006325375873064835,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.01008777887015279,
+          0.027359658676844614
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "hard_state_change_count": {
+        "left_minus_right_mean": -1.384765625,
+        "source_motion_cluster_bootstrap_95ci": [
+          -2.721505905511811,
+          -0.13577755905511793
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "posterior_weighted_support_penetration_mm": {
+        "left_minus_right_mean": -0.23623452652918786,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.9354264331275256,
+          0.42475390412925385
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_E3_acceleration": {
+      "posterior_sticking_coverage": {
+        "left_minus_right_mean": 0.05426134081846371,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.02637384553222829,
+          0.08220071864828403
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "factorized_sticking_transition_probability_mean": {
+        "left_minus_right_mean": 0.043417196619757945,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.015207103083369974,
+          0.07204291612995667
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "B6_posterior_weighted_support_speed_m_s": {
+        "left_minus_right_mean": 0.007203395778032607,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.009985539535249647,
+          0.029132860005709225
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "hard_state_change_count": {
+        "left_minus_right_mean": -1.19140625,
+        "source_motion_cluster_bootstrap_95ci": [
+          -2.566978346456693,
+          0.07485236220472459
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "posterior_weighted_support_penetration_mm": {
+        "left_minus_right_mean": -0.19098956343168538,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.8761162492902866,
+          0.45617377202065074
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    }
+  },
+  "caveat": "B6 is a frozen auxiliary predictor; transition probabilities use factorized adjacent marginals, not exact pair posteriors."
+}

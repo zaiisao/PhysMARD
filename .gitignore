@@ -119,3 +119,11 @@ dmypy.json
 
 #Pycharm IDE
 .idea
+# ACMDM local-only model data and environment
+/.conda_env_acmdm/
+/research/acmdm_foundation_evaluation/artifacts/
+# Local dataset/evaluator/checkpoint symlinks used by the official ACMDM scripts
+/datasets
+/glove
+/checkpoints
+/artifacts/

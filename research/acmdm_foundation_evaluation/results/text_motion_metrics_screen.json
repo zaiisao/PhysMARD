@@ -1,0 +1,419 @@
+{
+  "metadata": {
+    "evaluator": "existing HumanML3D evaluator checkpoints; text_mot_match/finest.tar and text_mot_match_clip/finest.tar",
+    "checkpoint_sha256": {
+      "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/checkpoints/t2m/text_mot_match/model/finest.tar": "5f6cb80a339be45b6a963e49641e59743e4375e5c6b8b20b1ec1b8614f24aba6",
+      "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/checkpoints/t2m/text_mot_match_clip/model/finest.tar": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87"
+    },
+    "glove_path": "/home/sogang/jaehoon/MARDM/glove",
+    "glove_data_sha256": "73ed9b73ee5bc5ab683661c132b9f98fe305672dffdf70ceeac1bc447543d668",
+    "device": "NVIDIA RTX A6000",
+    "panel_count": 128,
+    "normalization": "HumanML3D training Mean.npy/Std.npy, motion evaluator uses 67D train-normalized features; generated XYZ converted using official ACMDM back_process then normalized with /disk4/HumanML3D Mean/Std",
+    "caveats": [
+      "FID uses only 128 real panel embeddings and 256 repeated-seed outputs; screening only, not standard benchmark.",
+      "R-Precision and matching distance compare each output with the paired caption in a small repeated panel.",
+      "Diversity and two-seed multimodality have only two draws per prompt.",
+      "CLIP score uses the trained HumanML3D MotionCLIP evaluator, not generic image-text CLIP."
+    ]
+  },
+  "metrics": {
+    "ACMDM_AE": {
+      "count": 128,
+      "fid_vs_panel_GT": "0.004732",
+      "r_precision": [
+        0.2421875,
+        0.390625,
+        0.5078125
+      ],
+      "matching_distance": 3.0494120121002197,
+      "clip_text_motion_cosine": 0.6582556366920471,
+      "diversity_100_pairs": 8.545914649963379,
+      "multimodality_two_seeds": null,
+      "inputs": [
+        "ACMDM_AE"
+      ]
+    },
+    "ACMDM_S_cfg1": {
+      "count": 256,
+      "fid_vs_panel_GT": "0.344444",
+      "r_precision": [
+        0.0859375,
+        0.14453125,
+        0.1953125
+      ],
+      "matching_distance": 3.591827869415283,
+      "clip_text_motion_cosine": 0.5959182977676392,
+      "diversity_100_pairs": 8.637495994567871,
+      "multimodality_two_seeds": 3.26708984375,
+      "inputs": [
+        "ACMDM_S_cfg1_seed712046",
+        "ACMDM_S_cfg1_seed712047"
+      ]
+    },
+    "ACMDM_S_cfg2": {
+      "count": 256,
+      "fid_vs_panel_GT": "0.324327",
+      "r_precision": [
+        0.11328125,
+        0.1953125,
+        0.26171875
+      ],
+      "matching_distance": 2.9920709133148193,
+      "clip_text_motion_cosine": 0.6560144424438477,
+      "diversity_100_pairs": 8.80102825164795,
+      "multimodality_two_seeds": 2.386296510696411,
+      "inputs": [
+        "ACMDM_S_cfg2_seed712046",
+        "ACMDM_S_cfg2_seed712047"
+      ]
+    },
+    "ACMDM_S_cfg3": {
+      "count": 256,
+      "fid_vs_panel_GT": "0.389214",
+      "r_precision": [
+        0.109375,
+        0.2109375,
+        0.28515625
+      ],
+      "matching_distance": 2.885908365249634,
+      "clip_text_motion_cosine": 0.6702625751495361,
+      "diversity_100_pairs": 8.754956245422363,
+      "multimodality_two_seeds": 2.0257744789123535,
+      "inputs": [
+        "ACMDM_S_cfg3_seed712046",
+        "ACMDM_S_cfg3_seed712047"
+      ]
+    },
+    "ACMDM_S_cfg4.5": {
+      "count": 256,
+      "fid_vs_panel_GT": "0.520587",
+      "r_precision": [
+        0.1171875,
+        0.23828125,
+        0.29296875
+      ],
+      "matching_distance": 2.919343948364258,
+      "clip_text_motion_cosine": 0.672866940498352,
+      "diversity_100_pairs": 8.903553009033203,
+      "multimodality_two_seeds": 1.8214573860168457,
+      "inputs": [
+        "ACMDM_S_cfg4.5_seed712046",
+        "ACMDM_S_cfg4.5_seed712047"
+      ]
+    },
+    "MARDM_AE": {
+      "count": 128,
+      "fid_vs_panel_GT": "1.118569",
+      "r_precision": [
+        0.21875,
+        0.40625,
+        0.5078125
+      ],
+      "matching_distance": 2.9654479026794434,
+      "clip_text_motion_cosine": 0.6572195291519165,
+      "diversity_100_pairs": 9.525178909301758,
+      "multimodality_two_seeds": null,
+      "inputs": [
+        "MARDM_AE"
+      ]
+    },
+    "MARDM_original": {
+      "count": 256,
+      "fid_vs_panel_GT": "4.213339",
+      "r_precision": [
+        0.078125,
+        0.1640625,
+        0.2109375
+      ],
+      "matching_distance": 4.09775972366333,
+      "clip_text_motion_cosine": 0.5599362254142761,
+      "diversity_100_pairs": 10.529520034790039,
+      "multimodality_two_seeds": 4.1603498458862305,
+      "inputs": [
+        "MARDM_original_seed712046",
+        "MARDM_original_seed712047"
+      ]
+    },
+    "E3_B": {
+      "count": 256,
+      "fid_vs_panel_GT": "3.821617",
+      "r_precision": [
+        0.078125,
+        0.14453125,
+        0.21484375
+      ],
+      "matching_distance": 4.135350227355957,
+      "clip_text_motion_cosine": 0.5674328804016113,
+      "diversity_100_pairs": 10.76971435546875,
+      "multimodality_two_seeds": 4.183903694152832,
+      "inputs": [
+        "E3_B_seed712046",
+        "E3_B_seed712047"
+      ]
+    },
+    "E3_C": {
+      "count": 256,
+      "fid_vs_panel_GT": "3.916592",
+      "r_precision": [
+        0.09375,
+        0.14453125,
+        0.20703125
+      ],
+      "matching_distance": 4.126632213592529,
+      "clip_text_motion_cosine": 0.5684810876846313,
+      "diversity_100_pairs": 10.79311752319336,
+      "multimodality_two_seeds": 4.208473205566406,
+      "inputs": [
+        "E3_C_seed712046",
+        "E3_C_seed712047"
+      ]
+    },
+    "Recorded_GT": {
+      "count": 128,
+      "fid_vs_panel_GT": "-0.000014",
+      "r_precision": [
+        0.2578125,
+        0.4140625,
+        0.5234375
+      ],
+      "matching_distance": 3.033200263977051,
+      "clip_text_motion_cosine": 0.6573165655136108,
+      "diversity_100_pairs": 8.561661720275879,
+      "multimodality_two_seeds": null,
+      "inputs": [
+        "Recorded_GT"
+      ]
+    }
+  },
+  "paired_per_motion_contrasts": {
+    "ACMDM_CFG2_minus_CFG1": {
+      "matching_distance": {
+        "left_minus_right_mean": -0.5997567595914006,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.8029346962730716,
+          -0.4201217677590884
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_1": {
+        "left_minus_right_mean": 0.0625,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.027559055118110236,
+          0.10236220472440945
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_3": {
+        "left_minus_right_mean": 0.12890625,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07480314960629922,
+          0.18907480314960665
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "clip_text_motion_cosine": {
+        "left_minus_right_mean": 0.06009617018571589,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.04374021347758807,
+          0.07874443250759615
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_CFG1": {
+      "matching_distance": {
+        "left_minus_right_mean": -0.705919141182676,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.9480950281493308,
+          -0.4715892844312773
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_1": {
+        "left_minus_right_mean": 0.08203125,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.031496062992125984,
+          0.13385826771653545
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_3": {
+        "left_minus_right_mean": 0.13671875,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07672244094488191,
+          0.1968503937007874
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "clip_text_motion_cosine": {
+        "left_minus_right_mean": 0.07434430471039377,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.054215156990580084,
+          0.09649129983543706
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG4.5_minus_CFG1": {
+      "matching_distance": {
+        "left_minus_right_mean": -0.6724837978836149,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.925679782173765,
+          -0.4367948663750971
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_1": {
+        "left_minus_right_mean": 0.07421875,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.01968503937007874,
+          0.13385826771653545
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_3": {
+        "left_minus_right_mean": 0.1328125,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.06299212598425197,
+          0.20083661417322854
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "clip_text_motion_cosine": {
+        "left_minus_right_mean": 0.07694870101113338,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.05434603616448603,
+          0.10091645534986292
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_MARDM_original": {
+      "matching_distance": {
+        "left_minus_right_mean": -1.2118513146415353,
+        "source_motion_cluster_bootstrap_95ci": [
+          -1.5651410916365507,
+          -0.8340941202100806
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_1": {
+        "left_minus_right_mean": 0.08203125,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.01968503937007874,
+          0.1437007874015748
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_3": {
+        "left_minus_right_mean": 0.13671875,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07076771653543311,
+          0.2047244094488189
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "clip_text_motion_cosine": {
+        "left_minus_right_mean": 0.1103263465447526,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07863825052265283,
+          0.14287558364485736
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_E3_B": {
+      "matching_distance": {
+        "left_minus_right_mean": -1.249441570136696,
+        "source_motion_cluster_bootstrap_95ci": [
+          -1.604826124373266,
+          -0.912804195692572
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_1": {
+        "left_minus_right_mean": 0.07421875,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.0,
+          0.14375000000000018
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_3": {
+        "left_minus_right_mean": 0.16015625,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07480314960629922,
+          0.2440944881889764
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "clip_text_motion_cosine": {
+        "left_minus_right_mean": 0.10282971989363432,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07498874412849546,
+          0.13189666039809056
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    },
+    "ACMDM_CFG3_minus_E3_C": {
+      "matching_distance": {
+        "left_minus_right_mean": -1.2407233901321888,
+        "source_motion_cluster_bootstrap_95ci": [
+          -1.5855579647902898,
+          -0.9148172117828383
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_1": {
+        "left_minus_right_mean": 0.0625,
+        "source_motion_cluster_bootstrap_95ci": [
+          -0.013779527559055118,
+          0.1377952755905512
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "r_precision_3": {
+        "left_minus_right_mean": 0.1484375,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.06299212598425197,
+          0.23622047244094488
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      },
+      "clip_text_motion_cosine": {
+        "left_minus_right_mean": 0.10178150817955611,
+        "source_motion_cluster_bootstrap_95ci": [
+          0.07442926616503262,
+          0.1320526374920132
+        ],
+        "n_pairs": 128,
+        "n_clusters": 127
+      }
+    }
+  }
+}

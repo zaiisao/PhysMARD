@@ -1,0 +1,3 @@
+[submodule "third_party/ACMDM"]
+	path = third_party/ACMDM
+	url = https://github.com/neu-3dvi/ACMDM.git

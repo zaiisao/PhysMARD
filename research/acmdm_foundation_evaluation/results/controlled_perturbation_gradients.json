@@ -1,0 +1,950 @@
+{
+  "scope": "world-space output-coordinate gradient sign/locality verification on nine representative real motions; not decoder latent gradient",
+  "units": "XYZ metres, 20fps; derivative residuals per-frame and per-frame^2",
+  "contact_semantics": "HumanML3D preprocessing flags, used only as a fixed transition mask; not probabilistic B6 posterior",
+  "objectives": "Existing E2 calibrated normalized velocity and root-relative acceleration Gaussian reconstruction likelihoods; position reconstruction likelihood and geometric penetration energy. The latter is not claimed to be the B6 calibrated penetration likelihood.",
+  "step_rule": "Each output perturbation is corrected by gradient descent with output RMS displacement equal to 1% of initial perturbation RMS.",
+  "summary": {
+    "foot_penetration": {
+      "n": 9,
+      "median_gradient_restoration_cosine": 0.4988703429698944,
+      "median_gradient_rms": 9.167314601654653e-06,
+      "median_target_metric_before": 0.003972603473812342,
+      "median_target_metric_after": 0.0038229424972087145
+    },
+    "local_limb": {
+      "n": 9,
+      "median_gradient_restoration_cosine": 1.0,
+      "median_gradient_rms": 1.4652999880127027e-06,
+      "median_target_metric_before": null,
+      "median_target_metric_after": null
+    },
+    "planted_foot_slip": {
+      "n": 9,
+      "median_gradient_restoration_cosine": 0.04889090359210968,
+      "median_gradient_rms": 0.004014190752059221,
+      "median_target_metric_before": 0.018734611570835114,
+      "median_target_metric_after": 0.018732570111751556
+    },
+    "root_trajectory": {
+      "n": 9,
+      "median_gradient_restoration_cosine": 1.0000001192092896,
+      "median_gradient_rms": 6.840974037913838e-06,
+      "median_target_metric_before": null,
+      "median_target_metric_after": null
+    },
+    "temporal_jitter": {
+      "n": 9,
+      "median_gradient_restoration_cosine": 1.5157274901866913e-07,
+      "median_gradient_rms": 7.816194056431414e-07,
+      "median_target_metric_before": null,
+      "median_target_metric_after": null
+    }
+  },
+  "per_motion": [
+    {
+      "panel_index": 0,
+      "motion_id": "M014280",
+      "category": "jumping",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008070247247815132,
+      "objective_value": -5.034826278686523,
+      "gradient_l2": 0.8384334444999695,
+      "gradient_rms": 0.012515326030552387,
+      "gradient_descent_vs_exact_restoration_cosine": 0.08031542599201202,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.8384334444999695,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.009312565438449383,
+      "target_metric_after": 0.009305025450885296
+    },
+    {
+      "panel_index": 0,
+      "motion_id": "M014280",
+      "category": "jumping",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.00738548906520009,
+      "objective_value": 0.00011505560541991144,
+      "gradient_l2": 0.0013007668312638998,
+      "gradient_rms": 1.9416593204368837e-05,
+      "gradient_descent_vs_exact_restoration_cosine": 0.5403934121131897,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0013007668312638998,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.005796475801616907,
+      "target_metric_after": 0.00563435722142458
+    },
+    {
+      "panel_index": 0,
+      "motion_id": "M014280",
+      "category": "jumping",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024314118549227715,
+      "objective_value": 0.0005911763873882592,
+      "gradient_l2": 0.0007258754340000451,
+      "gradient_rms": 1.0835169632628094e-05,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0001547571737319231,
+        "legs": 0.0005132713704369962,
+        "upper": 0.0004893851582892239
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 0,
+      "motion_id": "M014280",
+      "category": "jumping",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272726583760232e-05,
+      "gradient_l2": 0.00015590779366903007,
+      "gradient_rms": 2.3272411908692447e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.00015590779366903007,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 0,
+      "motion_id": "M014280",
+      "category": "jumping",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.00577350240200758,
+      "objective_value": -4.831338405609131,
+      "gradient_l2": 5.1659386372193694e-05,
+      "gradient_rms": 7.711215630479273e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 1.1641532182693481e-07,
+      "region_gradient_l2": {
+        "root": 4.4207405153429136e-05,
+        "legs": 1.4207941603672225e-05,
+        "upper": 2.2639169401372783e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 2,
+      "motion_id": "M005441",
+      "category": "running",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008059065788984299,
+      "objective_value": -5.045934677124023,
+      "gradient_l2": 0.33890801668167114,
+      "gradient_rms": 0.004014190752059221,
+      "gradient_descent_vs_exact_restoration_cosine": 0.06153785437345505,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.33890801668167114,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.01740233227610588,
+      "target_metric_after": 0.017405617982149124
+    },
+    {
+      "panel_index": 2,
+      "motion_id": "M005441",
+      "category": "running",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.00738548906520009,
+      "objective_value": 6.828393088653684e-05,
+      "gradient_l2": 0.0007951469160616398,
+      "gradient_rms": 9.418105946679134e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.4638068974018097,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0007951469160616398,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.0038326263893395662,
+      "target_metric_after": 0.003693484701216221
+    },
+    {
+      "panel_index": 2,
+      "motion_id": "M005441",
+      "category": "running",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024381231516599655,
+      "objective_value": 0.0005944443983025849,
+      "gradient_l2": 0.0005775663303211331,
+      "gradient_rms": 6.840974037913838e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.9999998211860657,
+      "region_gradient_l2": {
+        "root": 0.00012313752085901797,
+        "legs": 0.00040840101428329945,
+        "upper": 0.00038939504884183407
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 2,
+      "motion_id": "M005441",
+      "category": "running",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.727271566982381e-05,
+      "gradient_l2": 0.00012371156481094658,
+      "gradient_rms": 1.4652999880127027e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.00012371156481094658,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 2,
+      "motion_id": "M005441",
+      "category": "running",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.00577350240200758,
+      "objective_value": -4.831337928771973,
+      "gradient_l2": 0.00015115115093067288,
+      "gradient_rms": 1.7903070101965568e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.5599653124809265e-07,
+      "region_gradient_l2": {
+        "root": 0.00014312434359453619,
+        "legs": 2.9643602829310112e-05,
+        "upper": 3.8514066545758396e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 3,
+      "motion_id": "M009433",
+      "category": "walking",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008061434142291546,
+      "objective_value": -5.044090747833252,
+      "gradient_l2": 0.5896914601325989,
+      "gradient_rms": 0.007408278062939644,
+      "gradient_descent_vs_exact_restoration_cosine": 0.047244101762771606,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.5896914601325989,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.03190233185887337,
+      "target_metric_after": 0.03190270811319351
+    },
+    {
+      "panel_index": 3,
+      "motion_id": "M009433",
+      "category": "walking",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.007385489530861378,
+      "objective_value": 6.341250264085829e-05,
+      "gradient_l2": 0.000812740414403379,
+      "gradient_rms": 1.0210435902990866e-05,
+      "gradient_descent_vs_exact_restoration_cosine": 0.4988703429698944,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.000812740414403379,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.003972603473812342,
+      "target_metric_after": 0.0038229424972087145
+    },
+    {
+      "panel_index": 3,
+      "motion_id": "M009433",
+      "category": "walking",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024366984143853188,
+      "objective_value": 0.0005937499227002263,
+      "gradient_l2": 0.0006122437189333141,
+      "gradient_rms": 7.691598511883058e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.9999995827674866,
+      "region_gradient_l2": {
+        "root": 0.00013053076690994203,
+        "legs": 0.0004329214571043849,
+        "upper": 0.0004127744468860328
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 3,
+      "motion_id": "M009433",
+      "category": "walking",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272722945781425e-05,
+      "gradient_l2": 0.00013121597294230014,
+      "gradient_rms": 1.6484626712554018e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.9999998807907104,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.00013121597294230014,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 3,
+      "motion_id": "M009433",
+      "category": "walking",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.8313374519348145,
+      "gradient_l2": 6.221611693035811e-05,
+      "gradient_rms": 7.816194056431414e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 9.452924132347107e-08,
+      "region_gradient_l2": {
+        "root": 5.7258141168858856e-05,
+        "legs": 2.1825197109137662e-05,
+        "upper": 1.0770865628728643e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "category": "walking",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.00806337408721447,
+      "objective_value": -5.042224884033203,
+      "gradient_l2": 0.7817357182502747,
+      "gradient_rms": 0.010257620364427567,
+      "gradient_descent_vs_exact_restoration_cosine": 0.04498300701379776,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.7817356586456299,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.018734611570835114,
+      "target_metric_after": 0.018732570111751556
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "category": "walking",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.00738548906520009,
+      "objective_value": 4.636659286916256e-05,
+      "gradient_l2": 0.0007258740370161831,
+      "gradient_rms": 9.524626875645481e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.3000069260597229,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0007258740370161831,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.002042837208136916,
+      "target_metric_after": 0.0019528352422639728
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "category": "walking",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024355323985219002,
+      "objective_value": 0.0005931818159297109,
+      "gradient_l2": 0.0006391615606844425,
+      "gradient_rms": 8.386819899897091e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0000001192092896,
+      "region_gradient_l2": {
+        "root": 0.00013626969303004444,
+        "legs": 0.00045195542043074965,
+        "upper": 0.00043092257692478597
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "category": "walking",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272726583760232e-05,
+      "gradient_l2": 0.00013705060700885952,
+      "gradient_rms": 1.7983229554374702e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.00013705060700885952,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "category": "walking",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.831337928771973,
+      "gradient_l2": 0.00020589101768564433,
+      "gradient_rms": 2.7016192234441405e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.387670636177063e-07,
+      "region_gradient_l2": {
+        "root": 0.0001987828582059592,
+        "legs": 4.1428080294281244e-05,
+        "upper": 3.4061762562487274e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 5,
+      "motion_id": "M012187",
+      "category": "dancing",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008050604723393917,
+      "objective_value": -5.050821781158447,
+      "gradient_l2": 0.1694856435060501,
+      "gradient_rms": 0.0014901600079610944,
+      "gradient_descent_vs_exact_restoration_cosine": 0.028450364246964455,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.1694856435060501,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.019630830734968185,
+      "target_metric_after": 0.01963081583380699
+    },
+    {
+      "panel_index": 5,
+      "motion_id": "M012187",
+      "category": "dancing",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.007385489530861378,
+      "objective_value": 5.1758393965428695e-05,
+      "gradient_l2": 0.0005138806882314384,
+      "gradient_rms": 4.518167770584114e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.430292546749115,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0005138806882314384,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.003095666877925396,
+      "target_metric_after": 0.0029665790498256683
+    },
+    {
+      "panel_index": 5,
+      "motion_id": "M012187",
+      "category": "dancing",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024432329460978508,
+      "objective_value": 0.0005969387129880488,
+      "gradient_l2": 0.00042962998850271106,
+      "gradient_rms": 3.7774166230519768e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0000005960464478,
+      "region_gradient_l2": {
+        "root": 9.159748151432723e-05,
+        "legs": 0.0003037945425603539,
+        "upper": 0.00028965671663172543
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 5,
+      "motion_id": "M012187",
+      "category": "dancing",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272728402749635e-05,
+      "gradient_l2": 9.183205111185089e-05,
+      "gradient_rms": 8.074102879618295e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 9.183205111185089e-05,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 5,
+      "motion_id": "M012187",
+      "category": "dancing",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.831337928771973,
+      "gradient_l2": 4.0411858208244666e-05,
+      "gradient_rms": 3.5531115827325266e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 1.2561213225126266e-07,
+      "region_gradient_l2": {
+        "root": 3.587452374631539e-05,
+        "legs": 1.4369713426276576e-05,
+        "upper": 1.1817285667348187e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 9,
+      "motion_id": "M011821",
+      "category": "other",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008050604723393917,
+      "objective_value": -5.050870895385742,
+      "gradient_l2": 0.053958237171173096,
+      "gradient_rms": 0.0004744142934214324,
+      "gradient_descent_vs_exact_restoration_cosine": 0.08736933022737503,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.053958237171173096,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.0026097376830875874,
+      "target_metric_after": 0.002647948917001486
+    },
+    {
+      "panel_index": 9,
+      "motion_id": "M011821",
+      "category": "other",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.007385489530861378,
+      "objective_value": 0.00021307886345312,
+      "gradient_l2": 0.0010426585795357823,
+      "gradient_rms": 9.167314601654653e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.6572481393814087,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0010426586959511042,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.009593998081982136,
+      "target_metric_after": 0.00939682312309742
+    },
+    {
+      "panel_index": 9,
+      "motion_id": "M011821",
+      "category": "other",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024432329460978508,
+      "objective_value": 0.0005969387711957097,
+      "gradient_l2": 0.00042962998850271106,
+      "gradient_rms": 3.7774166230519768e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0000005960464478,
+      "region_gradient_l2": {
+        "root": 9.159748151432723e-05,
+        "legs": 0.0003037945425603539,
+        "upper": 0.00028965671663172543
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 9,
+      "motion_id": "M011821",
+      "category": "other",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272728402749635e-05,
+      "gradient_l2": 9.183205111185089e-05,
+      "gradient_rms": 8.074102879618295e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 9.183205111185089e-05,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 9,
+      "motion_id": "M011821",
+      "category": "other",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.831337928771973,
+      "gradient_l2": 5.7847140851663426e-05,
+      "gradient_rms": 5.086064902570797e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 2.5890767574310303e-07,
+      "region_gradient_l2": {
+        "root": 4.603780325851403e-05,
+        "legs": 1.6627660443191417e-05,
+        "upper": 3.0827493901597336e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 10,
+      "motion_id": "M014432",
+      "category": "deliberate_foot_lift",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008050604723393917,
+      "objective_value": -5.050890922546387,
+      "gradient_l2": 0.11579134315252304,
+      "gradient_rms": 0.0010180664248764515,
+      "gradient_descent_vs_exact_restoration_cosine": 0.04035447910428047,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.11579134315252304,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.029025068506598473,
+      "target_metric_after": 0.02902599796652794
+    },
+    {
+      "panel_index": 10,
+      "motion_id": "M014432",
+      "category": "deliberate_foot_lift",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.007385489530861378,
+      "objective_value": 0.00017389265121892095,
+      "gradient_l2": 0.0009419168345630169,
+      "gradient_rms": 8.281567716039717e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.6366895437240601,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0009419168927706778,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.008395921438932419,
+      "target_metric_after": 0.008204914629459381
+    },
+    {
+      "panel_index": 10,
+      "motion_id": "M014432",
+      "category": "deliberate_foot_lift",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024432329460978508,
+      "objective_value": 0.0005969387129880488,
+      "gradient_l2": 0.00042962998850271106,
+      "gradient_rms": 3.7774166230519768e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0000005960464478,
+      "region_gradient_l2": {
+        "root": 9.159748151432723e-05,
+        "legs": 0.0003037945425603539,
+        "upper": 0.00028965671663172543
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 10,
+      "motion_id": "M014432",
+      "category": "deliberate_foot_lift",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272722945781425e-05,
+      "gradient_l2": 9.183205111185089e-05,
+      "gradient_rms": 8.074102879618295e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 0.9999999403953552,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 9.183205111185089e-05,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 10,
+      "motion_id": "M014432",
+      "category": "deliberate_foot_lift",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.831337928771973,
+      "gradient_l2": 5.6942815717775375e-05,
+      "gradient_rms": 5.006554602005053e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 2.086162567138672e-07,
+      "region_gradient_l2": {
+        "root": 4.768524377141148e-05,
+        "legs": 1.807998887670692e-05,
+        "upper": 2.53321195486933e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008065705187618732,
+      "objective_value": -5.040158748626709,
+      "gradient_l2": 0.8841364979743958,
+      "gradient_rms": 0.012167529202997684,
+      "gradient_descent_vs_exact_restoration_cosine": 0.049675412476062775,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.8841365575790405,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.03693455830216408,
+      "target_metric_after": 0.03694061189889908
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.00738548906520009,
+      "objective_value": 2.516887070669327e-05,
+      "gradient_l2": 0.0005609018844552338,
+      "gradient_rms": 7.719157110841479e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.34942153096199036,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0005609018844552338,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.0017529989127069712,
+      "target_metric_after": 0.0016481723869219422
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024341324344277382,
+      "objective_value": 0.0005924999713897705,
+      "gradient_l2": 0.0006699726218357682,
+      "gradient_rms": 9.220198080583941e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0000001192092896,
+      "region_gradient_l2": {
+        "root": 0.00014283868949860334,
+        "legs": 0.00047374231508001685,
+        "upper": 0.00045169558143243194
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272728402749635e-05,
+      "gradient_l2": 0.00014373990416061133,
+      "gradient_rms": 1.978155069082277e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.9999997019767761,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.00014373990416061133,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "category": "running",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.8313374519348145,
+      "gradient_l2": 8.420513040618971e-05,
+      "gradient_rms": 1.158834948000731e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.5157274901866913e-07,
+      "region_gradient_l2": {
+        "root": 7.593713235110044e-05,
+        "legs": 2.6622527002473362e-05,
+        "upper": 2.4805205612210557e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 29,
+      "motion_id": "001637",
+      "category": "stationary",
+      "perturbation": "planted_foot_slip",
+      "objective": "sticking_velocity",
+      "perturbation_rms_m": 0.008050604723393917,
+      "objective_value": -5.050856590270996,
+      "gradient_l2": 0.0970667377114296,
+      "gradient_rms": 0.0008534349617548287,
+      "gradient_descent_vs_exact_restoration_cosine": 0.04889090359210968,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0970667377114296,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.007586310617625713,
+      "target_metric_after": 0.007622814737260342
+    },
+    {
+      "panel_index": 29,
+      "motion_id": "001637",
+      "category": "stationary",
+      "perturbation": "foot_penetration",
+      "objective": "penetration",
+      "perturbation_rms_m": 0.007385489530861378,
+      "objective_value": 0.00018682752852328122,
+      "gradient_l2": 0.0009763204143382609,
+      "gradient_rms": 8.58405383041827e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 0.6369010210037231,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 0.0009763205307535827,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": 0.008705473504960537,
+      "target_metric_after": 0.008514404296875
+    },
+    {
+      "panel_index": 29,
+      "motion_id": "001637",
+      "category": "stationary",
+      "perturbation": "root_trajectory",
+      "objective": "position",
+      "perturbation_rms_m": 0.024432329460978508,
+      "objective_value": 0.0005969387711957097,
+      "gradient_l2": 0.00042963004671037197,
+      "gradient_rms": 3.7774166230519768e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0000003576278687,
+      "region_gradient_l2": {
+        "root": 9.159748151432723e-05,
+        "legs": 0.0003037945425603539,
+        "upper": 0.00028965671663172543
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 29,
+      "motion_id": "001637",
+      "category": "stationary",
+      "perturbation": "local_limb",
+      "objective": "position",
+      "perturbation_rms_m": 0.005222329404205084,
+      "objective_value": 2.7272728402749635e-05,
+      "gradient_l2": 9.183205111185089e-05,
+      "gradient_rms": 8.074102879618295e-07,
+      "gradient_descent_vs_exact_restoration_cosine": 1.0,
+      "region_gradient_l2": {
+        "root": 0.0,
+        "legs": 9.183205111185089e-05,
+        "upper": 0.0
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    },
+    {
+      "panel_index": 29,
+      "motion_id": "001637",
+      "category": "stationary",
+      "perturbation": "temporal_jitter",
+      "objective": "acceleration",
+      "perturbation_rms_m": 0.005773502867668867,
+      "objective_value": -4.831337928771973,
+      "gradient_l2": 0.00013307192421052605,
+      "gradient_rms": 1.1700014965754235e-06,
+      "gradient_descent_vs_exact_restoration_cosine": 1.778826117515564e-07,
+      "region_gradient_l2": {
+        "root": 0.00012600763875525445,
+        "legs": 2.89814288407797e-05,
+        "upper": 3.14688659273088e-05
+      },
+      "relative_step_fraction_of_perturbation_rms": 0.01,
+      "target_metric_before": null,
+      "target_metric_after": null
+    }
+  ],
+  "limitations": [
+    "No fitted B6 likelihood constants or posterior transitions are used in this output-coordinate perturbation screen.",
+    "Controlled perturbations are synthetic probes; corrections are not evidence of generation improvement."
+  ]
+}

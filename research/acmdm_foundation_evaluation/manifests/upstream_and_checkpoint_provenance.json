@@ -1,0 +1,57 @@
+{
+  "study": "ACMDM foundation model physical-supervision feasibility evaluation",
+  "official_repository": "https://github.com/neu-3dvi/ACMDM",
+  "official_repository_commit": "597906347438be894a592e0c4a8ed9dea5c9c96b",
+  "repository_license": "MIT (third_party/ACMDM/LICENSE)",
+  "upstream_readme_last_commit_date": "2026-12-01",
+  "official_releases": {
+    "ACMDM-Flow-S-PatchSize22": {
+      "hf_repository": "cr8br0ze/ACMDM_Flow_S_PatchSize22",
+      "hf_revision": "f7b77ecb16968afb0329a4a706978780843a1fc9",
+      "archive": "ACMDM_Flow_S_PatchSize22.zip",
+      "archive_sha256": "87f57b59f9d9c5073c6c5df0013a01aaca32b98530d16d49247c97cf18939058",
+      "checkpoint_sha256": "0b24050576ffaa92657e2cc146d4b083579a248be6757bd5f7eeaf98a1c9dd3e",
+      "checkpoint_key": "ema_acmdm",
+      "epoch": 499,
+      "total_updates": 191500,
+      "parameterization": "linear-path flow matching; velocity prediction; ODE sampling via official Dopri5 sampler",
+      "architecture": "ACMDM-Flow-S-PatchSize22; transformer width 512, 8 layers, 8 heads, FFN 2048; 1 token per frame before latent AE; maximum 49 latent frames"
+    },
+    "AE-2D-Causal": {
+      "hf_repository": "cr8br0ze/AE_2D_Causal",
+      "hf_revision": "78bbd7fc5ec129a6c74812d542892939261a984f",
+      "archive": "AE_2D_Causal.zip",
+      "archive_sha256": "22797fdf0c135f1c9df561000af88c1e2bc4be2ab9664161c67990354c358b1e",
+      "checkpoint_sha256": "7c9601098c69561fcc12a7e91762c3caa03e5ab03e2c0488f44b2c4edbd08ee3",
+      "checkpoint_key": "ae",
+      "epoch": 49,
+      "total_updates": 360850,
+      "latent_channels": 4,
+      "temporal_compression": 4,
+      "spatial_compression": 1
+    }
+  },
+  "not_available_as_official_downloads_at_audit": {
+    "ACMDM-Flow-XL-PatchSize2": "The official README documents the evaluation command but the authors' checkpoint collection and download instructions expose only ACMDM-S joint-level weights; XL weights were not found in the official HF collection.",
+    "ACMDM-Raw-Flow-S-PatchSize22": "Official raw-coordinate model code exists, but no official pretrained raw checkpoint is linked by the README or authors' HF collection. It is excluded from the primary comparison.",
+    "direct_xyz_training_objective": "The raw model code is flow matching, not DDPM. No direct-coordinate checkpoint will be represented as official pretrained evidence without verified provenance."
+  },
+  "data_and_normalization": {
+    "humanml3d_root": "/disk4/jaehoon/HumanML3D",
+    "source_panel": "experiments/from_scratch/manifests/dev_panel_256.json",
+    "source_panel_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "feature_reference_array": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/final256/reference_conditions/seed0/recorded_256.npz",
+    "coordinate_frame": "HumanML3D canonical frame; XYZ metres; Y-up; floor approximately y=0; 20 frames/s",
+    "text_encoder": "OpenAI CLIP ViT-B/32, code commit d05afc436d78f1c48dc0dbf8e5980a9d471f35f6"
+  },
+  "environment": {
+    "prefix": ".conda_env_acmdm",
+    "python": "3.10.13",
+    "pytorch": "2.2.0",
+    "cuda_runtime": "12.1",
+    "mkl": "2023.1.0",
+    "intel_openmp": "2023.1.0",
+    "numpy": "1.26.4",
+    "device_verification": "torch.cuda.is_available() true; four NVIDIA RTX A6000 visible; GPU 0 selected for ACMDM inference; other processes left untouched"
+  }
+}
