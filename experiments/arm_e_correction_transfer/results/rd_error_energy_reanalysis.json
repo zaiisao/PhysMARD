@@ -1,0 +1,546 @@
+{
+  "t0_partial": {
+    "final_raw": {
+      "init_energy_means_mm2": {
+        "root_mm2": 561.126844282511,
+        "relative_foot_mm2": 230.435966900479,
+        "cross_mm2": -437.9161759523027,
+        "world_foot_mm2": 353.64663523068725
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 548.5446435680713,
+        "relative_foot_mm2": 266.255848755936,
+        "cross_mm2": -511.44973238755574,
+        "world_foot_mm2": 303.3507599364515
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -12.582200714439676,
+          "ci95": [
+            -53.561521659612794,
+            24.849463670554627
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": 35.81988185545696,
+          "ci95": [
+            33.97947258345386,
+            37.5923431907857
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -73.53355643525305,
+          "ci95": [
+            -77.99060330747211,
+            -69.33398378646802
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -50.29587529423576,
+          "ci95": [
+            -94.48248815401296,
+            -10.642221070187313
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 252,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 4,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.02027261202601944,
+        "foot": 0.04983890351286386,
+        "joint": 0.041279647557530504
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.018743612161415464,
+        "foot": 0.046792237830231856,
+        "joint": 0.03887821938405972
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    },
+    "final_ema": {
+      "init_energy_means_mm2": {
+        "root_mm2": 561.126844282511,
+        "relative_foot_mm2": 230.435966900479,
+        "cross_mm2": -437.9161759523027,
+        "world_foot_mm2": 353.64663523068725
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 529.6933246749063,
+        "relative_foot_mm2": 249.97609750423572,
+        "cross_mm2": -481.94046849258393,
+        "world_foot_mm2": 297.72895368655816
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -31.433519607604595,
+          "ci95": [
+            -62.25983460834047,
+            -4.456482740013621
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": 19.540130603756744,
+          "ci95": [
+            18.326845524009606,
+            20.714387171342114
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -44.02429254028128,
+          "ci95": [
+            -47.053429198199964,
+            -41.26242834948502
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -55.91768154412914,
+          "ci95": [
+            -88.58875400368714,
+            -27.511403733552818
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 249,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 7,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.02027261202601944,
+        "foot": 0.04983890351286386,
+        "joint": 0.041279647557530504
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.01895646533375834,
+        "foot": 0.046944893674662994,
+        "joint": 0.03913747140177288
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    }
+  },
+  "t0_all": {
+    "final_raw": {
+      "init_energy_means_mm2": {
+        "root_mm2": 859.8245922698433,
+        "relative_foot_mm2": 215.74511838103945,
+        "cross_mm2": -366.47273776788023,
+        "world_foot_mm2": 709.0969728830025
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 891.9256230132548,
+        "relative_foot_mm2": 278.39070447921233,
+        "cross_mm2": -505.36182174754964,
+        "world_foot_mm2": 664.9545057449175
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": 32.10103074341161,
+          "ci95": [
+            -52.31496202427532,
+            135.2417369257864
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": 62.64558609817283,
+          "ci95": [
+            58.82911180222423,
+            65.97420273315336
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -138.88908397966935,
+          "ci95": [
+            -145.18838508058016,
+            -132.6415915557134
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -44.14246713808497,
+          "ci95": [
+            -132.13909655434284,
+            61.089736129566646
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 251,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 5,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.024914507172070395,
+        "foot": 0.058653222389693796,
+        "joint": 0.04760544629243664
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.024106077933538424,
+        "foot": 0.05895304742443837,
+        "joint": 0.04731439838360525
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    },
+    "final_ema": {
+      "init_energy_means_mm2": {
+        "root_mm2": 859.8245922698433,
+        "relative_foot_mm2": 215.74511838103945,
+        "cross_mm2": -366.47273776788023,
+        "world_foot_mm2": 709.0969728830025
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 851.2327030426601,
+        "relative_foot_mm2": 251.41027089004604,
+        "cross_mm2": -451.9044255076801,
+        "world_foot_mm2": 650.7385484250259
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -8.591889227183273,
+          "ci95": [
+            -60.427303543534926,
+            51.178852099176765
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": 35.66515250900657,
+          "ci95": [
+            33.15057128344007,
+            37.78442052102892
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -85.43168773979986,
+          "ci95": [
+            -89.77130357037142,
+            -81.26864803067625
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -58.358424457976554,
+          "ci95": [
+            -112.52280809533939,
+            3.013060639520691
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 248,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 8,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.024914507172070395,
+        "foot": 0.058653222389693796,
+        "joint": 0.04760544629243664
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.024246968656370833,
+        "foot": 0.05802972841047445,
+        "joint": 0.047081300246645655
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    }
+  },
+  "t24_partial": {
+    "final_raw": {
+      "init_energy_means_mm2": {
+        "root_mm2": 6017.0505063875635,
+        "relative_foot_mm2": 573.2209062443812,
+        "cross_mm2": -373.1306427224749,
+        "world_foot_mm2": 6217.140769909471
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 4433.934936697075,
+        "relative_foot_mm2": 559.8127493787541,
+        "cross_mm2": -478.89162200377206,
+        "world_foot_mm2": 4514.856064072057
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -1583.115569690488,
+          "ci95": [
+            -2570.276001371941,
+            -720.3235497163882
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": -13.40815686562723,
+          "ci95": [
+            -46.89703997270678,
+            15.877721077725944
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -105.76097928129721,
+          "ci95": [
+            -197.58848967351616,
+            -34.67816751109265
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -1702.2847058374127,
+          "ci95": [
+            -2712.9059964188023,
+            -809.6478341880079
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 152,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 104,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.0575554624520009,
+        "foot": 0.12386564446205736,
+        "joint": 0.09728018822352166
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.05061244534044813,
+        "foot": 0.11396360014987292,
+        "joint": 0.08826896039681736
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    },
+    "final_ema": {
+      "init_energy_means_mm2": {
+        "root_mm2": 6017.0505063875635,
+        "relative_foot_mm2": 573.2209062443812,
+        "cross_mm2": -373.1306427224749,
+        "world_foot_mm2": 6217.140769909471
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 4523.028528619909,
+        "relative_foot_mm2": 549.6215764547651,
+        "cross_mm2": -448.08530208266234,
+        "world_foot_mm2": 4624.564802992012
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -1494.021977767654,
+          "ci95": [
+            -2246.6089854531074,
+            -838.0432679371684
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": -23.59932978961623,
+          "ci95": [
+            -51.9071688216217,
+            2.480525654854511
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -74.95465936018742,
+          "ci95": [
+            -144.71793178787138,
+            -19.07015159290308
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -1592.5759669174577,
+          "ci95": [
+            -2366.798805417868,
+            -909.954903708152
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 130,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 126,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.0575554624520009,
+        "foot": 0.12386564446205736,
+        "joint": 0.09728018822352166
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.05136660352945906,
+        "foot": 0.11489548917234058,
+        "joint": 0.08916071554995139
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    }
+  },
+  "t24_all": {
+    "final_raw": {
+      "init_energy_means_mm2": {
+        "root_mm2": 228470.6969123896,
+        "relative_foot_mm2": 9110.998608561347,
+        "cross_mm2": 892.1188548917276,
+        "world_foot_mm2": 238473.81437584266
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 226325.59551711552,
+        "relative_foot_mm2": 9293.982082895694,
+        "cross_mm2": 777.861691366714,
+        "world_foot_mm2": 236397.4392913779
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -2145.1013952741087,
+          "ci95": [
+            -10509.311318041031,
+            5612.246298987201
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": 182.98347433434955,
+          "ci95": [
+            40.372114592444284,
+            327.43512197781797
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -114.25716352501394,
+          "ci95": [
+            -447.25952556500107,
+            194.28616804423459
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -2076.375084464773,
+          "ci95": [
+            -10392.961778767542,
+            5698.460350974001
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 189,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 67,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.21619923860998824,
+        "foot": 0.40989130825619213,
+        "joint": 0.3172745584452059
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.21744008832320105,
+        "foot": 0.41099465370643884,
+        "joint": 0.31832934843259864
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    },
+    "final_ema": {
+      "init_energy_means_mm2": {
+        "root_mm2": 228470.6969123896,
+        "relative_foot_mm2": 9110.998608561347,
+        "cross_mm2": 892.1188548917276,
+        "world_foot_mm2": 238473.81437584266
+      },
+      "rd_energy_means_mm2": {
+        "root_mm2": 226957.08479552527,
+        "relative_foot_mm2": 9187.864771155979,
+        "cross_mm2": 817.6152622710374,
+        "world_foot_mm2": 236962.56482895228
+      },
+      "energy_contrasts_mm2": {
+        "root_mm2": {
+          "rd_minus_init_mean": -1513.6121168643233,
+          "ci95": [
+            -4909.791041736315,
+            1562.308868571906
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "relative_foot_mm2": {
+          "rd_minus_init_mean": 76.86616259463399,
+          "ci95": [
+            15.471039747032792,
+            141.65571276942669
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "cross_mm2": {
+          "rd_minus_init_mean": -74.5035926206904,
+          "ci95": [
+            -209.259755000629,
+            58.731616568401996
+          ],
+          "n": 256,
+          "clusters": 247
+        },
+        "world_foot_mm2": {
+          "rd_minus_init_mean": -1511.2495468903803,
+          "ci95": [
+            -4909.3804533870425,
+            1577.4985890311177
+          ],
+          "n": 256,
+          "clusters": 247
+        }
+      },
+      "root_relative_foot_rmse_worse_count": 179,
+      "root_relative_foot_rmse_equal_count": 0,
+      "root_relative_foot_rmse_better_count": 77,
+      "scalar_velocity_rmse_init_means_m_s": {
+        "root": 0.21619923860998824,
+        "foot": 0.40989130825619213,
+        "joint": 0.3172745584452059
+      },
+      "scalar_velocity_rmse_rd_means_m_s": {
+        "root": 0.21658891183324158,
+        "foot": 0.41033062092901673,
+        "joint": 0.31765799841377884
+      },
+      "velocity_residual_decomposition_available": false,
+      "n_motions": 256
+    }
+  }
+}
