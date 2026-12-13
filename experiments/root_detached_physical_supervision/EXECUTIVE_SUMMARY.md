@@ -1,6 +1,6 @@
 # Executive summary — root-detached physical supervision
 
-**Status:** implementation preflight passed; training is pending/running.
+**Status:** preflight passed; training continues after resuming from the saved +1,000 checkpoint.
 
 The single new arm starts from the official pretrained vanilla MARDM-DDPM-XL
 EMA checkpoint, retains the original epsilon-prediction objective and frozen
@@ -20,6 +20,13 @@ Native endpoint reconstruction matched the repository epsilon-to-clean
 formula (50-step cosine schedule, `alpha_bar[0]=0.9982524865`) within
 `1.21e-6` maximum absolute error. Earlier PhysMARD findings are documented
 with their lineage limitations; they are not matched controls for this arm.
+
+A two-seed, 64-motion native-generation screen at +3,000 found no resolved
+EMA changes in the B6 ankle/toe sticking-speed proxy, high-frequency jitter,
+root–foot cancellation, penetration or root travel. The raw screen was mixed
+and had higher distal-foot penetration. The screen uses an ankle/toe proxy
+instead of posterior mesh support geometry and has no semantic evaluation.
+See [`VALIDATION_3000_SCREENING.md`](VALIDATION_3000_SCREENING.md).
 
 **Decision:** no foundation or supervision decision yet. Await training
 milestones and matched held-out plus native-generation evaluation. See

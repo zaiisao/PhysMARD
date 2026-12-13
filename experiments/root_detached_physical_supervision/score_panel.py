@@ -137,11 +137,20 @@ def main():
     for name, rows in scored.items():
         summary["archives"][name] = {k: norm_stats([r[k] for r in rows if r.get(k) is not None]) for k in keys}
     names = list(scored)
-    if len(names) == 2:
-        a, b = names
-        for k in keys:
-            summary["paired_contrasts"][f"{a}_minus_{b}"] = summary["paired_contrasts"].get(f"{a}_minus_{b}", {})
-            summary["paired_contrasts"][f"{a}_minus_{b}"][k] = paired_bootstrap(scored[a], scored[b], k)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            # Pair only arrays with identical seed and panel size/order.
+            def seed_of(n):
+                for part in n.split("_"):
+                    if part.startswith("seed"):
+                        return part
+                return None
+            if seed_of(a) != seed_of(b):
+                continue
+            key = f"{a}_minus_{b}"
+            summary["paired_contrasts"][key] = {}
+            for metric in keys:
+                summary["paired_contrasts"][key][metric] = paired_bootstrap(scored[a], scored[b], metric)
     args.output.mkdir(parents=True, exist_ok=True)
     for name, rows in scored.items():
         out_csv = args.output / f"{name}_per_motion.csv"

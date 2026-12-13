@@ -1,0 +1,150 @@
+{
+  "ema_mardm": {
+    "b6_sticking_weighted_ankle_toe_proxy_speed_m_s": {
+      "mean_arm_minus_init": -0.008295249281218275,
+      "median": -0.0006247647106647491,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.04021866243274417,
+        0.015733608158188875
+      ]
+    },
+    "b6_sticking_probability_mean": {
+      "mean_arm_minus_init": -0.0023390211810578876,
+      "median": -0.0010320283472537994,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.006300611491444385,
+        0.0017975008485436208
+      ]
+    },
+    "b6_sticking_weighted_root_foot_cancellation_efficiency": {
+      "mean_arm_minus_init": 0.008537291490938514,
+      "median": 0.0023513436317443848,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.013227481544890906,
+        0.03354349775472657
+      ]
+    },
+    "high_frequency_foot_jitter_rms_m": {
+      "mean_arm_minus_init": -0.0013062783239183142,
+      "median": 0.00023871518922572062,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.0052043869658942145,
+        0.0010065636981237867
+      ]
+    },
+    "root_travel_m": {
+      "mean_arm_minus_init": 0.03221848048269749,
+      "median": 0.032628387212753296,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.070418887847336,
+        0.13463665184099227
+      ]
+    },
+    "root_speed_m_s_mean": {
+      "mean_arm_minus_init": 0.009552397561492398,
+      "median": 0.0047458261251449585,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.00606170523824403,
+        0.025481532597768825
+      ]
+    },
+    "near_floor_foot_speed_m_s": {
+      "mean_arm_minus_init": -0.012516924907686189,
+      "median": 0.0008615106344223022,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.04916799202037509,
+        0.015458136607776396
+      ]
+    },
+    "foot_joint_penetration_below_5mm_fraction": {
+      "mean_arm_minus_init": -0.00016677157515823158,
+      "median": 0.0,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.0009261501860241644,
+        0.0004793377983147568
+      ]
+    },
+    "pose_amplitude_root_relative_rms_m": {
+      "mean_arm_minus_init": 0.0004306177143007517,
+      "median": 0.00029237568378448486,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.00017995801754295824,
+        0.0012045290670357647
+      ]
+    }
+  },
+  "mardm": {
+    "b6_sticking_weighted_ankle_toe_proxy_speed_m_s": {
+      "mean_arm_minus_init": -0.04720576058025472,
+      "median": 0.00012576580047607422,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.1104297810990829,
+        0.0012237569579156117
+      ]
+    },
+    "b6_sticking_probability_mean": {
+      "mean_arm_minus_init": -0.004928728775638547,
+      "median": 0.000723923381883651,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.010617411207871186,
+        0.0004851323193527448
+      ]
+    },
+    "b6_sticking_weighted_root_foot_cancellation_efficiency": {
+      "mean_arm_minus_init": 0.02358706167433411,
+      "median": 0.011742725968360901,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.007816238074155988,
+        0.05775191647262545
+      ]
+    },
+    "high_frequency_foot_jitter_rms_m": {
+      "mean_arm_minus_init": -0.0016208967202722977,
+      "median": 0.000572457008851582,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.008412922293800317,
+        0.0025194124004122237
+      ]
+    },
+    "root_travel_m": {
+      "mean_arm_minus_init": 0.17545530886854976,
+      "median": 0.03338482975959778,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.03175152180483565,
+        0.3855048148543575
+      ]
+    },
+    "root_speed_m_s_mean": {
+      "mean_arm_minus_init": 0.027364528854377568,
+      "median": 0.006149113178253174,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.0032971545100735967,
+        0.05930316923404463
+      ]
+    },
+    "near_floor_foot_speed_m_s": {
+      "mean_arm_minus_init": -0.033605105854803696,
+      "median": 0.0072359368205070496,
+      "ci95_motion_cluster_paired_seeds": [
+        -0.09556901977775852,
+        0.01732953487080523
+      ]
+    },
+    "foot_joint_penetration_below_5mm_fraction": {
+      "mean_arm_minus_init": 0.0017885180552496794,
+      "median": 0.0,
+      "ci95_motion_cluster_paired_seeds": [
+        0.0007722710580568711,
+        0.0028572408554881188
+      ]
+    },
+    "pose_amplitude_root_relative_rms_m": {
+      "mean_arm_minus_init": 0.0012227543629705906,
+      "median": 0.0010019540786743164,
+      "ci95_motion_cluster_paired_seeds": [
+        0.0003231736540328711,
+        0.002119912730995566
+      ]
+    }
+  }
+}

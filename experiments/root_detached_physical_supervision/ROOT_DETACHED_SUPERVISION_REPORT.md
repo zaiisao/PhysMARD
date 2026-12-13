@@ -90,8 +90,18 @@ than independently reproduced here.
 ## Status and decision gate
 
 The experiment is configured for updates 0, 300, 1,000, 3,000 and 10,000.
-This document is updated with measured milestone outcomes. At present, the
-scientific question—whether root-detached supervision improves native
-root–limb coordination without suppressing movement—remains open. The
-independent native-generation evaluation and matched held-out reconstruction
-results are required before a recommendation.
+The +300 and +1,000 checkpoints are saved. A fixed-panel +1,000 generation
+screen and a two-seed raw/EMA +3,000 generation screen are complete; see
+[`VALIDATION_1000_SCREENING.md`](VALIDATION_1000_SCREENING.md) and
+[`VALIDATION_3000_SCREENING.md`](VALIDATION_3000_SCREENING.md). The initial
+trainer process stopped after update 1,716 without a later checkpoint. Its
+full log was preserved, and exact continuation restarted from +1,000; the
+uncheckpointed 1,001–1,716 updates were replayed. The current process is
+continuing toward +10,000.
+
+Early EMA native-generation differences at +3,000 are small and unresolved;
+the raw screen is mixed and includes higher distal-foot penetration. No
+semantic metrics or matched held-out denoising reconstruction evaluation has
+been run yet. The scientific question—whether root-detached supervision
+improves native root–limb coordination without suppressing movement—remains
+open, and these screens do not support a recommendation.

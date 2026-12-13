@@ -1,0 +1,49 @@
+{
+  "status": "completed_screening",
+  "panel": "HumanML3D dev_panel_256 first 64, immutable panel order",
+  "panel_count": 64,
+  "seeds": [
+    712046,
+    712047
+  ],
+  "sampler": {
+    "mar_iterations": 18,
+    "cfg": 4.5,
+    "temperature": 1.0,
+    "batch_size": 8
+  },
+  "training_concurrent": true,
+  "arrays": [
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step000000_ema_mardm_seed712046_n64.npz",
+      "bytes": 2398754,
+      "sha256": "52328a8c7c5b59429e6b0aba11af1796e27d71803e8034ebcc38ff278df3ba98"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step000000_ema_mardm_seed712047_n64.npz",
+      "bytes": 2398849,
+      "sha256": "4b882fb46e11e26a351c5c4e08b29499abc377c47ae2b08684d0b73891b1e37f"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step003000_mardm_seed712046_n64.npz",
+      "bytes": 2398085,
+      "sha256": "92b2fbd53030cebb90b8b4030a2a1ec204f3f37d8bd9f8db40ec0737c8a7754a"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step003000_mardm_seed712047_n64.npz",
+      "bytes": 2397960,
+      "sha256": "c2b9d921ebef179fac81dda5aa740a77c168d3866d8fd886510a11034b66adaa"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step003000_ema_mardm_seed712046_n64.npz",
+      "bytes": 2398598,
+      "sha256": "e80b5f8bc0ebe3a128c745ae0f8e052d7d32cc6c72dc9477ce14367455b3446d"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/generations/step003000_ema_mardm_seed712047_n64.npz",
+      "bytes": 2398542,
+      "sha256": "d6e4708df00880af07fd12b31ddc6f9c9efebac3ecbf55e8705bfea0c67e5405"
+    }
+  ],
+  "scoring": "frozen B6 contact-state posterior plus B6-independent geometry; ankle/toe proxy for support trajectory"
+}
