@@ -1,0 +1,943 @@
+{
+  "source": "/home/sogang/.codex/worktrees/cfg-jacobian-guidance/MARDM/experiments/from_scratch/diagnostics/cfg_jacobian_guidance/source_archive/cfg_gn_results.json",
+  "observations": 48,
+  "reanalysis_note": "Descriptive reaggregation of supplied rows; no raw model/assets or independent parity run.",
+  "comparisons": {
+    "8": {
+      "first_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.5001794397830963,
+          "source_motion_cluster_bootstrap_95": [
+            -1.3690503239631653,
+            0.04069751501083374
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.020601928234100342,
+          "source_motion_cluster_bootstrap_95": [
+            -0.010591864585876465,
+            0.07459884881973267
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.010096147656440735,
+          "source_motion_cluster_bootstrap_95": [
+            -0.06241635978221893,
+            0.03695946931838989
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.08132380247116089,
+          "source_motion_cluster_bootstrap_95": [
+            -0.9898829162120819,
+            1.1611433327198029
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.8977718353271484,
+          "source_motion_cluster_bootstrap_95": [
+            -2.5802459716796875,
+            0.058483123779296875
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.007184728980064392,
+          "source_motion_cluster_bootstrap_95": [
+            0.00035244226455688477,
+            0.0140170156955719
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_0.1_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -6.6277008056640625,
+          "source_motion_cluster_bootstrap_95": [
+            -9.867500960826874,
+            -3.624247133731842
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.1447206735610962,
+          "source_motion_cluster_bootstrap_95": [
+            -0.3034268617630005,
+            -0.05163407325744629
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.43175889551639557,
+          "source_motion_cluster_bootstrap_95": [
+            -0.5748667418956757,
+            -0.2941442281007767
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.7820690423250198,
+          "source_motion_cluster_bootstrap_95": [
+            -3.9196462631225586,
+            1.3223760426044464
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -14.448736190795898,
+          "source_motion_cluster_bootstrap_95": [
+            -21.663028717041016,
+            -7.540290832519531
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.017624959349632263,
+          "source_motion_cluster_bootstrap_95": [
+            0.0068009644746780396,
+            0.026490509510040283
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_1_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -6.6407909244298935,
+          "source_motion_cluster_bootstrap_95": [
+            -9.896175131201744,
+            -3.632121205329895
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.14195770025253296,
+          "source_motion_cluster_bootstrap_95": [
+            -0.2945699095726013,
+            -0.05346417427062988
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.4400569349527359,
+          "source_motion_cluster_bootstrap_95": [
+            -0.5821733176708221,
+            -0.29839546978473663
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.7359180748462677,
+          "source_motion_cluster_bootstrap_95": [
+            -3.875445991754532,
+            1.3481506705284119
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -14.86053466796875,
+          "source_motion_cluster_bootstrap_95": [
+            -21.935546875,
+            -7.879341125488281
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.020629912614822388,
+          "source_motion_cluster_bootstrap_95": [
+            0.008921682834625244,
+            0.03146517276763916
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_10_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -6.641607001423836,
+          "source_motion_cluster_bootstrap_95": [
+            -9.898051515221596,
+            -3.6329528987407684
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.14164412021636963,
+          "source_motion_cluster_bootstrap_95": [
+            -0.29356682300567627,
+            -0.05367326736450195
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.4409237802028656,
+          "source_motion_cluster_bootstrap_95": [
+            -0.58293217420578,
+            -0.29882124066352844
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.7309339940547943,
+          "source_motion_cluster_bootstrap_95": [
+            -3.8704162538051605,
+            1.350771188735962
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -14.90471076965332,
+          "source_motion_cluster_bootstrap_95": [
+            -21.963552474975586,
+            -7.916629791259766
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.02096666395664215,
+          "source_motion_cluster_bootstrap_95": [
+            0.009176567196846008,
+            0.03202351927757263
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_1_scale": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.25298723578453064,
+          "source_motion_cluster_bootstrap_95": [
+            -0.4881916642189026,
+            -0.11236125230789185
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.8533413410186768,
+          "source_motion_cluster_bootstrap_95": [
+            -2.2241194248199463,
+            -0.1257929801940918
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.2283523976802826,
+          "source_motion_cluster_bootstrap_95": [
+            -0.47175952792167664,
+            -0.07543879747390747
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.23251532018184662,
+          "source_motion_cluster_bootstrap_95": [
+            -0.4794565588235855,
+            -0.09475886821746826
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -29.58421516418457,
+          "source_motion_cluster_bootstrap_95": [
+            -73.23088455200195,
+            -4.307598114013672
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.1977628469467163,
+          "source_motion_cluster_bootstrap_95": [
+            -0.42579062283039093,
+            -0.060105547308921814
+          ],
+          "unit": "archive_native_unit"
+        }
+      }
+    },
+    "24": {
+      "first_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.24836808443069458,
+          "source_motion_cluster_bootstrap_95": [
+            -0.5456733107566833,
+            0.04893714189529419
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.006100296974182129,
+          "source_motion_cluster_bootstrap_95": [
+            -0.015509843826293945,
+            0.0033092498779296875
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.01275421679019928,
+          "source_motion_cluster_bootstrap_95": [
+            -0.03367158770561218,
+            0.008163154125213623
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.025417178869247437,
+          "source_motion_cluster_bootstrap_95": [
+            -0.17556166648864746,
+            0.19639593362808228
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.21599388122558594,
+          "source_motion_cluster_bootstrap_95": [
+            -0.47699928283691406,
+            0.04501152038574219
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.0008616894483566284,
+          "source_motion_cluster_bootstrap_95": [
+            0.00010088086128234863,
+            0.0016224980354309082
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_0.1_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -6.632632821798325,
+          "source_motion_cluster_bootstrap_95": [
+            -9.160178989171982,
+            -4.105086654424667
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.12673306465148926,
+          "source_motion_cluster_bootstrap_95": [
+            -0.2987629175186157,
+            -0.031291842460632324
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.43062297999858856,
+          "source_motion_cluster_bootstrap_95": [
+            -0.5973128378391266,
+            -0.26393312215805054
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.4707337468862534,
+          "source_motion_cluster_bootstrap_95": [
+            -4.376100063323975,
+            -0.5653674304485321
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -5.3531317710876465,
+          "source_motion_cluster_bootstrap_95": [
+            -6.323710918426514,
+            -4.659135818481445
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.006931498646736145,
+          "source_motion_cluster_bootstrap_95": [
+            -0.03518472611904144,
+            0.014567136764526367
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_1_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -6.6698548793792725,
+          "source_motion_cluster_bootstrap_95": [
+            -9.227344274520874,
+            -4.112365484237671
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.12810146808624268,
+          "source_motion_cluster_bootstrap_95": [
+            -0.30206072330474854,
+            -0.030415773391723633
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.43622346222400665,
+          "source_motion_cluster_bootstrap_95": [
+            -0.6071964502334595,
+            -0.26525047421455383
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.436244174838066,
+          "source_motion_cluster_bootstrap_95": [
+            -4.325632601976395,
+            -0.5468557476997375
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -5.411373615264893,
+          "source_motion_cluster_bootstrap_95": [
+            -6.396878242492676,
+            -4.6521315574646
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.006874993443489075,
+          "source_motion_cluster_bootstrap_95": [
+            -0.039297133684158325,
+            0.0170317143201828
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_10_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -6.673218712210655,
+          "source_motion_cluster_bootstrap_95": [
+            -9.23351165652275,
+            -4.11292576789856
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.12824201583862305,
+          "source_motion_cluster_bootstrap_95": [
+            -0.30238914489746094,
+            -0.030319690704345703
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.43678492307662964,
+          "source_motion_cluster_bootstrap_95": [
+            -0.6082246005535126,
+            -0.2653452455997467
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.4323174357414246,
+          "source_motion_cluster_bootstrap_95": [
+            -4.319860905408859,
+            -0.5447739660739899
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -5.416795015335083,
+          "source_motion_cluster_bootstrap_95": [
+            -6.402218818664551,
+            -4.6519529819488525
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.006867498159408569,
+          "source_motion_cluster_bootstrap_95": [
+            -0.03966490924358368,
+            0.017208710312843323
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_1_scale": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.08797913789749146,
+          "source_motion_cluster_bootstrap_95": [
+            -0.11460918188095093,
+            -0.047763049602508545
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.09701943397521973,
+          "source_motion_cluster_bootstrap_95": [
+            -0.13495028018951416,
+            -0.04454910755157471
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.07047784328460693,
+          "source_motion_cluster_bootstrap_95": [
+            -0.1165098249912262,
+            -0.0288865864276886
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.09081658720970154,
+          "source_motion_cluster_bootstrap_95": [
+            -0.13359084725379944,
+            -0.04350477457046509
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -3.7251179218292236,
+          "source_motion_cluster_bootstrap_95": [
+            -5.645351409912109,
+            -1.4618165493011475
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.06395970284938812,
+          "source_motion_cluster_bootstrap_95": [
+            -0.09650400280952454,
+            -0.02777738869190216
+          ],
+          "unit": "archive_native_unit"
+        }
+      }
+    },
+    "41": {
+      "first_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.10114677250385284,
+          "source_motion_cluster_bootstrap_95": [
+            -0.2953553944826126,
+            0.0026244819164276123
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.0006485581398010254,
+          "source_motion_cluster_bootstrap_95": [
+            -0.00042831897735595703,
+            0.002461254596710205
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.010683216154575348,
+          "source_motion_cluster_bootstrap_95": [
+            4.056096076965332e-05,
+            0.0316053107380867
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.087234266102314,
+          "source_motion_cluster_bootstrap_95": [
+            -0.2779321148991585,
+            0.018505722284317017
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.010535120964050293,
+          "source_motion_cluster_bootstrap_95": [
+            -0.009205102920532227,
+            0.03751099109649658
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.00014826655387878418,
+          "source_motion_cluster_bootstrap_95": [
+            -3.6954879760742188e-06,
+            0.0003705024719238281
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_0.1_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -1.1138525940477848,
+          "source_motion_cluster_bootstrap_95": [
+            -2.2384601198136806,
+            -0.5048498958349228
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.006226956844329834,
+          "source_motion_cluster_bootstrap_95": [
+            -0.02089548110961914,
+            0.05056864023208618
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.010133046656847,
+          "source_motion_cluster_bootstrap_95": [
+            -0.05091042071580887,
+            0.030222512781620026
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.0503969378769398,
+          "source_motion_cluster_bootstrap_95": [
+            -2.9189229235053062,
+            -1.1818709522485733
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.674707293510437,
+          "source_motion_cluster_bootstrap_95": [
+            -6.942442774772644,
+            -0.3012213706970215
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.14050759375095367,
+          "source_motion_cluster_bootstrap_95": [
+            -0.41159969568252563,
+            -0.001934140920639038
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_1_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -1.1136712655425072,
+          "source_motion_cluster_bootstrap_95": [
+            -2.2377364113926888,
+            -0.5037389695644379
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.01228189468383789,
+          "source_motion_cluster_bootstrap_95": [
+            -0.021462321281433105,
+            0.06939899921417236
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.011683300137519836,
+          "source_motion_cluster_bootstrap_95": [
+            -0.05353429913520813,
+            0.029260501265525818
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.0470110476017,
+          "source_motion_cluster_bootstrap_95": [
+            -2.9175257831811905,
+            -1.1764963120222092
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.890239715576172,
+          "source_motion_cluster_bootstrap_95": [
+            -7.2958972454071045,
+            -0.3810694217681885
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.14692766219377518,
+          "source_motion_cluster_bootstrap_95": [
+            -0.43037813901901245,
+            -0.001816481351852417
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_10_equal": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -1.1135285273194313,
+          "source_motion_cluster_bootstrap_95": [
+            -2.2372202053666115,
+            -0.503590777516365
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": 0.01418381929397583,
+          "source_motion_cluster_bootstrap_95": [
+            -0.021521329879760742,
+            0.07516759634017944
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.011663433164358139,
+          "source_motion_cluster_bootstrap_95": [
+            -0.053808219730854034,
+            0.02931338921189308
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.0459284894168377,
+          "source_motion_cluster_bootstrap_95": [
+            -2.916174814105034,
+            -1.1756821647286415
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -2.9195051193237305,
+          "source_motion_cluster_bootstrap_95": [
+            -7.336152791976929,
+            -0.39272499084472656
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.1475246325135231,
+          "source_motion_cluster_bootstrap_95": [
+            -0.43226490914821625,
+            -0.0016621649265289307
+          ],
+          "unit": "archive_native_unit"
+        }
+      },
+      "gn_1_scale": {
+        "stick": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.034034743905067444,
+          "source_motion_cluster_bootstrap_95": [
+            -0.044977426528930664,
+            -0.026141777634620667
+          ],
+          "unit": "mm"
+        },
+        "near": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.02297663688659668,
+          "source_motion_cluster_bootstrap_95": [
+            -0.04790174961090088,
+            -0.005682706832885742
+          ],
+          "unit": "mm"
+        },
+        "root_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.033834297209978104,
+          "source_motion_cluster_bootstrap_95": [
+            -0.05365242063999176,
+            -0.015682164579629898
+          ],
+          "unit": "archive_native_unit"
+        },
+        "relative_response": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.08969991654157639,
+          "source_motion_cluster_bootstrap_95": [
+            -0.15314649045467377,
+            -0.04473460465669632
+          ],
+          "unit": "archive_native_unit"
+        },
+        "joint_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -1.1713765859603882,
+          "source_motion_cluster_bootstrap_95": [
+            -1.8343424797058105,
+            -0.5639535188674927
+          ],
+          "unit": "archive_native_unit"
+        },
+        "acc_change": {
+          "n_observations": 16,
+          "n_source_motions": 4,
+          "mean_delta": -0.07447739690542221,
+          "source_motion_cluster_bootstrap_95": [
+            -0.11517895758152008,
+            -0.04328001290559769
+          ],
+          "unit": "archive_native_unit"
+        }
+      }
+    }
+  }
+}
