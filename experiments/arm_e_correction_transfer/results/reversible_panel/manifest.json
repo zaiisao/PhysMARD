@@ -1,0 +1,15 @@
+{
+  "checkpoint": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/checkpoints/step010000.tar",
+  "checkpoint_sha256": "74904883acb57a66f7d3c1a3ca8882a774ce2c5f85dff1b19df0059c0bfb8ff0",
+  "weight_key": "mardm (raw)",
+  "optimizer_state": "opt_mardm from the same step010000.tar",
+  "optimizer": "AdamW inherited moments; lr 2e-6 before scale; betas (0.9, 0.99); eps 1e-8; weight_decay 1e-5",
+  "update_scale": 1.0,
+  "rng_seed": 150911,
+  "motions": 5,
+  "splits": {"calibration": 5, "heldout": 5},
+  "matched_randomness": "each intervention reloads the same model and optimizer state and restores Python, NumPy, CPU and all CUDA RNG states; model, optimizer and RNG restoration checks passed",
+  "likelihood_weighting": "each added term set per motion so raw parameter gradient norm is 5% of the native gradient norm; not a calibrated probabilistic coefficient",
+  "update_arms": ["native-only", "unrestricted B6", "root-detached B6", "AE-projected clean-latent target"],
+  "limitations": "one matched stochastic input per motion; small exploratory panel; confidence intervals resample motion IDs"
+}

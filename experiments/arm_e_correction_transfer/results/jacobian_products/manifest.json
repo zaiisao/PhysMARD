@@ -1,0 +1,8 @@
+{
+  "method": "matrix-free VJP then JVP; no dense decoder Jacobian",
+  "device": "cuda:0",
+  "selected_heldout_count": 8,
+  "rows": 14,
+  "AE_frozen": true,
+  "B6_paths_fixed": true
+}

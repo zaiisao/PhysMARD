@@ -1,0 +1,134 @@
+{
+  "checkpoint": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/checkpoints/step010000.tar",
+  "checkpoint_total_it": 10000,
+  "optimizer": "saved RD AdamW state; lr=2e-6; beta=(.9,.99); epsilon 1e-8; wd=1e-5",
+  "update_scale": 1.0,
+  "base_learning_rate": 2e-06,
+  "physical_weight": "calibrated per objective to 5% of native parameter-gradient norm",
+  "seed": 150911,
+  "split": "heldout",
+  "array_index": 4,
+  "device": "cuda:2",
+  "restoration": "model, optimizer and RNG restored after every arm; final restoration exact by state_dict reload",
+  "restoration_verified": {
+    "model": true,
+    "optimizer": true,
+    "rng": true
+  },
+  "results": [
+    {
+      "method": "D0_native",
+      "panel_index": 82,
+      "motion_id": "012296",
+      "active_transitions": 78,
+      "lambda": 0.0,
+      "native_loss_pre": 0.023568296805024147,
+      "physical_loss_pre": -558.522705078125,
+      "native_loss_post": 0.0230211541056633,
+      "physical_loss_post": -558.3512573242188,
+      "grad_native_norm": null,
+      "grad_physical_norm": null,
+      "grad_ratio_weighted": 0.0,
+      "pre": {
+        "root_displacement_rmse_m": 0.03348355367779732,
+        "noncontact_displacement_rmse_m": 0.011396370828151703,
+        "foot_position_error_vs_AE_target_m": 0.0084860660135746,
+        "fixed_B6_nll": -558.522705078125
+      },
+      "post": {
+        "root_displacement_rmse_m": 0.033356521278619766,
+        "noncontact_displacement_rmse_m": 0.01127453614026308,
+        "foot_position_error_vs_AE_target_m": 0.008263632655143738,
+        "fixed_B6_nll": -558.3512573242188
+      },
+      "parameter_delta_rms": 6.215671125906958e-07
+    },
+    {
+      "method": "D1_unrestricted_B6",
+      "panel_index": 82,
+      "motion_id": "012296",
+      "active_transitions": 78,
+      "lambda": 1.430173800003253e-06,
+      "native_loss_pre": 0.023568296805024147,
+      "physical_loss_pre": -558.522705078125,
+      "native_loss_post": 0.02267623320221901,
+      "physical_loss_post": -563.6412353515625,
+      "grad_native_norm": 0.2658702176762341,
+      "grad_physical_norm": 9295.031753330588,
+      "grad_ratio_weighted": 0.05,
+      "pre": {
+        "root_displacement_rmse_m": 0.03348355367779732,
+        "noncontact_displacement_rmse_m": 0.011396370828151703,
+        "foot_position_error_vs_AE_target_m": 0.0084860660135746,
+        "fixed_B6_nll": -558.522705078125
+      },
+      "post": {
+        "root_displacement_rmse_m": 0.033225759863853455,
+        "noncontact_displacement_rmse_m": 0.01116133201867342,
+        "foot_position_error_vs_AE_target_m": 0.008182254619896412,
+        "fixed_B6_nll": -563.6412353515625
+      },
+      "parameter_delta_rms": 9.130880101495286e-07,
+      "incremental_vs_D0_root_rms_m": 0.00015941246238071471,
+      "incremental_vs_D0_foot_rms_m": 0.00016416872676927596
+    },
+    {
+      "method": "D2_root_detached_B6",
+      "panel_index": 82,
+      "motion_id": "012296",
+      "active_transitions": 78,
+      "lambda": 1.4842169814847644e-06,
+      "native_loss_pre": 0.023568296805024147,
+      "physical_loss_pre": -558.522705078125,
+      "native_loss_post": 0.022423088550567627,
+      "physical_loss_post": -568.4395751953125,
+      "grad_native_norm": 0.2658702176762341,
+      "grad_physical_norm": 8956.581854031405,
+      "grad_ratio_weighted": 0.05,
+      "pre": {
+        "root_displacement_rmse_m": 0.03348355367779732,
+        "noncontact_displacement_rmse_m": 0.011396370828151703,
+        "foot_position_error_vs_AE_target_m": 0.0084860660135746,
+        "fixed_B6_nll": -558.522705078125
+      },
+      "post": {
+        "root_displacement_rmse_m": 0.033010583370923996,
+        "noncontact_displacement_rmse_m": 0.01095941849052906,
+        "foot_position_error_vs_AE_target_m": 0.007998841814696789,
+        "fixed_B6_nll": -568.4395751953125
+      },
+      "parameter_delta_rms": 1.165215219177345e-06,
+      "incremental_vs_D0_root_rms_m": 0.00042412293259985745,
+      "incremental_vs_D0_foot_rms_m": 0.00042851644684560597
+    },
+    {
+      "method": "D3_projected_target",
+      "panel_index": 82,
+      "motion_id": "012296",
+      "active_transitions": 78,
+      "lambda": 1.865663887674361,
+      "native_loss_pre": 0.023568296805024147,
+      "physical_loss_pre": 0.0008301683701574802,
+      "native_loss_post": 0.022226348519325256,
+      "physical_loss_post": 0.000818234751932323,
+      "grad_native_norm": 0.2658702176762341,
+      "grad_physical_norm": 0.007125351448155381,
+      "grad_ratio_weighted": 0.05,
+      "pre": {
+        "root_displacement_rmse_m": 0.03348355367779732,
+        "noncontact_displacement_rmse_m": 0.011396370828151703,
+        "foot_position_error_vs_AE_target_m": 0.0084860660135746,
+        "fixed_B6_nll": -558.522705078125
+      },
+      "post": {
+        "root_displacement_rmse_m": 0.03281044960021973,
+        "noncontact_displacement_rmse_m": 0.010761944577097893,
+        "foot_position_error_vs_AE_target_m": 0.007812448777258396,
+        "fixed_B6_nll": -566.6754760742188
+      },
+      "parameter_delta_rms": 1.3749715536750694e-06,
+      "incremental_vs_D0_root_rms_m": 0.0006932880496606231,
+      "incremental_vs_D0_foot_rms_m": 0.0006945877685211599
+    }
+  ]
+}

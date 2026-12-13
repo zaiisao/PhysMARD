@@ -1,0 +1,19 @@
+{
+  "panel_manifest": "../panel_manifest.json",
+  "source_panel": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+  "panel_selection_seed": 91427,
+  "evaluation_seed": 83412,
+  "checkpoints": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/checkpoints/",
+  "checkpoint_sha256_manifest": "/disk4/jaehoon/MARDM/root_detached_physical_supervision/results/checkpoint_hashes.json",
+  "weight_keys": ["mardm", "ema_mardm"],
+  "updates": [0, 300, 1000, 3000, 10000],
+  "timesteps": [0, 24],
+  "mask_modes": ["partial", "all"],
+  "batch_size": 8,
+  "contact_path_seed_rule": "83412 + motion_index * 7919",
+  "denoising_input_seed_rule": "83412 + batch_start * 17 + timestep * 1009 + (500000 if all-mask else 0)",
+  "frame_rate_hz": 20,
+  "joint_coordinates": "metres in repository canonical 22-joint HumanML3D recovery",
+  "features": "physical HumanML3D RIC 67D; evaluated inputs use evaluation Mean/Std then are normalized with training Mean/Std before AE encode",
+  "metrics_note": "Error energies/cross terms reconstructed per motion before paired source-motion bootstrap; heading/local velocity uses discrete inclusion-exclusion decomposition."
+}

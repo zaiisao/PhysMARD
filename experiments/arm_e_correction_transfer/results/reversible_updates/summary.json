@@ -1,0 +1,170 @@
+{
+  "calibration_scale_1": {
+    "checkpoint_update": 10000,
+    "split": "calibration",
+    "update_scale": 1.0,
+    "restoration_verified": {
+      "model": true,
+      "optimizer": true,
+      "rng": true
+    },
+    "D0_native": {
+      "param_delta_rms": 9.302570234080202e-07,
+      "nll_delta_vs_D0": 0.0,
+      "target_foot_rmse_delta_vs_D0": 0.0,
+      "incremental_root_rms": null,
+      "incremental_foot_rms": null,
+      "lambda": 0.0
+    },
+    "D1_unrestricted_B6": {
+      "param_delta_rms": 1.3934287193207732e-06,
+      "nll_delta_vs_D0": -16.919342041015625,
+      "target_foot_rmse_delta_vs_D0": -4.416564479470253e-05,
+      "incremental_root_rms": 0.00012726215936709195,
+      "incremental_foot_rms": 0.00013462852803058922,
+      "lambda": 1.5429782345491744e-06
+    },
+    "D2_root_detached_B6": {
+      "param_delta_rms": 1.7439943456135463e-06,
+      "nll_delta_vs_D0": -30.416473388671875,
+      "target_foot_rmse_delta_vs_D0": -8.769705891609192e-05,
+      "incremental_root_rms": 0.00011283759522484615,
+      "incremental_foot_rms": 0.00013555912300944328,
+      "lambda": 1.6075704164635575e-06
+    },
+    "D3_projected_target": {
+      "param_delta_rms": 2.0179135896568565e-06,
+      "nll_delta_vs_D0": -23.158477783203125,
+      "target_foot_rmse_delta_vs_D0": -0.00016957148909568787,
+      "incremental_root_rms": 0.0002219930465798825,
+      "incremental_foot_rms": 0.00024514010874554515,
+      "lambda": 3.792316737579629
+    }
+  },
+  "calibration_scale_0p1": {
+    "checkpoint_update": 10000,
+    "split": "calibration",
+    "update_scale": 0.1,
+    "restoration_verified": {
+      "model": true,
+      "optimizer": true,
+      "rng": true
+    },
+    "D0_native": {
+      "param_delta_rms": 9.302936406232682e-08,
+      "nll_delta_vs_D0": 0.0,
+      "target_foot_rmse_delta_vs_D0": 0.0,
+      "incremental_root_rms": null,
+      "incremental_foot_rms": null,
+      "lambda": 0.0
+    },
+    "D1_unrestricted_B6": {
+      "param_delta_rms": 1.393452316717845e-07,
+      "nll_delta_vs_D0": 0.41583251953125,
+      "target_foot_rmse_delta_vs_D0": -5.720648914575577e-06,
+      "incremental_root_rms": 1.849192994995974e-05,
+      "incremental_foot_rms": 2.9793071007588878e-05,
+      "lambda": 1.5429782343938154e-06
+    },
+    "D2_root_detached_B6": {
+      "param_delta_rms": 1.7440140996717843e-07,
+      "nll_delta_vs_D0": -3.0576171875,
+      "target_foot_rmse_delta_vs_D0": -1.2346077710390091e-05,
+      "incremental_root_rms": 3.846760228043422e-05,
+      "incremental_foot_rms": 4.850260665989481e-05,
+      "lambda": 1.6075704140127615e-06
+    },
+    "D3_projected_target": {
+      "param_delta_rms": 2.0179324706449238e-07,
+      "nll_delta_vs_D0": -0.9842529296875,
+      "target_foot_rmse_delta_vs_D0": -5.681067705154419e-06,
+      "incremental_root_rms": 2.2130108845885843e-05,
+      "incremental_foot_rms": 3.7827110645594075e-05,
+      "lambda": 3.792316737579629
+    }
+  },
+  "heldout_scale_1": {
+    "checkpoint_update": 10000,
+    "split": "heldout",
+    "update_scale": 1.0,
+    "restoration_verified": {
+      "model": true,
+      "optimizer": true,
+      "rng": true
+    },
+    "D0_native": {
+      "param_delta_rms": 4.549198735283568e-07,
+      "nll_delta_vs_D0": 0.0,
+      "target_foot_rmse_delta_vs_D0": 0.0,
+      "incremental_root_rms": null,
+      "incremental_foot_rms": null,
+      "lambda": 0.0
+    },
+    "D1_unrestricted_B6": {
+      "param_delta_rms": 5.70829614987121e-07,
+      "nll_delta_vs_D0": -0.903564453125,
+      "target_foot_rmse_delta_vs_D0": -0.00013137981295585632,
+      "incremental_root_rms": 0.00020430142467375845,
+      "incremental_foot_rms": 0.0001973738835658878,
+      "lambda": 6.962000898907922e-07
+    },
+    "D2_root_detached_B6": {
+      "param_delta_rms": 7.00163839012125e-07,
+      "nll_delta_vs_D0": -2.94140625,
+      "target_foot_rmse_delta_vs_D0": -0.0002463501878082752,
+      "incremental_root_rms": 0.00040242268005385995,
+      "incremental_foot_rms": 0.00039067628677003086,
+      "lambda": 7.64202095247332e-07
+    },
+    "D3_projected_target": {
+      "param_delta_rms": 8.21588372028335e-07,
+      "nll_delta_vs_D0": -3.374267578125,
+      "target_foot_rmse_delta_vs_D0": -0.00028977030888199806,
+      "incremental_root_rms": 0.0004566245770547539,
+      "incremental_foot_rms": 0.00044966847053729,
+      "lambda": 1.0619571471260805
+    }
+  },
+  "calibration_scale_0p01": {
+    "checkpoint_update": 10000,
+    "split": "calibration",
+    "update_scale": 0.01,
+    "restoration_verified": {
+      "model": true,
+      "optimizer": true,
+      "rng": true
+    },
+    "D0_native": {
+      "param_delta_rms": 9.332099220352672e-09,
+      "nll_delta_vs_D0": 0.0,
+      "target_foot_rmse_delta_vs_D0": 0.0,
+      "incremental_root_rms": null,
+      "incremental_foot_rms": null,
+      "lambda": 0.0
+    },
+    "D1_unrestricted_B6": {
+      "param_delta_rms": 1.3952986332320087e-08,
+      "nll_delta_vs_D0": -1.26416015625,
+      "target_foot_rmse_delta_vs_D0": 9.386800229549408e-06,
+      "incremental_root_rms": 4.343717955634929e-05,
+      "incremental_foot_rms": 5.228032387094572e-05,
+      "lambda": 1.5429782325836166e-06
+    },
+    "D2_root_detached_B6": {
+      "param_delta_rms": 1.744989951815254e-08,
+      "nll_delta_vs_D0": 2.08123779296875,
+      "target_foot_rmse_delta_vs_D0": -6.3357874751091e-06,
+      "incremental_root_rms": 4.858850297750905e-05,
+      "incremental_foot_rms": 5.489414616022259e-05,
+      "lambda": 1.607570411445719e-06
+    },
+    "D3_projected_target": {
+      "param_delta_rms": 2.018807912245461e-08,
+      "nll_delta_vs_D0": 1.3006591796875,
+      "target_foot_rmse_delta_vs_D0": -2.15042382478714e-06,
+      "incremental_root_rms": 3.947846562368795e-05,
+      "incremental_foot_rms": 4.805246862815693e-05,
+      "lambda": 3.792316737579629
+    }
+  }
+}

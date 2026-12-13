@@ -1,0 +1,37 @@
+{
+  "relation": "L_z0_mse = ((1-alpha_bar_t)/alpha_bar_t) * L_epsilon_mse for corresponding deterministic targets and identical element reduction",
+  "epsilon_target": "(x_t - sqrt(alpha_bar_t) z_star)/sqrt(1-alpha_bar_t)",
+  "schedule": "repository cosine, 50 timesteps",
+  "rows": [
+    {
+      "timestep": 0,
+      "alpha_bar": 0.9982524864661346,
+      "epsilon_mse_multiplier_for_equal_z0_mse": 0.001750572683321494
+    },
+    {
+      "timestep": 1,
+      "alpha_bar": 0.9945699782379063,
+      "epsilon_mse_multiplier_for_equal_z0_mse": 0.005459667877482261
+    },
+    {
+      "timestep": 4,
+      "alpha_bar": 0.9720927371139692,
+      "epsilon_mse_multiplier_for_equal_z0_mse": 0.028708436778248424
+    },
+    {
+      "timestep": 9,
+      "alpha_bar": 0.8987059205995087,
+      "epsilon_mse_multiplier_for_equal_z0_mse": 0.11271104048465602
+    },
+    {
+      "timestep": 24,
+      "alpha_bar": 0.4938435904406377,
+      "epsilon_mse_multiplier_for_equal_z0_mse": 1.02493262919083
+    },
+    {
+      "timestep": 49,
+      "alpha_bar": 9.71193029871257e-07,
+      "epsilon_mse_multiplier_for_equal_z0_mse": 1029660.4259397658
+    }
+  ]
+}

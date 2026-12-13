@@ -1,0 +1,290 @@
+{
+  "calibration": {
+    "D1_unrestricted_B6": {
+      "fixed_nll_delta_vs_D0": {
+        "mean": -4.931182861328125,
+        "median": -2.0068359375,
+        "ci95_motion_bootstrap": [
+          -11.038177490234375,
+          -1.2662109375
+        ],
+        "n_motions": 5
+      },
+      "target_foot_rmse_delta_vs_D0": {
+        "mean": -5.168430507183075e-05,
+        "median": -8.283043280243874e-05,
+        "ci95_motion_bootstrap": [
+          -0.00013384902849793433,
+          5.583865568041802e-05
+        ],
+        "n_motions": 5
+      },
+      "incremental_root_rms_m": {
+        "mean": 0.0002082845545373857,
+        "median": 0.00015753638581372797,
+        "ci95_motion_bootstrap": [
+          0.00013937184994574636,
+          0.00028024156679748463
+        ],
+        "n_motions": 5
+      },
+      "incremental_foot_rms_m": {
+        "mean": 0.00021572461700998248,
+        "median": 0.00017644597392063588,
+        "ci95_motion_bootstrap": [
+          0.00014557707181666045,
+          0.0002888734365114942
+        ],
+        "n_motions": 5
+      },
+      "parameter_delta_rms": {
+        "mean": 7.650015721079001e-07,
+        "median": 6.854442885092551e-07,
+        "ci95_motion_bootstrap": [
+          5.486108658918743e-07,
+          1.0855922544593683e-06
+        ],
+        "n_motions": 5
+      }
+    },
+    "D2_root_detached_B6": {
+      "fixed_nll_delta_vs_D0": {
+        "mean": -8.889739990234375,
+        "median": -3.994140625,
+        "ci95_motion_bootstrap": [
+          -19.847540283203124,
+          -2.741015625
+        ],
+        "n_motions": 5
+      },
+      "target_foot_rmse_delta_vs_D0": {
+        "mean": -0.00011932021006941796,
+        "median": -0.00012601213529706,
+        "ci95_motion_bootstrap": [
+          -0.00025588320568203926,
+          4.051718860864639e-05
+        ],
+        "n_motions": 5
+      },
+      "incremental_root_rms_m": {
+        "mean": 0.0003237805110984482,
+        "median": 0.00031872300314716995,
+        "ci95_motion_bootstrap": [
+          0.00019540935463737696,
+          0.0004521516675595194
+        ],
+        "n_motions": 5
+      },
+      "incremental_foot_rms_m": {
+        "mean": 0.0003375356493052095,
+        "median": 0.0003440755535848439,
+        "ci95_motion_bootstrap": [
+          0.0002109028515405953,
+          0.00046416844706982375
+        ],
+        "n_motions": 5
+      },
+      "parameter_delta_rms": {
+        "mean": 9.489321019271369e-07,
+        "median": 8.625834476509321e-07,
+        "ci95_motion_bootstrap": [
+          6.626221651475574e-07,
+          1.3565103397057106e-06
+        ],
+        "n_motions": 5
+      }
+    },
+    "D3_projected_target": {
+      "fixed_nll_delta_vs_D0": {
+        "mean": -7.586529541015625,
+        "median": -4.010498046875,
+        "ci95_motion_bootstrap": [
+          -15.593719482421875,
+          -2.445556640625
+        ],
+        "n_motions": 5
+      },
+      "target_foot_rmse_delta_vs_D0": {
+        "mean": -0.00015372084453701973,
+        "median": -0.00016957148909568787,
+        "ci95_motion_bootstrap": [
+          -0.00031667202711105347,
+          5.7067349553108214e-05
+        ],
+        "n_motions": 5
+      },
+      "incremental_root_rms_m": {
+        "mean": 0.0004123610560782254,
+        "median": 0.000355008989572525,
+        "ci95_motion_bootstrap": [
+          0.0002751994237769395,
+          0.0005551805952563882
+        ],
+        "n_motions": 5
+      },
+      "incremental_foot_rms_m": {
+        "mean": 0.0004276437743101269,
+        "median": 0.0003890595107804984,
+        "ci95_motion_bootstrap": [
+          0.00028636592323891816,
+          0.0005689216253813356
+        ],
+        "n_motions": 5
+      },
+      "parameter_delta_rms": {
+        "mean": 1.1084006904881222e-06,
+        "median": 1.020121700577242e-06,
+        "ci95_motion_bootstrap": [
+          7.714178852290327e-07,
+          1.5762296598415515e-06
+        ],
+        "n_motions": 5
+      }
+    }
+  },
+  "heldout": {
+    "D1_unrestricted_B6": {
+      "fixed_nll_delta_vs_D0": {
+        "mean": -3.76513671875,
+        "median": -3.65277099609375,
+        "ci95_motion_bootstrap": [
+          -5.88895263671875,
+          -1.64864501953125
+        ],
+        "n_motions": 5
+      },
+      "target_foot_rmse_delta_vs_D0": {
+        "mean": -9.157396852970124e-05,
+        "median": -8.13780352473259e-05,
+        "ci95_motion_bootstrap": [
+          -0.00014327317476272582,
+          -4.153270274400711e-05
+        ],
+        "n_motions": 5
+      },
+      "incremental_root_rms_m": {
+        "mean": 0.00014353137667058035,
+        "median": 0.00015941246238071471,
+        "ci95_motion_bootstrap": [
+          9.264855179935694e-05,
+          0.00019441420154180377
+        ],
+        "n_motions": 5
+      },
+      "incremental_foot_rms_m": {
+        "mean": 0.00015078186697792262,
+        "median": 0.00016416872676927596,
+        "ci95_motion_bootstrap": [
+          9.965715289581568e-05,
+          0.00020190658106002956
+        ],
+        "n_motions": 5
+      },
+      "parameter_delta_rms": {
+        "mean": 8.981901609651946e-07,
+        "median": 9.805737699730425e-07,
+        "ci95_motion_bootstrap": [
+          7.292722755190665e-07,
+          1.006698517881121e-06
+        ],
+        "n_motions": 5
+      }
+    },
+    "D2_root_detached_B6": {
+      "fixed_nll_delta_vs_D0": {
+        "mean": -6.1701904296875,
+        "median": -4.41168212890625,
+        "ci95_motion_bootstrap": [
+          -9.37249755859375,
+          -2.96788330078125
+        ],
+        "n_motions": 5
+      },
+      "target_foot_rmse_delta_vs_D0": {
+        "mean": -0.00017989939078688622,
+        "median": -0.0002463501878082752,
+        "ci95_motion_bootstrap": [
+          -0.00028488757088780404,
+          -7.07169994711876e-05
+        ],
+        "n_motions": 5
+      },
+      "incremental_root_rms_m": {
+        "mean": 0.00026966639561578634,
+        "median": 0.0003341484407428652,
+        "ci95_motion_bootstrap": [
+          0.00014188485802151262,
+          0.00039744793321006
+        ],
+        "n_motions": 5
+      },
+      "incremental_foot_rms_m": {
+        "mean": 0.00027967958158114925,
+        "median": 0.00037951787817291915,
+        "ci95_motion_bootstrap": [
+          0.00015577849408145993,
+          0.00040358066908083854
+        ],
+        "n_motions": 5
+      },
+      "parameter_delta_rms": {
+        "mean": 1.1409416647487044e-06,
+        "median": 1.2536041480591277e-06,
+        "ci95_motion_bootstrap": [
+          9.134927696609275e-07,
+          1.285010876609795e-06
+        ],
+        "n_motions": 5
+      }
+    },
+    "D3_projected_target": {
+      "fixed_nll_delta_vs_D0": {
+        "mean": -5.1484375,
+        "median": -3.921875,
+        "ci95_motion_bootstrap": [
+          -7.4524169921875,
+          -2.8444580078125
+        ],
+        "n_motions": 5
+      },
+      "target_foot_rmse_delta_vs_D0": {
+        "mean": -0.00023488067090511323,
+        "median": -0.00028977030888199806,
+        "ci95_motion_bootstrap": [
+          -0.0003707547672092915,
+          -9.698392823338508e-05
+        ],
+        "n_motions": 5
+      },
+      "incremental_root_rms_m": {
+        "mean": 0.0003580033444450237,
+        "median": 0.00037685033748857677,
+        "ci95_motion_bootstrap": [
+          0.00018067157070618124,
+          0.0005360448354622349
+        ],
+        "n_motions": 5
+      },
+      "incremental_foot_rms_m": {
+        "mean": 0.0003664775227662176,
+        "median": 0.0004166171420365572,
+        "ci95_motion_bootstrap": [
+          0.0001919291215017438,
+          0.0005410259240306914
+        ],
+        "n_motions": 5
+      },
+      "parameter_delta_rms": {
+        "mean": 1.3440510114899696e-06,
+        "median": 1.4793865035711167e-06,
+        "ci95_motion_bootstrap": [
+          1.074270079214852e-06,
+          1.5136007519843538e-06
+        ],
+        "n_motions": 5
+      }
+    }
+  },
+  "restoration_all_verified": true,
+  "scope": "single matched stochastic sample per motion, +10k RD raw checkpoint and saved AdamW moments; scale one; exploratory paired motion bootstrap"
+}

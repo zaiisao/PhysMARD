@@ -8,7 +8,33 @@
     "bone_length_max_change_m": 0.008085734077862285,
     "latent_delta_rms": 0.014646048657596071,
     "n_total": 8,
-    "n_with_contacts": 7
+    "n_with_contacts": 7,
+    "geometry_auxiliary": {
+      "support_floor_penetration_mean_m": {
+        "mean": 0.0063548482721671,
+        "n": 8
+      },
+      "fixed_contact_height_abs_mean_m": {
+        "mean": 0.009708205770168944,
+        "n": 7
+      },
+      "air_state_foot_speed_m_s_mean": {
+        "mean": 2.8376311302185058,
+        "n": 5
+      },
+      "all_foot_joint_speed_m_s_mean": {
+        "mean": 0.9379364876076579,
+        "n": 8
+      },
+      "bone_length_change_rms_m": {
+        "mean": 0.0011935882648685624,
+        "n": 8
+      },
+      "bone_length_change_max_m": {
+        "mean": 0.00855608284473415,
+        "n": 8
+      }
+    }
   },
   "C2_root_detached": {
     "speed_reduction_fraction": 0.2908120363667052,
@@ -19,7 +45,33 @@
     "bone_length_max_change_m": 0.007865382092339586,
     "latent_delta_rms": 0.015251246280968142,
     "n_total": 8,
-    "n_with_contacts": 7
+    "n_with_contacts": 7,
+    "geometry_auxiliary": {
+      "support_floor_penetration_mean_m": {
+        "mean": 0.006367012247210337,
+        "n": 8
+      },
+      "fixed_contact_height_abs_mean_m": {
+        "mean": 0.009715144655534158,
+        "n": 7
+      },
+      "air_state_foot_speed_m_s_mean": {
+        "mean": 2.838032913208008,
+        "n": 5
+      },
+      "all_foot_joint_speed_m_s_mean": {
+        "mean": 0.9388832389377058,
+        "n": 8
+      },
+      "bone_length_change_rms_m": {
+        "mean": 0.00124479328223965,
+        "n": 8
+      },
+      "bone_length_change_max_m": {
+        "mean": 0.008633328601717912,
+        "n": 8
+      }
+    }
   },
   "C3_ae_projected_target": {
     "speed_reduction_fraction": 0.09905602076897553,
@@ -30,7 +82,33 @@
     "bone_length_max_change_m": 0.0007266891854149571,
     "latent_delta_rms": 0.0016081445418031717,
     "n_total": 8,
-    "n_with_contacts": 7
+    "n_with_contacts": 7,
+    "geometry_auxiliary": {
+      "support_floor_penetration_mean_m": {
+        "mean": 0.005571980291279,
+        "n": 8
+      },
+      "fixed_contact_height_abs_mean_m": {
+        "mean": 0.008952944672533384,
+        "n": 7
+      },
+      "air_state_foot_speed_m_s_mean": {
+        "mean": 2.837489104270935,
+        "n": 5
+      },
+      "all_foot_joint_speed_m_s_mean": {
+        "mean": 0.9325196822173893,
+        "n": 8
+      },
+      "bone_length_change_rms_m": {
+        "mean": 6.903357370901038e-05,
+        "n": 8
+      },
+      "bone_length_change_max_m": {
+        "mean": 0.0008509308099746251,
+        "n": 8
+      }
+    }
   },
   "C3_armE_target": {
     "speed_reduction_fraction": -1.1296521615770134,
@@ -41,7 +119,33 @@
     "bone_length_max_change_m": 0.008128677095685643,
     "latent_delta_rms": 0.03105031193367067,
     "n_total": 8,
-    "n_with_contacts": 7
+    "n_with_contacts": 7,
+    "geometry_auxiliary": {
+      "support_floor_penetration_mean_m": {
+        "mean": 0.005270116002066012,
+        "n": 8
+      },
+      "fixed_contact_height_abs_mean_m": {
+        "mean": 0.00904941931366914,
+        "n": 7
+      },
+      "air_state_foot_speed_m_s_mean": {
+        "mean": 2.8359793186187745,
+        "n": 5
+      },
+      "all_foot_joint_speed_m_s_mean": {
+        "mean": 0.9534881571307778,
+        "n": 8
+      },
+      "bone_length_change_rms_m": {
+        "mean": 0.0018377557280472875,
+        "n": 8
+      },
+      "bone_length_change_max_m": {
+        "mean": 0.0108566060662269,
+        "n": 8
+      }
+    }
   },
   "C4_preserve": {
     "speed_reduction_fraction": -2.297748099394451,
@@ -52,6 +156,32 @@
     "bone_length_max_change_m": 0.009314794625554729,
     "latent_delta_rms": 0.03115937938647607,
     "n_total": 8,
-    "n_with_contacts": 7
+    "n_with_contacts": 7,
+    "geometry_auxiliary": {
+      "support_floor_penetration_mean_m": {
+        "mean": 0.005384399817557976,
+        "n": 8
+      },
+      "fixed_contact_height_abs_mean_m": {
+        "mean": 0.009171580563166273,
+        "n": 7
+      },
+      "air_state_foot_speed_m_s_mean": {
+        "mean": 2.8376641988754274,
+        "n": 5
+      },
+      "all_foot_joint_speed_m_s_mean": {
+        "mean": 0.9718500021845102,
+        "n": 8
+      },
+      "bone_length_change_rms_m": {
+        "mean": 0.0017588867776793876,
+        "n": 8
+      },
+      "bone_length_change_max_m": {
+        "mean": 0.011881982907652825,
+        "n": 8
+      }
+    }
   }
 }

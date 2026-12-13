@@ -1,0 +1,239 @@
+{
+  "source_panel": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+  "source_panel_sha256": "57f2f3bff82eed3e9f1784dc6c6a2d1df36fe74e0f3f2e51838a5ef09ed518f2",
+  "coordinate_transfer_array_archive": "/disk4/jaehoon/MARDM/arm_e_correction_transfer/coordinate_transfer/coordinate_transfer_arrays.npz",
+  "coordinate_transfer_array_sha256": "3fd0481417a7c89cb8eaca3d618bb920097aa105c9c6b18572ebfca67e4155c8",
+  "selection_seed": 91427,
+  "selected_count": 32,
+  "split_counts": {
+    "calibration": 24,
+    "heldout": 8
+  },
+  "motion_order": [
+    {
+      "panel_index": 19,
+      "motion_id": "005275",
+      "category": "jumping",
+      "length": 64,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 21,
+      "motion_id": "M006542",
+      "category": "running",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 23,
+      "motion_id": "M001305",
+      "category": "deliberate_foot_lift",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 46,
+      "motion_id": "007654",
+      "category": "walking",
+      "length": 100,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 56,
+      "motion_id": "002359",
+      "category": "deliberate_foot_lift",
+      "length": 112,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 59,
+      "motion_id": "M008199",
+      "category": "other",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 69,
+      "motion_id": "011199",
+      "category": "running",
+      "length": 84,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 72,
+      "motion_id": "010753",
+      "category": "deliberate_foot_lift",
+      "length": 108,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 82,
+      "motion_id": "012296",
+      "category": "walking",
+      "length": 80,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 86,
+      "motion_id": "003649",
+      "category": "walking",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 91,
+      "motion_id": "011301",
+      "category": "other",
+      "length": 184,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 92,
+      "motion_id": "M009606",
+      "category": "stationary",
+      "length": 136,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 97,
+      "motion_id": "000626",
+      "category": "deliberate_foot_lift",
+      "length": 196,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 111,
+      "motion_id": "M001130",
+      "category": "jumping",
+      "length": 104,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 113,
+      "motion_id": "001742",
+      "category": "dancing",
+      "length": 96,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 129,
+      "motion_id": "M006012",
+      "category": "other",
+      "length": 104,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 137,
+      "motion_id": "M000807",
+      "category": "jumping",
+      "length": 80,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 146,
+      "motion_id": "004489",
+      "category": "running",
+      "length": 44,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 150,
+      "motion_id": "M002301",
+      "category": "dancing",
+      "length": 64,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 154,
+      "motion_id": "012508",
+      "category": "stationary",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 160,
+      "motion_id": "000489",
+      "category": "stationary",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 176,
+      "motion_id": "M013529",
+      "category": "jumping",
+      "length": 160,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 182,
+      "motion_id": "005359",
+      "category": "running",
+      "length": 84,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 186,
+      "motion_id": "004786",
+      "category": "running",
+      "length": 52,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 190,
+      "motion_id": "M011089",
+      "category": "dancing",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 192,
+      "motion_id": "M005597",
+      "category": "walking",
+      "length": 172,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 200,
+      "motion_id": "M005462",
+      "category": "other",
+      "length": 56,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 209,
+      "motion_id": "M011956",
+      "category": "walking",
+      "length": 112,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 212,
+      "motion_id": "M006588",
+      "category": "stationary",
+      "length": 72,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 217,
+      "motion_id": "013804",
+      "category": "dancing",
+      "length": 196,
+      "split": "calibration"
+    },
+    {
+      "panel_index": 241,
+      "motion_id": "008617",
+      "category": "jumping",
+      "length": 196,
+      "split": "heldout"
+    },
+    {
+      "panel_index": 249,
+      "motion_id": "012187",
+      "category": "dancing",
+      "length": 196,
+      "split": "calibration"
+    }
+  ],
+  "contact_path_seed_rule": "8137 + original source panel index for coordinate transfer; one fixed B6 posterior draw per source motion"
+}
