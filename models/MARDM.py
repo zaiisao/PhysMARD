@@ -288,7 +288,7 @@ class MARDM(nn.Module):
     def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False,
                          contact=None, mar_index=0, mar_steps=18, cfg_schedule=None,
                          guidance_recorder=None, cfg_intervention=None,
-                         transition_callback=None):
+                         transition_callback=None, cfg_jacobian_callback=None):
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -319,12 +319,21 @@ class MARDM(nn.Module):
                 token_groups = torch.arange(b_orig, device=latents.device).repeat_interleave(l)
             else:
                 token_groups = torch.arange(b_orig, device=latents.device).unsqueeze(1).expand(b_orig, l)[mask]
+        jacobian_kwargs = {}
+        if cfg_jacobian_callback is not None:
+            jacobian_kwargs = {
+                'cfg_jacobian_callback': cfg_jacobian_callback,
+                'context_latents': latents,
+                'selected_positions': (torch.nonzero(mask, as_tuple=False) if mask is not None
+                                       else torch.cartesian_prod(torch.arange(b_orig, device=latents.device),
+                                                                 torch.arange(l, device=latents.device))),
+            }
         output = self.DiffMLPs.sample(mixed_logits, 1, cfg, mar_index=mar_index,
                                       mar_steps=mar_steps, cfg_schedule=cfg_schedule,
                                       guidance_recorder=guidance_recorder,
                                       cfg_intervention=cfg_intervention,
                                       transition_callback=transition_callback,
-                                      token_groups=token_groups)
+                                      token_groups=token_groups, **jacobian_kwargs)
         if paired:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
@@ -353,6 +362,7 @@ class MARDM(nn.Module):
                  iteration_callback=None,
                  cfg_intervention=None,
                  transition_callback=None,
+                 cfg_jacobian_callback=None,
                  ):
         if cfg_schedule is not None and cfg_schedule not in SCHEDULES:
             raise ValueError("unknown cfg_schedule: " + str(cfg_schedule))
@@ -396,7 +406,8 @@ class MARDM(nn.Module):
                                                   mar_steps=timesteps, cfg_schedule=cfg_schedule,
                                                   guidance_recorder=guidance_recorder,
                                                   cfg_intervention=cfg_intervention,
-                                                  transition_callback=transition_callback)
+                                                  transition_callback=transition_callback,
+                                                  cfg_jacobian_callback=cfg_jacobian_callback)
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             if iteration_callback is not None:

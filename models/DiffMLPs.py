@@ -97,7 +97,8 @@ class DiffMLPs_DDPM(nn.Module):
 
     def sample(self, z, temperature=1.0, cfg=1.0, mar_index=0, mar_steps=18,
                cfg_schedule=None, guidance_recorder=None, cfg_intervention=None,
-               transition_callback=None, token_groups=None):
+               transition_callback=None, token_groups=None, cfg_jacobian_callback=None,
+               context_latents=None, selected_positions=None):
         device = z.device
         scheduled = cfg_schedule is not None or cfg_intervention is not None
         paired = scheduled or guidance_recorder is not None or not cfg == 1.0
@@ -108,7 +109,10 @@ class DiffMLPs_DDPM(nn.Module):
                                 mar_index=mar_index, mar_steps=mar_steps,
                                 guidance_recorder=guidance_recorder,
                                 cfg_intervention=cfg_intervention,
-                                token_groups=token_groups)
+                                token_groups=token_groups,
+                                cfg_jacobian_callback=cfg_jacobian_callback,
+                                context_latents=context_latents,
+                                selected_positions=selected_positions)
             sample_fn = self.net.forward_with_cfg
         else:
             noise = torch.randn(z.shape[0], self.in_channels).to(device)
@@ -375,7 +379,8 @@ class SimpleMLPAdaLN(nn.Module):
     def forward_with_cfg(self, x, t, c, cfg_scale, cfg_schedule=None,
                          mar_index=0, mar_steps=18, reverse_index=None, ddpm_steps=None,
                          guidance_recorder=None, cfg_intervention=None,
-                         token_groups=None):
+                         token_groups=None, cfg_jacobian_callback=None,
+                         context_latents=None, selected_positions=None):
         half = x[: len(x) // 2]
         combined = torch.cat([half, half], dim=0)
         model_out = self.forward(combined, t, c)
@@ -400,6 +405,13 @@ class SimpleMLPAdaLN(nn.Module):
             guidance_recorder(mar_index=mar_index, reverse_index=reverse_index,
                               scale=float(cfg_scale), direction=(cond_eps - uncond_eps).detach(),
                               token_groups=token_groups)
-        half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)
+        if cfg_jacobian_callback is None:
+            half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)
+        else:
+            half_eps = cfg_jacobian_callback(
+                x_t=half, timestep=t[:len(half)], conditional_z0=cond_eps,
+                unconditional_z0=uncond_eps, cfg_scale=float(cfg_scale),
+                mar_index=int(mar_index), reverse_index=reverse_index,
+                context_latents=context_latents, selected_positions=selected_positions)
         eps = torch.cat([half_eps, half_eps], dim=0)
         return torch.cat([eps, rest], dim=1)

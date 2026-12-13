@@ -519,7 +519,9 @@ class GaussianDiffusion:
         for reverse_index, i in enumerate(indices):
             t = th.tensor([i] * shape[0]).cuda()
             step_kwargs = model_kwargs
-            if cfg_schedule is not None or cfg_intervention is not None or (model_kwargs or {}).get("guidance_recorder") is not None:
+            if (cfg_schedule is not None or cfg_intervention is not None
+                    or (model_kwargs or {}).get("guidance_recorder") is not None
+                    or (model_kwargs or {}).get("cfg_jacobian_callback") is not None):
                 step_kwargs = dict(model_kwargs or {})
                 step_kwargs.update(reverse_index=reverse_index,
                                    ddpm_steps=len(indices))
@@ -540,7 +542,9 @@ class GaussianDiffusion:
                                         x_t=x_t.detach().clone(),
                                         mean=out['mean'].detach().clone(),
                                         sample=out['sample'].detach().clone(),
-                                        pred_xstart=out['pred_xstart'].detach().clone())
+                                        pred_xstart=out['pred_xstart'].detach().clone(),
+                                        posterior_mean_coef1=float(self.posterior_mean_coef1[i]),
+                                        posterior_mean_coef2=float(self.posterior_mean_coef2[i]))
                 yield out
                 img = out["sample"]
 
