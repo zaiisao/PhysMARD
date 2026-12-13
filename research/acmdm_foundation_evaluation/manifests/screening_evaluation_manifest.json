@@ -861,6 +861,25 @@
     "command": "CUDA_VISIBLE_DEVICES=0 OMP_NUM_THREADS=4 ./.conda_env_acmdm/bin/python research/acmdm_foundation_evaluation/scripts/run_official_test_evaluation.py --dataset_dir /disk4/jaehoon --checkpoints_dir ./checkpoints --name ACMDM_Flow_S_PatchSize22 --cfg 3 --seed 712046 --num_workers 2",
     "upstream_repeats": 20,
     "output": "third_party/ACMDM/checkpoints/t2m/ACMDM_Flow_S_PatchSize22/eval/eval.log",
-    "status": "running at time of manifest creation; final aggregate appended to report after completion"
+    "status": "running at time of manifest creation; final aggregate appended to report after completion",
+    "acmdm": {
+      "device": "GPU 0",
+      "cfg": 3.0,
+      "repeats": 20,
+      "result_path": "third_party/ACMDM/checkpoints/t2m/ACMDM_Flow_S_PatchSize22/eval/eval.log",
+      "status": "running"
+    },
+    "mardm": {
+      "command": "CUDA_VISIBLE_DEVICES=2 OMP_NUM_THREADS=4 ./.conda_env_acmdm/bin/python -u evaluation_MARDM.py --name MARDM_DDPM_XL --model MARDM-DDPM-XL --dataset_name t2m --dataset_dir /disk4/jaehoon --checkpoints_dir /tmp/acmdm_mardm_standard/checkpoints --seed 712046 --num_workers 2 --time_steps 18 --cfg 4.5 --temperature 1 --cal_mm",
+      "device": "GPU 2",
+      "repeats": 20,
+      "output": "/tmp/acmdm_mardm_standard/checkpoints/t2m/MARDM_DDPM_XL/eval/eval.log",
+      "status": "running"
+    }
+  },
+  "comparison_mardm_checkpoint": {
+    "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "model": "MARDM-DDPM-XL; cosine DDPM noise prediction; 50 inner reverse steps"
   }
 }

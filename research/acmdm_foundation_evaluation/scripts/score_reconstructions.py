@@ -48,6 +48,10 @@ def main():
         for name,pred,target in [('MARDM_AE',mardm_xyz,gt_ric),('ACMDM_AE',ac_rec,aligned_raw)]:
             vel=np.diff(pred,axis=0)*20;gtv=np.diff(target,axis=0)*20;acc=np.diff(pred,n=2,axis=0)*400;gta=np.diff(target,n=2,axis=0)*400
             rel=pred[:,1:]-pred[:,:1];gtrel=target[:,1:]-target[:,:1]
+            root_err=pred[:,:1]-target[:,:1];relative_err=rel-gtrel;world_limb_err=pred[:,1:]-target[:,1:]
+            root_broadcast=np.broadcast_to(root_err,relative_err.shape)
+            root_energy=float(np.sum(root_broadcast**2));relative_energy=float(np.sum(relative_err**2));world_error_energy=float(np.sum(world_limb_err**2))
+            root_relative_dot=float(np.sum(root_broadcast*relative_err));root_relative_cos=root_relative_dot/max(np.sqrt(root_energy*relative_energy),1e-18)
             feet=pred[:,FEET];gtfeet=target[:,FEET]
             pred_contact_vel=np.diff(feet,axis=0)*20;gt_contact_vel=np.diff(gtfeet,axis=0)*20
             mask=contact_joint[1:]|contact_joint[:-1]
@@ -59,6 +63,8 @@ def main():
               'all_joint_velocity_rmse_m_s':rms(vel-gtv),
               'all_joint_acceleration_rmse_m_s2':rms(acc-gta),
               'root_relative_limb_position_rmse_m':rms(rel-gtrel),
+              'root_relative_error_cosine':root_relative_cos,
+              'root_limb_error_cancellation_efficiency':float(1-world_error_energy/max(root_energy+relative_energy,1e-18)),
               'root_relative_limb_velocity_rmse_m_s':rms(np.diff(rel,axis=0)*20-np.diff(gtrel,axis=0)*20),
               'sticking_contact_foot_velocity_rmse_m_s':rms((pred_contact_vel-gt_contact_vel)[mask]) if mask.any() else None,
               'sticking_contact_foot_velocity_gt_mean_m_s':rms(gt_contact_vel[mask]) if mask.any() else None,

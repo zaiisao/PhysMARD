@@ -53,5 +53,16 @@
     "intel_openmp": "2023.1.0",
     "numpy": "1.26.4",
     "device_verification": "torch.cuda.is_available() true; four NVIDIA RTX A6000 visible; GPU 0 selected for ACMDM inference; other processes left untouched"
+  },
+  "comparison_models": {
+    "MARDM_Original_DDPM_XL": {
+      "checkpoint_path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+      "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+      "source": "PhysMARD final_evaluation_manifest.json; original pretrained MARDM reference used in the paired E3 256-motion generation panel",
+      "parameterization": "cosine DDPM noise prediction; 50 inner reverse-diffusion steps",
+      "architecture": "masked-latent MARDM transformer: width 1024, one layer, 16 heads; denoising MLP width 1792, 16 residual blocks; text condition OpenAI CLIP ViT-B/32",
+      "native_screening_reference": "existing generation arrays, seeds 712046 and 712047; MARDM CFG1, MAR18, DDPM50, temperature1 per E3 final manifest",
+      "standard_test_evaluation": "evaluation_MARDM.py; native test run CFG4.5, MAR18, temperature1, 20 repeats"
+    }
   }
 }

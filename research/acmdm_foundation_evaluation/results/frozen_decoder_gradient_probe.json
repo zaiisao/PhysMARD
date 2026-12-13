@@ -571,7 +571,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08247268944978714
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.1825048923492432,
+              "objective_after": 1.142439365386963
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -584,7 +586,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.0824652761220932
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.1825048923492432,
+              "objective_after": 0.7845092415809631
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -597,7 +601,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08247659355401993
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.1825048923492432,
+              "objective_after": -0.6441648602485657
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -610,7 +616,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08247414231300354
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 4.871310234069824,
+              "objective_after": 4.809162139892578
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -623,7 +631,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08246845006942749
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 4.871310234069824,
+              "objective_after": 4.239271640777588
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -636,7 +646,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08248358964920044
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 4.871310234069824,
+              "objective_after": 2.9042649269104004
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -649,7 +661,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08247288316488266
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -2.6501166820526123,
+              "objective_after": -2.6722540855407715
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -662,7 +676,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08244752883911133
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -2.6501166820526123,
+              "objective_after": -2.8468270301818848
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -675,7 +691,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.08227469027042389
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -2.6501166820526123,
+              "objective_after": -2.7077126502990723
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -688,7 +706,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.0824747309088707
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.3037675619125366,
+              "objective_after": 0.17373622953891754
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -701,7 +721,9 @@
                 "penetration_fraction_foot_joint": 0.05147058889269829,
                 "pose_rms_m": 0.08246177434921265
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.3037675619125366,
+              "objective_after": -0.992477297782898
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -714,7 +736,9 @@
                 "penetration_fraction_foot_joint": 0.19485294818878174,
                 "pose_rms_m": 0.08237438648939133
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.3037675619125366,
+              "objective_after": 3.203260660171509
             }
           }
         },
@@ -735,7 +759,7 @@
               "likelihood": 4.87737161165569e-05,
               "output_gradient_l2": 0.00020849541760981083,
               "output_gradient_rms": 3.1122185646381695e-06,
-              "latent_gradient_l2": 0.00103568600025028,
+              "latent_gradient_l2": 0.0010356861166656017,
               "latent_gradient_rms": 1.1101168638560921e-05,
               "output_gradient_region_l2": {
                 "root": 0.00010801963799167424,
@@ -1242,7 +1266,9 @@
                 "penetration_fraction_foot_joint": 0.040441177785396576,
                 "pose_rms_m": 0.08253639936447144
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.753380298614502,
+              "objective_after": -4.75460958480835
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -1255,7 +1281,9 @@
                 "penetration_fraction_foot_joint": 0.04411764815449715,
                 "pose_rms_m": 0.0825323760509491
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.753380298614502,
+              "objective_after": -4.760761260986328
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -1268,7 +1296,9 @@
                 "penetration_fraction_foot_joint": 0.04411764815449715,
                 "pose_rms_m": 0.08259589970111847
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.753380298614502,
+              "objective_after": -4.787276268005371
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -1281,7 +1311,9 @@
                 "penetration_fraction_foot_joint": 0.040441177785396576,
                 "pose_rms_m": 0.08253578096628189
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.287953853607178,
+              "objective_after": -4.289331436157227
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -1294,20 +1326,24 @@
                 "penetration_fraction_foot_joint": 0.040441177785396576,
                 "pose_rms_m": 0.08253122866153717
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.287953853607178,
+              "objective_after": -4.301009654998779
             },
             "acceleration_latent_0.01": {
               "metrics": {
-                "position_rmse_m": 0.007006623316556215,
-                "velocity_residual_rmse_m_per_frame": 0.0018511493690311909,
-                "root_relative_acceleration_residual_rmse_m_per_frame2": 0.0030039935372769833,
-                "root_position_rmse_m": 0.016985615715384483,
-                "root_relative_limb_rmse_m": 0.01739310286939144,
-                "gt_contact_foot_velocity_m_per_frame_rms": 0.012120183557271957,
+                "position_rmse_m": 0.007014777045696974,
+                "velocity_residual_rmse_m_per_frame": 0.0018509776564314961,
+                "root_relative_acceleration_residual_rmse_m_per_frame2": 0.0030035406816750765,
+                "root_position_rmse_m": 0.016988717019557953,
+                "root_relative_limb_rmse_m": 0.017392944544553757,
+                "gt_contact_foot_velocity_m_per_frame_rms": 0.012120315805077553,
                 "penetration_fraction_foot_joint": 0.04411764815449715,
-                "pose_rms_m": 0.08253051340579987
+                "pose_rms_m": 0.08253113925457001
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.287953853607178,
+              "objective_after": -4.38582181930542
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -1320,7 +1356,9 @@
                 "penetration_fraction_foot_joint": 0.040441177785396576,
                 "pose_rms_m": 0.08253669738769531
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.866212368011475,
+              "objective_after": -4.868333339691162
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -1333,7 +1371,9 @@
                 "penetration_fraction_foot_joint": 0.040441177785396576,
                 "pose_rms_m": 0.08253319561481476
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.866212368011475,
+              "objective_after": -4.883784294128418
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -1346,7 +1386,9 @@
                 "penetration_fraction_foot_joint": 0.04411764815449715,
                 "pose_rms_m": 0.08250188827514648
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.866212368011475,
+              "objective_after": -4.961816787719727
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -1359,7 +1401,9 @@
                 "penetration_fraction_foot_joint": 0.040441177785396576,
                 "pose_rms_m": 0.08253582566976547
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.4159887135028839,
+              "objective_after": 0.3931628167629242
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -1372,7 +1416,9 @@
                 "penetration_fraction_foot_joint": 0.04411764815449715,
                 "pose_rms_m": 0.0825304165482521
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.4159887135028839,
+              "objective_after": 0.19659423828125
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -1385,7 +1431,9 @@
                 "penetration_fraction_foot_joint": 0.05514705926179886,
                 "pose_rms_m": 0.08245452493429184
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.4159887135028839,
+              "objective_after": -0.8776318430900574
             }
           }
         }
@@ -2164,7 +2212,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.1451285183429718
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.1108012199401855,
+              "objective_after": -4.116611957550049
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -2177,7 +2227,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.14513066411018372
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.1108012199401855,
+              "objective_after": -4.164954662322998
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -2190,7 +2242,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.14517059922218323
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.1108012199401855,
+              "objective_after": -3.9060277938842773
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -2203,7 +2257,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.14512890577316284
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -3.6192705631256104,
+              "objective_after": -3.6301803588867188
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -2216,7 +2272,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.14512750506401062
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -3.6192705631256104,
+              "objective_after": -3.6992604732513428
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -2229,7 +2287,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.14510224759578705
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -3.6192705631256104,
+              "objective_after": -1.4169541597366333
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -2242,7 +2302,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.14512942731380463
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -3.6222939491271973,
+              "objective_after": -3.6365089416503906
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -2255,7 +2317,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.14513522386550903
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -3.6222939491271973,
+              "objective_after": -3.732952356338501
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -2268,7 +2332,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.14520055055618286
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -3.6222939491271973,
+              "objective_after": -1.9390171766281128
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -2281,7 +2347,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14512959122657776
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -0.3547712564468384,
+              "objective_after": -0.42292365431785583
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -2294,7 +2362,9 @@
                 "penetration_fraction_foot_joint": 0.002314814832061529,
                 "pose_rms_m": 0.1451239287853241
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -0.3547712564468384,
+              "objective_after": -0.9354014992713928
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -2307,7 +2377,9 @@
                 "penetration_fraction_foot_joint": 0.025462962687015533,
                 "pose_rms_m": 0.14510974287986755
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -0.3547712564468384,
+              "objective_after": 9.651925086975098
             }
           }
         },
@@ -2697,7 +2769,7 @@
               "likelihood": -4.924444198608398,
               "output_gradient_l2": 9.229720115661621,
               "output_gradient_rms": 0.10932127386331558,
-              "latent_gradient_l2": 0.44086065888404846,
+              "latent_gradient_l2": 0.44086068868637085,
               "latent_gradient_rms": 0.0037495961878448725,
               "output_gradient_region_l2": {
                 "root": 0.0,
@@ -3075,7 +3147,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14555951952934265
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.973400592803955,
+              "objective_after": -4.973659515380859
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -3088,7 +3162,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.1455337256193161
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.973400592803955,
+              "objective_after": -4.976185321807861
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -3101,7 +3177,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14531466364860535
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.973400592803955,
+              "objective_after": -4.979980945587158
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -3114,7 +3192,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14556507766246796
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.712263107299805,
+              "objective_after": -4.712548732757568
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -3127,7 +3207,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14556533098220825
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.712263107299805,
+              "objective_after": -4.716243743896484
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -3140,7 +3222,9 @@
                 "penetration_fraction_foot_joint": 0.0069444444961845875,
                 "pose_rms_m": 0.1455819457769394
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.712263107299805,
+              "objective_after": -4.742303848266602
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -3153,7 +3237,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14557386934757233
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.924444198608398,
+              "objective_after": -4.92535400390625
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -3166,20 +3252,24 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14556127786636353
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.924444198608398,
+              "objective_after": -4.933766841888428
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
-                "position_rmse_m": 0.005570379085838795,
-                "velocity_residual_rmse_m_per_frame": 0.0009574433788657188,
-                "root_relative_acceleration_residual_rmse_m_per_frame2": 0.0014591451035812497,
-                "root_position_rmse_m": 0.0164633896201849,
-                "root_relative_limb_rmse_m": 0.01705039106309414,
-                "gt_contact_foot_velocity_m_per_frame_rms": 0.012201843783259392,
+                "position_rmse_m": 0.005571798421442509,
+                "velocity_residual_rmse_m_per_frame": 0.0009574599098414183,
+                "root_relative_acceleration_residual_rmse_m_per_frame2": 0.0014592676889151335,
+                "root_position_rmse_m": 0.016463803127408028,
+                "root_relative_limb_rmse_m": 0.017050297930836678,
+                "gt_contact_foot_velocity_m_per_frame_rms": 0.012202158570289612,
                 "penetration_fraction_foot_joint": 0.0069444444961845875,
-                "pose_rms_m": 0.14563597738742828
+                "pose_rms_m": 0.14563380181789398
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.924444198608398,
+              "objective_after": -4.98374605178833
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -3192,7 +3282,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14558465778827667
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -0.4450375437736511,
+              "objective_after": -0.45596399903297424
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -3205,7 +3297,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14564435184001923
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -0.4450375437736511,
+              "objective_after": -0.5558378100395203
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -3218,7 +3312,9 @@
                 "penetration_fraction_foot_joint": 0.004629629664123058,
                 "pose_rms_m": 0.14634762704372406
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -0.4450375437736511,
+              "objective_after": -1.0289535522460938
             }
           }
         }
@@ -3925,7 +4021,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6775334477424622
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.704721927642822,
+              "objective_after": -4.716553211212158
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -3938,7 +4036,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6775342226028442
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.704721927642822,
+              "objective_after": -4.7835893630981445
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -3951,7 +4051,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6774997711181641
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.704721927642822,
+              "objective_after": -3.053759813308716
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -3964,7 +4066,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.677538275718689
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.411128520965576,
+              "objective_after": -4.426345348358154
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -3977,7 +4081,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6775250434875488
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.411128520965576,
+              "objective_after": -4.422659873962402
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -3990,7 +4096,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6774922609329224
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.411128520965576,
+              "objective_after": 6.928447246551514
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -4003,7 +4111,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6775410175323486
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.589963436126709,
+              "objective_after": -4.623349189758301
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -4016,7 +4126,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6775269508361816
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.589963436126709,
+              "objective_after": -4.765953540802002
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -4029,7 +4141,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.677524983882904
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.589963436126709,
+              "objective_after": 0.709050714969635
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -4042,7 +4156,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.6775405406951904
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.1276193857192993,
+              "objective_after": 0.9199034571647644
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -4055,7 +4171,9 @@
                 "penetration_fraction_foot_joint": 0.0234375,
                 "pose_rms_m": 0.6775359511375427
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.1276193857192993,
+              "objective_after": -1.1038874387741089
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -4068,7 +4186,9 @@
                 "penetration_fraction_foot_joint": 0.2630208432674408,
                 "pose_rms_m": 0.6775081753730774
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.1276193857192993,
+              "objective_after": 33.60529708862305
             }
           }
         },
@@ -4764,7 +4884,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6761813163757324
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.022055149078369,
+              "objective_after": -5.023217678070068
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -4777,7 +4899,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6762426495552063
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.022055149078369,
+              "objective_after": -5.0277018547058105
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -4790,7 +4914,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6770534515380859
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.022055149078369,
+              "objective_after": -4.607156753540039
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -4803,7 +4929,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6761599183082581
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.802712917327881,
+              "objective_after": -4.802929401397705
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -4816,7 +4944,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6762250661849976
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.802712917327881,
+              "objective_after": -4.8051228523254395
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -4829,7 +4959,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6763141751289368
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.802712917327881,
+              "objective_after": -4.815460681915283
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -4842,7 +4974,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6762486100196838
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.014401435852051,
+              "objective_after": -5.015235900878906
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -4855,7 +4989,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6763548851013184
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.014401435852051,
+              "objective_after": -5.020700931549072
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -4868,7 +5004,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6779889464378357
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.014401435852051,
+              "objective_after": -5.036599159240723
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -4881,7 +5019,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6761390566825867
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.0622262954711914,
+              "objective_after": 1.0487734079360962
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -4894,7 +5034,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6759881377220154
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.0622262954711914,
+              "objective_after": 0.9204925894737244
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -4907,7 +5049,9 @@
                 "penetration_fraction_foot_joint": 0.01302083395421505,
                 "pose_rms_m": 0.6740367412567139
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.0622262954711914,
+              "objective_after": -0.019956978037953377
             }
           }
         }
@@ -5566,7 +5710,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.3082572817802429
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.572220325469971,
+              "objective_after": -4.577414512634277
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -5579,7 +5725,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.30825257301330566
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.572220325469971,
+              "objective_after": -4.6162519454956055
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -5592,7 +5740,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.3082778751850128
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.572220325469971,
+              "objective_after": -4.194113731384277
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -5605,7 +5755,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.3082558214664459
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.271664619445801,
+              "objective_after": -4.281835079193115
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -5618,7 +5770,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.3082526922225952
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.271664619445801,
+              "objective_after": -4.317577362060547
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -5631,7 +5785,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.30821818113327026
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.271664619445801,
+              "objective_after": 0.6375846862792969
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -5644,7 +5800,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.3082572817802429
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.4788336753845215,
+              "objective_after": -4.494944095611572
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -5657,7 +5815,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.30825918912887573
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.4788336753845215,
+              "objective_after": -4.59798002243042
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -5670,7 +5830,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.30826911330223083
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.4788336753845215,
+              "objective_after": -2.2562947273254395
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -5683,7 +5845,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.308257132768631
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.525352954864502,
+              "objective_after": 1.4880329370498657
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -5696,7 +5860,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.30824780464172363
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.525352954864502,
+              "objective_after": 1.643632411956787
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -5709,7 +5875,9 @@
                 "penetration_fraction_foot_joint": 0.0028409091755747795,
                 "pose_rms_m": 0.308175653219223
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.525352954864502,
+              "objective_after": 52.08446502685547
             }
           }
         },
@@ -6357,7 +6525,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.3107280433177948
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.022424221038818,
+              "objective_after": -5.0233306884765625
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -6370,7 +6540,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.30971524119377136
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.022424221038818,
+              "objective_after": -5.0275797843933105
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -6383,7 +6555,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.30040615797042847
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.022424221038818,
+              "objective_after": -4.646140098571777
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -6396,7 +6570,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.3108123242855072
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.794017791748047,
+              "objective_after": -4.794618129730225
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -6409,7 +6585,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.31084442138671875
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.794017791748047,
+              "objective_after": -4.8002166748046875
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -6422,7 +6600,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.31099769473075867
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.794017791748047,
+              "objective_after": -4.771803855895996
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -6435,7 +6615,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.3107925355434418
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.004211902618408,
+              "objective_after": -5.006017208099365
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -6448,7 +6630,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.3102841377258301
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.004211902618408,
+              "objective_after": -5.020426273345947
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -6461,7 +6645,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.3055883049964905
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.004211902618408,
+              "objective_after": -4.880895137786865
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -6474,7 +6660,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.31081637740135193
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.6215648651123047,
+              "objective_after": 1.598936915397644
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -6487,7 +6675,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.31085941195487976
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.6215648651123047,
+              "objective_after": 1.4631818532943726
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -6500,7 +6690,9 @@
                 "penetration_fraction_foot_joint": 0.005681818351149559,
                 "pose_rms_m": 0.31109386682510376
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.6215648651123047,
+              "objective_after": 6.207129001617432
             }
           }
         }
@@ -7807,7 +7999,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.29315292835235596
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.589864730834961,
+              "objective_after": -4.595447540283203
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -7820,7 +8014,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.2931521534919739
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.589864730834961,
+              "objective_after": -4.638298034667969
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -7833,7 +8029,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.29319581389427185
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.589864730834961,
+              "objective_after": -4.257726669311523
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -7846,7 +8044,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.29315102100372314
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.19907808303833,
+              "objective_after": -4.210611820220947
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -7859,7 +8059,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.29314878582954407
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.19907808303833,
+              "objective_after": -4.259370803833008
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -7872,7 +8074,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.2931574285030365
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.19907808303833,
+              "objective_after": 0.5292349457740784
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -7885,7 +8089,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.2931517958641052
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.359201431274414,
+              "objective_after": -4.379991054534912
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -7898,7 +8104,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.2931496202945709
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.359201431274414,
+              "objective_after": -4.487415313720703
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -7911,7 +8119,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.29315391182899475
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.359201431274414,
+              "objective_after": -2.0311546325683594
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -7924,7 +8134,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.29315078258514404
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.067377969622612,
+              "objective_after": -0.09519127011299133
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -7937,7 +8149,9 @@
                 "penetration_fraction_foot_joint": 0.0025510203558951616,
                 "pose_rms_m": 0.2931467890739441
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.067377969622612,
+              "objective_after": -1.1505002975463867
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -7950,7 +8164,9 @@
                 "penetration_fraction_foot_joint": 0.08290816098451614,
                 "pose_rms_m": 0.2931230664253235
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.067377969622612,
+              "objective_after": 4.570964813232422
             }
           }
         },
@@ -9246,7 +9462,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.2914881706237793
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.015334129333496,
+              "objective_after": -5.01630973815918
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -9259,7 +9477,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.2911210358142853
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.015334129333496,
+              "objective_after": -5.016800403594971
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -9272,7 +9492,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.28801172971725464
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.015334129333496,
+              "objective_after": -4.177848815917969
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -9285,7 +9507,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.2915167510509491
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.778439998626709,
+              "objective_after": -4.778718948364258
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -9298,7 +9522,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.2913649082183838
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.778439998626709,
+              "objective_after": -4.781466007232666
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -9311,7 +9537,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.29012465476989746
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.778439998626709,
+              "objective_after": -4.790480613708496
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -9324,7 +9552,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.29154086112976074
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.999480724334717,
+              "objective_after": -5.000210762023926
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -9337,7 +9567,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.29160812497138977
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.999480724334717,
+              "objective_after": -5.006632328033447
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -9350,7 +9582,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.2924743890762329
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.999480724334717,
+              "objective_after": -4.98790168762207
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -9363,7 +9597,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.29149308800697327
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.1847376823425293,
+              "objective_after": 0.16873301565647125
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -9376,7 +9612,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.29141509532928467
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.1847376823425293,
+              "objective_after": 0.019100960344076157
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -9389,7 +9627,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.29024961590766907
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.1847376823425293,
+              "objective_after": -0.9798479080200195
             }
           }
         }
@@ -10696,7 +10936,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.10717611759901047
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.793635845184326,
+              "objective_after": -4.796153545379639
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -10709,7 +10951,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.10716384649276733
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.793635845184326,
+              "objective_after": -4.814963340759277
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -10722,7 +10966,9 @@
                 "penetration_fraction_foot_joint": 0.0025510203558951616,
                 "pose_rms_m": 0.10707638412714005
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.793635845184326,
+              "objective_after": -4.73957633972168
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -10735,7 +10981,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.10717814415693283
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.505221366882324,
+              "objective_after": -4.513209342956543
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -10748,7 +10996,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.10717099905014038
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.505221366882324,
+              "objective_after": -4.560798645019531
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -10761,7 +11011,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.1071157157421112
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.505221366882324,
+              "objective_after": -3.0340657234191895
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -10774,7 +11026,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.10717864334583282
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.997305870056152,
+              "objective_after": -4.998929023742676
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -10787,7 +11041,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.10717790573835373
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.997305870056152,
+              "objective_after": -5.0000152587890625
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -10800,7 +11056,9 @@
                 "penetration_fraction_foot_joint": 0.0089285708963871,
                 "pose_rms_m": 0.10720662027597427
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.997305870056152,
+              "objective_after": -3.733577013015747
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -10813,7 +11071,9 @@
                 "penetration_fraction_foot_joint": 0.0038265306502580643,
                 "pose_rms_m": 0.10717836022377014
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.9359427690505981,
+              "objective_after": 1.7841079235076904
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -10826,7 +11086,9 @@
                 "penetration_fraction_foot_joint": 0.015306122601032257,
                 "pose_rms_m": 0.1071770191192627
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.9359427690505981,
+              "objective_after": 0.20612789690494537
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -10839,7 +11101,9 @@
                 "penetration_fraction_foot_joint": 0.33290815353393555,
                 "pose_rms_m": 0.10716836154460907
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.9359427690505981,
+              "objective_after": -3.3044004440307617
             }
           }
         },
@@ -12135,7 +12399,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10720120370388031
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.037585258483887,
+              "objective_after": -5.037986755371094
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -12148,7 +12414,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10719091445207596
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.037585258483887,
+              "objective_after": -5.038876056671143
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -12161,7 +12429,9 @@
                 "penetration_fraction_foot_joint": 0.0178571417927742,
                 "pose_rms_m": 0.10754860192537308
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.037585258483887,
+              "objective_after": -4.775754451751709
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -12174,7 +12444,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.1072085052728653
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.819005012512207,
+              "objective_after": -4.819208145141602
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -12187,7 +12459,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10720857977867126
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.819005012512207,
+              "objective_after": -4.82056999206543
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -12200,7 +12474,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10720615833997726
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.819005012512207,
+              "objective_after": -4.8226423263549805
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -12213,7 +12489,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.1072043627500534
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.038508415222168,
+              "objective_after": -5.038910865783691
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -12226,7 +12504,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10718243569135666
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.038508415222168,
+              "objective_after": -5.042176723480225
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -12239,7 +12519,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10711663216352463
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.038508415222168,
+              "objective_after": -5.033645153045654
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -12252,7 +12534,9 @@
                 "penetration_fraction_foot_joint": 0.01658163219690323,
                 "pose_rms_m": 0.10720653086900711
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 1.7452956438064575,
+              "objective_after": 1.7254377603530884
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -12265,7 +12549,9 @@
                 "penetration_fraction_foot_joint": 0.0178571417927742,
                 "pose_rms_m": 0.1071540042757988
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 1.7452956438064575,
+              "objective_after": 1.5400733947753906
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -12278,7 +12564,9 @@
                 "penetration_fraction_foot_joint": 0.0446428544819355,
                 "pose_rms_m": 0.10667911916971207
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 1.7452956438064575,
+              "objective_after": -0.029213828966021538
             }
           }
         }
@@ -13585,7 +13873,9 @@
                 "penetration_fraction_foot_joint": 0.0076530613005161285,
                 "pose_rms_m": 0.15440890192985535
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.26746940612793,
+              "objective_after": -4.273075580596924
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -13598,7 +13888,9 @@
                 "penetration_fraction_foot_joint": 0.0076530613005161285,
                 "pose_rms_m": 0.1543935090303421
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.26746940612793,
+              "objective_after": -4.324523448944092
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -13611,7 +13903,9 @@
                 "penetration_fraction_foot_joint": 0.0089285708963871,
                 "pose_rms_m": 0.15430425107479095
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.26746940612793,
+              "objective_after": -4.401370048522949
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -13624,7 +13918,9 @@
                 "penetration_fraction_foot_joint": 0.006377550773322582,
                 "pose_rms_m": 0.15440909564495087
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -3.8395888805389404,
+              "objective_after": -3.847581624984741
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -13637,7 +13933,9 @@
                 "penetration_fraction_foot_joint": 0.006377550773322582,
                 "pose_rms_m": 0.15439097583293915
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -3.8395888805389404,
+              "objective_after": -3.9059886932373047
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -13650,7 +13948,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.15427476167678833
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -3.8395888805389404,
+              "objective_after": -3.186816692352295
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -13663,7 +13963,9 @@
                 "penetration_fraction_foot_joint": 0.0076530613005161285,
                 "pose_rms_m": 0.15440833568572998
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.507038116455078,
+              "objective_after": -4.513975620269775
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -13676,7 +13978,9 @@
                 "penetration_fraction_foot_joint": 0.006377550773322582,
                 "pose_rms_m": 0.15439681708812714
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.507038116455078,
+              "objective_after": -4.5850396156311035
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -13689,7 +13993,9 @@
                 "penetration_fraction_foot_joint": 0.010204081423580647,
                 "pose_rms_m": 0.15432065725326538
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.507038116455078,
+              "objective_after": -4.180920124053955
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -13702,7 +14008,9 @@
                 "penetration_fraction_foot_joint": 0.0076530613005161285,
                 "pose_rms_m": 0.1544102430343628
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -0.2760883867740631,
+              "objective_after": -0.39186421036720276
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -13715,7 +14023,9 @@
                 "penetration_fraction_foot_joint": 0.0089285708963871,
                 "pose_rms_m": 0.15440575778484344
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -0.2760883867740631,
+              "objective_after": -1.3125544786453247
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -13728,7 +14038,9 @@
                 "penetration_fraction_foot_joint": 0.19005101919174194,
                 "pose_rms_m": 0.15438231825828552
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -0.2760883867740631,
+              "objective_after": 3.306178569793701
             }
           }
         },
@@ -15024,7 +15336,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.15478138625621796
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.002194404602051,
+              "objective_after": -5.002630233764648
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -15037,20 +15351,24 @@
                 "penetration_fraction_foot_joint": 0.010204081423580647,
                 "pose_rms_m": 0.15479722619056702
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.002194404602051,
+              "objective_after": -5.000269889831543
             },
             "velocity_latent_0.01": {
               "metrics": {
-                "position_rmse_m": 0.04003516957163811,
-                "velocity_residual_rmse_m_per_frame": 0.0031039551831781864,
-                "root_relative_acceleration_residual_rmse_m_per_frame2": 0.0016589353326708078,
-                "root_position_rmse_m": 0.03254477679729462,
-                "root_relative_limb_rmse_m": 0.0349123552441597,
-                "gt_contact_foot_velocity_m_per_frame_rms": 0.006940621417015791,
+                "position_rmse_m": 0.040042415261268616,
+                "velocity_residual_rmse_m_per_frame": 0.0031046236399561167,
+                "root_relative_acceleration_residual_rmse_m_per_frame2": 0.0016593770124018192,
+                "root_position_rmse_m": 0.032548848539590836,
+                "root_relative_limb_rmse_m": 0.03491843864321709,
+                "gt_contact_foot_velocity_m_per_frame_rms": 0.006941199768334627,
                 "penetration_fraction_foot_joint": 0.010204081423580647,
-                "pose_rms_m": 0.15637460350990295
+                "pose_rms_m": 0.15637482702732086
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.002194404602051,
+              "objective_after": -4.311422824859619
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -15063,7 +15381,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.1547859013080597
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.7506585121154785,
+              "objective_after": -4.751414775848389
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -15076,7 +15396,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.1547965556383133
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.7506585121154785,
+              "objective_after": -4.756240367889404
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -15089,7 +15411,9 @@
                 "penetration_fraction_foot_joint": 0.010204081423580647,
                 "pose_rms_m": 0.15493276715278625
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.7506585121154785,
+              "objective_after": -4.7674078941345215
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -15102,7 +15426,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.15477262437343597
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.006369113922119,
+              "objective_after": -5.007599353790283
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -15115,7 +15441,9 @@
                 "penetration_fraction_foot_joint": 0.010204081423580647,
                 "pose_rms_m": 0.1547243446111679
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.006369113922119,
+              "objective_after": -5.016702175140381
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -15128,7 +15456,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.15448176860809326
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.006369113922119,
+              "objective_after": -4.991736888885498
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -15141,7 +15471,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.15478061139583588
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -0.29174351692199707,
+              "objective_after": -0.3170095682144165
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -15154,7 +15486,9 @@
                 "penetration_fraction_foot_joint": 0.011479591950774193,
                 "pose_rms_m": 0.15476074814796448
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -0.29174351692199707,
+              "objective_after": -0.5221297740936279
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -15167,7 +15501,9 @@
                 "penetration_fraction_foot_joint": 0.020408162847161293,
                 "pose_rms_m": 0.15466399490833282
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -0.29174351692199707,
+              "objective_after": -1.3173315525054932
             }
           }
         }
@@ -15778,7 +16114,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190335392951965
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.028413772583008,
+              "objective_after": -4.046637058258057
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -15791,7 +16129,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190507054328918
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.028413772583008,
+              "objective_after": -4.155904769897461
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -15804,7 +16144,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190832495689392
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.028413772583008,
+              "objective_after": -2.0657341480255127
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -15817,7 +16159,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190365195274353
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -3.5215346813201904,
+              "objective_after": -3.55828857421875
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -15830,7 +16174,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190359234809875
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -3.5215346813201904,
+              "objective_after": -3.652137517929077
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -15843,7 +16189,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190233469009399
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -3.5215346813201904,
+              "objective_after": 17.551860809326172
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -15856,7 +16204,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190332412719727
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.327568054199219,
+              "objective_after": -4.364302158355713
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -15869,7 +16219,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190328240394592
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.327568054199219,
+              "objective_after": -4.524678707122803
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -15882,7 +16234,9 @@
                 "penetration_fraction_foot_joint": 0.012500000186264515,
                 "pose_rms_m": 0.7190642952919006
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.327568054199219,
+              "objective_after": 3.8814001083374023
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -15895,7 +16249,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190350294113159
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.5875896215438843,
+              "objective_after": 0.2072022557258606
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -15908,7 +16264,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.7190437316894531
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.5875896215438843,
+              "objective_after": -1.1493165493011475
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -15921,7 +16279,9 @@
                 "penetration_fraction_foot_joint": 0.11562500149011612,
                 "pose_rms_m": 0.7190542817115784
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.5875896215438843,
+              "objective_after": 72.37057495117188
             }
           }
         },
@@ -16521,7 +16881,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7195531725883484
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.987865447998047,
+              "objective_after": -4.988617897033691
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -16534,7 +16896,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7194674015045166
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.987865447998047,
+              "objective_after": -4.989314556121826
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -16547,7 +16911,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7189880609512329
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.987865447998047,
+              "objective_after": -4.451768398284912
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -16560,7 +16926,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7195432782173157
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.751367568969727,
+              "objective_after": -4.751647472381592
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -16573,7 +16941,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7195556163787842
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.751367568969727,
+              "objective_after": -4.7553839683532715
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -16586,7 +16956,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.719465970993042
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.751367568969727,
+              "objective_after": -4.778502941131592
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -16599,7 +16971,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7195506691932678
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.991567134857178,
+              "objective_after": -4.9925947189331055
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -16612,7 +16986,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7196964025497437
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.991567134857178,
+              "objective_after": -5.001571178436279
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -16625,7 +17001,9 @@
                 "penetration_fraction_foot_joint": 0.0062500000931322575,
                 "pose_rms_m": 0.7202621102333069
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.991567134857178,
+              "objective_after": -5.0264105796813965
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -16638,7 +17016,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.719521164894104
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -0.012131720781326294,
+              "objective_after": -0.028987690806388855
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -16651,7 +17031,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7195178866386414
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -0.012131720781326294,
+              "objective_after": -0.17957644164562225
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -16664,7 +17046,9 @@
                 "penetration_fraction_foot_joint": 0.0031250000465661287,
                 "pose_rms_m": 0.7189643979072571
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -0.012131720781326294,
+              "objective_after": -1.0508949756622314
             }
           }
         }
@@ -17971,7 +18355,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.17699436843395233
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.466375827789307,
+              "objective_after": -4.470832347869873
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -17984,7 +18370,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.17699365317821503
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.466375827789307,
+              "objective_after": -4.509642124176025
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -17997,7 +18385,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.17701008915901184
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.466375827789307,
+              "objective_after": -4.437215805053711
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -18010,7 +18400,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.17699562013149261
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.264639377593994,
+              "objective_after": -4.27222204208374
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -18023,7 +18415,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.176991268992424
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.264639377593994,
+              "objective_after": -4.298447608947754
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -18036,7 +18430,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.1769704967737198
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.264639377593994,
+              "objective_after": -0.6988003253936768
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -18049,7 +18445,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.1769939512014389
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.922133445739746,
+              "objective_after": -4.927690505981445
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -18062,7 +18460,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.17699703574180603
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.922133445739746,
+              "objective_after": -4.950885772705078
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -18075,7 +18475,9 @@
                 "penetration_fraction_foot_joint": 0.012755101546645164,
                 "pose_rms_m": 0.17701902985572815
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.922133445739746,
+              "objective_after": -3.3053529262542725
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -18088,7 +18490,9 @@
                 "penetration_fraction_foot_joint": 0.0,
                 "pose_rms_m": 0.17699341475963593
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.5086417198181152,
+              "objective_after": 0.3007675111293793
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -18101,7 +18505,9 @@
                 "penetration_fraction_foot_joint": 0.0025510203558951616,
                 "pose_rms_m": 0.17699047923088074
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.5086417198181152,
+              "objective_after": -1.1374318599700928
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -18114,7 +18520,9 @@
                 "penetration_fraction_foot_joint": 0.2551020383834839,
                 "pose_rms_m": 0.17697890102863312
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.5086417198181152,
+              "objective_after": -0.1993592381477356
             }
           }
         },
@@ -19190,7 +19598,7 @@
               "likelihood": 0.6415153741836548,
               "output_gradient_l2": 64.83785247802734,
               "output_gradient_rms": 0.5700705647468567,
-              "latent_gradient_l2": 6.055369853973389,
+              "latent_gradient_l2": 6.055370330810547,
               "latent_gradient_rms": 0.0382302962243557,
               "output_gradient_region_l2": {
                 "root": 0.0,
@@ -19410,7 +19818,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.17908994853496552
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.010894298553467,
+              "objective_after": -5.011353015899658
             },
             "velocity_latent_0.001": {
               "metrics": {
@@ -19423,7 +19833,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.17867080867290497
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.010894298553467,
+              "objective_after": -5.0136590003967285
             },
             "velocity_latent_0.01": {
               "metrics": {
@@ -19436,7 +19848,9 @@
                 "penetration_fraction_foot_joint": 0.015306122601032257,
                 "pose_rms_m": 0.17447061836719513
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.010894298553467,
+              "objective_after": -4.8380513191223145
             },
             "acceleration_latent_0.0001": {
               "metrics": {
@@ -19449,7 +19863,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.17913872003555298
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -4.789098739624023,
+              "objective_after": -4.78932523727417
             },
             "acceleration_latent_0.001": {
               "metrics": {
@@ -19462,7 +19878,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.17910131812095642
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -4.789098739624023,
+              "objective_after": -4.791652679443359
             },
             "acceleration_latent_0.01": {
               "metrics": {
@@ -19475,7 +19893,9 @@
                 "penetration_fraction_foot_joint": 0.015306122601032257,
                 "pose_rms_m": 0.17871727049350739
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -4.789098739624023,
+              "objective_after": -4.804449081420898
             },
             "sticking_velocity_latent_0.0001": {
               "metrics": {
@@ -19488,7 +19908,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.179106205701828
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": -5.011362552642822,
+              "objective_after": -5.011920928955078
             },
             "sticking_velocity_latent_0.001": {
               "metrics": {
@@ -19501,7 +19923,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.17895756661891937
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": -5.011362552642822,
+              "objective_after": -5.017215251922607
             },
             "sticking_velocity_latent_0.01": {
               "metrics": {
@@ -19514,7 +19938,9 @@
                 "penetration_fraction_foot_joint": 0.015306122601032257,
                 "pose_rms_m": 0.1772480309009552
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": -5.011362552642822,
+              "objective_after": -5.029297828674316
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.0001": {
               "metrics": {
@@ -19527,7 +19953,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.1790977567434311
               },
-              "latent_rms_delta_fraction": 0.0001
+              "latent_rms_delta_fraction": 0.0001,
+              "objective_before": 0.6415153741836548,
+              "objective_after": 0.6237152814865112
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.001": {
               "metrics": {
@@ -19540,7 +19968,9 @@
                 "penetration_fraction_foot_joint": 0.01403061207383871,
                 "pose_rms_m": 0.17896920442581177
               },
-              "latent_rms_delta_fraction": 0.001
+              "latent_rms_delta_fraction": 0.001,
+              "objective_before": 0.6415153741836548,
+              "objective_after": 0.4681010842323303
             },
             "B6_fixed_reference_posterior_expected_emission_NLL_latent_0.01": {
               "metrics": {
@@ -19553,7 +19983,9 @@
                 "penetration_fraction_foot_joint": 0.020408162847161293,
                 "pose_rms_m": 0.17743107676506042
               },
-              "latent_rms_delta_fraction": 0.01
+              "latent_rms_delta_fraction": 0.01,
+              "objective_before": 0.6415153741836548,
+              "objective_after": -0.7643173933029175
             }
           }
         }
