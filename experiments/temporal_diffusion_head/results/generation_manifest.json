@@ -1,0 +1,802 @@
+[
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_ema_mar18_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_ema_mar18_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_ema_mar1_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_ema_mar1_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_raw_mar18_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_raw_mar18_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_raw_mar1_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 100,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T0_step0100_raw_mar1_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_ema_mar18_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_ema_mar18_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_ema_mar1_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_ema_mar1_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_raw_mar18_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_raw_mar18_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_raw_mar1_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 100,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/T1_step0100_raw_mar1_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 100,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/base_step0100_raw_mar18_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 100,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/base_step0100_raw_mar18_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 100,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/base_step0100_raw_mar1_cfg1_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 100,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 32,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step100/base_step0100_raw_mar1_cfg4.5_seed7011_n32_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_ema_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_ema_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_ema_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_ema_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_raw_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_raw_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_raw_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 300,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T0_step0300_raw_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_ema_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_ema_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_ema_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_ema_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_raw_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_raw_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_raw_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 300,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/T1_step0300_raw_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 300,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/base_step0300_raw_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 300,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/base_step0300_raw_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 300,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/base_step0300_raw_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 300,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step300/base_step0300_raw_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar18_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar18_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar1_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_ema_mar1_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar18_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar18_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar1_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T0",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T0_step1000_raw_mar1_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar18_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar18_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar1_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "ema",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_ema_mar1_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar18_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar18_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar1_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "T1",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/T1_step1000_raw_mar1_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar18_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar18_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar18_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar18_cfg4.5_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar1_cfg1_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 1.0,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar1_cfg1_seed7012_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7011",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar1_cfg4.5_seed7011_n64_per_motion.csv"
+  },
+  {
+    "arm": "base",
+    "step": 1000,
+    "weight": "raw",
+    "mar": 1,
+    "cfg": 4.5,
+    "seed": "7012",
+    "n": 64,
+    "file": "/disk4/jaehoon/MARDM/temporal_diffusion_head/metrics/step1000/base_step1000_raw_mar1_cfg4.5_seed7012_n64_per_motion.csv"
+  }
+]

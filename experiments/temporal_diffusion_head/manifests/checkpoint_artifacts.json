@@ -1,0 +1,94 @@
+{
+  "base_checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "autoencoder_checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "adapter_checkpoints": [
+    {
+      "arm": "T0",
+      "step": 0,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T0_step0000.pt",
+      "size_bytes": 1096702,
+      "sha256": "a6138a2ae7f14db0356ed015d03efb14a2dcd94d9dee1488a0d7385a8dd33a72"
+    },
+    {
+      "arm": "T0",
+      "step": 16,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T0_step0016.pt",
+      "size_bytes": 2105950,
+      "sha256": "4c2e5cc7637dea9a542fcdd365ff32146bc9046f20a7316d6e739501210cc0fc"
+    },
+    {
+      "arm": "T0",
+      "step": 100,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T0_step0100.pt",
+      "size_bytes": 2127070,
+      "sha256": "fe748a93b69737fb32e8024cbea1d16cd20634f1fe6bb855ff2290b099c64c94"
+    },
+    {
+      "arm": "T0",
+      "step": 300,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T0_step0300.pt",
+      "size_bytes": 2152094,
+      "sha256": "ceb3d14a7a1f501be40745ab00510d5fc833718f4574d6cfcdd424854177f2eb"
+    },
+    {
+      "arm": "T0",
+      "step": 1000,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T0_step1000.pt",
+      "size_bytes": 2152158,
+      "sha256": "ad342662dc0e8b94a258843a2c0cf5becb8b9fda018c5df535c50fa9c31d0737"
+    },
+    {
+      "arm": "T1",
+      "step": 0,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T1_step0000.pt",
+      "size_bytes": 1100286,
+      "sha256": "34ff50d521e76ac85fb0494aadefab6f5678deb86d662a0db73361c9420b3509"
+    },
+    {
+      "arm": "T1",
+      "step": 16,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T1_step0016.pt",
+      "size_bytes": 2113118,
+      "sha256": "318baad5c264559149049ece1a81ef16bfdec69a9478077587d1090fc8e7eaa8"
+    },
+    {
+      "arm": "T1",
+      "step": 100,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T1_step0100.pt",
+      "size_bytes": 2134238,
+      "sha256": "c2d0dc76df7bc109df7d7ef8f9f391d7ee9f9270178465cf3aa046a5abfe2c93"
+    },
+    {
+      "arm": "T1",
+      "step": 300,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T1_step0300.pt",
+      "size_bytes": 2159262,
+      "sha256": "6b5cfa3f9cdccef07d693f63e0974f27c40c02993e82918d98d3e5cfb5edffe9"
+    },
+    {
+      "arm": "T1",
+      "step": 1000,
+      "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/checkpoints/T1_step1000.pt",
+      "size_bytes": 2159326,
+      "sha256": "76085c8a43bf993f81138a7c48fb65855ee79674a7fd4953390c596e73a71e89"
+    }
+  ],
+  "reverse_trace": {
+    "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/traces/mar1_ddpm50_clean_estimate_traces.npz",
+    "size_bytes": 59913180,
+    "sha256": "a839132db9774d5d82bd74966eb04e719112d4f469a0c5083c272fa080cc5456",
+    "shape": [
+      5,
+      50,
+      5,
+      196,
+      67
+    ],
+    "description": "5 activity prompts x 50 reverse steps x 5 model/weight states x 196 frames x 67 features"
+  },
+  "generated_arrays": {
+    "directory": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations",
+    "manifests": "results/manifests/grid_step*.json",
+    "note": "Each grid manifest stores per-archive path, SHA-256, size, arm, raw/EMA, MAR, CFG, seed and panel size."
+  }
+}
