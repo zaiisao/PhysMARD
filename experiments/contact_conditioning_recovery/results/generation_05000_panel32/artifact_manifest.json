@@ -1,0 +1,1019 @@
+{
+  "campaign": "PhysMARD Overnight Contact-Conditioning Recovery Campaign",
+  "created_utc": "2026-12-15",
+  "experiment_storage_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215",
+  "panel_size": 32,
+  "panel_indices": "see per-case CSV and NPZ panel_index arrays; stratified from 256 validation panel, same across all candidate arms",
+  "sampling": {
+    "MAR": 18,
+    "DDPM_timesteps": 50,
+    "CFG": 4.5,
+    "temperature": 1.0,
+    "sampler": "native p_sample_loop",
+    "seeds": [
+      2026121501,
+      2026121502
+    ],
+    "plans": [
+      "natural",
+      "shifted",
+      "stick",
+      "slide",
+      "air"
+    ],
+    "fps": 20
+  },
+  "training": {
+    "arms": {
+      "P0": "native direct-xstart + repaired contact reconstruction; no effective Eq111 physics term",
+      "P1": "same plus calibrated Eq111/P3 physical likelihood"
+    },
+    "updates": 1000,
+    "absolute_step": 5000,
+    "source": "L_head/checkpoint_004000.pt",
+    "stream_hashes_match": true,
+    "trainable": "contact modules plus conditioning-facing DiffMLPs head; frozen AE, P3 posterior, backbone and geometry path"
+  },
+  "checkpoints_and_generated_arrays_on_disk4": {
+    "checkpoints/P1_checkpoint_005000.pt": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P1_checkpoint_005000.pt",
+      "bytes": 220342700,
+      "sha256": "4b004ff8888965021877857d0d9c759153bee5fb2b8c392f16996c387e57db49"
+    },
+    "checkpoints/P0_checkpoint_005000.pt": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+      "bytes": 220342700,
+      "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+    },
+    "generated/text_prior/P1_ema_step5000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/text_prior/P1_ema_step5000_generated.npz",
+      "bytes": 24864506,
+      "sha256": "6cdb83ca3797d4b1945d5c27fbf91bed3842e806584685ee0e90f434be5a2ee0"
+    },
+    "generated/text_prior/H2_h2_step0_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/text_prior/H2_h2_step0_generated.npz",
+      "bytes": 24852086,
+      "sha256": "45a92fd39da11695d5ad3ad923af68d0f8f0e454e9da66c3b983c5a7a1f66745"
+    },
+    "generated/text_prior/P0_ema_step5000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/text_prior/P0_ema_step5000_generated.npz",
+      "bytes": 24860910,
+      "sha256": "72a2c18ad018b1728a2f8149d00a2db6f170f8873771b01a4a06da9dca0b1e64"
+    },
+    "generated/posterior_conditioned/P1_ema_step5000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P1_ema_step5000_generated.npz",
+      "bytes": 24878819,
+      "sha256": "772a7763ed81c4db30bebbef9218b7677175fa7b50e3f7d72c97912c53145dad"
+    },
+    "generated/posterior_conditioned/P0_raw_step5000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_raw_step5000_generated.npz",
+      "bytes": 24852659,
+      "sha256": "5c1f63cce5aeab895069d5d5fcbebd990cc54df98017593c4a16ccc976dcdb3d"
+    },
+    "generated/posterior_conditioned/H2_h2_step0_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/H2_h2_step0_generated.npz",
+      "bytes": 24869325,
+      "sha256": "fbed6bd10d3ec527b19cc9673fe63ec2268228395b1d649213b7676a51492576"
+    },
+    "generated/posterior_conditioned/P1_raw_step5000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P1_raw_step5000_generated.npz",
+      "bytes": 24883859,
+      "sha256": "fc7ef5a49e456a35467947c3160ccd01aeee6732d886e2fb8c42480fdcef3259"
+    },
+    "generated/posterior_conditioned/P0_ema_step5000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+      "bytes": 24868435,
+      "sha256": "37c8f2cbaaee41089ae3c85300d9fadc99de8872252f44e0ea40369ead5e709a"
+    },
+    "common_initializer/S_raw_step4000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/S_raw_step4000_generated.npz",
+      "bytes": 24842811,
+      "sha256": "c903ecee502968b4a80b5d8620664f1419253d7913057d4fcfd95cc576944e48"
+    },
+    "common_initializer/S_ema_step4000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/S_ema_step4000_generated.npz",
+      "bytes": 24846833,
+      "sha256": "4575c16567c3921f62b20e6aef7e48868b256a716a413648f91f5fa4fb2b0129"
+    },
+    "common_initializer/L_head_checkpoint_004000.pt": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/L_head_checkpoint_004000.pt",
+      "bytes": 219952236,
+      "sha256": "a2e29a644c3730b6ee829f3528fb8c402946450aaa7893454ef6ed78908c146e"
+    },
+    "common_initializer/L_ema_step4000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/L_ema_step4000_generated.npz",
+      "bytes": 24862455,
+      "sha256": "ad69ba37613d70884058f6df0c31d2d2db371d9d6bd6da27e46654b50b58bb6b"
+    },
+    "common_initializer/L_raw_step4000_generated.npz": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/L_raw_step4000_generated.npz",
+      "bytes": 24858723,
+      "sha256": "0a2b6b9df658b4e92639bae1ef577e0922e7c7fd474f7f988d7fb2b504a3bdbf"
+    }
+  },
+  "external_provenance_inputs": {
+    "S2-B_checkpoint": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "bytes": 4863641846,
+      "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57"
+    },
+    "AE_checkpoint": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "bytes": 226090326,
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "P3_posterior": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+      "bytes": 26543424,
+      "sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7"
+    },
+    "P3_evaluation_conditions": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "bytes": 26314,
+      "sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49"
+    },
+    "text_prior_checkpoint": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/timevarying_prior_full_train_val_20261204_retry01/geometry_contact_prior_best.pt",
+      "bytes": 13331428,
+      "sha256": "17ade568078cc4a728a505f49442e23069e73efd663559390499d250c6b0ea20"
+    },
+    "text_prior_conditions": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_text_prior_val256/text_prior_conditions.npz",
+      "bytes": 27388,
+      "sha256": "9a969371e514de3704187e18ae3d69ab2a0e72baf265dd89766366b7b0d135ff"
+    },
+    "validation_panel": {
+      "path": "private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "bytes": 159350,
+      "sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0"
+    },
+    "motion_mean": {
+      "path": "/disk4/jaehoon/HumanML3D/Mean.npy",
+      "bytes": 664,
+      "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c"
+    },
+    "motion_std": {
+      "path": "/disk4/jaehoon/HumanML3D/Std.npy",
+      "bytes": 664,
+      "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+    }
+  },
+  "code": [
+    "experiments/contact_conditioning_recovery/evaluate_trained_generation.py",
+    "experiments/contact_conditioning_recovery/score_trained_generation.py",
+    "experiments/contact_conditioning_recovery/summarize_campaign_generation.py",
+    "experiments/contact_conditioning_recovery/analyze_condition_locality.py"
+  ],
+  "evaluation_notes": [
+    "Posterior-conditioned P3 paths and fitted text-prior sampled paths are evaluated separately.",
+    "Generation arrays retain decoded denormalized 67D motion, world joints, support geometry, contact states, captions, lengths, seed and frame mask.",
+    "Per-motion source IDs are clustered across mirrored IDs with an M prefix and repeated caption/subclip entries.",
+    "FID omitted: panel is a diagnostic screen, not a benchmark-sized FID evaluation.",
+    "No test split accessed."
+  ],
+  "validation": {
+    "npz_archives_opened_on_cpu": [
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/L_ema_step4000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/L_raw_step4000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/S_ema_step4000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/common_initializer/S_raw_step4000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/H2_h2_step0_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_raw_step5000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P1_ema_step5000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P1_raw_step5000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/text_prior/H2_h2_step0_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/text_prior/P0_ema_step5000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      },
+      {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/text_prior/P1_ema_step5000_generated.npz",
+        "arrays": {
+          "generated_physical": [
+            320,
+            196,
+            67
+          ],
+          "world_joints": [
+            320,
+            196,
+            22,
+            3
+          ],
+          "support_points": [
+            320,
+            2,
+            196,
+            3,
+            3
+          ],
+          "panel_index": [
+            320
+          ],
+          "seed": [
+            320
+          ],
+          "lengths": [
+            320
+          ],
+          "plan": [
+            320
+          ],
+          "captions": [
+            320
+          ],
+          "geometry": [
+            320,
+            12
+          ],
+          "contact_states": [
+            320,
+            2,
+            196
+          ],
+          "motion_ids": [
+            320
+          ],
+          "categories": [
+            320
+          ],
+          "frame_mask": [
+            320,
+            196
+          ]
+        }
+      }
+    ],
+    "checkpoint_sha256_verified": true,
+    "sampling_devices": [
+      "cuda:0",
+      "cuda:1",
+      "cuda:2",
+      "cuda:3"
+    ],
+    "no_unrelated_gpu_processes_terminated": true,
+    "source_motion_cluster_bootstrap": "caption/subclip entries collapsed by source motion ID; leading mirror M normalized before bootstrap; paired seeds averaged within cluster",
+    "locality_counterfactual": "stick-versus-slide input plans; same motion/seed/geometry/interval/sampler random draw; output differences in root, both feet and upper body"
+  },
+  "committed_result_files": [
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/EXECUTIVE_SUMMARY.md",
+      "bytes": 8237,
+      "sha256": "006c0a61a361fc4f97f6db25b98160d870f9cd62d2b8e099f73c07a036040756"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/INTERMEDIATE_PROGRESS.md",
+      "bytes": 22290,
+      "sha256": "ba9e3291e03e0a9b4d1ceb1c7a34e585e5f28a900728c7be6f31419988dfc3e3"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/campaign_manifest.json",
+      "bytes": 12396,
+      "sha256": "2bbc24feb7dd406dde008bb493c3f006bd907416f5f0aa830137f727f6e07752"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P0_ema_locality_summary.json",
+      "bytes": 4207,
+      "sha256": "8d5b339b43e4e5d71e0c506f9f94968bd00062fa887b5431056cf9661142e887"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P0_ema_per_motion_locality.csv",
+      "bytes": 31385,
+      "sha256": "9971debc8a95e6c621ab286b59c9fb80dd153fed08bcfebfa8fcc9ca34f38868"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P0_raw_locality_summary.json",
+      "bytes": 4207,
+      "sha256": "d624a184136229ed20ee9d2f4b09dd1528d51ee3c86ba97d69236be4668304a1"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P0_raw_per_motion_locality.csv",
+      "bytes": 31208,
+      "sha256": "d7e2741ab3e093e0a9d505285518e40306532e2f5ce9e91cceb350f41be1b2ad"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P1_ema_locality_summary.json",
+      "bytes": 4209,
+      "sha256": "8be83f2885f5379152a97a86d415e2f07bae16cab6d2a60492d437125ff121e8"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P1_ema_per_motion_locality.csv",
+      "bytes": 31456,
+      "sha256": "406f0ce26d0392c846311aa277c260e990c6c3f70cdcd2aff8849e4fddfb8b6d"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P1_raw_locality_summary.json",
+      "bytes": 4212,
+      "sha256": "28b416cf02151465414e3ddce0b64eb9077c9fb6a5269e81803ef97af60a02c0"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/locality/P1_raw_per_motion_locality.csv",
+      "bytes": 31508,
+      "sha256": "9c7f9b7dbd431ff1d1ff40378c5e79d649f344a726fe12ebb9082197a3d6cada"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/H2_h2_step0_manifest.json",
+      "bytes": 2252,
+      "sha256": "293fd5502ab5ace664f156c3ee2b897f4064e73bb3929ffb941dd055dc4063f8"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/H2_h2_step0_per_case.csv",
+      "bytes": 163996,
+      "sha256": "0e5407353f8ee38ad3a73909aa0f1af80778693c82593f6e1673fb53974212ca"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P0_ema_step5000_manifest.json",
+      "bytes": 2234,
+      "sha256": "49b8088a77d3b8266faf4ec49c04bded2ea8e00a3cdbee020948c93005b7c699"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P0_ema_step5000_per_case.csv",
+      "bytes": 165162,
+      "sha256": "d90a73561e0058c10456aa0fcb3fbe840b9befef9b093f6ecd3290e396bc9b78"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P0_raw_step5000_manifest.json",
+      "bytes": 2234,
+      "sha256": "8944bed47abbd83fa46bc368f3618c8cfd1a4c0f9b0342c7841d16bfc3b5f63b"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P0_raw_step5000_per_case.csv",
+      "bytes": 165462,
+      "sha256": "9e490cd5ca2fbaff96c4806437dc546ddbcc3e092a7071cc9bda79c5916da8a3"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P1_ema_step5000_manifest.json",
+      "bytes": 2234,
+      "sha256": "4f12ebde4f5c91b56fe605c98c29590ce431f27de0f1d0a383d109247308f281"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P1_ema_step5000_per_case.csv",
+      "bytes": 166115,
+      "sha256": "05f17a00a25b3630ba26437243dc272196e5cb689184030b24e5bac9220bdc6a"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P1_raw_step5000_manifest.json",
+      "bytes": 2234,
+      "sha256": "2ed9c2b795e612160d092984356379c5d78d64d7ffb0f5890e0e1e852dbbd266"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/P1_raw_step5000_per_case.csv",
+      "bytes": 164615,
+      "sha256": "1a73736b6b3e5894ea1855bb7a16f1405b1026654e261318586d6913c3556d59"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/posterior_conditioned/summary.json",
+      "bytes": 200329,
+      "sha256": "53be437e01e20885bd772cb0e7447c5e3638c21bcd6f8902c933956ce379d4b6"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/H2_h2_step0_manifest.json",
+      "bytes": 2259,
+      "sha256": "5d4c2d4eecc864344ee262a4cfd680b70f8454d5a55a18cfe56b6cb988750464"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/H2_h2_step0_per_case.csv",
+      "bytes": 164555,
+      "sha256": "11ee7cc83241f86ab79c26aff1b4e599c582b0730a15f9a75537aed5da50d950"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/P0_ema_step5000_manifest.json",
+      "bytes": 2241,
+      "sha256": "eb7e0e350df94cad7e3600b8eec50d589b1418915ce3f4f73bdcd703d4d0935a"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/P0_ema_step5000_per_case.csv",
+      "bytes": 165964,
+      "sha256": "d90349479856614e4524c8b6de4c91061b3c133b781488e8dcb30bab2d6e4d1e"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/P1_ema_step5000_manifest.json",
+      "bytes": 2241,
+      "sha256": "42f4cb238c7195c33200bc21a156311fb9232a493d8f4de8f268a0dc89ebacce"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/P1_ema_step5000_per_case.csv",
+      "bytes": 166275,
+      "sha256": "37c22c039102c04c35cc952b015145de35e352369ddf79f7128af746439dd969"
+    },
+    {
+      "repo_path": "experiments/contact_conditioning_recovery/results/generation_05000_panel32/text_prior/summary.json",
+      "bytes": 35493,
+      "sha256": "8febfa215c29476ab40a923e6efe23ed8cb88e256f8d9a66977444833e4fca0c"
+    }
+  ]
+}

@@ -1,0 +1,1578 @@
+{
+  "status": "screening",
+  "records": 960,
+  "n_panel_indices": 32,
+  "n_source_motion_clusters": 32,
+  "n_seeds": 2,
+  "arm_summaries": [
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "fixed_stick_speed_mps": {
+        "n": 32,
+        "mean": 0.6461890282363829,
+        "ci95": [
+          0.5212091008227315,
+          0.7803576366931654
+        ]
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 32,
+        "mean": 0.06053334448000599,
+        "ci95": [
+          0.03719784189089693,
+          0.09405856662030374
+        ]
+      },
+      "fixed_air_height_m": {
+        "n": 29,
+        "mean": 0.09153831526186566,
+        "ci95": [
+          0.049714611837976416,
+          0.14626206396569505
+        ]
+      },
+      "fixed_air_speed_mps": {
+        "n": 29,
+        "mean": 0.8200562915918914,
+        "ci95": [
+          0.6470686797863496,
+          1.006835600982969
+        ]
+      },
+      "root_path_m": {
+        "n": 32,
+        "mean": 3.0935029580723494,
+        "ci95": [
+          2.312832283967873,
+          3.930500285472953
+        ]
+      },
+      "root_vertical_range_m": {
+        "n": 32,
+        "mean": 0.20306809712201357,
+        "ci95": [
+          0.14043234596028925,
+          0.2827189940726384
+        ]
+      },
+      "pose_rms_m": {
+        "n": 32,
+        "mean": 0.31149915454958044,
+        "ci95": [
+          0.307801029868137,
+          0.3154406413271871
+        ]
+      },
+      "pose_temporal_rms_m": {
+        "n": 32,
+        "mean": 0.08772873803727663,
+        "ci95": [
+          0.07770958619389706,
+          0.09771605705066655
+        ]
+      },
+      "near_floor_speed_mps": {
+        "n": 30,
+        "mean": 0.25685749247687145,
+        "ci95": [
+          0.21745368239777474,
+          0.30342675516756473
+        ]
+      },
+      "near_floor_fraction": {
+        "n": 32,
+        "mean": 0.28300787919106635,
+        "ci95": [
+          0.23621003200212268,
+          0.32990508461821494
+        ]
+      },
+      "joint_penetration_gt1mm": {
+        "n": 32,
+        "mean": 0.02274436955037825,
+        "ci95": [
+          0.014022515170483781,
+          0.034286610532572814
+        ]
+      },
+      "joint_penetration_max_m": {
+        "n": 32,
+        "mean": 0.011884208885021508,
+        "ci95": [
+          0.007856111506407614,
+          0.017084416182478888
+        ]
+      },
+      "airborne_fraction": {
+        "n": 32,
+        "mean": 0.29650852652405685,
+        "ci95": [
+          0.226919435738603,
+          0.36824136409977143
+        ]
+      },
+      "n_fixed_stick": {
+        "n": 32,
+        "mean": 166.8125,
+        "ci95": [
+          139.4375,
+          194.6875
+        ]
+      },
+      "clip_alignment": {
+        "n": 32,
+        "mean": 0.6655326052568853,
+        "ci95": [
+          0.6261224362649955,
+          0.7025776835624129
+        ]
+      },
+      "matching_distance": {
+        "n": 32,
+        "mean": 3.3370016422122717,
+        "ci95": [
+          2.887461220379919,
+          3.8062766358722
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "fixed_stick_speed_mps": {
+        "n": 32,
+        "mean": 0.6230425413940017,
+        "ci95": [
+          0.5189146368840818,
+          0.7282274387162767
+        ]
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 32,
+        "mean": 0.049020819191668966,
+        "ci95": [
+          0.032856666340267744,
+          0.07250140999214982
+        ]
+      },
+      "fixed_air_height_m": {
+        "n": 29,
+        "mean": 0.06943210962592121,
+        "ci95": [
+          0.043636826899597,
+          0.10697820636111549
+        ]
+      },
+      "fixed_air_speed_mps": {
+        "n": 29,
+        "mean": 0.7515350452840773,
+        "ci95": [
+          0.6138484450922409,
+          0.9079086948008824
+        ]
+      },
+      "root_path_m": {
+        "n": 32,
+        "mean": 2.7878338388400152,
+        "ci95": [
+          2.127323734149104,
+          3.501529203756945
+        ]
+      },
+      "root_vertical_range_m": {
+        "n": 32,
+        "mean": 0.20162829663604498,
+        "ci95": [
+          0.13851584899239242,
+          0.2875289781717583
+        ]
+      },
+      "pose_rms_m": {
+        "n": 32,
+        "mean": 0.31343664552566686,
+        "ci95": [
+          0.30902626907290476,
+          0.3181580131700043
+        ]
+      },
+      "pose_temporal_rms_m": {
+        "n": 32,
+        "mean": 0.0898317531263646,
+        "ci95": [
+          0.07938861944929693,
+          0.10031883941200548
+        ]
+      },
+      "near_floor_speed_mps": {
+        "n": 31,
+        "mean": 0.26713965843022314,
+        "ci95": [
+          0.2215809376198749,
+          0.32139982376392534
+        ]
+      },
+      "near_floor_fraction": {
+        "n": 32,
+        "mean": 0.28973649185317024,
+        "ci95": [
+          0.25178545658472723,
+          0.32902707466574177
+        ]
+      },
+      "joint_penetration_gt1mm": {
+        "n": 32,
+        "mean": 0.024566535437727556,
+        "ci95": [
+          0.015398811395592446,
+          0.0353025107635034
+        ]
+      },
+      "joint_penetration_max_m": {
+        "n": 32,
+        "mean": 0.012361119850538671,
+        "ci95": [
+          0.009013089933432639,
+          0.015993336983956396
+        ]
+      },
+      "airborne_fraction": {
+        "n": 32,
+        "mean": 0.27585466207409215,
+        "ci95": [
+          0.21832347452712814,
+          0.3331444947568167
+        ]
+      },
+      "n_fixed_stick": {
+        "n": 32,
+        "mean": 166.8125,
+        "ci95": [
+          139.4375,
+          194.6875
+        ]
+      },
+      "clip_alignment": {
+        "n": 32,
+        "mean": 0.6642815223895013,
+        "ci95": [
+          0.6223895652568899,
+          0.7030650449218229
+        ]
+      },
+      "matching_distance": {
+        "n": 32,
+        "mean": 3.140040734782815,
+        "ci95": [
+          2.726894587883726,
+          3.578165788995102
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "fixed_stick_speed_mps": {
+        "n": 32,
+        "mean": 0.47061072160199446,
+        "ci95": [
+          0.3876564858380822,
+          0.5556032585316184
+        ]
+      },
+      "fixed_contact_height_abs_m": {
+        "n": 32,
+        "mean": 0.03604057153506063,
+        "ci95": [
+          0.02403457679128911,
+          0.053833530536948504
+        ]
+      },
+      "fixed_air_height_m": {
+        "n": 29,
+        "mean": 0.053892703842039834,
+        "ci95": [
+          0.029853211448877186,
+          0.08579418828686398
+        ]
+      },
+      "fixed_air_speed_mps": {
+        "n": 29,
+        "mean": 0.6535586920324999,
+        "ci95": [
+          0.515956453031627,
+          0.8058455054193646
+        ]
+      },
+      "root_path_m": {
+        "n": 32,
+        "mean": 2.123359392164275,
+        "ci95": [
+          1.6229943105834537,
+          2.6513536608370485
+        ]
+      },
+      "root_vertical_range_m": {
+        "n": 32,
+        "mean": 0.1768810199573636,
+        "ci95": [
+          0.11954865099396557,
+          0.2566519245272501
+        ]
+      },
+      "pose_rms_m": {
+        "n": 32,
+        "mean": 0.31388555384580397,
+        "ci95": [
+          0.3098293722251645,
+          0.3181923763762948
+        ]
+      },
+      "pose_temporal_rms_m": {
+        "n": 32,
+        "mean": 0.08175657622208674,
+        "ci95": [
+          0.07184812070472413,
+          0.09188500861485475
+        ]
+      },
+      "near_floor_speed_mps": {
+        "n": 32,
+        "mean": 0.24980809356405692,
+        "ci95": [
+          0.20661448939473567,
+          0.3011864703495785
+        ]
+      },
+      "near_floor_fraction": {
+        "n": 32,
+        "mean": 0.3540936262147421,
+        "ci95": [
+          0.30658227373443836,
+          0.401533739622489
+        ]
+      },
+      "joint_penetration_gt1mm": {
+        "n": 32,
+        "mean": 0.024399867389688905,
+        "ci95": [
+          0.01508800113015076,
+          0.03519415062650253
+        ]
+      },
+      "joint_penetration_max_m": {
+        "n": 32,
+        "mean": 0.011105385317932814,
+        "ci95": [
+          0.007688132283510641,
+          0.014929267989646167
+        ]
+      },
+      "airborne_fraction": {
+        "n": 32,
+        "mean": 0.19891132478413573,
+        "ci95": [
+          0.1481459742511541,
+          0.2509895492920304
+        ]
+      },
+      "n_fixed_stick": {
+        "n": 32,
+        "mean": 166.8125,
+        "ci95": [
+          139.4375,
+          194.6875
+        ]
+      },
+      "clip_alignment": {
+        "n": 32,
+        "mean": 0.6696162214502692,
+        "ci95": [
+          0.6240996852051467,
+          0.7085328159620985
+        ]
+      },
+      "matching_distance": {
+        "n": 32,
+        "mean": 3.0762993693351746,
+        "ci95": [
+          2.634115297859535,
+          3.550466252956539
+        ]
+      }
+    }
+  ],
+  "within_arm_plan_contrasts": [
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "contrast": "slide_minus_stick",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.03871840830905831,
+        "ci95": [
+          0.01788558412906359,
+          0.0631682720100858
+        ]
+      },
+      "positive_motion_fraction": 0.78125
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "contrast": "air_minus_stick",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.002378192448789681,
+        "ci95": [
+          -0.005570752226849434,
+          0.009111486394425201
+        ]
+      },
+      "positive_motion_fraction": 0.8125
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "contrast": "slide_minus_stick",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.1000036796579967,
+        "ci95": [
+          0.04739383306305729,
+          0.16012269638074997
+        ]
+      },
+      "positive_motion_fraction": 0.84375
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "contrast": "air_minus_stick",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.026630036628678983,
+        "ci95": [
+          0.010807542838177446,
+          0.05026566247109561
+        ]
+      },
+      "positive_motion_fraction": 0.9375
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "contrast": "slide_minus_stick",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.03238571347508656,
+        "ci95": [
+          -0.013878599340402833,
+          0.0872518573859102
+        ]
+      },
+      "positive_motion_fraction": 0.65625
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "contrast": "air_minus_stick",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.014789013646683696,
+        "ci95": [
+          0.0016417022168449577,
+          0.035436474871509444
+        ]
+      },
+      "positive_motion_fraction": 0.84375
+    }
+  ],
+  "shifted_minus_natural": [
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "fixed_stick_speed_mps",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.03713572363413921,
+        "ci95": [
+          0.014491850068352283,
+          0.0629171140647861
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": -0.0013257449213244076,
+        "ci95": [
+          -0.010416759589298219,
+          0.005963380264351579
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "root_path_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.012655989965423942,
+        "ci95": [
+          -0.1299720640119631,
+          0.15836068082717236
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "pose_rms_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.0008354645234410468,
+        "ci95": [
+          -0.00011854177814653937,
+          0.0018800627600195137
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "airborne_fraction",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.002112897684480297,
+        "ci95": [
+          -0.01617932363794262,
+          0.02021943655943975
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "clip_alignment",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.004607674665749073,
+        "ci95": [
+          -0.015579223027452826,
+          0.024425816151779137
+        ]
+      }
+    },
+    {
+      "arm": "H2",
+      "variant": "h2",
+      "metric": "matching_distance",
+      "difference_CI": {
+        "n": 32,
+        "mean": -0.023521551862359047,
+        "ci95": [
+          -0.4385019632987678,
+          0.41115935202687975
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.035901143714977816,
+        "ci95": [
+          0.001351930790429111,
+          0.07337633279553293
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.004261789169796887,
+        "ci95": [
+          -0.001097189214945535,
+          0.010279463559364672
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.0953357859980315,
+        "ci95": [
+          -0.0741884013172239,
+          0.26400419034762307
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.00016357114813924864,
+        "ci95": [
+          -0.0012182957538455323,
+          0.0015024088373435409
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "airborne_fraction",
+      "difference_CI": {
+        "n": 32,
+        "mean": -0.0036279520215999955,
+        "ci95": [
+          -0.02605250451033236,
+          0.018436086838635454
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.014733244199305773,
+        "ci95": [
+          0.001069180702324957,
+          0.028378116863314057
+        ]
+      }
+    },
+    {
+      "arm": "P0",
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_CI": {
+        "n": 32,
+        "mean": -0.2427029525861144,
+        "ci95": [
+          -0.5885259710485116,
+          0.12680885957088286
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.03746050457107067,
+        "ci95": [
+          0.0009941631787207736,
+          0.07795209520187209
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.0038803446075809994,
+        "ci95": [
+          -0.0007760066390680576,
+          0.00896776368739047
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.021132902707904577,
+        "ci95": [
+          -0.12149674089159816,
+          0.1592354839784092
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_CI": {
+        "n": 32,
+        "mean": -5.1237809623571294e-05,
+        "ci95": [
+          -0.0015993189569296709,
+          0.0013423363603952646
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "airborne_fraction",
+      "difference_CI": {
+        "n": 32,
+        "mean": -0.0022112956394573103,
+        "ci95": [
+          -0.024080176048894484,
+          0.019875640399440557
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_CI": {
+        "n": 32,
+        "mean": 0.003719090484082699,
+        "ci95": [
+          -0.015920525207184254,
+          0.023225210129749027
+        ]
+      }
+    },
+    {
+      "arm": "P1",
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_CI": {
+        "n": 32,
+        "mean": -0.27674450725317,
+        "ci95": [
+          -0.67291986560449,
+          0.09759681154973747
+        ]
+      }
+    }
+  ],
+  "paired_arm_comparisons": [
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "contrast": "slide_minus_stick",
+      "difference_of_plan_contrasts_CI": {
+        "n": 32,
+        "mean": 0.06761796618291015,
+        "ci95": [
+          0.02641808281409161,
+          0.10847569937314834
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "contrast": "air_minus_stick",
+      "difference_of_plan_contrasts_CI": {
+        "n": 32,
+        "mean": 0.01184102298199529,
+        "ci95": [
+          0.0034237951829406183,
+          0.021609604822669996
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.15243181979200726,
+        "ci95": [
+          0.12205329268001545,
+          0.1833508981117794
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.012980247656608336,
+        "ci95": [
+          0.008242176896881859,
+          0.01936849905004957
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "fixed_air_height_m",
+      "difference_first_minus_second_CI": {
+        "n": 29,
+        "mean": 0.01553940578388137,
+        "ci95": [
+          0.004565538995160586,
+          0.027040813340133335
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "fixed_air_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 29,
+        "mean": 0.09797635325157751,
+        "ci95": [
+          0.023656860325334258,
+          0.16084551335566266
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "root_path_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.6644744466757402,
+        "ci95": [
+          0.45734648021752944,
+          0.8898638172686332
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "root_vertical_range_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.024747276678681374,
+        "ci95": [
+          0.015182883222587406,
+          0.03578258235938847
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.00044890832013715683,
+        "ci95": [
+          -0.0014494305677932434,
+          0.00044886144453035095
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "pose_temporal_rms_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.008075176904277857,
+        "ci95": [
+          0.006359428622756071,
+          0.009876674948025563
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "near_floor_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 31,
+        "mean": 0.02195727341397155,
+        "ci95": [
+          0.002270138098475259,
+          0.04169850530540976
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "near_floor_fraction",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.06435713436157187,
+        "ci95": [
+          -0.08654830339125182,
+          -0.04432394421746433
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "joint_penetration_gt1mm",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.00016666804803865424,
+        "ci95": [
+          -0.003885540518660403,
+          0.004247264259873241
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "joint_penetration_max_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0012557345326058567,
+        "ci95": [
+          -0.00034746117307804525,
+          0.0030564115848392233
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "airborne_fraction",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.07694333728995642,
+        "ci95": [
+          0.058867142144957245,
+          0.09467643992136138
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "n_fixed_stick",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "clip_alignment",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.005334699060767889,
+        "ci95": [
+          -0.026171962218359112,
+          0.016902447224128966
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "P1",
+      "second_variant": "ema",
+      "metric": "matching_distance",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.06374136544764042,
+        "ci95": [
+          -0.20956581546925007,
+          0.29040616229176514
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "contrast": "slide_minus_stick",
+      "difference_of_plan_contrasts_CI": {
+        "n": 32,
+        "mean": 0.06128527134893839,
+        "ci95": [
+          0.003624947168566247,
+          0.12462677921337713
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "contrast": "air_minus_stick",
+      "difference_of_plan_contrasts_CI": {
+        "n": 32,
+        "mean": 0.024251844179889303,
+        "ci95": [
+          0.009032111810520292,
+          0.046698022557975484
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_stick_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.02314648684238119,
+        "ci95": [
+          -0.09506543895276762,
+          0.03962808633051908
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.01151252528833703,
+        "ci95": [
+          -0.022510215705587373,
+          -0.0028404037740773665
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_air_height_m",
+      "difference_first_minus_second_CI": {
+        "n": 29,
+        "mean": -0.022106205635944464,
+        "ci95": [
+          -0.05834869746003997,
+          0.0008185131209861367
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_air_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 29,
+        "mean": -0.06852124630781392,
+        "ci95": [
+          -0.16318027587432332,
+          0.014263431697224329
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "root_path_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.3056691192323342,
+        "ci95": [
+          -0.6085473107901634,
+          -0.00011052213376399752
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "root_vertical_range_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.0014398004859685898,
+        "ci95": [
+          -0.015641111042350532,
+          0.01398346084170043
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "pose_rms_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.001937490976086361,
+        "ci95": [
+          0.0002039903840860675,
+          0.0037114787489180238
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "pose_temporal_rms_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.002103015089087966,
+        "ci95": [
+          -0.001984062764058599,
+          0.006244352035804606
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "near_floor_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 30,
+        "mean": 0.017269587902471382,
+        "ci95": [
+          -0.00633700249492995,
+          0.043328397352800266
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "near_floor_fraction",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.006728612662103908,
+        "ci95": [
+          -0.012477744211323548,
+          0.026133280695331274
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "joint_penetration_gt1mm",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0018221658873493053,
+        "ci95": [
+          -0.004643975174278413,
+          0.009135597192154383
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "joint_penetration_max_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0004769109655171633,
+        "ci95": [
+          -0.00354526757291751,
+          0.0036605079905712044
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "airborne_fraction",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.0206538644499647,
+        "ci95": [
+          -0.04518759857650309,
+          0.001787375322962059
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "n_fixed_stick",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "clip_alignment",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.001251082867383957,
+        "ci95": [
+          -0.021165422943886368,
+          0.018838809488806865
+        ]
+      }
+    },
+    {
+      "first": "P0",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "matching_distance",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.1969609074294567,
+        "ci95": [
+          -0.4190450514201075,
+          0.01914244191721053
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "contrast": "slide_minus_stick",
+      "difference_of_plan_contrasts_CI": {
+        "n": 32,
+        "mean": -0.006332694833971746,
+        "ci95": [
+          -0.061450934074358615,
+          0.05678567374768136
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "contrast": "air_minus_stick",
+      "difference_of_plan_contrasts_CI": {
+        "n": 32,
+        "mean": 0.012410821197894013,
+        "ci95": [
+          -0.002414253406426118,
+          0.03295100385298912
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_stick_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.17557830663438845,
+        "ci95": [
+          -0.25993208006763713,
+          -0.10367346134748812
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.02449277294494536,
+        "ci95": [
+          -0.04117546793208553,
+          -0.011928847519262537
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_air_height_m",
+      "difference_first_minus_second_CI": {
+        "n": 29,
+        "mean": -0.03764561141982583,
+        "ci95": [
+          -0.07874185879548973,
+          -0.009470996536728395
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "fixed_air_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 29,
+        "mean": -0.16649759955939142,
+        "ci95": [
+          -0.28346312168302823,
+          -0.05778194997347357
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "root_path_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.9701435659080744,
+        "ci95": [
+          -1.4196751041105018,
+          -0.5469721553963609
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "root_vertical_range_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.026187077164649963,
+        "ci95": [
+          -0.045506611652672294,
+          -0.010312160803005115
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "pose_rms_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.002386399296223518,
+        "ci95": [
+          0.0006711122071388515,
+          0.00425630435301339
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "pose_temporal_rms_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.005972161815189892,
+        "ci95": [
+          -0.009795779371231888,
+          -0.0020062135863494813
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "near_floor_speed_mps",
+      "difference_first_minus_second_CI": {
+        "n": 30,
+        "mean": -0.006313877608212798,
+        "ci95": [
+          -0.03118723507021497,
+          0.019520290041713583
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "near_floor_fraction",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.07108574702367577,
+        "ci95": [
+          0.05000882300409665,
+          0.09209189406675757
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "joint_penetration_gt1mm",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0016554978393106513,
+        "ci95": [
+          -0.005840287345369928,
+          0.009284442869832587
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "joint_penetration_max_m",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.0007788235670886934,
+        "ci95": [
+          -0.004798612180456985,
+          0.0024012702517211427
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "airborne_fraction",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.09759720173992113,
+        "ci95": [
+          -0.13080923009249618,
+          -0.06602393673880463
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "n_fixed_stick",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "clip_alignment",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": 0.004083616193383932,
+        "ci95": [
+          -0.024959102435968817,
+          0.03259831226896494
+        ]
+      }
+    },
+    {
+      "first": "P1",
+      "first_variant": "ema",
+      "second": "H2",
+      "second_variant": "h2",
+      "metric": "matching_distance",
+      "difference_first_minus_second_CI": {
+        "n": 32,
+        "mean": -0.26070227287709713,
+        "ci95": [
+          -0.5938267531339079,
+          0.09511032067239253
+        ]
+      }
+    }
+  ]
+}

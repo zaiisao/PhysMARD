@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "branch": "research/contact-conditioning-recovery",
   "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
-  "status": "matched P0/P1 Eq. (111) continuation running; +100 checkpoint evaluation complete",
+  "status": "complete",
   "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
   "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
   "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
@@ -196,14 +196,10 @@
     },
     "stream_hashes_match_through_update": 4000
   },
-  "pending": [
-    "paired P0/P1 native generation evaluation against H2 and common update-4000 initialization",
-    "text-only deployment-prior evaluation for candidate checkpoint",
-    "final checkpoint selection and executive summary"
-  ],
+  "pending": [],
   "storage_note": "Large adapter delta checkpoints and generated arrays are kept under /tmp/physmard_contact_conditioning_recovery_20261215 rather than Git. The parent disks were not writable from this worktree session.",
   "stage5_physics_continuation": {
-    "status": "complete through update 5000",
+    "status": "complete through update 5000; no instability",
     "source_checkpoint": "L_head/checkpoint_004000.pt",
     "matched_control": "P0 native contact-conditioned reconstruction with c_PIDM=0",
     "treatment": "P1 native contact-conditioned reconstruction plus Eq. (111) P3 sticking NLL",
@@ -248,5 +244,77 @@
       }
     },
     "intermediate_evaluation": "results/validation_utilization_05000/"
-  }
+  },
+  "stage6_generation_evaluation": {
+    "status": "complete screening panel",
+    "posterior_conditioned": {
+      "panel_size": 32,
+      "source_motion_clusters": 32,
+      "seeds": [
+        2026121501,
+        2026121502
+      ],
+      "plans": [
+        "natural",
+        "shifted",
+        "stick",
+        "slide",
+        "air"
+      ],
+      "variants": [
+        "raw",
+        "ema"
+      ],
+      "arms": [
+        "P0",
+        "P1"
+      ],
+      "baseline": "H2"
+    },
+    "text_prior": {
+      "panel_size": 32,
+      "source_motion_clusters": 32,
+      "seeds": [
+        2026121501,
+        2026121502
+      ],
+      "variants": [
+        "ema"
+      ],
+      "arms": [
+        "P0",
+        "P1"
+      ],
+      "baseline": "H2",
+      "conditions": "existing fitted time-varying prior arrays; no prior refit"
+    },
+    "sampler": {
+      "name": "native p_sample_loop",
+      "MAR": 18,
+      "DDPM_timesteps": 50,
+      "CFG": 4.5,
+      "temperature": 1.0
+    },
+    "result_tree": "results/generation_05000_panel32/",
+    "large_artifact_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/",
+    "decision": "continue from P0 EMA at absolute update 5000; reject P1 as default because apparent physical gains are coupled to movement suppression",
+    "fid": "omitted: 32-motion diagnostic screen is not a reliable FID sample",
+    "devices_used": [
+      "cuda:0",
+      "cuda:1",
+      "cuda:2",
+      "cuda:3"
+    ],
+    "other_GPU_processes_stopped": false,
+    "arrays_preserved_at": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/",
+    "CPU_archive_validation": "12 generated NPZ archives were opened on CPU and their compressed arrays fully read; P0/P1 checkpoint hashes match training outputs."
+  },
+  "selected_checkpoint": {
+    "arm": "P0",
+    "variant": "ema",
+    "step": 5000,
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+  },
+  "final_generation_summary": "results/generation_05000_panel32/"
 }

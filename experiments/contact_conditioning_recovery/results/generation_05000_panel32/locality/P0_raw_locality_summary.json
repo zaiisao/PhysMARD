@@ -1,0 +1,185 @@
+{
+  "arm": "P0",
+  "variant": "raw",
+  "paired_condition": "slide minus stick; same motion, seed, geometry, interval, sampler draw; plan edit only on left foot",
+  "n_records": 64,
+  "n_source_motion_clusters": 32,
+  "response_metrics": {
+    "root_world_inside_rms_m": {
+      "n": 32,
+      "mean": 0.2231531837169442,
+      "ci95": [
+        0.13398344782581162,
+        0.3454773152833406
+      ]
+    },
+    "root_world_outside_rms_m": {
+      "n": 32,
+      "mean": 0.3059251775396987,
+      "ci95": [
+        0.1813546067218282,
+        0.46516518214994773
+      ]
+    },
+    "left_foot_world_inside_rms_m": {
+      "n": 32,
+      "mean": 0.25771172190429653,
+      "ci95": [
+        0.15971629059722692,
+        0.3901127151215341
+      ]
+    },
+    "left_foot_world_outside_rms_m": {
+      "n": 32,
+      "mean": 0.32288128188983345,
+      "ci95": [
+        0.19263328197270163,
+        0.49011685945193556
+      ]
+    },
+    "right_foot_world_inside_rms_m": {
+      "n": 32,
+      "mean": 0.2798427298313363,
+      "ci95": [
+        0.16941708155433768,
+        0.42035257980843993
+      ]
+    },
+    "right_foot_world_outside_rms_m": {
+      "n": 32,
+      "mean": 0.3193102603331327,
+      "ci95": [
+        0.19756490901381604,
+        0.4713577372160958
+      ]
+    },
+    "left_foot_root_relative_inside_rms_m": {
+      "n": 32,
+      "mean": 0.1052873534709345,
+      "ci95": [
+        0.0632552985260274,
+        0.16013476860903061
+      ]
+    },
+    "left_foot_root_relative_outside_rms_m": {
+      "n": 32,
+      "mean": 0.0882102815315862,
+      "ci95": [
+        0.05574127726472788,
+        0.12545419032416785
+      ]
+    },
+    "right_foot_root_relative_inside_rms_m": {
+      "n": 32,
+      "mean": 0.1303480995779706,
+      "ci95": [
+        0.07995817320306496,
+        0.18869124291225442
+      ]
+    },
+    "right_foot_root_relative_outside_rms_m": {
+      "n": 32,
+      "mean": 0.10676978777187927,
+      "ci95": [
+        0.06333300325931558,
+        0.16046810598983602
+      ]
+    },
+    "upper_body_world_inside_rms_m": {
+      "n": 32,
+      "mean": 0.2370720347644263,
+      "ci95": [
+        0.1463274382897343,
+        0.36468759507551446
+      ]
+    },
+    "upper_body_world_outside_rms_m": {
+      "n": 32,
+      "mean": 0.32147447538604934,
+      "ci95": [
+        0.19434835465888664,
+        0.48864966713591124
+      ]
+    },
+    "root_velocity_inside_rms_mps": {
+      "n": 32,
+      "mean": 0.28745822813061433,
+      "ci95": [
+        0.19872214663504895,
+        0.40062745034466335
+      ]
+    },
+    "root_velocity_outside_rms_mps": {
+      "n": 32,
+      "mean": 0.23591086539882083,
+      "ci95": [
+        0.15231418939418465,
+        0.33564042445092895
+      ]
+    },
+    "left_foot_world_velocity_inside_rms_mps": {
+      "n": 32,
+      "mean": 0.6728961045610431,
+      "ci95": [
+        0.4221103863672514,
+        0.9918775736673775
+      ]
+    },
+    "left_foot_world_velocity_outside_rms_mps": {
+      "n": 32,
+      "mean": 0.4787038767072238,
+      "ci95": [
+        0.28353047892521055,
+        0.7157485352349423
+      ]
+    },
+    "right_foot_world_velocity_inside_rms_mps": {
+      "n": 32,
+      "mean": 0.7941852809462107,
+      "ci95": [
+        0.47919784381919917,
+        1.1927432161565508
+      ]
+    },
+    "right_foot_world_velocity_outside_rms_mps": {
+      "n": 32,
+      "mean": 0.5422527895647892,
+      "ci95": [
+        0.3548225357352239,
+        0.7564650364600296
+      ]
+    },
+    "left_foot_relative_velocity_inside_rms_mps": {
+      "n": 32,
+      "mean": 0.6358172493822081,
+      "ci95": [
+        0.40475832542858187,
+        0.9289884093086272
+      ]
+    },
+    "left_foot_relative_velocity_outside_rms_mps": {
+      "n": 32,
+      "mean": 0.4697978279205726,
+      "ci95": [
+        0.27906235423917003,
+        0.708231714662027
+      ]
+    },
+    "upper_body_velocity_inside_rms_mps": {
+      "n": 32,
+      "mean": 0.47230877098859914,
+      "ci95": [
+        0.3123778971063769,
+        0.7078591903690736
+      ]
+    },
+    "upper_body_velocity_outside_rms_mps": {
+      "n": 32,
+      "mean": 0.3499576709932211,
+      "ci95": [
+        0.2268379002520018,
+        0.5018727628814588
+      ]
+    }
+  }
+}
