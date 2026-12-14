@@ -107,7 +107,7 @@ def main():
         world_joints=np.stack(joints_all),support_points=np.stack(supports),panel_index=np.asarray([x[0] for x in meta]),
         seed=np.asarray([x[1] for x in meta]),lengths=np.asarray([x[2] for x in meta]),plan=np.asarray([x[3] for x in meta]),
         captions=np.asarray([x[4] for x in meta]),geometry=np.asarray([x[5] for x in meta],dtype=np.float32),
-        contact_states=np.stack([np.pad(x[6],((0,0),(0,196-x[2]))) for x in meta]).astype(np.int16),
+        contact_states=np.stack([np.pad(x[6][:,:x[2]],((0,0),(0,196-x[2]))) for x in meta]).astype(np.int16),
         motion_ids=np.asarray([str(inp['motion_ids'][x[0]]) for x in meta]),
         categories=np.asarray([panel[x[0]]['category'] for x in meta]),
         frame_mask=np.arange(196)[None,:]<np.asarray([x[2] for x in meta])[:,None])
@@ -125,6 +125,6 @@ def main():
             geometry='[N,12] float32 P3 geometry features',frame_mask='[N,196] bool',
             captions='[N] strings',motion_ids='[N] strings'))
     (out/f'{stem}_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print(f'Generated {len(rows)} paired {args.arm} EMA cases at update {delta["step"]}.',flush=True)
+    print(f'Generated {len(rows)} paired {args.arm} {args.variant} cases at update {delta["step"]}.',flush=True)
 
 if __name__=='__main__': main()
