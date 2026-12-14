@@ -1,0 +1,1144 @@
+{
+  "status": "screening",
+  "n_motions": 32,
+  "n_seeds": 2,
+  "records": 1280,
+  "arm_summaries": [
+    {
+      "arm": "L",
+      "variant": "ema",
+      "fixed_stick_speed_mps": 0.566511526537493,
+      "fixed_contact_height_abs_m": 0.04166905470679763,
+      "root_path_m": 2.8750545060029253,
+      "pose_rms_m": 0.31215930795832897,
+      "clip_alignment": 0.6917265504598618,
+      "matching_distance": 3.1043091909959912
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "fixed_stick_speed_mps": 0.5718786514118317,
+      "fixed_contact_height_abs_m": 0.04470078493275405,
+      "root_path_m": 2.8674426021170802,
+      "pose_rms_m": 0.31102624294499825,
+      "clip_alignment": 0.6871878406964242,
+      "matching_distance": 3.0777163729071617
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "fixed_stick_speed_mps": 0.593085344147986,
+      "fixed_contact_height_abs_m": 0.041526585889254265,
+      "root_path_m": 3.14876810106216,
+      "pose_rms_m": 0.31233079837816113,
+      "clip_alignment": 0.6784304329194129,
+      "matching_distance": 3.238658359274268
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "fixed_stick_speed_mps": 0.6042321392618506,
+      "fixed_contact_height_abs_m": 0.040542721182325214,
+      "root_path_m": 3.1845571163576096,
+      "pose_rms_m": 0.31213409056658264,
+      "clip_alignment": 0.6838658829219639,
+      "matching_distance": 3.125969348475337
+    }
+  ],
+  "paired_L_minus_S": [
+    {
+      "variant": "ema",
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.031005103117720038,
+        "ci95": [
+          -0.020530689717527112,
+          0.09252693850188129
+        ]
+      },
+      "n_source_motions": 32,
+      "positive_motion_fraction": 0.5625
+    },
+    {
+      "variant": "ema",
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.008243913844125924,
+        "ci95": [
+          -0.015242376814758256,
+          0.02696811532516221
+        ]
+      },
+      "n_source_motions": 32,
+      "positive_motion_fraction": 0.71875
+    },
+    {
+      "variant": "raw",
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.003130429174093341,
+        "ci95": [
+          -0.05306496274867958,
+          0.0506221645428362
+        ]
+      },
+      "n_source_motions": 32,
+      "positive_motion_fraction": 0.46875
+    },
+    {
+      "variant": "raw",
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.015048092148087257,
+        "ci95": [
+          0.000240195735129115,
+          0.03246463896113406
+        ]
+      },
+      "n_source_motions": 32,
+      "positive_motion_fraction": 0.75
+    }
+  ],
+  "within_arm_plan_contrasts": [
+    {
+      "arm": "L",
+      "variant": "ema",
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.03558277732898909,
+        "ci95": [
+          -0.004075720897035058,
+          0.07853393053349642
+        ]
+      },
+      "positive_motion_fraction": 0.8125
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.012038990438547139,
+        "ci95": [
+          -0.015341701850208368,
+          0.0339131388576637
+        ]
+      },
+      "positive_motion_fraction": 0.78125
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.009135750571257106,
+        "ci95": [
+          -0.02347441103870338,
+          0.047737788686734325
+        ]
+      },
+      "positive_motion_fraction": 0.5625
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.023423903146006824,
+        "ci95": [
+          0.0071885294865933255,
+          0.04283452748927626
+        ]
+      },
+      "positive_motion_fraction": 0.84375
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.004577674211269047,
+        "ci95": [
+          -0.023744975142761263,
+          0.029440204980248377
+        ]
+      },
+      "positive_motion_fraction": 0.71875
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.003795076594421214,
+        "ci95": [
+          -0.0030419067889579277,
+          0.010288653353867016
+        ]
+      },
+      "positive_motion_fraction": 0.71875
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.012266179745350454,
+        "ci95": [
+          -0.01798909009011545,
+          0.04605534341569589
+        ]
+      },
+      "positive_motion_fraction": 0.65625
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.008375810997919567,
+        "ci95": [
+          0.0013396357840792926,
+          0.015609670179119345
+        ]
+      },
+      "positive_motion_fraction": 0.78125
+    }
+  ],
+  "shifted_vs_natural": [
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.11206678924779531,
+        "ci95": [
+          0.03589448002836081,
+          0.1981627897298529
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.01865507437125145,
+        "ci95": [
+          0.0010931871783804292,
+          0.04415755727567118
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.05248266377020627,
+        "ci95": [
+          -0.1569549263600493,
+          0.2607821636745939
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.00011561664514024052,
+        "ci95": [
+          -0.0016709937789382557,
+          0.001266556742660029
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.017705737613141537,
+        "ci95": [
+          -0.03725177035667002,
+          -0.0003869883716106424
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.26845652516931295,
+        "ci95": [
+          -0.7097488802857697,
+          0.20294998791068714
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "fixed_stick_speed_mps",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.10073163154797107,
+        "ci95": [
+          0.03309303080788605,
+          0.1731746302716841
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.017531970457899934,
+        "ci95": [
+          -0.0003405679390166718,
+          0.043223117458115516
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "root_path_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.0671612813603133,
+        "ci95": [
+          -0.16254880210617556,
+          0.29379980170633613
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "pose_rms_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.0010537066550623496,
+        "ci95": [
+          -0.0004814619237431691,
+          0.0024808119577651444
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "clip_alignment",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.01988856540992856,
+        "ci95": [
+          -0.04043526992900297,
+          0.0013414222863502652
+        ]
+      }
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "matching_distance",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.2180481981486082,
+        "ci95": [
+          -0.6964418647345155,
+          0.30599296507425555
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.05828572643316918,
+        "ci95": [
+          0.025423542144855482,
+          0.09336357101402278
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.013015543759008166,
+        "ci95": [
+          -0.0017571351413125883,
+          0.03732747933646669
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.09680287312949076,
+        "ci95": [
+          -0.10962806847965112,
+          0.2989404461011872
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.00027738171023775505,
+        "ci95": [
+          -0.001961771270404573,
+          0.0012499525078645429
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.00041679409332573414,
+        "ci95": [
+          -0.015644149522995577,
+          0.01599339036620222
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.3752053715288639,
+        "ci95": [
+          -0.8039594419300556,
+          0.04975016959942857
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "fixed_stick_speed_mps",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.041241684633472664,
+        "ci95": [
+          0.004951268461208127,
+          0.07786850949983255
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.01457173158926432,
+        "ci95": [
+          0.0006705101080689397,
+          0.038289308012502264
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "root_path_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.07744306494714692,
+        "ci95": [
+          -0.10793293622991769,
+          0.2537104105998878
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "pose_rms_m",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.00036918200416263813,
+        "ci95": [
+          -0.00105192271606527,
+          0.0017631354481073035
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "clip_alignment",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.006688118912279606,
+        "ci95": [
+          -0.020744176290463656,
+          0.007569903228431939
+        ]
+      }
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "matching_distance",
+      "difference_shifted_minus_natural_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.24933443032205105,
+        "ci95": [
+          -0.65552803655155,
+          0.1652227041311558
+        ]
+      }
+    }
+  ],
+  "paired_L_minus_S_by_seed": [
+    {
+      "variant": "ema",
+      "seed": 2026121501,
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.015308950086838956,
+        "ci95": [
+          -0.0578619962305727,
+          0.07801379774326611
+        ]
+      },
+      "positive_motion_fraction": 0.6875
+    },
+    {
+      "variant": "ema",
+      "seed": 2026121502,
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.04670125614860113,
+        "ci95": [
+          -0.0428568772684335,
+          0.1633550431992463
+        ]
+      },
+      "positive_motion_fraction": 0.53125
+    },
+    {
+      "variant": "ema",
+      "seed": 2026121501,
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.0024071022021719957,
+        "ci95": [
+          -0.05274090179533234,
+          0.043095732424650694
+        ]
+      },
+      "positive_motion_fraction": 0.71875
+    },
+    {
+      "variant": "ema",
+      "seed": 2026121502,
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.01408072548607985,
+        "ci95": [
+          -0.0057512794591457325,
+          0.03409839522799301
+        ]
+      },
+      "positive_motion_fraction": 0.78125
+    },
+    {
+      "variant": "raw",
+      "seed": 2026121501,
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.02189346580586719,
+        "ci95": [
+          -0.10045672231431009,
+          0.04460179390234372
+        ]
+      },
+      "positive_motion_fraction": 0.59375
+    },
+    {
+      "variant": "raw",
+      "seed": 2026121502,
+      "contrast": "sliding_minus_sticking_speed",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.01563260745768051,
+        "ci95": [
+          -0.06809322578386541,
+          0.11669998922167024
+        ]
+      },
+      "positive_motion_fraction": 0.46875
+    },
+    {
+      "variant": "raw",
+      "seed": 2026121501,
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.03038342825893778,
+        "ci95": [
+          -0.0037786667296677507,
+          0.07789412542666467
+        ]
+      },
+      "positive_motion_fraction": 0.71875
+    },
+    {
+      "variant": "raw",
+      "seed": 2026121502,
+      "contrast": "airborne_minus_sticking_clearance",
+      "motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.0002872439627632662,
+        "ci95": [
+          -0.023462269347801337,
+          0.020471667986081812
+        ]
+      },
+      "positive_motion_fraction": 0.75
+    }
+  ],
+  "paired_L_minus_S_natural_metrics": [
+    {
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.02657381761049287,
+        "ci95": [
+          -0.06464223909005383,
+          0.014413242673855289
+        ]
+      },
+      "positive_motion_fraction": 0.34375
+    },
+    {
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.00014246881754336827,
+        "ci95": [
+          -0.007692412866729914,
+          0.008037258608375859
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.27371359505923465,
+        "ci95": [
+          -0.4263288529895362,
+          -0.13110439862794013
+        ]
+      },
+      "positive_motion_fraction": 0.28125
+    },
+    {
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.0001714904198321359,
+        "ci95": [
+          -0.0011866848331580338,
+          0.0008553235410617764
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.013296117540448904,
+        "ci95": [
+          -0.001898293604608625,
+          0.026983853080309924
+        ]
+      },
+      "positive_motion_fraction": 0.6875
+    },
+    {
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.13434916827827692,
+        "ci95": [
+          -0.2852649392327294,
+          0.020196339697576737
+        ]
+      },
+      "positive_motion_fraction": 0.3125
+    },
+    {
+      "variant": "raw",
+      "metric": "fixed_stick_speed_mps",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.0323534878500191,
+        "ci95": [
+          -0.06669474522108826,
+          -0.00017316717521614777
+        ]
+      },
+      "positive_motion_fraction": 0.28125
+    },
+    {
+      "variant": "raw",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.004158063750428823,
+        "ci95": [
+          -0.0029674595035955355,
+          0.012050059995037719
+        ]
+      },
+      "positive_motion_fraction": 0.625
+    },
+    {
+      "variant": "raw",
+      "metric": "root_path_m",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.3171145142405294,
+        "ci95": [
+          -0.4555122722900705,
+          -0.18584132605465145
+        ]
+      },
+      "positive_motion_fraction": 0.25
+    },
+    {
+      "variant": "raw",
+      "metric": "pose_rms_m",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.0011078476215843677,
+        "ci95": [
+          -0.0023201914400151607,
+          -1.264705109785922e-05
+        ]
+      },
+      "positive_motion_fraction": 0.40625
+    },
+    {
+      "variant": "raw",
+      "metric": "clip_alignment",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": 0.0033219577744603157,
+        "ci95": [
+          -0.014761469315271824,
+          0.02050154909957199
+        ]
+      },
+      "positive_motion_fraction": 0.65625
+    },
+    {
+      "variant": "raw",
+      "metric": "matching_distance",
+      "difference_L_minus_S_motion_cluster_ci": {
+        "n": 32,
+        "mean": -0.048252975568175316,
+        "ci95": [
+          -0.250882144831121,
+          0.1585778959095478
+        ]
+      },
+      "positive_motion_fraction": 0.40625
+    }
+  ],
+  "paired_H2_initializer": [
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.20743642906737503,
+        "ci95": [
+          -0.2911321357682409,
+          -0.12374072236650918
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.07183043216640309,
+        "ci95": [
+          -0.07687438102411734,
+          -0.06678648330868885
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.11068584024906158,
+        "ci95": [
+          -0.17470619082450867,
+          -0.0466654896736145
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.004778946816817106,
+        "ci95": [
+          0.0015755296645519612,
+          0.007982363969082251
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.024293512105941772,
+        "ci95": [
+          -0.05888083577156067,
+          0.010293811559677124
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 1.8181294202804565,
+        "ci95": [
+          0.8949541449546814,
+          2.7413046956062317
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "fixed_stick_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.17401636661405961,
+        "ci95": [
+          -0.29344326955297173,
+          -0.054589463675147526
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.06861372578997414,
+        "ci95": [
+          -0.0707714175723515,
+          -0.06645603400759678
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "root_path_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.009275823831558228,
+        "ci95": [
+          -0.15236741304397583,
+          0.13381576538085938
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "pose_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0038175849816060314,
+        "ci95": [
+          0.0010906867867581105,
+          0.006544483176453952
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "clip_alignment",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.023241013288497925,
+        "ci95": [
+          -0.05420202016830444,
+          0.007719993591308594
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "matching_distance",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 1.644751250743866,
+        "ci95": [
+          0.4298470616340637,
+          2.859655439853668
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "fixed_stick_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.19999538926996563,
+        "ci95": [
+          -0.27311388031548683,
+          -0.12687689822444445
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.05666030182157593,
+        "ci95": [
+          -0.06662672832807437,
+          -0.04669387531507749
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "root_path_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.017398998141288757,
+        "ci95": [
+          -0.024203479290008545,
+          -0.01059451699256897
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "pose_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0030883756149458624,
+        "ci95": [
+          0.001133425430445284,
+          0.005043325799446441
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "clip_alignment",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.04159671068191528,
+        "ci95": [
+          -0.08179053664207458,
+          -0.0014028847217559814
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "matching_distance",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 1.7261062860488892,
+        "ci95": [
+          0.6714164614677429,
+          2.7807961106300354
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "fixed_stick_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.19252057191916103,
+        "ci95": [
+          -0.2711133836030199,
+          -0.11392776023530216
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "fixed_contact_height_abs_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.05758394960462482,
+        "ci95": [
+          -0.06745128368430917,
+          -0.04771661552494047
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "root_path_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.07034416496753693,
+        "ci95": [
+          -0.08394786715507507,
+          -0.05674046277999878
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "pose_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0032234654801466672,
+        "ci95": [
+          0.0013826857145685656,
+          0.005064245245724769
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "clip_alignment",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.036677613854408264,
+        "ci95": [
+          -0.0770743191242218,
+          0.0037190914154052734
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "matching_distance",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 1.3529723286628723,
+        "ci95": [
+          0.31837397813796997,
+          2.3875706791877747
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    }
+  ]
+}

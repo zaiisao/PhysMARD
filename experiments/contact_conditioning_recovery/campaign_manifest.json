@@ -3,17 +3,26 @@
   "date": "2026-12-15",
   "branch": "research/contact-conditioning-recovery",
   "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
-  "status": "initial arms complete; matched conditioning-head continuation and expanded generation in progress",
+  "status": "3,000-update generation screen complete; matched conditioning-head continuation running to update 4,000",
   "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
   "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
   "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
-  "training_devices": ["cuda:0", "cuda:2"],
-  "evaluation_devices": ["cuda:1", "cuda:3"],
+  "training_devices": [
+    "cuda:0",
+    "cuda:2"
+  ],
+  "evaluation_devices": [
+    "cuda:1",
+    "cuda:3"
+  ],
   "shared_initialization": "S2-B EMA backbone + raw state/contact conditioner (H2); geometry conditioner from EMA backbone",
   "initialization_checkpoint": {
     "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
     "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
-    "entries": ["mardm", "ema_mardm"]
+    "entries": [
+      "mardm",
+      "ema_mardm"
+    ]
   },
   "autoencoder": {
     "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
@@ -50,21 +59,64 @@
     "ordinary_context_probability": 0.75,
     "target": "actual clean latent; same data/noise/mask/timestep stream across arms",
     "update_target": 3000,
-    "checkpoint_updates": [0, 100, 300, 1000, 2000, 3000],
+    "checkpoint_updates": [
+      0,
+      100,
+      300,
+      1000,
+      2000,
+      3000
+    ],
     "paired_stream_hashes_match_through_update": 3000,
     "checkpoint_artifacts": {
-      "L_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_002000.pt", "sha256": "a8235140df6d545f737b3c1687ad93c6cf11cc97f07478366415b5178d266dc7"},
-      "S_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_002000.pt", "sha256": "c8d0d6cd8c6d7e34319a020daf3dcb9cf619c0b07952617a87ecc0f15144c256"},
-      "L_3000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_003000.pt", "sha256": "1577532cc4ac0ba76c944544c194df18f99d4bc3991c69bbbf54e5d380ba5a04"},
-      "S_3000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_003000.pt", "sha256": "53f7cb992927a1700ef9338e4c2e78f1970dc304095399ed3b34bad189438c27"}
+      "L_2000": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_002000.pt",
+        "sha256": "a8235140df6d545f737b3c1687ad93c6cf11cc97f07478366415b5178d266dc7"
+      },
+      "S_2000": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_002000.pt",
+        "sha256": "c8d0d6cd8c6d7e34319a020daf3dcb9cf619c0b07952617a87ecc0f15144c256"
+      },
+      "L_3000": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_003000.pt",
+        "sha256": "1577532cc4ac0ba76c944544c194df18f99d4bc3991c69bbbf54e5d380ba5a04"
+      },
+      "S_3000": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_003000.pt",
+        "sha256": "53f7cb992927a1700ef9338e4c2e78f1970dc304095399ed3b34bad189438c27"
+      }
+    },
+    "head_unfreeze_continuation": {
+      "source_update": 3000,
+      "target_update": 4000,
+      "contact_learning_rate": 0.0001,
+      "conditioning_head_learning_rate": 1e-05,
+      "contact_ema_decay": 0.99,
+      "conditioning_head_ema_decay": 0.999,
+      "backbone_frozen": true,
+      "trainable_head_parameters": [
+        "DiffMLPs.net.cond_embed.weight",
+        "DiffMLPs.net.cond_embed.bias",
+        "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+        "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+      ],
+      "same_L_S_batch_stream": true,
+      "physical_likelihood": "not used"
     }
   },
   "validation": {
     "split": "HumanML3D validation/dev panel only",
     "panel": "private/experiments/recovery_closeout_20261203/dev_panel_256.json; fixed 32-motion subset for denoising screen",
     "seed": 2026121602,
-    "denoising_conditions": ["partial-mask t=0..49", "all-mask t=25..49"],
-    "plan_conditions": ["correct", "circularly shifted", "contact disabled"],
+    "denoising_conditions": [
+      "partial-mask t=0..49",
+      "all-mask t=25..49"
+    ],
+    "plan_conditions": [
+      "correct",
+      "circularly shifted",
+      "contact disabled"
+    ],
     "native_generation_sampler": "DiffMLPs.sample / p_sample_loop; MAR=18, CFG=4.5, temperature=1",
     "generation_screen": "existing stratified eight-motion panel, two matched seeds, natural/stick/slide/air plans",
     "training_and_evaluation_data_separated": true
@@ -75,30 +127,62 @@
     "results/generation_01000/",
     "results/generation_02000/",
     "results/training_dynamics/",
-    "results/generation_02000_panel32/"
+    "results/generation_02000_panel32/",
+    "results/generation_03000_panel32/"
   ],
   "stage4_head_continuation": {
-    "status": "running",
-    "source_checkpoints": ["L/checkpoint_003000.pt", "S/checkpoint_003000.pt"],
+    "status": "running; checkpoints 3100 and 3300 saved, 4000 pending",
+    "source_checkpoints": [
+      "L/checkpoint_003000.pt",
+      "S/checkpoint_003000.pt"
+    ],
     "output_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
     "updates": 1000,
     "contact_learning_rate": 0.0001,
-    "conditioning_head_learning_rate": 0.00001,
+    "conditioning_head_learning_rate": 1e-05,
     "unfrozen_parameters": [
       "DiffMLPs.net.cond_embed.weight",
       "DiffMLPs.net.cond_embed.bias",
       "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
       "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
     ],
-    "ema_decay": {"contact_conditioner": 0.99, "diffusion_conditioning_head": 0.999},
+    "ema_decay": {
+      "contact_conditioner": 0.99,
+      "diffusion_conditioning_head": 0.999
+    },
     "optimizer_moments": "existing contact-module AdamW moments retained by parameter name; new head moments start at zero",
-    "objective": "unchanged native direct-xstart reconstruction; no Eq.111 physics term"
+    "objective": "unchanged native direct-xstart reconstruction; no Eq.111 physics term",
+    "last_verified_update": {
+      "L": 3300,
+      "S": 3300
+    },
+    "checkpoint_artifacts": {
+      "L_3100": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/L_head/checkpoint_003100.pt",
+        "sha256": "d5b68874ca7aee40a8be446eecb69ccbed0f97a0fe6c89e899d2df1d22670e89",
+        "size_bytes": 219818988
+      },
+      "L_3300": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/L_head/checkpoint_003300.pt",
+        "sha256": "876104b51666e843f19388208dad450774ba841f4cc94e57b40970c453f18464",
+        "size_bytes": 219848620
+      },
+      "S_3100": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_003100.pt",
+        "sha256": "47c89e4402f4db99e3a20bffa4c7772f45722b8a942d0882d2385a1a798c8d74",
+        "size_bytes": 219818988
+      },
+      "S_3300": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_003300.pt",
+        "sha256": "dc2dff02ecd0419cbb84e25bfd86e0ad118ffd3c4172f2efed3da991bf14687b",
+        "size_bytes": 219848620
+      }
+    }
   },
   "pending": [
-    "3,000-update expanded 32-motion raw/EMA generation evaluation",
-    "+1,000 matched contact-facing diffusion-head continuation and evaluation",
-    "adaptive continuation decision and final paired generation",
-    "text-only deployment-prior evaluation if posterior-conditioned control is established",
+    "+1,000 head-unfreeze held-out denoising and 32-motion native generation evaluation",
+    "decision on Eq. (111) P0/P1 continuation; absolute physical improvement is not yet established",
+    "text-only deployment-prior evaluation if posterior-conditioned control remains useful",
     "final checkpoint selection and executive summary"
   ],
   "storage_note": "Large adapter delta checkpoints and generated arrays are kept under /tmp/physmard_contact_conditioning_recovery_20261215 rather than Git. The parent disks were not writable from this worktree session."
