@@ -1,0 +1,14 @@
+{
+  "evaluation": "paired held-out contact utilization",
+  "checkpoint_update": 5000,
+  "source_panel": "32 distinct validation motion IDs, identical across P0/P1",
+  "conditions": ["ordinary_partial", "high_noise_all_mask"],
+  "variants": ["raw", "ema"],
+  "plans": ["correct", "shifted", "contact_disabled"],
+  "arms": ["P0", "P1"],
+  "P0_checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/P0/checkpoint_005000.pt",
+  "P0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "P1_checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/P1/checkpoint_005000.pt",
+  "P1_sha256": "4b004ff8888965021877857d0d9c759153bee5fb2b8c392f16996c387e57db49",
+  "results": "summary.json; per-arm CSVs contain paired per-motion denoising errors"
+}

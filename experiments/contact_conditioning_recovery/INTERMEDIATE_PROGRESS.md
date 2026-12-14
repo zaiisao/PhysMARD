@@ -85,3 +85,9 @@ Both arms have completed update 4,100 with identical batch hashes and finite los
 ### P0/P1 at +300 updates
 
 Both matched continuations reached update 4,300 with finite logged losses and identical stream hashes. On the paired 32-motion held-out panel, the EMA high-noise/all-mask correct-plan MSE difference P0−P1 is −3.16e-6 (95% motion-bootstrap CI [−1.42e-5, +5.82e-6]); the corresponding contact-utilization advantage difference is −1.37e-6 (CI [−6.42e-6, +2.75e-6]). Raw differences are also unresolved. Ordinary partial-mask responses remain negligible. At this milestone, calibrated Eq. (111) has not measurably separated from its native-only control; continue the already-authorized +1,000 update continuation and judge generation separately.
+
+### P0/P1 at +1,000 updates (absolute update 5,000)
+
+Both arms completed all 1,000 continuation updates. Their checkpoint histories contain 5,000 matched data/noise batch hashes with zero mismatches, and both final checkpoints are finite. The final batch hash is identical. The 4,001–5,000 P1 weighted physics NLL has median 1.80e-4 and 99th percentile 1.39e-3; native loss median is 1.56e-2. P0/P1 gradient-norm medians are 0.01739/0.01741, with 99th percentiles 0.07298/0.07362. The physics branch remained small relative to native reconstruction and did not cause instability.
+
+At update 5,000, held-out correct-plan MSE and utilization differences remain unresolved: EMA P0−P1 correct MSE is −7.73e-6 (95% CI [−2.74e-5, +1.15e-5]); EMA P0−P1 utilization advantage is −7.71e-6 (CI [−1.81e-5, +2.30e-6]). Raw intervals likewise include zero. Therefore this denoising panel does not show an incremental contact-use benefit from Eq. (111). Final physical generation results remain the decision point. Checkpoint hashes and compact parameter/optimizer summaries are in results/training_dynamics_04000_05000/ and results/validation_utilization_05000/.

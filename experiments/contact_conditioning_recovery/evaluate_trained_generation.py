@@ -42,16 +42,25 @@ def stratified_indices(panel,n):
     return sorted(chosen)
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S'),required=True)
-    ap.add_argument('--checkpoint',required=True); ap.add_argument('--device',default='cuda:1')
-    ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema'),default='ema')
+    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S','P0','P1','H2'),required=True)
+    ap.add_argument('--checkpoint'); ap.add_argument('--device',default='cuda:1')
+    ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema','h2'),default='ema')
     ap.add_argument('--n-motions',type=int,default=8)
+    ap.add_argument('--condition-archive',default=None)
+    ap.add_argument('--baseline-h2',action='store_true')
     args=ap.parse_args(); device=torch.device(args.device); torch.cuda.set_device(device); torch.set_num_threads(4)
     seed_all(20261216)
-    checkpoint=Path(args.checkpoint); delta=torch.load(checkpoint,map_location='cpu',weights_only=False)
-    state=base_h2(); state.update(delta[f'{args.variant}_contact'])
+    if args.baseline_h2:
+        if args.arm!='H2': raise ValueError('--baseline-h2 requires --arm H2')
+        checkpoint=BASE/'runs/t2m/S2-B/model/it003000.tar'
+        delta={'step':0}; state=base_h2()
+    else:
+        if args.checkpoint is None: raise ValueError('--checkpoint is required for trained arms')
+        checkpoint=Path(args.checkpoint); delta=torch.load(checkpoint,map_location='cpu',weights_only=False)
+        state=base_h2(); state.update(delta[f'{args.variant}_contact'])
     panel=json.loads(assets.PANEL.read_text())['items']
-    inp=np.load(BASE/'evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz',allow_pickle=False)
+    condition_path=Path(args.condition_archive) if args.condition_archive else BASE/'evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz'
+    inp=np.load(condition_path,allow_pickle=False)
     indices=stratified_indices(panel,args.n_motions)
     case_data={}
     for mi in indices:
@@ -114,6 +123,8 @@ def main():
     manifest=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),checkpoint=str(checkpoint),
         checkpoint_sha256=sha256_file(checkpoint),base='S2-B EMA backbone + raw contact conditioner (H2)',
         base_sha256=sha256_file(BASE/'runs/t2m/S2-B/model/it003000.tar'),ae_sha256=sha256_file(AE_PATH),
+        condition_source=('text-only fitted deployment prior archive' if args.condition_archive else 'frozen P3 posterior conditions'),
+        condition_archive=str(condition_path),condition_archive_sha256=sha256_file(condition_path),
         panel_indices=indices,seeds=list(probe.SEEDS),plans=['natural','shifted','stick','slide','air'],
         MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop',fps=20,
         coordinate_units='world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)',
