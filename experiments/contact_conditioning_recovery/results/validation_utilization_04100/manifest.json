@@ -1,0 +1,31 @@
+{
+  "stage": "P0/P1 +100 held-out paired denoising",
+  "step": 4100,
+  "split": "HumanML3D validation/dev panel only",
+  "n_motion_ids": 32,
+  "contexts": [
+    "ordinary partial-mask, t=0..49",
+    "high-noise all-mask, t=25..49"
+  ],
+  "plans": [
+    "correct",
+    "circularly shifted",
+    "contact disabled"
+  ],
+  "noise_masks_and_inputs": "matched between P0 and P1; per-motion cluster bootstrap",
+  "arms": {
+    "P0": {
+      "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/P0/checkpoint_004100.pt",
+      "sha256": "f5782f208d824c2b53160731603db9cadd14c1fca0075ca7ad5609530859681e",
+      "per_motion_csv": "P0_per_motion.csv",
+      "raw_and_ema_evaluated": true
+    },
+    "P1": {
+      "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/P1/checkpoint_004100.pt",
+      "sha256": "86686318722ac1d45279f749f3eb55fc6151ecc742ed63475f5304d9cab42179",
+      "per_motion_csv": "P1_per_motion.csv",
+      "raw_and_ema_evaluated": true
+    }
+  },
+  "summary": "summary.json"
+}

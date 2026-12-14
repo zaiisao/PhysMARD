@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "branch": "research/contact-conditioning-recovery",
   "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
-  "status": "4k paired utilization and 32-motion generation completed; calibrated P0/P1 Eq. (111) continuation prepared and launching",
+  "status": "matched P0/P1 Eq. (111) continuation running; +100 checkpoint evaluation complete",
   "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
   "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
   "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
@@ -132,7 +132,9 @@
     "results/validation_utilization_04000/",
     "results/training_dynamics_head_03000_04000/",
     "results/generation_04000_panel32/",
-    "results/training_dynamics_head_03000_04000/physics_calibration_train_split.json"
+    "results/training_dynamics_head_03000_04000/physics_calibration_train_split.json",
+    "results/validation_utilization_04100/",
+    "results/training_physics_04000_05000/"
   ],
   "stage4_head_continuation": {
     "status": "complete",
@@ -202,7 +204,7 @@
   ],
   "storage_note": "Large adapter delta checkpoints and generated arrays are kept under /tmp/physmard_contact_conditioning_recovery_20261215 rather than Git. The parent disks were not writable from this worktree session.",
   "stage5_physics_continuation": {
-    "status": "authorized and launching",
+    "status": "running through update 5000",
     "source_checkpoint": "L_head/checkpoint_004000.pt",
     "matched_control": "P0 native contact-conditioned reconstruction with c_PIDM=0",
     "treatment": "P1 native contact-conditioned reconstruction plus Eq. (111) P3 sticking NLL",
@@ -228,6 +230,24 @@
     "device_pair": [
       "cuda:0",
       "cuda:2"
-    ]
+    ],
+    "last_completed_update": {
+      "P0": 4100,
+      "P1": 4100
+    },
+    "stream_hashes_match_through_update": 4100,
+    "checkpoint_artifacts": {
+      "P0_4100": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/P0/checkpoint_004100.pt",
+        "sha256": "f5782f208d824c2b53160731603db9cadd14c1fca0075ca7ad5609530859681e",
+        "size_bytes": 219994476
+      },
+      "P1_4100": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/P1/checkpoint_004100.pt",
+        "sha256": "86686318722ac1d45279f749f3eb55fc6151ecc742ed63475f5304d9cab42179",
+        "size_bytes": 219994476
+      }
+    },
+    "intermediate_evaluation": "results/validation_utilization_04100/"
   }
 }

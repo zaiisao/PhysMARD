@@ -9,8 +9,18 @@
       "variant": "ema",
       "fixed_stick_speed_mps": 0.566511526537493,
       "fixed_contact_height_abs_m": 0.04166905470679763,
+      "fixed_air_height_m": 0.1135481152988671,
+      "fixed_air_speed_mps": 0.9280769496024556,
       "root_path_m": 2.8750545060029253,
+      "root_vertical_range_m": 0.23625360801815987,
       "pose_rms_m": 0.31215930795832897,
+      "pose_temporal_rms_m": 0.08575598038396716,
+      "near_floor_speed_mps": 0.23930744748403684,
+      "near_floor_fraction": 0.3073284112121135,
+      "joint_penetration_gt1mm": 0.01609326358269029,
+      "joint_penetration_max_m": 0.010112752323038876,
+      "airborne_fraction": 0.29878834327952675,
+      "n_fixed_stick": 172.65625,
       "clip_alignment": 0.6917265504598618,
       "matching_distance": 3.1043091909959912
     },
@@ -19,8 +29,18 @@
       "variant": "raw",
       "fixed_stick_speed_mps": 0.5718786514118317,
       "fixed_contact_height_abs_m": 0.04470078493275405,
+      "fixed_air_height_m": 0.12041886318237137,
+      "fixed_air_speed_mps": 0.9209758154839116,
       "root_path_m": 2.8674426021170802,
+      "root_vertical_range_m": 0.23964523430913687,
       "pose_rms_m": 0.31102624294499825,
+      "pose_temporal_rms_m": 0.08539739554818845,
+      "near_floor_speed_mps": 0.23512314796559952,
+      "near_floor_fraction": 0.2903634603325687,
+      "joint_penetration_gt1mm": 0.01756590486790077,
+      "joint_penetration_max_m": 0.01089006185065955,
+      "airborne_fraction": 0.3206863896104098,
+      "n_fixed_stick": 172.65625,
       "clip_alignment": 0.6871878406964242,
       "matching_distance": 3.0777163729071617
     },
@@ -29,8 +49,18 @@
       "variant": "ema",
       "fixed_stick_speed_mps": 0.593085344147986,
       "fixed_contact_height_abs_m": 0.041526585889254265,
+      "fixed_air_height_m": 0.08994393745045505,
+      "fixed_air_speed_mps": 0.953151357104435,
       "root_path_m": 3.14876810106216,
+      "root_vertical_range_m": 0.21962319128215313,
       "pose_rms_m": 0.31233079837816113,
+      "pose_temporal_rms_m": 0.08707654096976489,
+      "near_floor_speed_mps": 0.25751618126579895,
+      "near_floor_fraction": 0.31552854103590555,
+      "joint_penetration_gt1mm": 0.01543655918674766,
+      "joint_penetration_max_m": 0.009310674795415252,
+      "airborne_fraction": 0.2950210066631834,
+      "n_fixed_stick": 172.65625,
       "clip_alignment": 0.6784304329194129,
       "matching_distance": 3.238658359274268
     },
@@ -39,8 +69,18 @@
       "variant": "raw",
       "fixed_stick_speed_mps": 0.6042321392618506,
       "fixed_contact_height_abs_m": 0.040542721182325214,
+      "fixed_air_height_m": 0.09415590229416483,
+      "fixed_air_speed_mps": 0.985922777539848,
       "root_path_m": 3.1845571163576096,
+      "root_vertical_range_m": 0.2161834230646491,
       "pose_rms_m": 0.31213409056658264,
+      "pose_temporal_rms_m": 0.0873011291551831,
+      "near_floor_speed_mps": 0.2549800386077534,
+      "near_floor_fraction": 0.31026481673395834,
+      "joint_penetration_gt1mm": 0.017344519641599703,
+      "joint_penetration_max_m": 0.009840898332186043,
+      "airborne_fraction": 0.3022521091213227,
+      "n_fixed_stick": 172.65625,
       "clip_alignment": 0.6838658829219639,
       "matching_distance": 3.125969348475337
     }
@@ -835,6 +875,34 @@
     {
       "arm": "L",
       "variant": "ema",
+      "metric": "fixed_air_height_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.1154380808530868,
+        "ci95": [
+          0.0908823308117431,
+          0.1399938308944305
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "fixed_air_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.8130946361117672,
+        "ci95": [
+          0.26544750219553104,
+          1.3607417700280036
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
       "metric": "root_path_m",
       "difference_minus_H2_motion_cluster_ci": {
         "n": 2,
@@ -842,6 +910,20 @@
         "ci95": [
           -0.17470619082450867,
           -0.0466654896736145
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "root_vertical_range_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.004309505224227905,
+        "ci95": [
+          -0.006686121225357056,
+          -0.0019328892230987549
         ]
       },
       "positive_motion_fraction": 0.0
@@ -859,6 +941,104 @@
         ]
       },
       "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "pose_temporal_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.00392691938504168,
+        "ci95": [
+          -0.004433251652361858,
+          -0.003420587117721502
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "near_floor_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.01740954628140961,
+        "ci95": [
+          -0.0208662897159035,
+          0.05568538227872272
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "near_floor_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.02180177626606198,
+        "ci95": [
+          -0.002314814814814825,
+          0.045918367346938785
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "joint_penetration_gt1mm",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.004228080120937265,
+        "ci95": [
+          -0.004629629629629631,
+          -0.0038265306122448987
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "joint_penetration_max_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.00033340882509946823,
+        "ci95": [
+          -0.002114923670887947,
+          0.0027817413210868835
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "airborne_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.060421390778533646,
+        "ci95": [
+          -0.06760204081632655,
+          -0.05324074074074074
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "ema",
+      "metric": "n_fixed_stick",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "positive_motion_fraction": 0.0
     },
     {
       "arm": "L",
@@ -919,6 +1099,34 @@
     {
       "arm": "L",
       "variant": "raw",
+      "metric": "fixed_air_height_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.12347550775812963,
+        "ci95": [
+          0.10228373592012918,
+          0.14466727959613007
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "fixed_air_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.8266102388757754,
+        "ci95": [
+          0.35484065185776165,
+          1.2983798258937893
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
       "metric": "root_path_m",
       "difference_minus_H2_motion_cluster_ci": {
         "n": 2,
@@ -933,6 +1141,20 @@
     {
       "arm": "L",
       "variant": "raw",
+      "metric": "root_vertical_range_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.009633585810661316,
+        "ci95": [
+          0.003717392683029175,
+          0.015549778938293457
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
       "metric": "pose_rms_m",
       "difference_minus_H2_motion_cluster_ci": {
         "n": 2,
@@ -943,6 +1165,104 @@
         ]
       },
       "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "pose_temporal_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.0062928937358911925,
+        "ci95": [
+          -0.008124935641883914,
+          -0.004460851829898471
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "near_floor_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.016313821812674982,
+        "ci95": [
+          -0.006998546616345913,
+          0.03962619024169588
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "near_floor_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.023715041572184424,
+        "ci95": [
+          -0.002314814814814825,
+          0.04974489795918367
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "joint_penetration_gt1mm",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0014290438397581246,
+        "ci95": [
+          -0.00925925925925926,
+          0.01211734693877551
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "joint_penetration_max_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.00014716852456331253,
+        "ci95": [
+          -0.003509020432829857,
+          0.003214683383703232
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "airborne_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.04431216931216932,
+        "ci95": [
+          -0.044642857142857165,
+          -0.043981481481481476
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "L",
+      "variant": "raw",
+      "metric": "n_fixed_stick",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "positive_motion_fraction": 0.0
     },
     {
       "arm": "L",
@@ -1003,6 +1323,34 @@
     {
       "arm": "S",
       "variant": "ema",
+      "metric": "fixed_air_height_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.07481585681045516,
+        "ci95": [
+          0.06872878070263302,
+          0.08090293291827731
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "fixed_air_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.8142914188959237,
+        "ci95": [
+          0.15974530910274815,
+          1.4688375286890993
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
       "metric": "root_path_m",
       "difference_minus_H2_motion_cluster_ci": {
         "n": 2,
@@ -1010,6 +1358,20 @@
         "ci95": [
           -0.024203479290008545,
           -0.01059451699256897
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "root_vertical_range_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.009173691272735596,
+        "ci95": [
+          -0.013973742723464966,
+          -0.004373639822006226
         ]
       },
       "positive_motion_fraction": 0.0
@@ -1027,6 +1389,104 @@
         ]
       },
       "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "pose_temporal_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.001848736902574484,
+        "ci95": [
+          -0.003572558902896407,
+          -0.00012491490225256113
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "near_floor_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.026113602268348177,
+        "ci95": [
+          -0.05216243630410236,
+          -6.476823259399245e-05
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "near_floor_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.07482993197278912,
+        "ci95": [
+          0.06632653061224487,
+          0.08333333333333334
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "joint_penetration_gt1mm",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.023337112622826908,
+        "ci95": [
+          -0.030092592592592594,
+          -0.016581632653061222
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "joint_penetration_max_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.0034496337175369263,
+        "ci95": [
+          -0.00434332899749279,
+          -0.0025559384375810623
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "airborne_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.03824168556311414,
+        "ci95": [
+          -0.05102040816326532,
+          -0.025462962962962965
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "ema",
+      "metric": "n_fixed_stick",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "positive_motion_fraction": 0.0
     },
     {
       "arm": "S",
@@ -1087,6 +1547,34 @@
     {
       "arm": "S",
       "variant": "raw",
+      "metric": "fixed_air_height_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.07614930624304753,
+        "ci95": [
+          0.0743879130219712,
+          0.07791069946412385
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "fixed_air_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.840406747589515,
+        "ci95": [
+          0.21951233909218282,
+          1.4613011560868472
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
       "metric": "root_path_m",
       "difference_minus_H2_motion_cluster_ci": {
         "n": 2,
@@ -1094,6 +1582,20 @@
         "ci95": [
           -0.08394786715507507,
           -0.05674046277999878
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "root_vertical_range_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.0031892508268356323,
+        "ci95": [
+          -0.004983633756637573,
+          -0.0013948678970336914
         ]
       },
       "positive_motion_fraction": 0.0
@@ -1111,6 +1613,104 @@
         ]
       },
       "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "pose_temporal_rms_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.002450434658801213,
+        "ci95": [
+          -0.004429913449784224,
+          -0.0004709558678182013
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "near_floor_speed_mps",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.024998520393886656,
+        "ci95": [
+          -0.05369960748950793,
+          0.003702566701734619
+        ]
+      },
+      "positive_motion_fraction": 0.5
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "near_floor_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.08137282690854117,
+        "ci95": [
+          0.07015306122448979,
+          0.09259259259259256
+        ]
+      },
+      "positive_motion_fraction": 1.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "joint_penetration_gt1mm",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.022380479969765683,
+        "ci95": [
+          -0.03009259259259259,
+          -0.014668367346938776
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "joint_penetration_max_m",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.004587508738040924,
+        "ci95": [
+          -0.0057486314326524734,
+          -0.0034263860434293747
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "airborne_fraction",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": -0.044028722600151185,
+        "ci95": [
+          -0.05102040816326532,
+          -0.03703703703703704
+        ]
+      },
+      "positive_motion_fraction": 0.0
+    },
+    {
+      "arm": "S",
+      "variant": "raw",
+      "metric": "n_fixed_stick",
+      "difference_minus_H2_motion_cluster_ci": {
+        "n": 2,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "positive_motion_fraction": 0.0
     },
     {
       "arm": "S",
