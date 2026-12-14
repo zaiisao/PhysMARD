@@ -28,17 +28,36 @@ def base_h2():
             state[k]=v.clone()
     return state
 
+def stratified_indices(panel,n):
+    if n==8:
+        saved=np.load('physmard_attention_generation_probe_results/generated_motions.npz',allow_pickle=False)
+        return [int(i) for i in saved['case_indices']]
+    cats=sorted({str(x['category']) for x in panel})
+    groups={c:[i for i,x in enumerate(panel) if str(x['category'])==c] for c in cats}
+    quota={c:int(np.floor(n*len(groups[c])/len(panel))) for c in cats}
+    for c in sorted(cats,key=lambda x:(-(n*len(groups[x])/len(panel)-quota[x]),x))[:n-sum(quota.values())]:quota[c]+=1
+    chosen=[]
+    for c in cats:
+        if quota[c]:chosen.extend(groups[c][j] for j in np.linspace(0,len(groups[c])-1,quota[c],dtype=int))
+    return sorted(chosen)
+
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S'),required=True)
     ap.add_argument('--checkpoint',required=True); ap.add_argument('--device',default='cuda:1')
     ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema'),default='ema')
+    ap.add_argument('--n-motions',type=int,default=8)
     args=ap.parse_args(); device=torch.device(args.device); torch.cuda.set_device(device); torch.set_num_threads(4)
     seed_all(20261216)
     checkpoint=Path(args.checkpoint); delta=torch.load(checkpoint,map_location='cpu',weights_only=False)
     state=base_h2(); state.update(delta[f'{args.variant}_contact'])
-    case=np.load('physmard_attention_generation_probe_results/generated_motions.npz',allow_pickle=False)
     panel=json.loads(assets.PANEL.read_text())['items']
     inp=np.load(BASE/'evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz',allow_pickle=False)
+    indices=stratified_indices(panel,args.n_motions)
+    case_data={}
+    for mi in indices:
+        n=int(inp['lengths'][mi]); natural=inp['contact_states'][mi,:,:n].astype(np.int64)
+        plans,interval,interior=probe.make_plans(natural)
+        case_data[mi]=dict(plans=plans,interval=interval,interior=interior)
     means=np.load('/disk4/jaehoon/HumanML3D/Mean.npy').astype(np.float32)
     stds=np.load('/disk4/jaehoon/HumanML3D/Std.npy').astype(np.float32)
     mean=torch.as_tensor(means,device=device); std=torch.as_tensor(stds,device=device)
@@ -51,17 +70,18 @@ def main():
     missing,unexpected=model.load_state_dict(state,strict=False)
     invalid=[k for k in missing if not k.startswith('clip_model.') and 'ordered_state_projection.' not in k]
     if invalid or unexpected: raise RuntimeError(f'checkpoint mismatch: {invalid} {unexpected}')
-    names=list(map(str,case['plan_names'].tolist())); plans=[names.index(x) for x in ('natural','stick','slide','air')]
-    indices=case['case_indices']; rows=[]; motions=[]; joints_all=[]; supports=[]; meta=[]
+    names=['natural','shifted','stick','slide','air']; plan_ids=[0,1,2,3,4]
+    rows=[]; motions=[]; joints_all=[]; supports=[]; meta=[]
     for seed in probe.SEEDS:
         for start in range(0,len(indices),4):
             group=list(range(start,min(start+4,len(indices)))); case_ids=[int(indices[k]) for k in group]
             maxframes=max(int(inp['lengths'][i]) for i in case_ids)
             latent_lengths=torch.tensor([int(inp['lengths'][i])//4 for i in case_ids],device=device)
             captions=[panel[i]['caption'] for i in case_ids]
-            geometry=torch.as_tensor(np.stack([case['case_geometry'][k] for k in group]),device=device,dtype=torch.float32)
-            for pidx in plans:
-                paths=np.stack([case['case_plans'][k,pidx,:,:maxframes] for k in group]).astype(np.int64)
+            geometry=torch.as_tensor(np.stack([inp['geometry'][mi] for mi in case_ids]),device=device,dtype=torch.float32)
+            for pidx in plan_ids:
+                paths=np.stack([np.pad(case_data[mi]['plans'][pidx],
+                    ((0,0),(0,maxframes-int(inp['lengths'][mi])))) for mi in case_ids]).astype(np.int64)
                 seed_all(seed+start)
                 with torch.no_grad():
                     z=model.generate(captions,latent_lengths,timesteps=18,cond_scale=4.5,temperature=1.,
@@ -71,12 +91,12 @@ def main():
                 for bi,k in enumerate(group):
                     mi=int(indices[k]); n=int(inp['lengths'][mi]); physical=(decoded[bi,:n]*std+mean).cpu().numpy()
                     world=recover_from_ric(torch.as_tensor(physical,device=device)[None],22)[0]
-                    geom=torch.as_tensor(case['case_geometry'][k].reshape(2,6),device=device,dtype=torch.float32)
+                    geom=torch.as_tensor(inp['geometry'][mi].reshape(2,6),device=device,dtype=torch.float32)
                     pts=support_point_positions(world[:,[7,8]].transpose(0,1),world[:,[10,11]].transpose(0,1),geom)
                     j=world.cpu().numpy(); sp=pts.cpu().numpy()
                     row=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),motion_id=str(inp['motion_ids'][mi]),
                         panel_index=mi,seed=seed,plan=names[pidx],category=panel[mi]['category'])
-                    row.update(probe.metrics(j,sp,case['case_plans'][k,0,:,:n],tuple(case['case_intervals'][k]),tuple(case['case_interiors'][k])))
+                    row.update(probe.metrics(j,sp,case_data[mi]['plans'][0,:,:n],tuple(case_data[mi]['interval']),tuple(case_data[mi]['interior'])))
                     rows.append(row); motions.append(np.pad(physical,((0,196-n),(0,0))).astype(np.float32))
                     joints_all.append(np.pad(j,((0,196-n),(0,0),(0,0))).astype(np.float32))
                     supports.append(np.pad(sp,((0,0),(0,196-n),(0,0),(0,0))).astype(np.float32))
@@ -89,7 +109,7 @@ def main():
     manifest=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),checkpoint=str(checkpoint),
         checkpoint_sha256=sha256_file(checkpoint),base='S2-B EMA backbone + raw contact conditioner (H2)',
         base_sha256=sha256_file(BASE/'runs/t2m/S2-B/model/it003000.tar'),ae_sha256=sha256_file(AE_PATH),
-        panel_indices=indices.tolist(),seeds=list(probe.SEEDS),plans=['natural','stick','slide','air'],
+        panel_indices=indices,seeds=list(probe.SEEDS),plans=['natural','stick','slide','air'],
         MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop')
     (out/f'{stem}_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(f'Generated {len(rows)} paired {args.arm} EMA cases at update {delta["step"]}.',flush=True)
