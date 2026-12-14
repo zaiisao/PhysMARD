@@ -1,0 +1,93 @@
+{
+  "source": "experiments/arm_e_correction_transfer/results/sampler_survival/panel",
+  "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+  "weight_key": "ema_mardm",
+  "MAR": 18,
+  "CFG": 1,
+  "temperature": 1,
+  "latent_provenance": "exact terminal MARDM sampler state replayed from each saved seed; decode verified against saved baseline features",
+  "max_feature_rmse": 0.0,
+  "max_feature_abs": 0.0,
+  "records": [
+    {
+      "folder": "ci0_seed712046",
+      "coordinate_index": 0,
+      "panel_index": 92,
+      "motion_id": "M009606",
+      "seed": 712046,
+      "length": 136,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci0_seed712047",
+      "coordinate_index": 0,
+      "panel_index": 92,
+      "motion_id": "M009606",
+      "seed": 712047,
+      "length": 136,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci12_seed712046",
+      "coordinate_index": 12,
+      "panel_index": 150,
+      "motion_id": "M002301",
+      "seed": 712046,
+      "length": 64,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci12_seed712047",
+      "coordinate_index": 12,
+      "panel_index": 150,
+      "motion_id": "M002301",
+      "seed": 712047,
+      "length": 64,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci16_seed712046",
+      "coordinate_index": 16,
+      "panel_index": 19,
+      "motion_id": "005275",
+      "seed": 712046,
+      "length": 64,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci16_seed712047",
+      "coordinate_index": 16,
+      "panel_index": 19,
+      "motion_id": "005275",
+      "seed": 712047,
+      "length": 64,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci4_seed712046",
+      "coordinate_index": 4,
+      "panel_index": 82,
+      "motion_id": "012296",
+      "seed": 712046,
+      "length": 80,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    },
+    {
+      "folder": "ci4_seed712047",
+      "coordinate_index": 4,
+      "panel_index": 82,
+      "motion_id": "012296",
+      "seed": 712047,
+      "length": 80,
+      "feature_rmse_vs_saved_baseline": 0.0,
+      "feature_maxabs_vs_saved_baseline": 0.0
+    }
+  ]
+}

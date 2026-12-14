@@ -1,0 +1,36 @@
+{
+  "init": "vanilla",
+  "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+  "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "cross_update_manifest": "experiments/arm_e_correction_transfer/results/cross_motion_vanilla_corrected/manifest.json",
+  "base_delta_root": "/disk4/jaehoon/MARDM/arm_e_correction_transfer/cross_updates",
+  "corrected_target_delta_root": "/disk4/jaehoon/MARDM/arm_e_correction_transfer/corrected_targets",
+  "H5_coefficients": {
+    "H1_unrestricted": 0.01291283783044015,
+    "H2_root_detached": 0.12165936202842571,
+    "H3_position_teacher": -0.17637006157754023,
+    "H4_temporal_teacher": 0.0803838702965024
+  },
+  "methods": [
+    "Hbase_no_update",
+    "H0_native",
+    "H4_temporal_teacher",
+    "H5_projected_increment"
+  ],
+  "seeds": [
+    712046,
+    712047
+  ],
+  "panel_indices": [
+    0,
+    4,
+    12,
+    16
+  ],
+  "MAR": 18,
+  "CFG": 1,
+  "temperature": 1,
+  "same stochastic seed reset per method": true,
+  "B6_geometry": "inferred once from Hbase output and held fixed across all interventions",
+  "no_training": true
+}

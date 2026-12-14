@@ -1,0 +1,17 @@
+{
+  "method": "saved final native MARDM generations; infer/freeze B6 coherent support paths per generated motion, apply coordinate proxy, AE-project and compare normalized latent teachers",
+  "source_directory": "experiments/arm_e_correction_transfer/results/sampler_survival/panel",
+  "exact_original_terminal_latents": "experiments/arm_e_correction_transfer/results/sampler_survival/panel_terminal_latents.npz",
+  "base_latent": "replayed from the original terminal MAR state; not re-encoded from a generated motion",
+  "max_base_decode_rmse_m": 0.0,
+  "seeds": [
+    712046,
+    712047
+  ],
+  "motion_count": 4,
+  "run_count": 256,
+  "checkpoint_provenance": "see individual saved generation manifests; official MARDM-DDPM-XL EMA",
+  "AE_frozen": true,
+  "no_training": true,
+  "limitations": "four motions/two seeds; teacher optimization is per-sample and is not denoiser/parameter generalization"
+}

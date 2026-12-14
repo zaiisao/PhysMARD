@@ -48,3 +48,33 @@ $PY experiments/arm_e_correction_transfer/results/sampler_survival/run_sampler_s
 `run_decoder_jacobian_products.py` uses matrix-free latent VJPs and decoder JVPs; it never materializes a dense Jacobian. `run_reversible_parameter_update.py` reloads the same +10k RD raw checkpoint and saved AdamW state before each D arm, seeds the same stochastic path, and verifies restoration. Its per-objective scalar weights are gradient-norm matched and should be treated as diagnostic scaling, not calibrated likelihood weights.
 
 `run_reversible_panel.sh DEVICE SPLIT INDEX...` repeats the scale-1 reversible comparison over selected array indices; the committed 5/5 panel used GPU0 and GPU2. `run_sampler_survival.py` reproduces the single-motion timing probe. CFG=1 uses the intended conditional-only branch because the current `forward_with_CFG` mask duplication is malformed for scale 1; no model code is altered.
+
+## Output-preserving follow-up
+
+The follow-up report and executive summary supersede the first-pass conclusions where noted. The corrected Jacobian sign uses gradient descent `-J J^T g`; root-detached VJP directions are passed through the unrestricted output JVP. The original coordinate-corrected motion is encoded directly once for the D3 target. The second AE round-trip parameter deltas from the initial pass are superseded.
+
+```bash
+$PY experiments/arm_e_correction_transfer/run_output_preserving_transfer.py \
+  --device cuda:0 --out experiments/arm_e_correction_transfer/results/output_preserving_transfer
+$PY experiments/arm_e_correction_transfer/summarize_output_preserving_transfer.py \
+  --input experiments/arm_e_correction_transfer/results/output_preserving_transfer
+$PY experiments/arm_e_correction_transfer/run_decoder_jacobian_products.py \
+  --device cuda:0 \
+  --output experiments/arm_e_correction_transfer/results/jacobian_products_corrected
+$PY experiments/arm_e_correction_transfer/export_sampler_final_latents.py \
+  --device cuda:0 \
+  --out experiments/arm_e_correction_transfer/results/sampler_survival/panel_terminal_latents.npz
+$PY experiments/arm_e_correction_transfer/run_generated_teacher_transfer.py \
+  --device cuda:0 \
+  --sampler-latents experiments/arm_e_correction_transfer/results/sampler_survival/panel_terminal_latents.npz \
+  --out experiments/arm_e_correction_transfer/results/generated_teacher_transfer_exact
+$PY experiments/arm_e_correction_transfer/evaluate_cross_motion_updates.py \
+  --init rd --fit-h5 --target-delta-root /disk4/jaehoon/MARDM/arm_e_correction_transfer/corrected_targets \
+  --device cuda:0 --out experiments/arm_e_correction_transfer/results/cross_motion_rd_corrected
+```
+
+Repeat the reversible evaluator with `--init vanilla --device cuda:2` for the official vanilla EMA checkpoint's saved optimizer state. In this audit, the vanilla candidate model updates were generated from its checkpoint's raw `mardm` weights and optimizer state; the RD candidate uses the raw RD +10k checkpoint and its optimizer state. These are separate provenance conditions, not matched optimizer histories.
+
+The corrected target-only parameter delta tensors are intentionally kept outside Git under `/disk4/jaehoon/MARDM/arm_e_correction_transfer/corrected_targets/{rd,vanilla}/calibration_{1,2,3,5,6}/target_deltas.pt`. The committed `results/corrected_target_manifests/` records target decode parity, checkpoint, update settings, and exact restoration checks. Final corrected cross-motion outputs and generation runs are under `results/cross_motion_*_corrected/` and `results/cross_generation_*_corrected/`; exact panel masks, noise, reference latents, contact paths, captions, lengths, and normalization are in `results/cross_eval_inputs/`.
+
+Key checkpoint identities: official vanilla MARDM-DDPM-XL SHA-256 `142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526`; frozen AE SHA-256 `a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79`; frozen B6 SHA-256 `0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f`; RD +10k checkpoint SHA-256 `74904883acb57a66f7d3c1a3ca8882a774ce2c5f85dff1b19df0059c0bfb8ff0`.

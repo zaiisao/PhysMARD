@@ -1,0 +1,59 @@
+{
+  "init": "vanilla",
+  "initial_checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+  "initial_checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "calibration_indices": [
+    1,
+    2,
+    3,
+    5,
+    6
+  ],
+  "heldout_indices": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    31
+  ],
+  "calibration_delta_artifacts": "/disk4/jaehoon/MARDM/arm_e_correction_transfer/cross_updates/vanilla",
+  "corrected_target_delta_artifacts": "/disk4/jaehoon/MARDM/arm_e_correction_transfer/corrected_targets/vanilla",
+  "conditions": [
+    "partial_t0",
+    "all_t0",
+    "all_t24"
+  ],
+  "methods": [
+    "Hbase_no_update",
+    "H0_native",
+    "H1_unrestricted",
+    "H2_root_detached",
+    "H3_position_teacher",
+    "H4_temporal_teacher",
+    "H5_projected_increment"
+  ],
+  "H5": {
+    "coefficients": {
+      "H1_unrestricted": 0.01291283783044015,
+      "H2_root_detached": 0.12165936202842571,
+      "H3_position_teacher": -0.17637006157754023,
+      "H4_temporal_teacher": 0.0803838702965024
+    },
+    "ridge_to_H4": 0.1,
+    "fit_examples": [
+      1,
+      2,
+      3,
+      5,
+      6
+    ],
+    "fit_condition": "partial_mask_t0",
+    "objective": "teacher foot position+velocity residual, root/noncontact response penalties, ridge toward H4"
+  },
+  "delta_definitions": "H0 is calibration-averaged actual native AdamW displacement; H1-H4 are calibration-averaged candidate-minus-native actual AdamW incremental displacements",
+  "no_optimizer_update_during_cross_eval": true,
+  "optimizer_state": "inherited checkpoint AdamW used to compute reversible calibration deltas; evaluation applies parameter deltas manually and does not mutate optimizer"
+}

@@ -1,0 +1,14 @@
+{
+  "source_panel": "coordinate_transfer_arrays.npz; calibration indexes 1,2,3,5,6; heldout 0,4,8,12,16,20,24,31",
+  "conditions": [
+    "partial_t0",
+    "all_t0",
+    "all_t24"
+  ],
+  "mask_and_noise": "exact deterministic construction used by evaluate_cross_motion_updates.eval_once",
+  "partial_mask": "CPU torch Generator seed=eval_seed; selected count=max(1,latent_length//2), randperm prefix",
+  "Gaussian_noise": "CUDA torch Generator on the evaluation device seed=eval_seed+70001, float32 N(0,1), shape [selected_tokens,512]; noise array stores these selected-token rows in selected-mask order",
+  "eval_seed": "319117 + panel_index*13 + condition_index; condition_index 0,1,2",
+  "contains": "captions, source IDs, lengths, reference AE z0, selected mask, exact noise, fixed B6 support geometry/contact states/heights, HumanML3D Mean/Std",
+  "note": "noisy latents can be reconstructed from reference_clean_latents, noise, timestep, and the selected checkpoint diffusion schedule"
+}

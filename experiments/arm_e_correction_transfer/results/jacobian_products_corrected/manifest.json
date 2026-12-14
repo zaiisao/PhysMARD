@@ -1,0 +1,16 @@
+{
+  "method": "matrix-free VJP then unrestricted forward JVP; no dense decoder Jacobian",
+  "descent_sign": "reported response is -J VJP; historical positive JJT alignment was ascent and remains in committed prior results",
+  "root_detached_forward": "VJP uses root-detached recovery; JVP uses unrestricted world recovery",
+  "finite_difference_validation": "central differences and forward-mode JVP evaluated in float64 to avoid float32 cancellation; production VJP/JVP remains float32",
+  "device": "cuda:0",
+  "selected_heldout_count": 8,
+  "rows": 14,
+  "AE_frozen": true,
+  "B6_paths_fixed": true,
+  "finite_difference_eps": [
+    0.01,
+    0.001,
+    0.0001
+  ]
+}
