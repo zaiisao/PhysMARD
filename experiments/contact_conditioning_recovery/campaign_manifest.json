@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "branch": "research/contact-conditioning-recovery",
   "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
-  "status": "initial matched arms complete; expanded generation evaluation in progress",
+  "status": "initial arms complete; matched conditioning-head continuation and expanded generation in progress",
   "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
   "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
   "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
@@ -74,10 +74,29 @@
     "results/validation_utilization/",
     "results/generation_01000/",
     "results/generation_02000/",
-    "results/training_dynamics/"
+    "results/training_dynamics/",
+    "results/generation_02000_panel32/"
   ],
+  "stage4_head_continuation": {
+    "status": "running",
+    "source_checkpoints": ["L/checkpoint_003000.pt", "S/checkpoint_003000.pt"],
+    "output_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
+    "updates": 1000,
+    "contact_learning_rate": 0.0001,
+    "conditioning_head_learning_rate": 0.00001,
+    "unfrozen_parameters": [
+      "DiffMLPs.net.cond_embed.weight",
+      "DiffMLPs.net.cond_embed.bias",
+      "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+      "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+    ],
+    "ema_decay": {"contact_conditioner": 0.99, "diffusion_conditioning_head": 0.999},
+    "optimizer_moments": "existing contact-module AdamW moments retained by parameter name; new head moments start at zero",
+    "objective": "unchanged native direct-xstart reconstruction; no Eq.111 physics term"
+  },
   "pending": [
-    "expanded 32-motion generation evaluation",
+    "3,000-update expanded 32-motion raw/EMA generation evaluation",
+    "+1,000 matched contact-facing diffusion-head continuation and evaluation",
     "adaptive continuation decision and final paired generation",
     "text-only deployment-prior evaluation if posterior-conditioned control is established",
     "final checkpoint selection and executive summary"

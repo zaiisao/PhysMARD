@@ -68,6 +68,26 @@ def main():
                 if p:vals.append(float(np.mean(p)))
             result['paired_L_minus_S'].append(dict(variant=var,contrast=contrast,motion_cluster_ci=mean_ci(vals),
                 n_source_motions=len(vals),positive_motion_fraction=float(np.mean(np.asarray(vals)>0)) if vals else None))
+            result.setdefault('paired_L_minus_S_by_seed',[])
+            for sd in sorted({r['seed'] for r in rows}):
+                seed_vals=[]
+                for mi in motions:
+                    l=grouped.get(('L',var,mi,sd,hi));ls=grouped.get(('L',var,mi,sd,'stick'))
+                    s=grouped.get(('S',var,mi,sd,hi));ss=grouped.get(('S',var,mi,sd,'stick'))
+                    if l and ls and s and ss:seed_vals.append((l[metric]-ls[metric])-(s[metric]-ss[metric]))
+                if seed_vals:result['paired_L_minus_S_by_seed'].append(dict(variant=var,seed=sd,contrast=contrast,
+                    motion_cluster_ci=mean_ci(seed_vals),positive_motion_fraction=float(np.mean(np.asarray(seed_vals)>0))))
+        result.setdefault('paired_L_minus_S_natural_metrics',[])
+        for metric in ('fixed_stick_speed_mps','fixed_contact_height_abs_m','root_path_m','pose_rms_m','clip_alignment','matching_distance'):
+            vals=[]
+            for mi in motions:
+                ds=[]
+                for sd in sorted({r['seed'] for r in rows}):
+                    l=grouped.get(('L',var,mi,sd,'natural'));s=grouped.get(('S',var,mi,sd,'natural'))
+                    if l and s and metric in l and metric in s:ds.append(l[metric]-s[metric])
+                if ds:vals.append(float(np.mean(ds)))
+            if vals:result['paired_L_minus_S_natural_metrics'].append(dict(variant=var,metric=metric,
+                difference_L_minus_S_motion_cluster_ci=mean_ci(vals),positive_motion_fraction=float(np.mean(np.asarray(vals)>0))))
     if a.baseline:
         base=[r for r in read(a.baseline) if r.get('hybrid')=='H2_ema_backbone_raw_conditioner' and r['plan']=='natural']
         b={(r['panel_index'],r['seed']):r for r in base}
