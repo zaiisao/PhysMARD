@@ -38,6 +38,7 @@ PYTHONPATH=. python experiments/temporal_diffusion_head/generate_grid.py \
 PYTHONPATH=. python experiments/temporal_diffusion_head/analyze_results.py
 PYTHONPATH=. python experiments/temporal_diffusion_head/summarize_categories.py
 PYTHONPATH=. python experiments/temporal_diffusion_head/build_artifact_manifest.py
+python experiments/temporal_diffusion_head/plot_mar_recovery.py
 ```
 
 For the original study, repeat the grid command at step 100, 300 and 1000;

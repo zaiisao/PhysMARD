@@ -250,6 +250,8 @@ benefit. Exact point estimates by milestone and metric are in
 `results/mar_benefit_recovery.csv`; they are descriptive ratios, not paired
 causal estimates.
 
+![Recovery of baseline MAR benefit](results/plots/mar_benefit_recovery.png)
+
 ### Semantic and motion-quality metrics
 
 At +1,000, MAR=1, CFG=1, mean two-seed small-panel FID was 8.23 for the base,
