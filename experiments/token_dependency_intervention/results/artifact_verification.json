@@ -1,0 +1,32 @@
+{
+  "assignment_records": 576,
+  "all_token_position_permutations_valid": true,
+  "assignment_source_reconstruction_max_abs_error": 0.0,
+  "decoded_array_count": 496,
+  "per_motion_rows": 18944,
+  "all_decoded_finite_and_padding_zero": true,
+  "root_relative_world_energy_identity_max_abs_error": 4.917383193969727e-07,
+  "whole_sequence_shams_invariant": true,
+  "caption_count": 16,
+  "samples_per_caption": 32,
+  "latent_shapes": {
+    "mar1": [
+      16,
+      32,
+      49,
+      512
+    ],
+    "mar18": [
+      16,
+      32,
+      49,
+      512
+    ],
+    "reference": [
+      16,
+      32,
+      49,
+      512
+    ]
+  }
+}

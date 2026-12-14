@@ -1,0 +1,73 @@
+{
+  "storage_root": "/disk4/jaehoon/MARDM/token_dependency_intervention",
+  "large_arrays_excluded_from_git": true,
+  "files": [
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/base_latent_ensembles.npz",
+      "bytes": 104786045,
+      "sha256": "455e6148168b995cc7c3493e785ebd68fca50fdeb9850a7137032249f1f9259c",
+      "arrays": ["mar1", "mar18", "reference"],
+      "shape_each": [16, 32, 49, 512],
+      "dtype": "float32"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/intervention_assignments.npz",
+      "bytes": 264154,
+      "sha256": "f598f6c03b090f33770e40526563be7ecac5ddc118c0d4586e3efde1a611f7e8",
+      "assignment_records": 576,
+      "assignment_shape_each": [32, 49],
+      "dtype": "int16",
+      "padding_value": -1
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/decoded_motions.npz",
+      "bytes": 566454323,
+      "sha256": "b20920400753464a2004269f5f68fdad713239f1ce4ccd6c37872e26c9903245",
+      "unique_caption_condition_arrays": 496,
+      "shape_each": [32, 196, 67],
+      "dtype": "float32",
+      "normalization": "denormalized HumanML3D feature space; zero after each valid frame length"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/per_motion_metrics.csv",
+      "bytes": 11036138,
+      "sha256": "31a49d5244a5e81a0c723f3eb4bf37f4309bbacf939b38461f0e4374133e6de2",
+      "rows": 18944
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/paired_summary.json",
+      "bytes": 721237,
+      "sha256": "9c7c57be7b2a591f0158e72a495fda703174768f619c3282e71923bce635e2e7",
+      "bootstrap_replicates": 5000
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/paired_contrasts.csv",
+      "bytes": 209279,
+      "sha256": "226d1064c0dfc027255699b0fd559ca9b81d549dab4eb8a14ec7b8e21bbb2d0e"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/generation_manifest.json",
+      "bytes": 3982,
+      "sha256": "28a6cf6e9c5e6050195c0e3aacbfcba7edcd59d8253f85590e0dac3c2d881203"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/marginal_conservation_checks.json",
+      "bytes": 89458,
+      "sha256": "1daedbf95e4410f86a87a64557f1c07468660b181fa1c6aa64ec78b6d628c364",
+      "checks": 576,
+      "all_exact": true
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/artifact_verification.json",
+      "bytes": 629,
+      "sha256": "e394b277fba284c5e63f22c215cbb55c0a84e07743f89e3a4d70d05007b7c509"
+    },
+    {
+      "path": "/disk4/jaehoon/MARDM/token_dependency_intervention/semantic_diversity.json",
+      "bytes": 27175,
+      "sha256": "35d9251efbe6433ca4a4d4efa34a0a55669590733b759dcfcc067f494c8d2a9c"
+    }
+  ],
+  "total_listed_bytes": 683638420,
+  "note": "The Git checkout contains the exact assignment archive, compressed per-motion metrics, compact summaries and manifests. The large latent and decoded-motion NPZ files remain at this absolute server path."
+}

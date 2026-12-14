@@ -1,0 +1,12 @@
+{
+  "source_panel": "/disk4/jaehoon/MARDM/temporal_diffusion_head/references/heldout_denoising_inputs.npz",
+  "selection_rule": "Fixed stratified subset selected by caption semantics from the existing 64-row validation panel; no test partition or physical-metric selection.",
+  "categories": {
+    "stationary": [18, 20, 1],
+    "walking": [5, 6, 16, 30, 58],
+    "running_or_rapid_locomotion": [24, 51],
+    "jumping": [44, 56],
+    "dancing": [2, 31, 40, 63]
+  },
+  "category_note": "The panel has one explicit jogging caption; its second running/rapid-locomotion prompt describes a person moving quickly in an unusual way and is less specific. Both source captions are retained verbatim."
+}

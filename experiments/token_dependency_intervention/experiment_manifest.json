@@ -1,0 +1,53 @@
+{
+  "experiment": "PhysMARD Causal Cross-Token Dependency Intervention",
+  "branch": "research/token-dependency-intervention",
+  "base_commit": "924af82",
+  "persistent_training": false,
+  "model_parameters_modified": false,
+  "model": {
+    "family": "official pretrained MARDM-DDPM-XL",
+    "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "weight_key": "ema_mardm",
+    "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "mar": [1, 18],
+    "cfg": 1.0,
+    "temperature": 1.0,
+    "cfg1_note": "The official CFG=1 forward_with_CFG mask path duplicates mask selectors and raises a reshape error. A local conditional-only shim in generate_ensembles.py samples only the selected tokens and fills those positions. MAR schedule and diffusion sampler are unmodified."
+  },
+  "autoencoder": {
+    "checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "frozen": true
+  },
+  "panel": {
+    "path": "/disk4/jaehoon/MARDM/temporal_diffusion_head/references/heldout_denoising_inputs.npz",
+    "sha256": "35aa568acb2becbdcdd7aeca2e2252544668d56a044d99e22ef9febc6b010673",
+    "captions": 16,
+    "samples_per_caption": 32,
+    "selection": "caption-semantic stratified subset; exact indices and verbatim captions in results/generation_manifest.json"
+  },
+  "normalization": {
+    "mean": "/disk4/jaehoon/HumanML3D/Mean.npy",
+    "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std": "/disk4/jaehoon/HumanML3D/Std.npy",
+    "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+    "world_coordinates": "canonical HumanML3D RIC, 22 joints, metres, 20 FPS"
+  },
+  "b6_evaluator": {
+    "checkpoint": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+    "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+    "geometry_posterior_samples": 16
+  },
+  "semantic_evaluators": {
+    "motion_matching_checkpoint_sha256": "5f6cb80a339be45b6a963e49641e59743e4375e5c6b8b20b1ec1b8614f24aba6",
+    "motionclip_checkpoint_sha256": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87"
+  },
+  "compute": {
+    "gpu0": "NVIDIA RTX A6000; latent generation",
+    "gpu2": "NVIDIA RTX A6000; frozen AE decoding and metrics",
+    "gpu1_gpu3": "occupied by vLLM and left untouched",
+    "torch": "2.2.0",
+    "cuda": "12.1"
+  },
+  "large_result_manifest": "results/storage_manifest.json"
+}

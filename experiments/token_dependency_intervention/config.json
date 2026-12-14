@@ -1,0 +1,23 @@
+{
+  "experiment": "PhysMARD causal cross-token dependency intervention",
+  "branch": "research/token-dependency-intervention",
+  "training": false,
+  "checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+  "checkpoint_weight_key": "ema_mardm",
+  "autoencoder": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "panel": "/disk4/jaehoon/MARDM/temporal_diffusion_head/references/heldout_denoising_inputs.npz",
+  "panel_selection": "panel_selection.json",
+  "samples_per_caption": 32,
+  "mar_iterations": [1, 18],
+  "cfg": 1.0,
+  "temperature": 1.0,
+  "reference_ensemble": "independent MAR=18 ensemble",
+  "permutation_seeds": [31415, 27182, 16180],
+  "block_sizes": [1, 2, 4, 8],
+  "assignment_metric": "raw Euclidean latent-vector dot-product matching; scale=None in the supplied algorithm. No physics or B6 metric is used in assignment.",
+  "b6_geometry_posterior_samples_per_motion": 16,
+  "bootstrap_replicates": 5000,
+  "bootstrap_unit": "caption cluster; resampled with stratification within five motion categories",
+  "motion_representation": "HumanML3D 67D RIC; training Mean.npy/Std.npy denormalization; canonical recover_from_ric; 22 joints; 20 FPS.",
+  "output_root": "/disk4/jaehoon/MARDM/token_dependency_intervention"
+}
