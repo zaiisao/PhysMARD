@@ -42,7 +42,8 @@ class PhysMARD(MARDM):
                      reference_motion=None, mean=None, std=None,
                      foot_height_bias=None, foot_height_sigma=None,
                      geometry=None, contact_states=None,
-                     contact_calibration=None, return_terms=False):
+                     contact_calibration=None, return_terms=False,
+                     conditioning_demanding_probability=0.0):
         """Return the combined training loss and detached logging metrics.
 
         return_terms=True also returns the undetached data loss and physics NLL, for gradient diagnostics.
@@ -58,6 +59,7 @@ class PhysMARD(MARDM):
             # The full-mask virtual-observation branch draws its own independent k and eps below.
             shared_timesteps=(self.physics_mask != 'full'), return_details=True,
             geometry=geometry, contact_states=contact_states,
+            conditioning_demanding_probability=conditioning_demanding_probability,
         )
         data_loss = result["loss"]
         sequence_t = result["sequence_t"]

@@ -1,0 +1,56 @@
+{
+  "status": "complete",
+  "latest_update": {
+    "L": 4000,
+    "S": 4000
+  },
+  "common_hash_count": 4000,
+  "stream_hash_mismatch_steps": [],
+  "stream_hashes_match": true,
+  "gradient_norm_quantiles": {
+    "L": {
+      "0.5": 0.006752842105925083,
+      "0.9": 0.021778244525194168,
+      "0.95": 0.02955995686352253,
+      "0.99": 0.04989108443260193,
+      "1.0": 0.1680721938610077
+    },
+    "S": {
+      "0.5": 0.004785491153597832,
+      "0.9": 0.01876082830131054,
+      "0.95": 0.02430775761604309,
+      "0.99": 0.040097855031490326,
+      "1.0": 0.11129630357027054
+    }
+  },
+  "head_stage_steps": 1000,
+  "head_stage_trainable_parameters": [
+    "MARTransformer.0.contact_cross_attn.norm.weight",
+    "MARTransformer.0.contact_cross_attn.norm.bias",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+    "MARTransformer.0.contact_cross_attn.output.weight",
+    "MARTransformer.0.contact_cross_attn.output.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_position_side.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias",
+    "contact_adapter.ordered_state_projection.weight",
+    "contact_adapter.ordered_state_projection.bias",
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "head_stage_optimizer": "AdamW; inherited contact moments retained, new condition-head moments initialized at zero",
+  "learning_rates": {
+    "contact": 0.0001,
+    "conditioning_head": 1e-05
+  },
+  "ema_decay": {
+    "contact": 0.99,
+    "conditioning_head": 0.999
+  }
+}

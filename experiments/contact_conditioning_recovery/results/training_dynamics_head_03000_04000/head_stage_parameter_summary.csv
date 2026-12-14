@@ -1,0 +1,3 @@
+arm,step,contact_raw_from_3000_l2,contact_ema_from_3000_l2,head_raw_from_H2_ema_l2,head_ema_from_H2_ema_l2,raw_ema_l2,checkpoint
+L,4000,5.302441596984863,5.141820907592773,0.8326839208602905,0.3372476100921631,1.2231931686401367,/tmp/physmard_contact_conditioning_recovery_20261215/L_head/checkpoint_004000.pt
+S,4000,4.093772888183594,4.0604658126831055,0.7774406671524048,0.31398454308509827,1.089174747467041,/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_004000.pt

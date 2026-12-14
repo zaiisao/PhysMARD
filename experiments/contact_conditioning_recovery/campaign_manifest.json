@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "branch": "research/contact-conditioning-recovery",
   "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
-  "status": "3,000-update generation screen complete; matched conditioning-head continuation running to update 4,000",
+  "status": "4,000-update contact-head continuation complete; matched 32-motion held-out utilization complete; native generation screen in progress",
   "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
   "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
   "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
@@ -128,10 +128,12 @@
     "results/generation_02000/",
     "results/training_dynamics/",
     "results/generation_02000_panel32/",
-    "results/generation_03000_panel32/"
+    "results/generation_03000_panel32/",
+    "results/validation_utilization_04000/",
+    "results/training_dynamics_head_03000_04000/"
   ],
   "stage4_head_continuation": {
-    "status": "running; checkpoints 3100 and 3300 saved, 4000 pending",
+    "status": "complete",
     "source_checkpoints": [
       "L/checkpoint_003000.pt",
       "S/checkpoint_003000.pt"
@@ -153,8 +155,8 @@
     "optimizer_moments": "existing contact-module AdamW moments retained by parameter name; new head moments start at zero",
     "objective": "unchanged native direct-xstart reconstruction; no Eq.111 physics term",
     "last_verified_update": {
-      "L": 3300,
-      "S": 3300
+      "L": 4000,
+      "S": 4000
     },
     "checkpoint_artifacts": {
       "L_3100": {
@@ -176,12 +178,23 @@
         "path": "/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_003300.pt",
         "sha256": "dc2dff02ecd0419cbb84e25bfd86e0ad118ffd3c4172f2efed3da991bf14687b",
         "size_bytes": 219848620
+      },
+      "L_4000": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/L_head/checkpoint_004000.pt",
+        "sha256": "a2e29a644c3730b6ee829f3528fb8c402946450aaa7893454ef6ed78908c146e",
+        "size_bytes": 219952236
+      },
+      "S_4000": {
+        "path": "/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_004000.pt",
+        "sha256": "09f7e68528be8add4fde6bac2a5d0b9992573b26f6af2780ea319f06b68625d5",
+        "size_bytes": 219952236
       }
-    }
+    },
+    "stream_hashes_match_through_update": 4000
   },
   "pending": [
-    "+1,000 head-unfreeze held-out denoising and 32-motion native generation evaluation",
-    "decision on Eq. (111) P0/P1 continuation; absolute physical improvement is not yet established",
+    "4,000-update expanded raw/EMA 32-motion native generation screen",
+    "decision on matched Eq. (111) P0/P1 continuation after generation review",
     "text-only deployment-prior evaluation if posterior-conditioned control remains useful",
     "final checkpoint selection and executive summary"
   ],

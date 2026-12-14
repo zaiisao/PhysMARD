@@ -120,7 +120,7 @@ def save_checkpoint(path, model, ema, optimizer, step, history, order, cursor,
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--arm', choices=('L', 'S'), required=True)
+    ap.add_argument('--arm', choices=('L', 'S', 'P0', 'P1'), required=True)
     ap.add_argument('--device', required=True)
     ap.add_argument('--output', required=True)
     ap.add_argument('--initializer', default='/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar')
@@ -138,6 +138,7 @@ def main():
     ap.add_argument('--ema-decay', type=float, default=0.99)
     ap.add_argument('--unfreeze-conditioning-head', action='store_true')
     ap.add_argument('--head-lr', type=float, default=1e-5)
+    ap.add_argument('--pidm-coefficient', type=float, default=0.0)
     ap.add_argument('--resume', default=None)
     args = ap.parse_args()
 
@@ -165,7 +166,7 @@ def main():
     model = physmard_manuscript(ae_dim=ae.output_emb_width, cond_mode='text', prediction='xstart',
         use_kl=False, contact_conditioning=True, contact_attention_mode='aligned_local',
         physics_weighting='inverse_variance', physics_mask='full', physics_ddim_steps=0,
-        c_pidm=0., use_penetration=False)
+        c_pidm=(args.pidm_coefficient if args.arm == 'P1' else 0.), use_penetration=False)
     base = torch.load(args.initializer, map_location='cpu', weights_only=False)
     initial_state = make_state(base, args.initialization)
     incompatible = model.load_state_dict(initial_state, strict=False)
@@ -219,7 +220,13 @@ def main():
         contact_attention='aligned_local', state_order='mean-pooled plus zero-init centered phase projection',
         trainable_names=names, trained_parameters=names,
         initialization_state_sha256=state_sha(model.state_dict()),
-        arm_semantics='correct P3 paths' if args.arm == 'L' else 'per-foot random nonzero whole-token circular shift')
+        arm_semantics=('correct P3 paths' if args.arm in ('L','P0','P1') else
+                       'per-foot random nonzero whole-token circular shift'),
+        pidm_coefficient=(args.pidm_coefficient if args.arm == 'P1' else 0.),
+        objective=('native direct-xstart reconstruction + calibrated Eq. (111) P3 contact NLL'
+                   if args.arm == 'P1' else
+                   'native direct-xstart reconstruction; physics branch disabled'
+                   if args.arm == 'P0' else 'native direct-xstart reconstruction only'))
     (out / 'configuration.json').write_text(json.dumps(metadata, indent=2) + '\n')
     if not args.resume:
         save_checkpoint(out / 'checkpoint_000000.pt', model, ema, optimizer, 0, history,
@@ -263,8 +270,22 @@ def main():
         digest.update(motion.detach().cpu().contiguous().numpy().tobytes())
         digest.update(frame_lengths.detach().cpu().numpy().tobytes())
         optimizer.zero_grad(set_to_none=True)
-        loss = MARDM.forward_loss(model, latent, captions, token_lengths, geometry=geometry,
-            contact_states=states, conditioning_demanding_probability=0.25)
+        extra_metrics = {}
+        if args.arm in ('P0', 'P1'):
+            loss, physics_metrics, native_loss, physics_loss = model.forward_loss(
+                latent, captions, token_lengths, decoder=ae.decode, mean=motion_mean,
+                std=motion_std, geometry=geometry, contact_states=states,
+                contact_calibration=p3.calibration, return_terms=True,
+                conditioning_demanding_probability=0.25)
+            extra_metrics = {
+                key: float(value.detach().cpu()) for key, value in physics_metrics.items()
+                if torch.is_tensor(value) and value.numel() == 1
+            }
+            extra_metrics.update(native_loss=float(native_loss.detach().cpu()),
+                                 physics_nll=float(physics_loss.detach().cpu()))
+        else:
+            loss = MARDM.forward_loss(model, latent, captions, token_lengths, geometry=geometry,
+                contact_states=states, conditioning_demanding_probability=0.25)
         loss.backward()
         grad_norm = torch.nn.utils.clip_grad_norm_([p for _, p in trainable], float('inf'))
         if not (torch.isfinite(loss) and torch.isfinite(grad_norm)):
@@ -284,7 +305,8 @@ def main():
                     continue
                 ep.mul_(decay).add_(p, alpha=1.0 - decay)
         history.append(dict(step=step, loss=float(loss.detach()), grad_norm=float(grad_norm), lr=lr,
-                            batch_sha256=digest.hexdigest(), elapsed_seconds=time.time() - start_time))
+                            batch_sha256=digest.hexdigest(), elapsed_seconds=time.time() - start_time,
+                            **extra_metrics))
         if step % 10 == 0:
             print(json.dumps(history[-1]), flush=True)
         if step in steps:

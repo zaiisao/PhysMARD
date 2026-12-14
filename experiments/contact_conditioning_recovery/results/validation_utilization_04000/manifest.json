@@ -1,0 +1,31 @@
+{
+  "stage": "held-out paired denoising after conditioning-head unfreezing",
+  "step": 4000,
+  "split": "HumanML3D validation/dev panel only",
+  "n_motion_ids": 32,
+  "contexts": [
+    "ordinary partial-mask, timestep 0..49",
+    "high-noise all-mask, timestep 25..49"
+  ],
+  "plans": [
+    "correct",
+    "circularly shifted",
+    "contact disabled"
+  ],
+  "noise_and_masks": "identical within each paired condition and arm",
+  "arms": {
+    "L": {
+      "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/L_head/checkpoint_004000.pt",
+      "sha256": "a2e29a644c3730b6ee829f3528fb8c402946450aaa7893454ef6ed78908c146e",
+      "raw_and_ema_evaluated": true,
+      "per_motion_csv": "L_per_motion.csv"
+    },
+    "S": {
+      "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_004000.pt",
+      "sha256": "09f7e68528be8add4fde6bac2a5d0b9992573b26f6af2780ea319f06b68625d5",
+      "raw_and_ema_evaluated": true,
+      "per_motion_csv": "S_per_motion.csv"
+    }
+  },
+  "summary": "summary.json"
+}
