@@ -1,0 +1,6 @@
+__pycache__/
+*.pt
+*.npz
+*.npy
+*.mp4
+*.gif

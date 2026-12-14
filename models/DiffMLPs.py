@@ -1,5 +1,6 @@
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 import math
 import numpy as np
@@ -26,7 +27,7 @@ class DiffMLPs_DDPM(nn.Module):
         self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine", use_kl=use_kl)
         self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine")
 
-    def forward(self, target, z, mask=None, t=None):
+    def forward(self, target, z, mask=None, t=None, temporal_meta=None):
         if t is None:
             # Added by JA: allow for t to be passed in
             t = torch.randint(
@@ -36,6 +37,8 @@ class DiffMLPs_DDPM(nn.Module):
             )
 
         model_kwargs = dict(c=z)
+        if temporal_meta is not None:
+            model_kwargs['temporal_meta'] = temporal_meta
         # Added by JA: draw the forward-process noise here (training_losses would
         # draw the same tensor first), so the exact noisy input can be exposed.
         noise = torch.randn_like(target)
@@ -80,16 +83,20 @@ class DiffMLPs_DDPM(nn.Module):
             reduced_steps, 0., diff_dict, model_pred_mode='eps',
         )
 
-    def sample(self, z, temperature=1.0, cfg=1.0):
+    def sample(self, z, temperature=1.0, cfg=1.0, temporal_meta=None):
         device = z.device
         if not cfg == 1.0:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
             noise = torch.cat([noise, noise], dim=0)
             model_kwargs = dict(c=z, cfg_scale=cfg)
+            if temporal_meta is not None:
+                model_kwargs['temporal_meta'] = temporal_meta
             sample_fn = self.net.forward_with_cfg
         else:
             noise = torch.randn(z.shape[0], self.in_channels).to(device)
             model_kwargs = dict(c=z)
+            if temporal_meta is not None:
+                model_kwargs['temporal_meta'] = temporal_meta
             sample_fn = self.net.forward
 
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
@@ -248,6 +255,34 @@ class FinalLayer(nn.Module):
         return x
 
 
+class TemporalResidualAdapter(nn.Module):
+    """Residual adapter over selected DDPM token states on an explicit time grid."""
+    def __init__(self, channels, bottleneck, kernel_size):
+        super().__init__()
+        if kernel_size not in (1, 5):
+            raise ValueError('the controlled comparison supports kernel sizes 1 and 5')
+        self.kernel_size = kernel_size
+        self.norm = nn.LayerNorm(channels, eps=1e-6)
+        self.in_proj = nn.Linear(channels, bottleneck)
+        self.temporal = nn.Conv1d(
+            bottleneck, bottleneck, kernel_size=kernel_size,
+            padding=kernel_size // 2,
+        )
+        self.out_proj = nn.Linear(bottleneck, channels)
+        nn.init.zeros_(self.out_proj.weight)
+        nn.init.zeros_(self.out_proj.bias)
+
+    def forward(self, x, valid_mask):
+        # x [groups, time, channels]; valid_mask excludes padding, visible tokens,
+        # and tokens that are not current DDPM queries. Original positions are
+        # retained in this grid, so removed tokens never become new neighbors.
+        m = valid_mask.unsqueeze(-1).to(x.dtype)
+        h = F.silu(self.in_proj(self.norm(x * m)))
+        h = self.temporal(h.transpose(1, 2)).transpose(1, 2)
+        h = F.silu(h)
+        return self.out_proj(h) * m
+
+
 class SimpleMLPAdaLN(nn.Module):
     """
     The MLP for Diffusion Loss.
@@ -274,6 +309,10 @@ class SimpleMLPAdaLN(nn.Module):
         self.out_channels = out_channels
         self.num_res_blocks = num_res_blocks
         self.grad_checkpointing = grad_checkpointing
+        self.active_temporal_adapter = None
+        self.collect_adapter_stats = False
+        self.last_adapter_delta_rms = 0.0
+        self.last_base_output_rms = 0.0
 
         self.time_embed = TimestepEmbedder(model_channels)
         self.cond_embed = nn.Linear(z_channels, model_channels)
@@ -288,8 +327,50 @@ class SimpleMLPAdaLN(nn.Module):
 
         self.res_blocks = nn.ModuleList(res_blocks)
         self.final_layer = FinalLayer(model_channels, out_channels)
+        self.temporal_adapters = nn.ModuleDict()
 
         self.initialize_weights()
+
+    def add_temporal_adapter(self, name, receptive_field):
+        if name in self.temporal_adapters:
+            raise ValueError(f'temporal adapter {name!r} already exists')
+        if receptive_field == 1:
+            # 33-wide pointwise adapter matches the 32-wide 5-token adapter
+            # within 1% while keeping every operation token-local.
+            bottleneck, kernel_size = 33, 1
+        elif receptive_field == 5:
+            bottleneck, kernel_size = 32, 5
+        else:
+            raise ValueError('receptive_field must be 1 or 5')
+        adapter = TemporalResidualAdapter(self.model_channels, bottleneck, kernel_size)
+        self.temporal_adapters[name] = adapter
+        return adapter
+
+    def _apply_temporal_adapter(self, x, temporal_meta):
+        if temporal_meta is None:
+            raise ValueError('temporal metadata is required when a temporal adapter is active')
+        name = temporal_meta['adapter_name']
+        if name not in self.temporal_adapters:
+            raise KeyError(f'unknown temporal adapter {name!r}')
+        groups = int(temporal_meta['group_count'])
+        length = int(temporal_meta['sequence_length'])
+        group_ids = temporal_meta['group_ids'].long()
+        positions = temporal_meta['positions'].long()
+        if group_ids.shape != (x.shape[0],) or positions.shape != (x.shape[0],):
+            raise ValueError('temporal row metadata does not align with flattened DDPM rows')
+        if group_ids.numel() and (int(group_ids.min()) < 0 or int(group_ids.max()) >= groups):
+            raise ValueError('temporal group id is outside the explicit sample/replica grid')
+        if positions.numel() and (int(positions.min()) < 0 or int(positions.max()) >= length):
+            raise ValueError('temporal token position is outside the original sequence')
+        flat_indices = group_ids * length + positions
+        full_shape = (groups * length, x.shape[-1])
+        full = x.new_zeros(full_shape).index_copy(0, flat_indices, x)
+        valid = torch.zeros(groups * length, device=x.device, dtype=torch.bool)
+        valid[flat_indices] = True
+        full = full.view(groups, length, x.shape[-1])
+        valid = valid.view(groups, length)
+        residual = self.temporal_adapters[name](full, valid).reshape(groups * length, -1)
+        return x + residual.index_select(0, flat_indices)
 
     def initialize_weights(self):
         def _basic_init(module):
@@ -314,7 +395,7 @@ class SimpleMLPAdaLN(nn.Module):
         nn.init.constant_(self.final_layer.linear.weight, 0)
         nn.init.constant_(self.final_layer.linear.bias, 0)
 
-    def forward(self, x, t, c):
+    def forward(self, x, t, c, temporal_meta=None):
         """
         Apply the model to an input batch.
         :param x: an [N x C x ...] Tensor of inputs.
@@ -335,12 +416,24 @@ class SimpleMLPAdaLN(nn.Module):
             for block in self.res_blocks:
                 x = block(x, y)
 
+        if temporal_meta is not None:
+            adapted = self._apply_temporal_adapter(x, temporal_meta)
+            if self.collect_adapter_stats:
+                with torch.no_grad():
+                    base_output = self.final_layer(x, y)
+            x = adapted
+            output = self.final_layer(x, y)
+            if self.collect_adapter_stats:
+                self.last_adapter_delta_rms = float((output.detach() - base_output).float().square().mean().sqrt().cpu())
+                self.last_base_output_rms = float(base_output.float().square().mean().sqrt().cpu())
+            return output
+
         return self.final_layer(x, y)
 
-    def forward_with_cfg(self, x, t, c, cfg_scale):
+    def forward_with_cfg(self, x, t, c, cfg_scale, temporal_meta=None):
         half = x[: len(x) // 2]
         combined = torch.cat([half, half], dim=0)
-        model_out = self.forward(combined, t, c)
+        model_out = self.forward(combined, t, c, temporal_meta=temporal_meta)
         eps, rest = model_out[:, :self.in_channels], model_out[:, self.in_channels:]
         cond_eps, uncond_eps = torch.split(eps, len(eps) // 2, dim=0)
         half_eps = uncond_eps + cfg_scale * (cond_eps - uncond_eps)

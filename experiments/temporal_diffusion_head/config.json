@@ -1,0 +1,28 @@
+{
+  "experiment": "temporal_diffusion_head",
+  "arms": {
+    "T0": {"receptive_field": 1, "bottleneck": 33, "kernel_size": 1},
+    "T1": {"receptive_field": 5, "bottleneck": 32, "kernel_size": 5}
+  },
+  "training": {
+    "updates": 1000,
+    "milestones": [0, 16, 100, 300, 1000],
+    "batch_size": 64,
+    "diffmlps_batch_mul": 4,
+    "learning_rate": 0.0001,
+    "optimizer": "AdamW",
+    "betas": [0.9, 0.99],
+    "weight_decay": 0.00001,
+    "ema_decay": 0.995,
+    "seed": 3407,
+    "objective": "vanilla MARDM DDPM epsilon-prediction MSE"
+  },
+  "generation": {
+    "panel": "first 64 entries of dev_panel_256.json",
+    "mar_iterations": [1, 18],
+    "cfg": [1.0, 4.5],
+    "temperature": 1.0,
+    "seed": [7011, 7012],
+    "milestones": [0, 100, 300, 1000]
+  }
+}

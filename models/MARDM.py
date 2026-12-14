@@ -193,6 +193,28 @@ class MARDM(nn.Module):
         if num_selected == 0:
             raise ValueError("No valid masked tokens selected")
 
+        # Preserve the original sequence coordinates through token selection
+        # and the independent DDPM replica axis. Temporal adapters reconstruct
+        # [replica, motion, original_time] explicitly; they never infer time
+        # adjacency from compacted selected-token order.
+        temporal_meta = None
+        temporal_net = getattr(self.DiffMLPs, 'net', None)
+        if (temporal_net is not None and len(getattr(temporal_net, 'temporal_adapters', {}))
+                and temporal_net.active_temporal_adapter is not None):
+            adapter_name = temporal_net.active_temporal_adapter
+            selected_flat = sequence_mask.reshape(b * l).nonzero(as_tuple=True)[0]
+            selected_samples = torch.div(selected_flat, l, rounding_mode='floor')
+            selected_positions = selected_flat.remainder(l)
+            selected_count = selected_flat.numel()
+            replicas = torch.arange(self.diffmlps_batch_mul, device=device).repeat_interleave(selected_count)
+            temporal_meta = {
+                'adapter_name': adapter_name,
+                'group_count': self.diffmlps_batch_mul * b,
+                'sequence_length': l,
+                'group_ids': (replicas * b + selected_samples.repeat(self.diffmlps_batch_mul)),
+                'positions': selected_positions.repeat(self.diffmlps_batch_mul),
+            }
+
         target = target.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         z = z.reshape(b * l, -1).repeat(self.diffmlps_batch_mul, 1)
         mask = mask.reshape(b * l).repeat(self.diffmlps_batch_mul)
@@ -210,9 +232,9 @@ class MARDM(nn.Module):
             )
             token_t = sequence_t[:, None].expand(b, l)[sequence_mask]
             token_t = token_t.repeat(self.diffmlps_batch_mul)
-            output = self.DiffMLPs(z=z, target=target, t=token_t)
+            output = self.DiffMLPs(z=z, target=target, t=token_t, temporal_meta=temporal_meta)
         else:
-            output = self.DiffMLPs(z=z, target=target)
+            output = self.DiffMLPs(z=z, target=target, temporal_meta=temporal_meta)
 
         # DDPM returns clean predictions and noisy inputs too; SiT returns only the scalar loss.
         loss, predicted_tokens, noisy_tokens = output if isinstance(output, tuple) else (output, None, None)
@@ -295,19 +317,46 @@ class MARDM(nn.Module):
             mixed_logits = logits
         b, l, d = mixed_logits.size()
         if mask is not None:
-            mask2 = torch.cat([mask, mask], dim=0).reshape(b * l)
+            # At CFG=1 there is only a conditional batch. Duplicate the mask
+            # only when conditional and unconditional contexts were concatenated.
+            mask2 = (mask if cfg == 1 else torch.cat([mask, mask], dim=0)).reshape(b * l)
             mixed_logits = (mixed_logits.reshape(b * l, d))[mask2]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
-        output = self.DiffMLPs.sample(mixed_logits, 1, cfg)
+        temporal_meta = None
+        temporal_net = getattr(self.DiffMLPs, 'net', None)
+        if (temporal_net is not None and len(getattr(temporal_net, 'temporal_adapters', {}))
+                and temporal_net.active_temporal_adapter is not None):
+            adapter_name = temporal_net.active_temporal_adapter
+            query_mask = (~padding_mask) if mask is None else (mask & ~padding_mask)
+            selected_flat = query_mask.reshape(-1).nonzero(as_tuple=True)[0]
+            sample_ids = torch.div(selected_flat, query_mask.shape[1], rounding_mode='floor')
+            positions = selected_flat.remainder(query_mask.shape[1])
+            batch_size, seq_len = query_mask.shape
+            if cfg != 1:
+                sample_ids = torch.cat([sample_ids, sample_ids + batch_size])
+                positions = torch.cat([positions, positions])
+                group_count = 2 * batch_size
+            else:
+                group_count = batch_size
+            temporal_meta = {
+                'adapter_name': adapter_name,
+                'group_count': group_count,
+                'sequence_length': seq_len,
+                'group_ids': sample_ids,
+                'positions': positions,
+            }
+
+        output = self.DiffMLPs.sample(mixed_logits, 1, cfg, temporal_meta=temporal_meta)
         if cfg != 1:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
             scaled_logits = output
         if mask is not None:
-            latents = latents.reshape(b//2 * l, self.ae_dim)
-            latents[mask.reshape(b//2 * l)] = scaled_logits
-            scaled_logits = latents.reshape(b//2, l, self.ae_dim)
+            effective_batch = b if cfg == 1 else b // 2
+            latents = latents.reshape(effective_batch * l, self.ae_dim)
+            latents[mask.reshape(effective_batch * l)] = scaled_logits
+            scaled_logits = latents.reshape(effective_batch, l, self.ae_dim)
 
         return scaled_logits
     

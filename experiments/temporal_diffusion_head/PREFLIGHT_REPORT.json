@@ -1,0 +1,126 @@
+{
+  "provenance": {
+    "branch": "research/temporal-diffusion-head",
+    "official_mardm_checkpoint": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "official_mardm_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "autoencoder_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "autoencoder_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "training_mean": "/disk4/jaehoon/HumanML3D/Mean.npy",
+    "training_mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "training_std": "/disk4/jaehoon/HumanML3D/Std.npy",
+    "training_std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+    "panel_source": "/home/sogang/jaehoon/MARDM/physical_gradient_workspace/experiments/from_scratch/manifests/dev_panel_256.json",
+    "panel_source_sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+    "panel64_count": 64,
+    "device": "NVIDIA RTX A6000",
+    "torch": "2.2.0",
+    "cuda": "12.1"
+  },
+  "actual_device": "NVIDIA RTX A6000",
+  "zero_init_train_loss_parity": {
+    "T0": [
+      {
+        "seed": 3101,
+        "baseline": 1.6169869899749756,
+        "adapter": 1.6169869899749756,
+        "absolute_difference": 0.0
+      },
+      {
+        "seed": 3102,
+        "baseline": 1.6147806644439697,
+        "adapter": 1.6147806644439697,
+        "absolute_difference": 0.0
+      }
+    ],
+    "T1": [
+      {
+        "seed": 3101,
+        "baseline": 1.6169869899749756,
+        "adapter": 1.6169869899749756,
+        "absolute_difference": 0.0
+      },
+      {
+        "seed": 3102,
+        "baseline": 1.6147806644439697,
+        "adapter": 1.6147806644439697,
+        "absolute_difference": 0.0
+      }
+    ]
+  },
+  "zero_init_generation_parity": [
+    {
+      "mar": 1,
+      "cfg": 1.0,
+      "adapter": "T0",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 1,
+      "cfg": 1.0,
+      "adapter": "T1",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 1,
+      "cfg": 4.5,
+      "adapter": "T0",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 1,
+      "cfg": 4.5,
+      "adapter": "T1",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 18,
+      "cfg": 1.0,
+      "adapter": "T0",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 18,
+      "cfg": 1.0,
+      "adapter": "T1",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 18,
+      "cfg": 4.5,
+      "adapter": "T0",
+      "max_abs": 0.0
+    },
+    {
+      "mar": 18,
+      "cfg": 4.5,
+      "adapter": "T1",
+      "max_abs": 0.0
+    }
+  ],
+  "locality": {
+    "T0": {
+      "group_leak": 0.0,
+      "outside_radius_leak": 0.0,
+      "neighbor_derivative_max": 0.0,
+      "radius": 0
+    },
+    "T1": {
+      "group_leak": 0.0,
+      "outside_radius_leak": 0.0,
+      "neighbor_derivative_max": 0.07141494005918503,
+      "radius": 2
+    }
+  },
+  "reversible_update": {
+    "arm": "T1",
+    "lr": 0.0001,
+    "loss": 1.6951440572738647,
+    "gradient_norm": 0.016106728464365005,
+    "parameter_delta_l2": 0.02411799722719485,
+    "initial_adapter_delta_rms": 0.0,
+    "post_update_loss_same_batch": 1.6950734853744507,
+    "post_update_adapter_delta_rms": 0.00028030527755618095,
+    "base_epsilon_rms": 1.5281044244766235,
+    "post_update_output_ratio": 0.00018343332632662565
+  }
+}
