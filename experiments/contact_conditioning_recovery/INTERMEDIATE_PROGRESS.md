@@ -81,3 +81,7 @@ P0 and P1 start from the identical L +4k raw/EMA checkpoint, optimizer state, RN
 ### P0/P1 at +100 updates
 
 Both arms have completed update 4,100 with identical batch hashes and finite losses. P1's effective contact NLL is about 1.5–3% of the scalar native loss in the observed milestone batches; total gradient norms remain close to P0. The held-out 32-motion denoising panel shows effectively no treatment separation yet. On EMA high-noise/all-mask examples, P0-P1 correct MSE is +5.9e-6 (CI [+0.7e-6,+11.3e-6]) and utilization contrast is -3.4e-6 (CI [-11.2e-6,+1.3e-6]); ordinary-context differences are also negligible. Raw differences are similarly small. This is an early, unresolved response, not a reason to stop the authorized continuation.
+
+### P0/P1 at +300 updates
+
+Both matched continuations reached update 4,300 with finite logged losses and identical stream hashes. On the paired 32-motion held-out panel, the EMA high-noise/all-mask correct-plan MSE difference P0−P1 is −3.16e-6 (95% motion-bootstrap CI [−1.42e-5, +5.82e-6]); the corresponding contact-utilization advantage difference is −1.37e-6 (CI [−6.42e-6, +2.75e-6]). Raw differences are also unresolved. Ordinary partial-mask responses remain negligible. At this milestone, calibrated Eq. (111) has not measurably separated from its native-only control; continue the already-authorized +1,000 update continuation and judge generation separately.
