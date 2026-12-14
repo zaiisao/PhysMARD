@@ -42,6 +42,19 @@ def main():
                 if paired:vals.append(float(np.mean(paired)))
             result['within_arm_plan_contrasts'].append(dict(arm=arm,variant=var,contrast=contrast,motion_cluster_ci=mean_ci(vals),
                 positive_motion_fraction=float(np.mean(np.asarray(vals)>0)) if vals else None))
+    if any(r['plan']=='shifted' for r in rows):
+        result['shifted_vs_natural'] = []
+        for arm,var in sorted({(r['arm'],r['variant']) for r in rows}):
+            for metric in ('fixed_stick_speed_mps','fixed_contact_height_abs_m','root_path_m','pose_rms_m','clip_alignment','matching_distance'):
+                vals=[]
+                for mi in motions:
+                    ds=[]
+                    for sd in sorted({r['seed'] for r in rows}):
+                        hi=grouped.get((arm,var,mi,sd,'shifted'));lo=grouped.get((arm,var,mi,sd,'natural'))
+                        if hi and lo and metric in hi and metric in lo:ds.append(hi[metric]-lo[metric])
+                    if ds:vals.append(float(np.mean(ds)))
+                if vals:result['shifted_vs_natural'].append(dict(arm=arm,variant=var,metric=metric,
+                    difference_shifted_minus_natural_motion_cluster_ci=mean_ci(vals)))
     for var in sorted({r['variant'] for r in rows}):
         for contrast,hi,metric in [('sliding_minus_sticking_speed','slide','interval_left_ball_speed_mps'),
             ('airborne_minus_sticking_clearance','air','interval_left_clearance_m')]:

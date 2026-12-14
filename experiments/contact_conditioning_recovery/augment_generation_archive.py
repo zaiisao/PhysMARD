@@ -31,10 +31,11 @@ def main():
         tmp=path.with_suffix('.tmp.npz');np.savez_compressed(tmp,**data);tmp.replace(path)
         manifest_path=path.with_name(path.name.replace('_generated.npz','_manifest.json'))
         manifest=json.loads(manifest_path.read_text())
-        manifest.update(fps=20,coordinate_units='meters',normalization='generated_physical is denormalized HumanML3D 67D feature space; normalization for the frozen AE decoder is undone with HumanML3D Mean.npy/Std.npy',
+        manifest.update(fps=20,coordinate_units='world_joints/support_points: meters; generated_physical: canonical mixed HumanML3D feature units (root angular velocity in radians/frame; root/local displacements and heights in meters)',normalization='generated_physical is denormalized HumanML3D 67D feature space; normalization for the frozen AE decoder is undone with HumanML3D Mean.npy/Std.npy',
             array_shapes={k:list(v.shape) for k,v in data.items()},array_dtypes={k:str(v.dtype) for k,v in data.items()},
             joint_convention='22-joint HumanML3D canonical recover_from_ric ordering; XYZ world coordinates',
             contact_state_axis='[sample, left/right foot, frame] P3 state IDs',
+            contact_state_definitions={'0':'airborne','1':'flat_sticking','2':'flat_sliding','3':'forefoot_sticking','4':'forefoot_sliding','5':'toe_tip_sticking','6':'toe_tip_sliding'},
             geometry_features='P3 posterior geometry conditioning; exact 12D features per sample',
             frame_mask='True for valid original frames; padding to 196 is zero-filled')
         manifest_path.write_text(json.dumps(manifest,indent=2)+'\n')

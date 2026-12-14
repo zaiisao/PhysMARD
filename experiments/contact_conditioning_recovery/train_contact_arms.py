@@ -41,6 +41,30 @@ def is_trainable_contact(name: str) -> bool:
                                     'contact_adapter.geometry_projection.'))
     return '.contact_cross_attn.' in name
 
+def is_conditioning_head(name: str) -> bool:
+    return name in {
+        'DiffMLPs.net.cond_embed.weight', 'DiffMLPs.net.cond_embed.bias',
+        'DiffMLPs.net.final_layer.adaLN_modulation.1.weight',
+        'DiffMLPs.net.final_layer.adaLN_modulation.1.bias',
+    }
+
+def restore_optimizer_by_name(optimizer, saved, current_names):
+    """Retain compatible AdamW moments when a small head subset is newly unfrozen."""
+    old_names = saved['optimizer_param_names']
+    if old_names == current_names:
+        optimizer.load_state_dict(saved['optimizer'])
+        return
+    new_state = optimizer.state_dict()
+    old_opt = saved['optimizer']
+    old_ids = [pid for group in old_opt['param_groups'] for pid in group['params']]
+    new_ids = [pid for group in new_state['param_groups'] for pid in group['params']]
+    new_by_name = dict(zip(current_names, new_ids))
+    old_by_name = dict(zip(old_names, old_ids))
+    for name in set(old_by_name) & set(new_by_name):
+        if old_by_name[name] in old_opt['state']:
+            new_state['state'][new_by_name[name]] = copy.deepcopy(old_opt['state'][old_by_name[name]])
+    optimizer.load_state_dict(new_state)
+
 
 def make_state(ckpt, choice: str):
     raw, ema = ckpt['mardm'], ckpt['ema_mardm']
@@ -112,6 +136,8 @@ def main():
     ap.add_argument('--warmup', type=int, default=75)
     ap.add_argument('--save-steps', type=int, nargs='+', default=[100, 300, 1000, 2000, 3000])
     ap.add_argument('--ema-decay', type=float, default=0.99)
+    ap.add_argument('--unfreeze-conditioning-head', action='store_true')
+    ap.add_argument('--head-lr', type=float, default=1e-5)
     ap.add_argument('--resume', default=None)
     args = ap.parse_args()
 
@@ -150,21 +176,31 @@ def main():
     del base, initial_state, ae_ckpt
     model.to(device)
     ema = copy.deepcopy(model).to(device).eval()
+    trainable_by_group = {'contact': [], 'head': []}
     for name, p in model.named_parameters():
-        p.requires_grad_(is_trainable_contact(name))
+        contact = is_trainable_contact(name)
+        head = args.unfreeze_conditioning_head and is_conditioning_head(name)
+        p.requires_grad_(contact or head)
+        if contact: trainable_by_group['contact'].append((name,p))
+        elif head: trainable_by_group['head'].append((name,p))
     for p in ema.parameters():
         p.requires_grad_(False)
-    trainable = [(n, p) for n, p in model.named_parameters() if p.requires_grad]
+    trainable = trainable_by_group['contact'] + trainable_by_group['head']
     names = [n for n, _ in trainable]
-    optimizer = AdamW([p for _, p in trainable], lr=args.lr, betas=(0.9, 0.99), weight_decay=1e-5)
+    param_groups = [dict(params=[p for _,p in trainable_by_group['contact']], lr=args.lr, lr_scale=1.0)]
+    if trainable_by_group['head']:
+        param_groups.append(dict(params=[p for _,p in trainable_by_group['head']], lr=args.head_lr, lr_scale=args.head_lr/args.lr))
+    optimizer = AdamW(param_groups, lr=args.lr, betas=(0.9, 0.99), weight_decay=1e-5)
     start_step = 0
+    resume_origin = 0
     history = []
     if args.resume:
         saved = torch.load(args.resume, map_location='cpu', weights_only=False)
         model.load_state_dict(saved['raw_contact'], strict=False)
         ema.load_state_dict(saved['ema_contact'], strict=False)
-        optimizer.load_state_dict(saved['optimizer'])
+        restore_optimizer_by_name(optimizer, saved, names)
         start_step = int(saved['step'])
+        resume_origin = start_step
         history = saved['history']
         order = saved['order']; cursor = saved['cursor']
         order_generator.set_state(saved['order_rng'])
@@ -178,6 +214,7 @@ def main():
         train_split_sha256=sha256_file(data_root / 'train.txt'), seed=args.seed,
         device=torch.cuda.get_device_name(device), update_budget=args.updates,
         batch_size=args.batch_size, lr=args.lr, warmup=args.warmup, ema_decay=args.ema_decay,
+        unfreeze_conditioning_head=args.unfreeze_conditioning_head, head_lr=args.head_lr if args.unfreeze_conditioning_head else None,
         conditioning_demanding_probability=0.25, optimizer='AdamW betas=(0.9,0.99), weight_decay=1e-5',
         contact_attention='aligned_local', state_order='mean-pooled plus zero-init centered phase projection',
         trainable_names=names, trained_parameters=names,
@@ -233,14 +270,19 @@ def main():
         if not (torch.isfinite(loss) and torch.isfinite(grad_norm)):
             raise FloatingPointError(f'nonfinite step {start_step + 1}: loss={loss} grad={grad_norm}')
         step = start_step + 1
-        lr = args.lr * min(1.0, step / max(args.warmup, 1))
+        lr = args.lr * min(1.0, (step - resume_origin) / max(args.warmup, 1)) if args.resume else args.lr * min(1.0, step / max(args.warmup,1))
         for group in optimizer.param_groups:
-            group['lr'] = lr
+            group['lr'] = lr * float(group.get('lr_scale',1.0))
         optimizer.step()
         with torch.no_grad():
             for (name, p), ep in zip(model.named_parameters(), ema.parameters()):
                 if is_trainable_contact(name):
-                    ep.mul_(args.ema_decay).add_(p, alpha=1.0 - args.ema_decay)
+                    decay=args.ema_decay
+                elif args.unfreeze_conditioning_head and is_conditioning_head(name):
+                    decay=0.999
+                else:
+                    continue
+                ep.mul_(decay).add_(p, alpha=1.0 - decay)
         history.append(dict(step=step, loss=float(loss.detach()), grad_norm=float(grad_norm), lr=lr,
                             batch_sha256=digest.hexdigest(), elapsed_seconds=time.time() - start_time))
         if step % 10 == 0:

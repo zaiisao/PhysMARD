@@ -32,7 +32,7 @@
   "temperature": 1.0,
   "sampler": "native p_sample_loop",
   "fps": 20,
-  "coordinate_units": "meters",
+  "coordinate_units": "world_joints/support_points: meters; generated_physical: canonical mixed HumanML3D feature units (root angular velocity in radians/frame; root/local displacements and heights in meters)",
   "normalization": "generated_physical is denormalized HumanML3D 67D feature space; normalization for the frozen AE decoder is undone with HumanML3D Mean.npy/Std.npy",
   "array_shapes": {
     "generated_physical": [
@@ -106,5 +106,14 @@
   "joint_convention": "22-joint HumanML3D canonical recover_from_ric ordering; XYZ world coordinates",
   "contact_state_axis": "[sample, left/right foot, frame] P3 state IDs",
   "geometry_features": "P3 posterior geometry conditioning; exact 12D features per sample",
-  "frame_mask": "True for valid original frames; padding to 196 is zero-filled"
+  "frame_mask": "True for valid original frames; padding to 196 is zero-filled",
+  "contact_state_definitions": {
+    "0": "airborne",
+    "1": "flat_sticking",
+    "2": "flat_sliding",
+    "3": "forefoot_sticking",
+    "4": "forefoot_sliding",
+    "5": "toe_tip_sticking",
+    "6": "toe_tip_sliding"
+  }
 }

@@ -116,6 +116,8 @@ def main():
         base_sha256=sha256_file(BASE/'runs/t2m/S2-B/model/it003000.tar'),ae_sha256=sha256_file(AE_PATH),
         panel_indices=indices,seeds=list(probe.SEEDS),plans=['natural','shifted','stick','slide','air'],
         MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop',fps=20,
+        coordinate_units='world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)',
+        contact_state_definitions={'0':'airborne','1':'flat_sticking','2':'flat_sliding','3':'forefoot_sticking','4':'forefoot_sliding','5':'toe_tip_sticking','6':'toe_tip_sliding'},
         arrays=dict(generated_physical='[N,196,67] float32, denormalized HumanML3D features',
             world_joints='[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order',
             support_points='[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]',
