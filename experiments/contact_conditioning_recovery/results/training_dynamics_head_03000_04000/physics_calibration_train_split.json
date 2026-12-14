@@ -1,0 +1,90 @@
+{
+  "status": "complete",
+  "split": "HumanML3D train only",
+  "source_indices": [
+    21332,
+    15319,
+    337,
+    12885,
+    15438,
+    14912,
+    8640,
+    20142
+  ],
+  "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/L_head/checkpoint_004000.pt",
+  "checkpoint_step": 4000,
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 8,
+  "trainable_parameters": [
+    "MARTransformer.0.contact_cross_attn.norm.weight",
+    "MARTransformer.0.contact_cross_attn.norm.bias",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+    "MARTransformer.0.contact_cross_attn.output.weight",
+    "MARTransformer.0.contact_cross_attn.output.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_position_side.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias",
+    "contact_adapter.ordered_state_projection.weight",
+    "contact_adapter.ordered_state_projection.bias",
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "contact_calibration": {
+    "air_height_mean": 0.1011781319975853,
+    "air_height_sd": 0.05969356745481491,
+    "contact_height_sd": 0.029524577781558037,
+    "flat_pitch_sd": 0.12564320862293243,
+    "other_pitch_mean": -0.31079715490341187,
+    "other_pitch_sd": 0.26590344309806824,
+    "stick_speed_sd": 0.04821629077196121,
+    "slide_speed_sd": 0.17668209969997406,
+    "free_speed_sd": 0.49328503012657166
+  },
+  "training_normalization_sha256": {
+    "mean": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+  },
+  "noise_bins": [
+    {
+      "bin": "low",
+      "zero_based_t": 4,
+      "paper_k": 5,
+      "native_gradient_norm": 0.01398176711435353,
+      "physics_gradient_norm_c_pidm_1": 1069538.7456747766,
+      "physics_to_native_ratio_c1": 76495248.19912069,
+      "cosine_physics_native": 0.015627847984433174,
+      "physics_nll_c1": 320213.9375
+    },
+    {
+      "bin": "middle",
+      "zero_based_t": 24,
+      "paper_k": 25,
+      "native_gradient_norm": 0.01398176711435353,
+      "physics_gradient_norm_c_pidm_1": 293315.3110647842,
+      "physics_to_native_ratio_c1": 20978414.8645753,
+      "cosine_physics_native": 0.043270234018564224,
+      "physics_nll_c1": 82415.390625
+    },
+    {
+      "bin": "high",
+      "zero_based_t": 44,
+      "paper_k": 45,
+      "native_gradient_norm": 0.01398176711435353,
+      "physics_gradient_norm_c_pidm_1": 302070.37080245867,
+      "physics_to_native_ratio_c1": 21604591.77526684,
+      "cosine_physics_native": 0.054494958370923996,
+      "physics_nll_c1": 21421.75390625
+    }
+  ],
+  "coefficient_rule": "target median weighted physics/native parameter-gradient ratio 7.5%; cap scaled maximum at 20%",
+  "recommended_c_pidm": 2.6145414873273006e-09,
+  "scaled_median_ratio": 0.05648610151320533,
+  "scaled_max_ratio": 0.2,
+  "limitations": "Three fixed noise levels and one training batch; conservative continuation calibration, not an optimum or stability guarantee."
+}

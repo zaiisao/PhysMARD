@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Small training-split Eq. (111) gradient calibration for the contact-trained student."""
 import argparse, json, math, random
+import sys
 from pathlib import Path
 
 import numpy as np
 import torch
 from torch.utils.data._utils.collate import default_collate
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from models.AE import AE_models
 from models.MARDM import MARDM
 from models.PhysMARD import PhysMARD, physmard_manuscript

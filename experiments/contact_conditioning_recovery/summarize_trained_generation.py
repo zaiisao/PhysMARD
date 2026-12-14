@@ -27,7 +27,11 @@ def main():
         'records':len(rows),'arm_summaries':[],'paired_L_minus_S':[],'within_arm_plan_contrasts':[]}
     for arm,var in sorted({(r['arm'],r['variant']) for r in rows}):
         cell={'arm':arm,'variant':var}
-        for metric in ('fixed_stick_speed_mps','fixed_contact_height_abs_m','root_path_m','pose_rms_m','clip_alignment','matching_distance'):
+        for metric in ('fixed_stick_speed_mps','fixed_contact_height_abs_m','fixed_air_height_m',
+                       'fixed_air_speed_mps','root_path_m','root_vertical_range_m','pose_rms_m',
+                       'pose_temporal_rms_m','near_floor_speed_mps','near_floor_fraction',
+                       'joint_penetration_gt1mm','joint_penetration_max_m','airborne_fraction',
+                       'n_fixed_stick','clip_alignment','matching_distance'):
             rr=[r[metric] for r in rows if r['arm']==arm and r['variant']==var and r['plan']=='natural' and metric in r]
             if rr:cell[metric]=float(np.nanmean(rr))
         result['arm_summaries'].append(cell)
@@ -78,7 +82,11 @@ def main():
                 if seed_vals:result['paired_L_minus_S_by_seed'].append(dict(variant=var,seed=sd,contrast=contrast,
                     motion_cluster_ci=mean_ci(seed_vals),positive_motion_fraction=float(np.mean(np.asarray(seed_vals)>0))))
         result.setdefault('paired_L_minus_S_natural_metrics',[])
-        for metric in ('fixed_stick_speed_mps','fixed_contact_height_abs_m','root_path_m','pose_rms_m','clip_alignment','matching_distance'):
+        for metric in ('fixed_stick_speed_mps','fixed_contact_height_abs_m','fixed_air_height_m',
+                       'fixed_air_speed_mps','root_path_m','root_vertical_range_m','pose_rms_m',
+                       'pose_temporal_rms_m','near_floor_speed_mps','near_floor_fraction',
+                       'joint_penetration_gt1mm','joint_penetration_max_m','airborne_fraction',
+                       'n_fixed_stick','clip_alignment','matching_distance'):
             vals=[]
             for mi in motions:
                 ds=[]
@@ -92,7 +100,11 @@ def main():
         base=[r for r in read(a.baseline) if r.get('hybrid')=='H2_ema_backbone_raw_conditioner' and r['plan']=='natural']
         b={(r['panel_index'],r['seed']):r for r in base}
         result['paired_H2_initializer']=[]
-        metrics=('fixed_stick_speed_mps','fixed_contact_height_abs_m','root_path_m','pose_rms_m','clip_alignment','matching_distance')
+        metrics=('fixed_stick_speed_mps','fixed_contact_height_abs_m','fixed_air_height_m',
+                 'fixed_air_speed_mps','root_path_m','root_vertical_range_m','pose_rms_m',
+                 'pose_temporal_rms_m','near_floor_speed_mps','near_floor_fraction',
+                 'joint_penetration_gt1mm','joint_penetration_max_m','airborne_fraction',
+                 'n_fixed_stick','clip_alignment','matching_distance')
         for arm,var in sorted({(r['arm'],r['variant']) for r in rows}):
             for metric in metrics:
                 vals=[]

@@ -222,6 +222,8 @@ def main():
         initialization_state_sha256=state_sha(model.state_dict()),
         arm_semantics=('correct P3 paths' if args.arm in ('L','P0','P1') else
                        'per-foot random nonzero whole-token circular shift'),
+        resume_checkpoint=args.resume,
+        resume_checkpoint_sha256=sha256_file(args.resume) if args.resume else None,
         pidm_coefficient=(args.pidm_coefficient if args.arm == 'P1' else 0.),
         objective=('native direct-xstart reconstruction + calibrated Eq. (111) P3 contact NLL'
                    if args.arm == 'P1' else

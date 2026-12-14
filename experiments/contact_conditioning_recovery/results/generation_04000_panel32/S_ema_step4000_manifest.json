@@ -1,0 +1,161 @@
+{
+  "arm": "S",
+  "variant": "ema",
+  "step": 4000,
+  "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/S_head/checkpoint_004000.pt",
+  "checkpoint_sha256": "09f7e68528be8add4fde6bac2a5d0b9992573b26f6af2780ea319f06b68625d5",
+  "base": "S2-B EMA backbone + raw contact conditioner (H2)",
+  "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "panel_indices": [
+    0,
+    2,
+    3,
+    5,
+    9,
+    10,
+    29,
+    42,
+    48,
+    63,
+    67,
+    72,
+    91,
+    96,
+    121,
+    128,
+    131,
+    134,
+    140,
+    155,
+    157,
+    182,
+    183,
+    202,
+    216,
+    244,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255
+  ],
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "plans": [
+    "natural",
+    "shifted",
+    "stick",
+    "slide",
+    "air"
+  ],
+  "MAR": 18,
+  "CFG": 4.5,
+  "temperature": 1.0,
+  "sampler": "native p_sample_loop",
+  "fps": 20,
+  "coordinate_units": "world_joints/support_points: meters; generated_physical: canonical mixed HumanML3D feature units (root angular velocity in radians/frame; root/local displacements and heights in meters)",
+  "contact_state_definitions": {
+    "0": "airborne",
+    "1": "flat_sticking",
+    "2": "flat_sliding",
+    "3": "forefoot_sticking",
+    "4": "forefoot_sliding",
+    "5": "toe_tip_sticking",
+    "6": "toe_tip_sliding"
+  },
+  "arrays": {
+    "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+    "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+    "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+    "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+    "geometry": "[N,12] float32 P3 geometry features",
+    "frame_mask": "[N,196] bool",
+    "captions": "[N] strings",
+    "motion_ids": "[N] strings"
+  },
+  "normalization": "generated_physical is denormalized HumanML3D 67D feature space; normalization for the frozen AE decoder is undone with HumanML3D Mean.npy/Std.npy",
+  "array_shapes": {
+    "generated_physical": [
+      320,
+      196,
+      67
+    ],
+    "world_joints": [
+      320,
+      196,
+      22,
+      3
+    ],
+    "support_points": [
+      320,
+      2,
+      196,
+      3,
+      3
+    ],
+    "panel_index": [
+      320
+    ],
+    "seed": [
+      320
+    ],
+    "lengths": [
+      320
+    ],
+    "plan": [
+      320
+    ],
+    "captions": [
+      320
+    ],
+    "geometry": [
+      320,
+      12
+    ],
+    "contact_states": [
+      320,
+      2,
+      196
+    ],
+    "motion_ids": [
+      320
+    ],
+    "categories": [
+      320
+    ],
+    "frame_mask": [
+      320,
+      196
+    ]
+  },
+  "array_dtypes": {
+    "generated_physical": "float32",
+    "world_joints": "float32",
+    "support_points": "float32",
+    "panel_index": "int64",
+    "seed": "int64",
+    "lengths": "int64",
+    "plan": "<U7",
+    "captions": "<U184",
+    "geometry": "float32",
+    "contact_states": "int16",
+    "motion_ids": "<U7",
+    "categories": "<U20",
+    "frame_mask": "bool"
+  },
+  "joint_convention": "22-joint HumanML3D canonical recover_from_ric ordering; XYZ world coordinates",
+  "contact_state_axis": "[sample, left/right foot, frame] P3 state IDs",
+  "geometry_features": "P3 posterior geometry conditioning; exact 12D features per sample",
+  "frame_mask": "True for valid original frames; padding to 196 is zero-filled",
+  "generated_motion_archive": {
+    "server_path": "/tmp/physmard_contact_conditioning_recovery_20261215/generation_04000_panel32/S_ema_step4000_generated.npz",
+    "size_bytes": 24846833,
+    "sha256": "4575c16567c3921f62b20e6aef7e48868b256a716a413648f91f5fa4fb2b0129",
+    "git_policy": "kept on server; archive omitted from Git"
+  },
+  "semantic_metrics_added_to_per_case_csv": true
+}
