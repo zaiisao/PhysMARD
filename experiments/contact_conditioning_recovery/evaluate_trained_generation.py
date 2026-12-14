@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Small paired native MAR18 generation screen for trained contact arms."""
+import argparse, json, random, sys
+from pathlib import Path
+import numpy as np
+import torch
+
+sys.path.insert(0, str(Path.cwd()))
+import physmard_attention_generation_probe as probe
+import physmard_dropout_probe as assets
+from models.AE import AE_models
+from models.PhysMARD import PhysMARD, physmard_manuscript
+from models.foot_contact.p3_conditioner import sha256_file
+from models.foot_contact.source.model import support_point_positions
+from utils.motion_process import recover_from_ric
+
+BASE=Path('/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204')
+AE_PATH=Path('/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar')
+
+def seed_all(seed):
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+
+def base_h2():
+    ckpt=torch.load(BASE/'runs/t2m/S2-B/model/it003000.tar',map_location='cpu',weights_only=False)
+    state={k:v.clone() for k,v in ckpt['ema_mardm'].items()}
+    for k,v in ckpt['mardm'].items():
+        if k.startswith('contact_adapter.state_') or k.startswith('contact_adapter.ordered_state_') or '.contact_cross_attn.' in k:
+            state[k]=v.clone()
+    return state
+
+def main():
+    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S'),required=True)
+    ap.add_argument('--checkpoint',required=True); ap.add_argument('--device',default='cuda:1')
+    ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema'),default='ema')
+    args=ap.parse_args(); device=torch.device(args.device); torch.cuda.set_device(device); torch.set_num_threads(4)
+    seed_all(20261216)
+    checkpoint=Path(args.checkpoint); delta=torch.load(checkpoint,map_location='cpu',weights_only=False)
+    state=base_h2(); state.update(delta[f'{args.variant}_contact'])
+    case=np.load('physmard_attention_generation_probe_results/generated_motions.npz',allow_pickle=False)
+    panel=json.loads(assets.PANEL.read_text())['items']
+    inp=np.load(BASE/'evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz',allow_pickle=False)
+    means=np.load('/disk4/jaehoon/HumanML3D/Mean.npy').astype(np.float32)
+    stds=np.load('/disk4/jaehoon/HumanML3D/Std.npy').astype(np.float32)
+    mean=torch.as_tensor(means,device=device); std=torch.as_tensor(stds,device=device)
+    ae=AE_models['AE_Model'](input_width=67)
+    ae_ckpt=torch.load(AE_PATH,map_location='cpu',weights_only=False); ae.load_state_dict(ae_ckpt['ae'],strict=True)
+    ae.eval().requires_grad_(False).to(device)
+    model=physmard_manuscript(ae_dim=512,cond_mode='text',prediction='xstart',use_kl=False,
+        contact_conditioning=True,contact_attention_mode='aligned_local',physics_weighting='inverse_variance',
+        physics_mask='full',physics_ddim_steps=0,c_pidm=0.,use_penetration=False).to(device).eval()
+    missing,unexpected=model.load_state_dict(state,strict=False)
+    invalid=[k for k in missing if not k.startswith('clip_model.') and 'ordered_state_projection.' not in k]
+    if invalid or unexpected: raise RuntimeError(f'checkpoint mismatch: {invalid} {unexpected}')
+    names=list(map(str,case['plan_names'].tolist())); plans=[names.index(x) for x in ('natural','stick','slide','air')]
+    indices=case['case_indices']; rows=[]; motions=[]; joints_all=[]; supports=[]; meta=[]
+    for seed in probe.SEEDS:
+        for start in range(0,len(indices),4):
+            group=list(range(start,min(start+4,len(indices)))); case_ids=[int(indices[k]) for k in group]
+            maxframes=max(int(inp['lengths'][i]) for i in case_ids)
+            latent_lengths=torch.tensor([int(inp['lengths'][i])//4 for i in case_ids],device=device)
+            captions=[panel[i]['caption'] for i in case_ids]
+            geometry=torch.as_tensor(np.stack([case['case_geometry'][k] for k in group]),device=device,dtype=torch.float32)
+            for pidx in plans:
+                paths=np.stack([case['case_plans'][k,pidx,:,:maxframes] for k in group]).astype(np.int64)
+                seed_all(seed+start)
+                with torch.no_grad():
+                    z=model.generate(captions,latent_lengths,timesteps=18,cond_scale=4.5,temperature=1.,
+                        hard_pseudo_reorder=False,geometry=geometry,
+                        contact_states=torch.as_tensor(paths,device=device,dtype=torch.long))
+                    decoded=PhysMARD.decoder_time_major(ae.decode(z)).float()
+                for bi,k in enumerate(group):
+                    mi=int(indices[k]); n=int(inp['lengths'][mi]); physical=(decoded[bi,:n]*std+mean).cpu().numpy()
+                    world=recover_from_ric(torch.as_tensor(physical,device=device)[None],22)[0]
+                    geom=torch.as_tensor(case['case_geometry'][k].reshape(2,6),device=device,dtype=torch.float32)
+                    pts=support_point_positions(world[:,[7,8]].transpose(0,1),world[:,[10,11]].transpose(0,1),geom)
+                    j=world.cpu().numpy(); sp=pts.cpu().numpy()
+                    row=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),motion_id=str(inp['motion_ids'][mi]),
+                        panel_index=mi,seed=seed,plan=names[pidx],category=panel[mi]['category'])
+                    row.update(probe.metrics(j,sp,case['case_plans'][k,0,:,:n],tuple(case['case_intervals'][k]),tuple(case['case_interiors'][k])))
+                    rows.append(row); motions.append(np.pad(physical,((0,196-n),(0,0))).astype(np.float32))
+                    joints_all.append(np.pad(j,((0,196-n),(0,0),(0,0))).astype(np.float32))
+                    supports.append(np.pad(sp,((0,0),(0,196-n),(0,0),(0,0))).astype(np.float32))
+                    meta.append((mi,seed,n,names[pidx]))
+    out=Path(args.output); out.mkdir(parents=True,exist_ok=True); stem=f'{args.arm}_{args.variant}_step{delta["step"]}'
+    probe.write_csv(out/f'{stem}_per_case.csv',rows)
+    np.savez_compressed(out/f'{stem}_generated.npz',generated_physical=np.stack(motions),
+        world_joints=np.stack(joints_all),support_points=np.stack(supports),panel_index=np.asarray([x[0] for x in meta]),
+        seed=np.asarray([x[1] for x in meta]),lengths=np.asarray([x[2] for x in meta]),plan=np.asarray([x[3] for x in meta]))
+    manifest=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),checkpoint=str(checkpoint),
+        checkpoint_sha256=sha256_file(checkpoint),base='S2-B EMA backbone + raw contact conditioner (H2)',
+        base_sha256=sha256_file(BASE/'runs/t2m/S2-B/model/it003000.tar'),ae_sha256=sha256_file(AE_PATH),
+        panel_indices=indices.tolist(),seeds=list(probe.SEEDS),plans=['natural','stick','slide','air'],
+        MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop')
+    (out/f'{stem}_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+    print(f'Generated {len(rows)} paired {args.arm} EMA cases at update {delta["step"]}.',flush=True)
+
+if __name__=='__main__': main()
