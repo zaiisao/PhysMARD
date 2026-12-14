@@ -1,0 +1,12 @@
+{
+  "source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3",
+  "source_npz_sha256": "984784d4b9f161862c0182b4a3c3f02e292b7b1bbabcc1f3ce92105c1ee34361",
+  "source_conditions_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+  "raw feature units": "denormalized HumanML3D; inverse normalized once in saved generator",
+  "world coordinates": "canonical RIC recovery; meters; FPS=20; joint indices HumanML3D 22-joint convention",
+  "matched interval": "intersection of saved flat_stick/flat_slide intervals, excluding one frame at each edge",
+  "landmark": "left/right support pad (point index 1) for direct geometry contrasts; same frames and weights across output conditions",
+  "cross scoring": "each output re-scored under each saved fixed P3 contact path; no re-inference",
+  "rows": 300,
+  "status": "complete"
+}

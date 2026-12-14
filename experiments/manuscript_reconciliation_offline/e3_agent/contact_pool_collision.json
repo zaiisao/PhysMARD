@@ -1,0 +1,33 @@
+{
+  "status": "complete_adapter_level_exact_equivalence",
+  "checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "checkpoint_sha256_expected_from_manifest": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "checkpoint_sha256_actual": null,
+  "weights_key": "ema_mardm.contact_adapter.*",
+  "hidden_dim": 1024,
+  "input_shape": [
+    1,
+    2,
+    8
+  ],
+  "token_frames": 4,
+  "pair_a_left_token0": [
+    0,
+    1,
+    1,
+    2
+  ],
+  "pair_b_left_token0": [
+    1,
+    0,
+    2,
+    1
+  ],
+  "same_state_counts": true,
+  "collision_contact_token_max_abs_diff": 9.313225746154785e-10,
+  "all_contact_tokens_max_abs_diff": 9.313225746154785e-10,
+  "different_histogram_control_max_abs_diff": 0.0024299046490341425,
+  "geometry_tokens_equal": true,
+  "valid_masks_equal": true,
+  "interpretation": "The encoder mean-pools the four embedded frame states per side/token before adding position-side embeddings. Permutations preserving the four-state multiset therefore produce exactly the same learned contact tokens; temporal order within each four-frame group is unidentifiable to this adapter. This establishes an encoder information collision, not causal contribution to generation quality."
+}

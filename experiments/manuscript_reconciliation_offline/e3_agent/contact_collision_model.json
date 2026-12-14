@@ -1,0 +1,32 @@
+{
+  "status": "complete",
+  "device": "NVIDIA RTX A6000",
+  "checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "checkpoint_sha256_expected": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "checkpoint_sha256_actual": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "motion_id": "M006109",
+  "length_frames": 196,
+  "same_geometry": true,
+  "same_caption": "person walking on uneven terrain by stepping up turning right thestepping down",
+  "same_noisy_input_seed": 20261215,
+  "same_all_mask_context": true,
+  "within_4_frame_permutation_max_differences": {
+    "geometry_collision": 0.0,
+    "contact_collision": 9.313225746154785e-10
+  },
+  "different_histogram_contact_token_max_abs_difference": 0.002760315779596567,
+  "denoiser_timestep_differences": {
+    "9": {
+      "collision_max_abs_predicted_clean_latent": 4.172325134277344e-07,
+      "distinguishable_max_abs_predicted_clean_latent": 7.152557373046875e-07,
+      "collision_max_abs_decoded_feature": 0.0006260126829147339
+    },
+    "24": {
+      "collision_max_abs_predicted_clean_latent": 1.7881393432617188e-07,
+      "distinguishable_max_abs_predicted_clean_latent": 9.5367431640625e-07,
+      "collision_max_abs_decoded_feature": 0.0003101229667663574
+    }
+  },
+  "interpretation": "Actual S2-B EMA contact encoder and denoiser are invariant, to numerical tolerance, to within-token frame permutations that preserve each four-frame state multiset. Changing the pooled histogram is distinguishable. This is information loss caused by pooling; it does not establish that fixing pooling would improve native physical outcomes."
+}

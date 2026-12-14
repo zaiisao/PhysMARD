@@ -1,0 +1,324 @@
+{
+  "status": "complete_saved_artifact_rescore",
+  "n_unique_motion_ids": 4,
+  "models": {
+    "48k_reference": {
+      "flat_stick": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 1.0058772541464323,
+        "left_pad_height_mean_m": 0.08966428600251675,
+        "root_speed_mean_mps": 0.7986419321969151,
+        "root_path_mean_m": 0.5060517154633999,
+        "nonfoot_rms_vs_natural_mean_m": 0.0,
+        "right_pad_speed_mean_mps": 1.1703266210573178
+      },
+      "flat_slide": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 1.0058772541464323,
+        "left_pad_height_mean_m": 0.08966428600251675,
+        "root_speed_mean_mps": 0.7986419321969151,
+        "root_path_mean_m": 0.5060517154633999,
+        "nonfoot_rms_vs_natural_mean_m": 0.0,
+        "right_pad_speed_mean_mps": 1.1703266210573178
+      },
+      "airborne": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 1.0058772541464323,
+        "left_pad_height_mean_m": 0.08966428600251675,
+        "root_speed_mean_mps": 0.7986419321969151,
+        "root_path_mean_m": 0.5060517154633999,
+        "nonfoot_rms_vs_natural_mean_m": 0.0,
+        "right_pad_speed_mean_mps": 1.1703266210573178
+      }
+    },
+    "S2-A": {
+      "flat_stick": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 0.9424340333198271,
+        "left_pad_height_mean_m": 0.08106818376109004,
+        "root_speed_mean_mps": 0.7512875972315669,
+        "root_path_mean_m": 0.48150578141212463,
+        "nonfoot_rms_vs_natural_mean_m": 0.0019112525624223053,
+        "right_pad_speed_mean_mps": 1.0866739760995623
+      },
+      "flat_slide": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 0.9424108950095991,
+        "left_pad_height_mean_m": 0.0810008174739778,
+        "root_speed_mean_mps": 0.7514448836445808,
+        "root_path_mean_m": 0.4816333204507828,
+        "nonfoot_rms_vs_natural_mean_m": 0.0014860028168186545,
+        "right_pad_speed_mean_mps": 1.086503597168577
+      },
+      "airborne": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 0.9426570735605699,
+        "left_pad_height_mean_m": 0.08081177482381463,
+        "root_speed_mean_mps": 0.7519059581682086,
+        "root_path_mean_m": 0.48192616552114487,
+        "nonfoot_rms_vs_natural_mean_m": 0.0011785105016315356,
+        "right_pad_speed_mean_mps": 1.0859384552708693
+      }
+    },
+    "S2-B": {
+      "flat_stick": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 0.9912249312943054,
+        "left_pad_height_mean_m": 0.06990185240283608,
+        "root_speed_mean_mps": 0.8220169460400939,
+        "root_path_mean_m": 0.5354848243296146,
+        "nonfoot_rms_vs_natural_mean_m": 0.0007175225618993863,
+        "right_pad_speed_mean_mps": 1.1583776621014943
+      },
+      "flat_slide": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 0.991443160093493,
+        "left_pad_height_mean_m": 0.0699246097356081,
+        "root_speed_mean_mps": 0.8220903389155865,
+        "root_path_mean_m": 0.5355391688644886,
+        "nonfoot_rms_vs_natural_mean_m": 0.0004391480688354932,
+        "right_pad_speed_mean_mps": 1.158372619189322
+      },
+      "airborne": {
+        "n": 4,
+        "left_pad_speed_mean_mps": 0.7751334673754635,
+        "left_pad_height_mean_m": 0.06226139469072223,
+        "root_speed_mean_mps": 0.8240917045623064,
+        "root_path_mean_m": 0.5365171656012535,
+        "nonfoot_rms_vs_natural_mean_m": 0.02222955206525512,
+        "right_pad_speed_mean_mps": 1.1513915179179066
+      }
+    }
+  },
+  "contrasts": {
+    "48k_reference": {
+      "left_pad_speed_fixed_interval_mps_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.0,
+          "011911": 0.0,
+          "M006109": 0.0,
+          "M007960": 0.0
+        },
+        "n_clusters": 4,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "left_pad_height_fixed_interval_m_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.0,
+          "011911": 0.0,
+          "M006109": 0.0,
+          "M007960": 0.0
+        },
+        "n_clusters": 4,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "left_pad_height_airborne_minus_natural": {
+        "per_motion": {
+          "009088": 0.0,
+          "011911": 0.0,
+          "M006109": 0.0,
+          "M007960": 0.0
+        },
+        "n_clusters": 4,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "root_speed_common_interval_mps_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.0,
+          "011911": 0.0,
+          "M006109": 0.0,
+          "M007960": 0.0
+        },
+        "n_clusters": 4,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "nonfoot_joint_rms_vs_natural_m_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.0,
+          "011911": 0.0,
+          "M006109": 0.0,
+          "M007960": 0.0
+        },
+        "n_clusters": 4,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "S2-A": {
+      "left_pad_speed_fixed_interval_mps_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.00013272251401630353,
+          "011911": -0.0006766771631581681,
+          "M006109": 0.00021134494316010777,
+          "M007960": 0.00024005646506974898
+        },
+        "n_clusters": 4,
+        "mean": -2.3138310228001946e-05,
+        "ci95": [
+          -0.0004546716365785991,
+          0.00022570070411492837
+        ]
+      },
+      "left_pad_height_fixed_interval_m_slide_minus_stick": {
+        "per_motion": {
+          "009088": -7.573515176773071e-06,
+          "011911": -4.905089735984802e-05,
+          "M006109": -0.00019071996212005615,
+          "M007960": -2.2120773792266846e-05
+        },
+        "n_clusters": 4,
+        "mean": -6.736628711223602e-05,
+        "ci95": [
+          -0.00014857016503810883,
+          -1.4847144484519958e-05
+        ]
+      },
+      "left_pad_height_airborne_minus_natural": {
+        "per_motion": {
+          "009088": 2.1379441022872925e-05,
+          "011911": -4.803761839866638e-05,
+          "M006109": 0.0,
+          "M007960": -0.0001338273286819458
+        },
+        "n_clusters": 4,
+        "mean": -4.0121376514434814e-05,
+        "ci95": [
+          -0.00010037049651145935,
+          1.0689720511436462e-05
+        ]
+      },
+      "root_speed_common_interval_mps_slide_minus_stick": {
+        "per_motion": {
+          "009088": 3.945082426071167e-05,
+          "011911": 6.018206477165222e-05,
+          "M006109": 0.0002787262201309204,
+          "M007960": 0.00025078654289245605
+        },
+        "n_clusters": 4,
+        "mean": 0.0001572864130139351,
+        "ci95": [
+          4.9816444516181946e-05,
+          0.00026475638151168823
+        ]
+      },
+      "nonfoot_joint_rms_vs_natural_m_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.0003282376565039158,
+          "011911": -0.0009935421403497458,
+          "M006109": -0.0008299073670059443,
+          "M007960": -0.00020578713156282902
+        },
+        "n_clusters": 4,
+        "mean": -0.0004252497456036508,
+        "ci95": [
+          -0.000911724753677845,
+          6.122526247054338e-05
+        ]
+      }
+    },
+    "S2-B": {
+      "left_pad_speed_fixed_interval_mps_slide_minus_stick": {
+        "per_motion": {
+          "009088": 0.00012286326714927576,
+          "011911": 0.0001974614957968579,
+          "M006109": 0.00035296371650128666,
+          "M007960": 0.00019962671730233694
+        },
+        "n_clusters": 4,
+        "mean": 0.00021822879918743932,
+        "ci95": [
+          0.00014205412968754105,
+          0.00031408816132517947
+        ]
+      },
+      "left_pad_height_fixed_interval_m_slide_minus_stick": {
+        "per_motion": {
+          "009088": 9.384006261825562e-06,
+          "011911": 3.716908395290375e-05,
+          "M006109": 5.7220458984375e-06,
+          "M007960": 3.875419497489929e-05
+        },
+        "n_clusters": 4,
+        "mean": 2.2757332772016525e-05,
+        "ci95": [
+          7.553026080131531e-06,
+          3.796163946390152e-05
+        ]
+      },
+      "left_pad_height_airborne_minus_natural": {
+        "per_motion": {
+          "009088": -5.826354026794434e-06,
+          "011911": 3.625638782978058e-05,
+          "M006109": 0.0,
+          "M007960": -0.030884800478816032
+        },
+        "n_clusters": 4,
+        "mean": -0.0077135926112532616,
+        "ci95": [
+          -0.023163600359112024,
+          2.5735702365636826e-05
+        ]
+      },
+      "root_speed_common_interval_mps_slide_minus_stick": {
+        "per_motion": {
+          "009088": -3.889203071594238e-05,
+          "011911": -9.369105100631714e-06,
+          "M006109": 0.00019043684005737305,
+          "M007960": 0.0001513957977294922
+        },
+        "n_clusters": 4,
+        "mean": 7.339287549257278e-05,
+        "ci95": [
+          -2.413056790828705e-05,
+          0.00017091631889343262
+        ]
+      },
+      "nonfoot_joint_rms_vs_natural_m_slide_minus_stick": {
+        "per_motion": {
+          "009088": -0.00015564804198220372,
+          "011911": -0.0004640480619855225,
+          "M006109": -0.0002018855302594602,
+          "M007960": -0.00029191633802838624
+        },
+        "n_clusters": 4,
+        "mean": -0.00027837449306389317,
+        "ci95": [
+          -0.00039850742905400693,
+          -0.00017876678612083197
+        ]
+      }
+    }
+  },
+  "note": "Four hand-selected representative validation items; descriptive only, not population evidence.",
+  "cross_score": {
+    "rows": 300,
+    "fixed_plans": [
+      "airborne",
+      "flat_slide",
+      "flat_stick",
+      "natural",
+      "toe_tip_stick"
+    ],
+    "artifact": "E3_per_case.csv",
+    "criterion": "the same saved contact plan was applied to each output; no contact re-inference"
+  }
+}

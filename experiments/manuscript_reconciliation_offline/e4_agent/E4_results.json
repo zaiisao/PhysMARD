@@ -1,0 +1,704 @@
+{
+  "status": "complete_bounded",
+  "checkpoint": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+  "checkpoint_sha256": "f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706",
+  "ae_checkpoint_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "b6_checkpoint_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+  "model_key": "ema_mardm",
+  "missing_keys_count": 302,
+  "missing_keys_first20": [
+    "clip_model.positional_embedding",
+    "clip_model.text_projection",
+    "clip_model.logit_scale",
+    "clip_model.visual.class_embedding",
+    "clip_model.visual.positional_embedding",
+    "clip_model.visual.proj",
+    "clip_model.visual.conv1.weight",
+    "clip_model.visual.ln_pre.weight",
+    "clip_model.visual.ln_pre.bias",
+    "clip_model.visual.transformer.resblocks.0.attn.in_proj_weight",
+    "clip_model.visual.transformer.resblocks.0.attn.in_proj_bias",
+    "clip_model.visual.transformer.resblocks.0.attn.out_proj.weight",
+    "clip_model.visual.transformer.resblocks.0.attn.out_proj.bias",
+    "clip_model.visual.transformer.resblocks.0.ln_1.weight",
+    "clip_model.visual.transformer.resblocks.0.ln_1.bias",
+    "clip_model.visual.transformer.resblocks.0.mlp.c_fc.weight",
+    "clip_model.visual.transformer.resblocks.0.mlp.c_fc.bias",
+    "clip_model.visual.transformer.resblocks.0.mlp.c_proj.weight",
+    "clip_model.visual.transformer.resblocks.0.mlp.c_proj.bias",
+    "clip_model.visual.transformer.resblocks.0.ln_2.weight"
+  ],
+  "unexpected_keys_count": 0,
+  "device": "NVIDIA RTX A6000",
+  "methods": {
+    "one_step": "1 prediction",
+    "historical_two_call": "exact PIDM helper reduced_steps=0: t->0 DDIM and final x0; 2 predictions",
+    "eight_call_ddim": "strictly decreasing t-specific 8-index schedule ending at 0",
+    "full_ddim": "all indices t,...,0, deterministic eta=0",
+    "full_ddpm": "all posterior transitions t,...,0, 4 independent innovation paths; report MC mean pathwise gradient"
+  },
+  "mc_records": [
+    {
+      "motion_id": "001637",
+      "length": 196,
+      "timestep": 9,
+      "n_mc": 4,
+      "mc_loss_mean": 18874.76953125,
+      "mc_loss_sd": 1401.4431707133672,
+      "mc_grad_norm": 6017.4462890625,
+      "mc_conditioning_grad_norm": 707.7655029296875,
+      "mc_final_layer_weight_grad_norm": 206251.5625,
+      "mc_split_half_cosine_input": 0.4947928488254547,
+      "mc_split_half_cosine_final_layer": 0.5697425007820129,
+      "contact_transition_count": 294,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.05367825829039061,
+        "risk_of_mean_world_velocity": 0.03105022717781849,
+        "root_variance": 0.005047360472369724,
+        "relative_variance": 0.022650174430089917,
+        "twice_cross_covariance": -0.005069503789887526,
+        "residual_variance": 0.022628031112572115,
+        "variance_fraction": 0.4215492796014014,
+        "root_mean_energy": 0.038555076911059485,
+        "relative_mean_energy": 0.06239255937639915,
+        "mean_cross_twice": -0.06989740910964015,
+        "centered_alignment": -0.23706504357895614,
+        "point_risk": 0.028442208231274163,
+        "point_risk_gap": 0.025236050059116444
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.08789479457713549,
+        "relative_rmse": 0.1389752280241826,
+        "world_rmse": 0.12507935329789607
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.8004733920097351,
+          "input_grad_norm_ratio_to_mc": 1.021622896194458,
+          "conditioning_cosine_vs_mc": 0.5391665697097778,
+          "conditioning_grad_norm_ratio_to_mc": 0.5806353688240051,
+          "final_layer_weight_cosine_vs_mc": 0.6068177223205566,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.31932690739631653,
+          "loss": 8327.7509765625,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.8030271530151367,
+          "input_grad_norm_ratio_to_mc": 1.0943201780319214,
+          "conditioning_cosine_vs_mc": 0.7278239727020264,
+          "conditioning_grad_norm_ratio_to_mc": 0.631514310836792,
+          "final_layer_weight_cosine_vs_mc": 0.7357637286186218,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.5487251877784729,
+          "loss": 10403.8134765625,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.7633169889450073,
+          "input_grad_norm_ratio_to_mc": 1.3218544721603394,
+          "conditioning_cosine_vs_mc": 0.7883297204971313,
+          "conditioning_grad_norm_ratio_to_mc": 0.8370069861412048,
+          "final_layer_weight_cosine_vs_mc": 0.747462272644043,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.9153876304626465,
+          "loss": 14268.888671875,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.7575943470001221,
+          "input_grad_norm_ratio_to_mc": 1.328109622001648,
+          "conditioning_cosine_vs_mc": 0.7870432734489441,
+          "conditioning_grad_norm_ratio_to_mc": 0.8466615080833435,
+          "final_layer_weight_cosine_vs_mc": 0.7462964057922363,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.9327027201652527,
+          "loss": 14490.84765625,
+          "calls": 10
+        }
+      }
+    },
+    {
+      "motion_id": "001637",
+      "length": 196,
+      "timestep": 24,
+      "n_mc": 4,
+      "mc_loss_mean": 84856.720703125,
+      "mc_loss_sd": 18396.28920011435,
+      "mc_grad_norm": 17301.4375,
+      "mc_conditioning_grad_norm": 3762.987548828125,
+      "mc_final_layer_weight_grad_norm": 673779.5625,
+      "mc_split_half_cosine_input": 0.14551788568496704,
+      "mc_split_half_cosine_final_layer": 0.4655930697917938,
+      "contact_transition_count": 294,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.21155448812646338,
+        "risk_of_mean_world_velocity": 0.08461247775689296,
+        "root_variance": 0.026104124250266605,
+        "relative_variance": 0.11578490890602258,
+        "twice_cross_covariance": -0.014947022786718776,
+        "residual_variance": 0.12694201036957042,
+        "variance_fraction": 0.6000440429970307,
+        "root_mean_energy": 0.013523628179744004,
+        "relative_mean_energy": 0.07493332986440433,
+        "mean_cross_twice": -0.0038444802872554,
+        "centered_alignment": -0.13593902723039406,
+        "point_risk": 0.07408023838234637,
+        "point_risk_gap": 0.137474249744117
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.17473590286024904,
+        "relative_rmse": 0.24426062877110655,
+        "world_rmse": 0.20667708891851969
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.6804221868515015,
+          "input_grad_norm_ratio_to_mc": 0.8419899940490723,
+          "conditioning_cosine_vs_mc": 0.5587078332901001,
+          "conditioning_grad_norm_ratio_to_mc": 0.6266933679580688,
+          "final_layer_weight_cosine_vs_mc": 0.5044410228729248,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.14487269520759583,
+          "loss": 27401.46484375,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.6682822108268738,
+          "input_grad_norm_ratio_to_mc": 0.907729983329773,
+          "conditioning_cosine_vs_mc": 0.5759929418563843,
+          "conditioning_grad_norm_ratio_to_mc": 0.6627667546272278,
+          "final_layer_weight_cosine_vs_mc": 0.6155321598052979,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.2663719058036804,
+          "loss": 31974.53515625,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.5586260557174683,
+          "input_grad_norm_ratio_to_mc": 2.4941604137420654,
+          "conditioning_cosine_vs_mc": 0.451114296913147,
+          "conditioning_grad_norm_ratio_to_mc": 1.4899049997329712,
+          "final_layer_weight_cosine_vs_mc": 0.6289277076721191,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.6696498394012451,
+          "loss": 56423.46484375,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.5215007066726685,
+          "input_grad_norm_ratio_to_mc": 3.052325487136841,
+          "conditioning_cosine_vs_mc": 0.41398027539253235,
+          "conditioning_grad_norm_ratio_to_mc": 1.799314260482788,
+          "final_layer_weight_cosine_vs_mc": 0.6235473155975342,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.8544004559516907,
+          "loss": 63840.60546875,
+          "calls": 25
+        }
+      }
+    },
+    {
+      "motion_id": "M009433",
+      "length": 96,
+      "timestep": 9,
+      "n_mc": 4,
+      "mc_loss_mean": 2084.944610595703,
+      "mc_loss_sd": 344.2580178498925,
+      "mc_grad_norm": 1139.0133056640625,
+      "mc_conditioning_grad_norm": 221.2063446044922,
+      "mc_final_layer_weight_grad_norm": 62341.328125,
+      "mc_split_half_cosine_input": 0.6696388721466064,
+      "mc_split_half_cosine_final_layer": 0.7284306287765503,
+      "contact_transition_count": 105,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.022484563533203848,
+        "risk_of_mean_world_velocity": 0.012997255104212341,
+        "root_variance": 0.002646158183280972,
+        "relative_variance": 0.009549971503347892,
+        "twice_cross_covariance": -0.0027088212576373578,
+        "residual_variance": 0.009487308428991507,
+        "variance_fraction": 0.42194763598507135,
+        "root_mean_energy": 0.3710910378691152,
+        "relative_mean_energy": 0.3571402301396867,
+        "mean_cross_twice": -0.7152340129045895,
+        "centered_alignment": -0.26942718549838557,
+        "point_risk": 0.01131878691697612,
+        "point_risk_gap": 0.011165776616227727
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.05282088089783663,
+        "relative_rmse": 0.08883629251371761,
+        "world_rmse": 0.08191367931485541
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.8220704793930054,
+          "input_grad_norm_ratio_to_mc": 0.9968194365501404,
+          "conditioning_cosine_vs_mc": 0.6679078340530396,
+          "conditioning_grad_norm_ratio_to_mc": 0.5533015727996826,
+          "final_layer_weight_cosine_vs_mc": 0.6655966639518738,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.4749014377593994,
+          "loss": 418.3143310546875,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.8279374837875366,
+          "input_grad_norm_ratio_to_mc": 1.224320650100708,
+          "conditioning_cosine_vs_mc": 0.7881187200546265,
+          "conditioning_grad_norm_ratio_to_mc": 0.6552560925483704,
+          "final_layer_weight_cosine_vs_mc": 0.809993326663971,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.7290672659873962,
+          "loss": 827.0916137695312,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.7997488975524902,
+          "input_grad_norm_ratio_to_mc": 1.7315258979797363,
+          "conditioning_cosine_vs_mc": 0.8708866238594055,
+          "conditioning_grad_norm_ratio_to_mc": 0.8702826499938965,
+          "final_layer_weight_cosine_vs_mc": 0.8133059740066528,
+          "final_layer_weight_grad_norm_ratio_to_mc": 1.0243523120880127,
+          "loss": 1716.7308349609375,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.7937489151954651,
+          "input_grad_norm_ratio_to_mc": 1.759010672569275,
+          "conditioning_cosine_vs_mc": 0.8650354146957397,
+          "conditioning_grad_norm_ratio_to_mc": 0.884709894657135,
+          "final_layer_weight_cosine_vs_mc": 0.8076006174087524,
+          "final_layer_weight_grad_norm_ratio_to_mc": 1.0359292030334473,
+          "loss": 1767.72119140625,
+          "calls": 10
+        }
+      }
+    },
+    {
+      "motion_id": "M009433",
+      "length": 96,
+      "timestep": 24,
+      "n_mc": 4,
+      "mc_loss_mean": 9699.885009765625,
+      "mc_loss_sd": 2662.359089045368,
+      "mc_grad_norm": 12279.603515625,
+      "mc_conditioning_grad_norm": 1435.995849609375,
+      "mc_final_layer_weight_grad_norm": 159342.296875,
+      "mc_split_half_cosine_input": 0.22698050737380981,
+      "mc_split_half_cosine_final_layer": 0.574048638343811,
+      "contact_transition_count": 105,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.07350171132773675,
+        "risk_of_mean_world_velocity": 0.03338957547819116,
+        "root_variance": 0.012977000759529986,
+        "relative_variance": 0.04061166670898469,
+        "twice_cross_covariance": -0.013476531618969076,
+        "residual_variance": 0.0401121358495456,
+        "variance_fraction": 0.5457306384430917,
+        "root_mean_energy": 0.3822691935217033,
+        "relative_mean_energy": 0.32974198592756904,
+        "mean_cross_twice": -0.6786216039710812,
+        "centered_alignment": -0.29351855939799837,
+        "point_risk": 0.035541594439877894,
+        "point_risk_gap": 0.03796011688785886
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.08214308290902204,
+        "relative_rmse": 0.1372272096505177,
+        "world_rmse": 0.12604789045300058
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.3606777787208557,
+          "input_grad_norm_ratio_to_mc": 0.24420756101608276,
+          "conditioning_cosine_vs_mc": 0.4586060643196106,
+          "conditioning_grad_norm_ratio_to_mc": 0.3607134521007538,
+          "final_layer_weight_cosine_vs_mc": 0.6077812910079956,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.35105928778648376,
+          "loss": 4033.8681640625,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.33681178092956543,
+          "input_grad_norm_ratio_to_mc": 0.23573249578475952,
+          "conditioning_cosine_vs_mc": 0.43695876002311707,
+          "conditioning_grad_norm_ratio_to_mc": 0.3503383994102478,
+          "final_layer_weight_cosine_vs_mc": 0.7291779518127441,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.5879777073860168,
+          "loss": 4467.23486328125,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.2643546462059021,
+          "input_grad_norm_ratio_to_mc": 0.4417439103126526,
+          "conditioning_cosine_vs_mc": 0.42684921622276306,
+          "conditioning_grad_norm_ratio_to_mc": 0.5475624799728394,
+          "final_layer_weight_cosine_vs_mc": 0.7722856998443604,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.9630877375602722,
+          "loss": 7593.94677734375,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.24325494468212128,
+          "input_grad_norm_ratio_to_mc": 0.4606846272945404,
+          "conditioning_cosine_vs_mc": 0.42514264583587646,
+          "conditioning_grad_norm_ratio_to_mc": 0.5627192258834839,
+          "final_layer_weight_cosine_vs_mc": 0.7714642882347107,
+          "final_layer_weight_grad_norm_ratio_to_mc": 1.1249372959136963,
+          "loss": 8508.0927734375,
+          "calls": 25
+        }
+      }
+    },
+    {
+      "motion_id": "M005441",
+      "length": 108,
+      "timestep": 9,
+      "n_mc": 4,
+      "mc_loss_mean": 5742.8551025390625,
+      "mc_loss_sd": 1096.4483821309354,
+      "mc_grad_norm": 2500.45166015625,
+      "mc_conditioning_grad_norm": 302.45697021484375,
+      "mc_final_layer_weight_grad_norm": 138101.171875,
+      "mc_split_half_cosine_input": 0.7619746923446655,
+      "mc_split_half_cosine_final_layer": 0.7441146373748779,
+      "contact_transition_count": 82,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.05778288408848308,
+        "risk_of_mean_world_velocity": 0.03961170336500882,
+        "root_variance": 0.004583364392826405,
+        "relative_variance": 0.017721179042464844,
+        "twice_cross_covariance": -0.004133362711816983,
+        "residual_variance": 0.01817118072347427,
+        "variance_fraction": 0.31447341215521,
+        "root_mean_energy": 0.07644826144476097,
+        "relative_mean_energy": 0.09675278038729092,
+        "mean_cross_twice": -0.13358933846704307,
+        "centered_alignment": -0.22931635058559233,
+        "point_risk": 0.027185866346616364,
+        "point_risk_gap": 0.030597017741866718
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.11743092685411165,
+        "relative_rmse": 0.15817399993112768,
+        "world_rmse": 0.1415297424760861
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.8185281753540039,
+          "input_grad_norm_ratio_to_mc": 0.7936835885047913,
+          "conditioning_cosine_vs_mc": 0.6693969368934631,
+          "conditioning_grad_norm_ratio_to_mc": 0.5658273100852966,
+          "final_layer_weight_cosine_vs_mc": 0.7181437015533447,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.3862914443016052,
+          "loss": 2176.258544921875,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.8186764717102051,
+          "input_grad_norm_ratio_to_mc": 0.8571568727493286,
+          "conditioning_cosine_vs_mc": 0.7374035120010376,
+          "conditioning_grad_norm_ratio_to_mc": 0.5495114922523499,
+          "final_layer_weight_cosine_vs_mc": 0.8430182933807373,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.5474762320518494,
+          "loss": 2386.867919921875,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.7898439168930054,
+          "input_grad_norm_ratio_to_mc": 1.1383635997772217,
+          "conditioning_cosine_vs_mc": 0.7286094427108765,
+          "conditioning_grad_norm_ratio_to_mc": 0.6895526647567749,
+          "final_layer_weight_cosine_vs_mc": 0.837157130241394,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.7984850406646729,
+          "loss": 3466.322509765625,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.7865257263183594,
+          "input_grad_norm_ratio_to_mc": 1.1587117910385132,
+          "conditioning_cosine_vs_mc": 0.7223614454269409,
+          "conditioning_grad_norm_ratio_to_mc": 0.7037622928619385,
+          "final_layer_weight_cosine_vs_mc": 0.8348283767700195,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.8145211935043335,
+          "loss": 3535.005859375,
+          "calls": 10
+        }
+      }
+    },
+    {
+      "motion_id": "M005441",
+      "length": 108,
+      "timestep": 24,
+      "n_mc": 4,
+      "mc_loss_mean": 16141.166748046875,
+      "mc_loss_sd": 4133.7982863793995,
+      "mc_grad_norm": 11258.810546875,
+      "mc_conditioning_grad_norm": 3731.96337890625,
+      "mc_final_layer_weight_grad_norm": 310974.34375,
+      "mc_split_half_cosine_input": 0.6739327907562256,
+      "mc_split_half_cosine_final_layer": 0.7477033138275146,
+      "contact_transition_count": 82,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.14698763054017408,
+        "risk_of_mean_world_velocity": 0.08616725040983765,
+        "root_variance": 0.012295485757655033,
+        "relative_variance": 0.05795820693043849,
+        "twice_cross_covariance": -0.00943331255775707,
+        "residual_variance": 0.06082038013033645,
+        "variance_fraction": 0.413778900352525,
+        "root_mean_energy": 0.11775179549949215,
+        "relative_mean_energy": 0.08116388008742342,
+        "mean_cross_twice": -0.11274842517707791,
+        "centered_alignment": -0.17668672161304141,
+        "point_risk": 0.0751956580720566,
+        "point_risk_gap": 0.07179197246811748
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.21307319721908083,
+        "relative_rmse": 0.23636637133872082,
+        "world_rmse": 0.20947171368864825
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.869451105594635,
+          "input_grad_norm_ratio_to_mc": 0.8158003091812134,
+          "conditioning_cosine_vs_mc": 0.8536480665206909,
+          "conditioning_grad_norm_ratio_to_mc": 0.5380218625068665,
+          "final_layer_weight_cosine_vs_mc": 0.6079020500183105,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.2798931300640106,
+          "loss": 7772.6064453125,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.8563425540924072,
+          "input_grad_norm_ratio_to_mc": 0.8621485829353333,
+          "conditioning_cosine_vs_mc": 0.8366416692733765,
+          "conditioning_grad_norm_ratio_to_mc": 0.562028706073761,
+          "final_layer_weight_cosine_vs_mc": 0.7314215898513794,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.4706021845340729,
+          "loss": 9005.12890625,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.7873523831367493,
+          "input_grad_norm_ratio_to_mc": 1.2675246000289917,
+          "conditioning_cosine_vs_mc": 0.7556922435760498,
+          "conditioning_grad_norm_ratio_to_mc": 0.6804773807525635,
+          "final_layer_weight_cosine_vs_mc": 0.7035105228424072,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.8845484256744385,
+          "loss": 15064.16796875,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.7756539583206177,
+          "input_grad_norm_ratio_to_mc": 1.2402089834213257,
+          "conditioning_cosine_vs_mc": 0.730083167552948,
+          "conditioning_grad_norm_ratio_to_mc": 0.635535478591919,
+          "final_layer_weight_cosine_vs_mc": 0.6906335353851318,
+          "final_layer_weight_grad_norm_ratio_to_mc": 1.0600816011428833,
+          "loss": 16477.416015625,
+          "calls": 25
+        }
+      }
+    },
+    {
+      "motion_id": "M014280",
+      "length": 68,
+      "timestep": 9,
+      "n_mc": 4,
+      "mc_loss_mean": 2128.2308044433594,
+      "mc_loss_sd": 450.1009258602073,
+      "mc_grad_norm": 1378.75,
+      "mc_conditioning_grad_norm": 215.9315185546875,
+      "mc_final_layer_weight_grad_norm": 99511.390625,
+      "mc_split_half_cosine_input": 0.7775065302848816,
+      "mc_split_half_cosine_final_layer": 0.7126586437225342,
+      "contact_transition_count": 75,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.02847789309109488,
+        "risk_of_mean_world_velocity": 0.01824677738361885,
+        "root_variance": 0.0014721685675862784,
+        "relative_variance": 0.00984826484725417,
+        "twice_cross_covariance": -0.001089317707364424,
+        "residual_variance": 0.010231115707476025,
+        "variance_fraction": 0.35926519123970324,
+        "root_mean_energy": 0.005966357933697596,
+        "relative_mean_energy": 0.020636434754495954,
+        "mean_cross_twice": -0.0083560153045747,
+        "centered_alignment": -0.14304277855018782,
+        "point_risk": 0.015620404075627224,
+        "point_risk_gap": 0.012857489015467655
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.054122305329581864,
+        "relative_rmse": 0.09291900457910666,
+        "world_rmse": 0.09769866499092428
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.8321439027786255,
+          "input_grad_norm_ratio_to_mc": 0.9693648815155029,
+          "conditioning_cosine_vs_mc": 0.5766011476516724,
+          "conditioning_grad_norm_ratio_to_mc": 0.6850107908248901,
+          "final_layer_weight_cosine_vs_mc": 0.7020160555839539,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.445524662733078,
+          "loss": 757.4170532226562,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.8468608856201172,
+          "input_grad_norm_ratio_to_mc": 1.071712851524353,
+          "conditioning_cosine_vs_mc": 0.7584900259971619,
+          "conditioning_grad_norm_ratio_to_mc": 0.6391181945800781,
+          "final_layer_weight_cosine_vs_mc": 0.8256664276123047,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.6944413781166077,
+          "loss": 1053.4930419921875,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.8231420516967773,
+          "input_grad_norm_ratio_to_mc": 1.4050495624542236,
+          "conditioning_cosine_vs_mc": 0.7996693849563599,
+          "conditioning_grad_norm_ratio_to_mc": 0.8170592188835144,
+          "final_layer_weight_cosine_vs_mc": 0.8362017869949341,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.9295316338539124,
+          "loss": 1613.4207763671875,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.8217477798461914,
+          "input_grad_norm_ratio_to_mc": 1.4228180646896362,
+          "conditioning_cosine_vs_mc": 0.797778844833374,
+          "conditioning_grad_norm_ratio_to_mc": 0.830351710319519,
+          "final_layer_weight_cosine_vs_mc": 0.8352376222610474,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.9406890869140625,
+          "loss": 1642.303466796875,
+          "calls": 10
+        }
+      }
+    },
+    {
+      "motion_id": "M014280",
+      "length": 68,
+      "timestep": 24,
+      "n_mc": 4,
+      "mc_loss_mean": 4442.837097167969,
+      "mc_loss_sd": 1478.8188335886553,
+      "mc_grad_norm": 1295.89404296875,
+      "mc_conditioning_grad_norm": 442.4497985839844,
+      "mc_final_layer_weight_grad_norm": 98622.5546875,
+      "mc_split_half_cosine_input": 0.4264938235282898,
+      "mc_split_half_cosine_final_layer": 0.4579738974571228,
+      "contact_transition_count": 75,
+      "covariance_risk": {
+        "n_samples": 4,
+        "mean_sample_risk": 0.050187645079023076,
+        "risk_of_mean_world_velocity": 0.02464434741409879,
+        "root_variance": 0.0029236067119022204,
+        "relative_variance": 0.02514213495948315,
+        "twice_cross_covariance": -0.0025224440064610812,
+        "residual_variance": 0.02554329766492429,
+        "variance_fraction": 0.5089558919272866,
+        "root_mean_energy": 0.005349211395420722,
+        "relative_mean_energy": 0.024018266337812913,
+        "mean_cross_twice": -0.004723130319134849,
+        "centered_alignment": -0.14710620338183833,
+        "point_risk": 0.019275226162837573,
+        "point_risk_gap": 0.030912418916185503
+      },
+      "reference_component_velocity_error": {
+        "root_rmse": 0.06471171667543393,
+        "relative_rmse": 0.10485248748852213,
+        "world_rmse": 0.11080049665022136
+      },
+      "method_gradients": {
+        "one_step": {
+          "input_cosine_vs_mc": 0.618269681930542,
+          "input_grad_norm_ratio_to_mc": 0.724360466003418,
+          "conditioning_cosine_vs_mc": 0.4591066241264343,
+          "conditioning_grad_norm_ratio_to_mc": 0.5830481648445129,
+          "final_layer_weight_cosine_vs_mc": 0.4690803289413452,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.36144164204597473,
+          "loss": 1147.0794677734375,
+          "calls": 1
+        },
+        "historical_two_call": {
+          "input_cosine_vs_mc": 0.6557706594467163,
+          "input_grad_norm_ratio_to_mc": 0.858798623085022,
+          "conditioning_cosine_vs_mc": 0.5244972109794617,
+          "conditioning_grad_norm_ratio_to_mc": 0.5954409241676331,
+          "final_layer_weight_cosine_vs_mc": 0.5889344215393066,
+          "final_layer_weight_grad_norm_ratio_to_mc": 0.5794895887374878,
+          "loss": 1640.0609130859375,
+          "calls": 2
+        },
+        "eight_call_ddim": {
+          "input_cosine_vs_mc": 0.6936178207397461,
+          "input_grad_norm_ratio_to_mc": 1.6620069742202759,
+          "conditioning_cosine_vs_mc": 0.6311757564544678,
+          "conditioning_grad_norm_ratio_to_mc": 0.87408846616745,
+          "final_layer_weight_cosine_vs_mc": 0.6248410940170288,
+          "final_layer_weight_grad_norm_ratio_to_mc": 1.082377552986145,
+          "loss": 4017.921875,
+          "calls": 8
+        },
+        "full_ddim": {
+          "input_cosine_vs_mc": 0.676593005657196,
+          "input_grad_norm_ratio_to_mc": 1.7978904247283936,
+          "conditioning_cosine_vs_mc": 0.6185441017150879,
+          "conditioning_grad_norm_ratio_to_mc": 0.9484554529190063,
+          "final_layer_weight_cosine_vs_mc": 0.6133331060409546,
+          "final_layer_weight_grad_norm_ratio_to_mc": 1.271799087524414,
+          "loss": 4578.59716796875,
+          "calls": 25
+        }
+      }
+    }
+  ],
+  "finite_difference": [
+    {
+      "direction": 0,
+      "epsilon": 0.01,
+      "autograd_directional": 27.620681762695312,
+      "finite_difference": 442.822265625,
+      "relative_error": 15.03227137655519
+    },
+    {
+      "direction": 0,
+      "epsilon": 0.03,
+      "autograd_directional": 27.620681762695312,
+      "finite_difference": 107.56836700439453,
+      "relative_error": 2.8944863102429688
+    },
+    {
+      "direction": 0,
+      "epsilon": 0.1,
+      "autograd_directional": 27.620681762695312,
+      "finite_difference": 4.3017578125,
+      "relative_error": 0.8442559148445791
+    },
+    {
+      "direction": 1,
+      "epsilon": 0.01,
+      "autograd_directional": 8272.5693359375,
+      "finite_difference": 8024.12109375,
+      "relative_error": 0.03003277846317915
+    },
+    {
+      "direction": 1,
+      "epsilon": 0.03,
+      "autograd_directional": 8272.5693359375,
+      "finite_difference": 8331.0712890625,
+      "relative_error": 0.007071799673029901
+    },
+    {
+      "direction": 1,
+      "epsilon": 0.1,
+      "autograd_directional": 8272.5693359375,
+      "finite_difference": 8153.0517578125,
+      "relative_error": 0.014447455593487087
+    }
+  ],
+  "parameter_gradients": "gradient through final DDPM output projection weight only; conditioning and input-state gradients reported separately; no optimizer/parameter update executed",
+  "limits": "Four unique validation motions, two noise indices, four DDPM paths per fixed noisy state. MC direction is a finite-ensemble pathwise reference, not exact population or native MAR gradient."
+}

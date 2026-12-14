@@ -1,0 +1,384 @@
+{
+  "created_utc": "2026-12-14T16:30:33.992464+00:00",
+  "status": {
+    "E1": "partial_native_epsilon_latent_probe",
+    "E2": "partial_reconstructed_path_not_historical_exact",
+    "E3": "saved_output_replay_and_encoder_collision_complete",
+    "E4": "bounded_conditional_sampler_screen_partial_fd_validation"
+  },
+  "branch": {
+    "name": "research/manuscript-reconciliation-offline",
+    "base_sha": "924af828a17e199a5fed169ad368715fb4b6e8a2",
+    "current_head_before_package_commit": "924af828a17e199a5fed169ad368715fb4b6e8a2"
+  },
+  "source_branch_shas": {
+    "manuscript_baseline": {
+      "path": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
+      "head": "924af828a17e199a5fed169ad368715fb4b6e8a2",
+      "branch": "research/manuscript-reconciliation-offline"
+    },
+    "physical_gradient_coordination": {
+      "path": "/home/sogang/jaehoon/MARDM/physical_gradient_workspace",
+      "head": "2bf76a97be1e11ea4cbb84fb8f15b85f76109238",
+      "branch": "research/physical-gradient-coordination"
+    },
+    "separated_velocity_supervision": {
+      "path": "/home/sogang/jaehoon/MARDM/separated_velocity_workspace",
+      "head": "a5af75e60e1f311ad3ea32188c55dcb354cca3e5",
+      "branch": "research/separated-velocity-supervision"
+    },
+    "arm_e_correction_transfer": {
+      "path": "/home/sogang/jaehoon/MARDM/root_detached_workspace",
+      "head": "a18c448745ac5dfe429a57b8c3333b8f68c87d9b",
+      "branch": "research/arm-e-correction-transfer"
+    },
+    "temporal_diffusion_head": {
+      "path": "/home/sogang/jaehoon/MARDM/temporal_diffusion_head_workspace",
+      "head": "fb390098a8a99785a341e6b96ff73bc617ca348d",
+      "branch": "research/temporal-diffusion-head"
+    },
+    "token_dependency_intervention": {
+      "path": "/home/sogang/jaehoon/MARDM/token_dependency_workspace",
+      "head": "4ed789ce248e1376a6aa2494ccbe0a4cc4d8c15c",
+      "branch": "research/token-dependency-intervention"
+    },
+    "probabilistic_trajectory_likelihood": {
+      "path": "/home/sogang/jaehoon/MARDM/probabilistic_trajectory_workspace",
+      "head": "eb59855e33444e7de4bda16906673f751a9ebfa2",
+      "branch": "research/contact-independent-temporal-training"
+    }
+  },
+  "kernel": {
+    "path": "physmard_reconciliation_kernels.py",
+    "source": "user attachment copied unchanged",
+    "sha256": "e95da7e7a453cb3824adf54cb75e350e6e8cdbfc62436fbd528246dcfca40bb3",
+    "self_test": "passed 7 synthetic checks"
+  },
+  "inputs": {
+    "official_mardm_ema": {
+      "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+      "exists": true,
+      "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+      "expected_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526"
+    },
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "exists": true,
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+      "expected_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "b6": {
+      "path": "/home/sogang/jaehoon/MARDM/models/foot_contact/checkpoints/humanml3d_best.pt",
+      "exists": true,
+      "sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+      "expected_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f"
+    },
+    "arm_c_direct_z0_ema": {
+      "path": "/disk2/janine/endpoint_recon_preflight/arm_C_96500/latest.tar",
+      "exists": true,
+      "sha256": "f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706",
+      "expected_sha256": "f7588cb6ebe1879820527fd429b23c68e4f2435d52d421cd63435f5755eba706"
+    },
+    "s2b_ema": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+      "exists": true,
+      "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+      "expected_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57"
+    },
+    "e2_completion_latents": {
+      "path": "/home/sogang/jaehoon/MARDM/physical_gradient_workspace/experiments/from_scratch/diagnostics/physical_gradient_coordination/denoising_completion_samples.npz",
+      "exists": true,
+      "sha256": "7ceff61797ee7992a986ccc5d7273b87af5aedeee3e949215309295d556ebe87",
+      "expected_sha256": null
+    },
+    "e2_historical_summary": {
+      "path": "/home/sogang/jaehoon/MARDM/physical_gradient_workspace/experiments/from_scratch/diagnostics/physical_gradient_coordination/estimator_uncertainty.json",
+      "exists": true,
+      "sha256": "0801214f593947eadf7875d6f13d3d2221f2377ab8650998b801883c4a34e1c2",
+      "expected_sha256": null
+    },
+    "e3_interventions": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/contact_interventions.npz",
+      "exists": true,
+      "sha256": "984784d4b9f161862c0182b4a3c3f02e292b7b1bbabcc1f3ce92105c1ee34361",
+      "expected_sha256": null
+    },
+    "e3_p3_conditions": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "exists": true,
+      "sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+      "expected_sha256": null
+    },
+    "e3_descriptions": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/contact_interventions.json",
+      "exists": true,
+      "sha256": "88dd3e511820746e695745b37c7fa7226b145fb4f787b88e6e4ea8dee3489662",
+      "expected_sha256": null
+    },
+    "eval_mean": {
+      "path": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace/utils/eval_mean_std/t2m/eval_mean.npy",
+      "exists": true,
+      "sha256": "1f866545af58e1d603b649fbf47680ffdcbf2856f8a3771c7e8aadb1098d560f",
+      "expected_sha256": null
+    },
+    "eval_std": {
+      "path": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace/utils/eval_mean_std/t2m/eval_std.npy",
+      "exists": true,
+      "sha256": "7898ab84360e67ef06046df9e39001b02182d3aeae2ae4e3a3f46277bd748045",
+      "expected_sha256": null
+    },
+    "humanml_mean": {
+      "path": "/disk4/jaehoon/HumanML3D/Mean.npy",
+      "exists": true,
+      "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+      "expected_sha256": null
+    },
+    "humanml_std": {
+      "path": "/disk4/jaehoon/HumanML3D/Std.npy",
+      "exists": true,
+      "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704",
+      "expected_sha256": null
+    },
+    "validation_panel": {
+      "path": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "exists": true,
+      "sha256": "0b4c4b012b6f9f606f65a8eb0b976e877fe5b118235e6dfd266fe08903fe12d0",
+      "expected_sha256": null
+    },
+    "validation_reference_motions": {
+      "path": "/disk3/jaehoon/physmard_recovery_closeout_20261203/evaluation_assets/dev_generated/validation_reference_panel_256.npz",
+      "exists": true,
+      "sha256": "57f2f3bff82eed3e9f1784dc6c6a2d1df36fe74e0f3f2e51838a5ef09ed518f2",
+      "expected_sha256": null
+    },
+    "requested_pdf_actual_mismatch": {
+      "path": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace/private/Phys_Informed_MDM_contact_aware_MARDM.pdf",
+      "exists": true,
+      "sha256": "1052bf191ec4c6bf15a9674de9cf5e5293079907767041cb5020197b3352fc40",
+      "expected_sha256": "f8dc13cf56303b85cc44968836aaa8408bfa51f1b9739ceb212f4dfb4ad6f79d"
+    }
+  },
+  "normalization": {
+    "humanml": "Mean.npy/Std.npy from HumanML3D training distribution",
+    "evaluator": "utils/eval_mean_std/t2m/eval_mean.npy and eval_std.npy",
+    "ric": "67D; inverse normalization applied once; Y-up world; 22 joints; meters; 20 FPS"
+  },
+  "models": {
+    "E1": "official MARDM-DDPM-XL EMA, native epsilon; frozen AE/B6",
+    "E2_E4": "historical Arm C direct-z0 EMA; frozen AE/B6; separate estimand",
+    "E3": "P3-conditioned 48k initializer/S2-A/S2-B; saved P3 geometry and FFBS paths"
+  },
+  "splits_and_motion_ids": {
+    "E1": "16 validation motions, 8 calibration/8 held-out; IDs/order in e1_agent/manifest.json",
+    "E2": "001637,M009433 at t24,t40; 8 saved latent completions/state",
+    "E3": "M006109,M007960,011911,009088; four selected validation prompts",
+    "E4": "001637,M009433,M005441,M014280 at t9,t24; 4 DDPM innovations/state"
+  },
+  "tensor_axes": {
+    "E1_per_case.csv": "576 rows; one motion\u00d7timestep\u00d7mask\u00d7objective\u00d7radius row",
+    "E2_velocities.npz": {
+      "root,relative,world": "[case=4,sample=8,padded_transition=195,xy=2] m/s",
+      "point,reference,mean_latent_decoded,mean_decoded_features": "[case=4,padded_transition=195,xy=2] m/s",
+      "transition_mask": "[case=4,padded_transition=195]"
+    },
+    "E3_substitution_world.npz": "aligned model\u00d7item\u00d7condition\u00d7frame\u00d7joint\u00d7xyz and support point tensors; see E3_replay_manifest.json",
+    "E4_MC_velocities.npz": "numeric named arrays [sample=4,transition,xy=2] or point/reference [transition,xy=2]"
+  },
+  "equations": {
+    "E1_epsilon_to_x0": "x0_hat=(x_t-sqrt(1-alpha_bar_t)*epsilon_hat)/sqrt(alpha_bar_t)",
+    "velocity_decomposition": "world horizontal support velocity = root horizontal velocity + heading-aligned relative support velocity; relative obtained by subtraction",
+    "E2_covariance": "E||V||\u00b2=||E[V]||\u00b2+Var(V_root)+Var(V_relative)+2Cov_trace(V_root,V_relative)"
+  },
+  "reproducibility_commands": [
+    "$PROJECT_PYTHON experiments/manuscript_reconciliation_offline/physmard_reconciliation_kernels.py",
+    "$PROJECT_PYTHON experiments/manuscript_reconciliation_offline/e1_agent/run_e1_probe.py",
+    "$PROJECT_PYTHON experiments/manuscript_reconciliation_offline/replay_e2_covariance.py --device cuda:0",
+    "$PROJECT_PYTHON experiments/manuscript_reconciliation_offline/e3_agent/replay.py",
+    "$PROJECT_PYTHON experiments/manuscript_reconciliation_offline/e3_agent/test_contact_pool_collision.py",
+    "$PROJECT_PYTHON experiments/manuscript_reconciliation_offline/e4_agent/run_e4.py"
+  ],
+  "execution": {
+    "devices": "E2 GPU0; E1/E3/E4 GPU2, RTX A6000",
+    "GPU1_and_GPU3": "occupied unrelated processes; left untouched",
+    "optimizer_steps": 0,
+    "weight_files_written": false,
+    "test_partition_accessed": false
+  },
+  "initial_final_weight_state": "No weight or optimizer updates were performed and no checkpoint files were written. E4 checked its final projection parameter remained unchanged. No separate before/after rehash was done for large checkpoint files.",
+  "known_deviations": [
+    "Requested manuscript PDF expected SHA was unavailable; similarly named PDF hash differs.",
+    "E2 B6 path/geometry could not be recovered exactly: serialized latent archive omitted them; re-inference transition counts differ from historical summaries.",
+    "E1 parameter-space VJP/JVP and complete root/heading/relative decomposition are absent.",
+    "E4 second finite-difference direction unstable; conditional MC gradient is noisy and not a native MAR reference."
+  ],
+  "outputs": {
+    "EXECUTIVE_SUMMARY.md": {
+      "bytes": 4295,
+      "sha256": "17b3577c2109fe3c06340658a947f36ac0b36eb74a3d98eafeeaf9799d31b3dc"
+    },
+    "HANDOFF.md": {
+      "bytes": 17672,
+      "sha256": "24414f84279bc9384f140a70ae45f90c0a94e0b90e6b6e01f3a581bd392e9407"
+    },
+    "README.md": {
+      "bytes": 2082,
+      "sha256": "5de302f16028939f18538245d6e932dd1240c27cd6046c391f1070c9f3a3d0dd"
+    },
+    "REPORT.md": {
+      "bytes": 14958,
+      "sha256": "23f9db07e6dc2aa86220030ad9470a26e4a92e980d7cd6559ed396d5877a212d"
+    },
+    "aggregate_results.py": {
+      "bytes": 9828,
+      "sha256": "acf548d41a72cfd895a527f7105c779de977560cd70a81ee890989caa58efeee"
+    },
+    "e1_agent/E1_per_case.csv": {
+      "bytes": 322817,
+      "sha256": "23fb6a2a6c6a5f84adf64cfe08b7a6618c8ca2c748701765dbd5b1349a271ff8"
+    },
+    "e1_agent/E1_summary.json": {
+      "bytes": 88169,
+      "sha256": "943f272563464c9893223245a363e2380b43a897a12c873d5a19a2796e4e95a8"
+    },
+    "e1_agent/RESULT.md": {
+      "bytes": 2969,
+      "sha256": "70534c0803acd62c36800ce80d0e9d3d71b8b0534995a66bd10bc5e589be26e2"
+    },
+    "e1_agent/run_e1_probe.py": {
+      "bytes": 13680,
+      "sha256": "5a702b5dd013f48a4fe9812db3a79332a780d8f58ce5a285616a9da2a35f5de3"
+    },
+    "e1_agent/summarize_e1.py": {
+      "bytes": 2768,
+      "sha256": "79a10be1ca2061d572a06b0d3c4906a460bfdd4e27cee65888818c54d7d43abb"
+    },
+    "e3_agent/E3_NOTE.md": {
+      "bytes": 2778,
+      "sha256": "0287de3923bb8ec3586998957ce7887f4a0d0d54a9a5ac0bc1ab931be661c0a3"
+    },
+    "e3_agent/contact_collision_model.json": {
+      "bytes": 1791,
+      "sha256": "26680b191dd461092434c5fa32dc429f7605298875fb13a0e7cd6ba7ebc0f0c9"
+    },
+    "e3_agent/contact_pool_collision.json": {
+      "bytes": 1279,
+      "sha256": "1c37119c6ed489f692adb3a07dd6517b581c293798db17c54097c6ce6dac859d"
+    },
+    "e3_agent/replay.py": {
+      "bytes": 7253,
+      "sha256": "84cc8c81dee1b283ec42a2042def055965e976337aa694cbe34956fb66a06056"
+    },
+    "e3_agent/results/E3_per_case.csv": {
+      "bytes": 76341,
+      "sha256": "3d03ed7a3b82c278fb36b85c4fd9012dcdc7683dbe37e6c66b8b88dff28a0d07"
+    },
+    "e3_agent/results/E3_replay_manifest.json": {
+      "bytes": 905,
+      "sha256": "7de6fe5e5fcc7ff77091bf391661ac08b06dd6133904ed5bbb3e238e951be324"
+    },
+    "e3_agent/results/E3_substitution_world.npz": {
+      "bytes": 2710291,
+      "sha256": "dce7369f413f4126ca48c2cd29458a29262cc49fec956bd3f2b04c6da276df6c"
+    },
+    "e3_agent/results/E3_summary.json": {
+      "bytes": 9862,
+      "sha256": "dbdca1c52ccc51cbdbd71dae01c8af7292146876d53982f778a9e465ca893152"
+    },
+    "e3_agent/summarize.py": {
+      "bytes": 2715,
+      "sha256": "b544719c693f4216244365e32b56d689a44848d97273d0c840a7b55a82733c3b"
+    },
+    "e3_agent/test_contact_pool_collision.py": {
+      "bytes": 2654,
+      "sha256": "970cee2a72048d32751c22abff992c3d72ea488f12a9143cac791beda725aaf1"
+    },
+    "e3_agent/verify_contact_collision_model.py": {
+      "bytes": 5076,
+      "sha256": "69a2f052c2715961c7af808218f644f8324c34c48c2b166867e72856c4c71f7f"
+    },
+    "e4_agent/E2_velocities.npz": {
+      "bytes": 132740,
+      "sha256": "2839707d360e9f3488a8299d0bccd103fb5af39e88256ba5029053f697690954"
+    },
+    "e4_agent/E4_per_case.csv": {
+      "bytes": 4743,
+      "sha256": "a85beea15e5b21158b06162ee073f17e90196d75e908f6bdca7e0896ecdb79e8"
+    },
+    "e4_agent/E4_results.json": {
+      "bytes": 30137,
+      "sha256": "0ed22e6156d92bd57d153fa3ffb7e3d41dfdd04437e4529d751b2fc72e18e65f"
+    },
+    "e4_agent/run_e4.py": {
+      "bytes": 19072,
+      "sha256": "063970a05cb1945c8c3484a265fa8ee508e22b57a2bcec53e0b3e2031ed55bd3"
+    },
+    "logs/execution.log": {
+      "bytes": 1019,
+      "sha256": "68ef6ce3d2b9be635a715969987444d526256004b691ec56568a5eb36e5abc72"
+    },
+    "physmard_reconciliation_kernels.py": {
+      "bytes": 8183,
+      "sha256": "e95da7e7a453cb3824adf54cb75e350e6e8cdbfc62436fbd528246dcfca40bb3"
+    },
+    "replay_e2_covariance.py": {
+      "bytes": 10304,
+      "sha256": "901f3f873baad8b447b38e0428fb2a5fc8119ed3659e0fa56e066bb03c47c93f"
+    },
+    "results/E1_manifest.json": {
+      "bytes": 1641,
+      "sha256": "bfe293e080698dcb0dba238a84106337b7c9c09a559bd92a94d0d6931c9b51a8"
+    },
+    "results/E1_per_case.csv": {
+      "bytes": 322817,
+      "sha256": "23fb6a2a6c6a5f84adf64cfe08b7a6618c8ca2c748701765dbd5b1349a271ff8"
+    },
+    "results/E1_summary.json": {
+      "bytes": 88169,
+      "sha256": "943f272563464c9893223245a363e2380b43a897a12c873d5a19a2796e4e95a8"
+    },
+    "results/E2_per_case.csv": {
+      "bytes": 2334,
+      "sha256": "cb6ebf19017379d5d4993ad44e36556bb6d6c446cdd4fdb8ef427f8d2340aaea"
+    },
+    "results/E2_replay_manifest.json": {
+      "bytes": 7010,
+      "sha256": "bce30202c1de08e6c3fa550d67fa2e81c1d24ebf59edb6c88d062c0fdd7b4c6a"
+    },
+    "results/E2_velocities.npz": {
+      "bytes": 110954,
+      "sha256": "220142028e1cf906b778b78953d895253479363793373a2cbd588b6de48b51a6"
+    },
+    "results/E3_per_case.csv": {
+      "bytes": 76341,
+      "sha256": "3d03ed7a3b82c278fb36b85c4fd9012dcdc7683dbe37e6c66b8b88dff28a0d07"
+    },
+    "results/E3_replay_manifest.json": {
+      "bytes": 905,
+      "sha256": "7de6fe5e5fcc7ff77091bf391661ac08b06dd6133904ed5bbb3e238e951be324"
+    },
+    "results/E3_substitution_world.npz": {
+      "bytes": 2710291,
+      "sha256": "dce7369f413f4126ca48c2cd29458a29262cc49fec956bd3f2b04c6da276df6c"
+    },
+    "results/E3_summary.json": {
+      "bytes": 9862,
+      "sha256": "dbdca1c52ccc51cbdbd71dae01c8af7292146876d53982f778a9e465ca893152"
+    },
+    "results/E4_MC_velocities.npz": {
+      "bytes": 132740,
+      "sha256": "2839707d360e9f3488a8299d0bccd103fb5af39e88256ba5029053f697690954"
+    },
+    "results/E4_per_case.csv": {
+      "bytes": 6712,
+      "sha256": "f603fc31759fbbb5eea712e47869cb27ffb31b50bd1ffb29b05a3d6bf5499a3c"
+    },
+    "results/E4_results.json": {
+      "bytes": 30137,
+      "sha256": "0ed22e6156d92bd57d153fa3ffb7e3d41dfdd04437e4529d751b2fc72e18e65f"
+    },
+    "results/README.md": {
+      "bytes": 1332,
+      "sha256": "35f0a56e4ae3fabff698e97f7198f672631299148e817b98897270a6f242b1f3"
+    }
+  }
+}
