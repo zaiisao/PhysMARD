@@ -18,7 +18,7 @@ class MARDM(nn.Module):
                  num_heads=4, dropout=0.2, clip_dim=512,
                  diffmlps_batch_mul=4, diffmlps_model='DDPM-XL', cond_drop_prob=0.1,
                  clip_version='ViT-B/32', use_kl=False, contact_conditioning=False, prediction='epsilon',
-                 contact_attention_heads=8,
+                 contact_attention_heads=8, contact_attention_mode='global',
                  **kargs):  # Added by JA: DDPM loss selection.
         super(MARDM, self).__init__()
 
@@ -27,6 +27,9 @@ class MARDM(nn.Module):
         self.clip_dim = clip_dim
         self.dropout = dropout
         self.contact_conditioning = contact_conditioning
+        if contact_attention_mode not in ('global', 'aligned_local'):
+            raise ValueError("contact_attention_mode must be 'global' or 'aligned_local'")
+        self.contact_attention_mode = contact_attention_mode
 
         self.cond_mode = cond_mode
         self.cond_drop_prob = cond_drop_prob
@@ -44,7 +47,8 @@ class MARDM(nn.Module):
         self.MARTransformer = nn.ModuleList([
             MARTransBlock(self.latent_dim, num_heads, mlp_size=ff_size,
                           drop_out=self.dropout, contact_conditioning=contact_conditioning,
-                          contact_attention_heads=contact_attention_heads)
+                          contact_attention_heads=contact_attention_heads,
+                          contact_attention_mode=contact_attention_mode)
             for _ in range(num_layers)
         ])
 
@@ -157,7 +161,8 @@ class MARDM(nn.Module):
         return x
 
     def forward_loss(self, latents, y, m_lens, *, shared_timesteps=False,
-                     return_details=False, geometry=None, contact_states=None):
+                     return_details=False, geometry=None, contact_states=None,
+                     conditioning_demanding_probability=0.0):
         """Compute the base loss, optionally exposing tensors for subclass objectives."""
         latents = latents.permute(0, 2, 1)
         b, l, d = latents.shape
@@ -187,10 +192,20 @@ class MARDM(nn.Module):
         batch_randperm = torch.rand((b, l), device=device).argsort(dim=-1)
         mask = batch_randperm < num_masked.unsqueeze(-1)
         mask &= non_pad_mask
+        demanding = None
+        if conditioning_demanding_probability:
+            if not 0.0 <= conditioning_demanding_probability <= 1.0:
+                raise ValueError('conditioning_demanding_probability must be in [0, 1]')
+            demanding = torch.rand((b,), device=device) < conditioning_demanding_probability
+            mask = torch.where(demanding[:, None], non_pad_mask, mask)
         mask_rlatents = get_mask_subset_prob(mask, 0.1)
+        if demanding is not None:
+            mask_rlatents &= ~demanding[:, None]
         rand_latents = torch.randn_like(input)
         input = torch.where(mask_rlatents.unsqueeze(-1), rand_latents, input)
         mask_mlatents = get_mask_subset_prob(mask & ~mask_rlatents, 0.88)
+        if demanding is not None:
+            mask_mlatents |= demanding[:, None] & non_pad_mask
         input = torch.where(mask_mlatents.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), input)
 
         contact = self.contact_tokens(geometry, contact_states, ~non_pad_mask)
@@ -208,7 +223,16 @@ class MARDM(nn.Module):
         z = z[mask]
         sequence_t = None
         token_t = None
-        if shared_timesteps:
+        if demanding is not None:
+            if not hasattr(self.DiffMLPs, "train_diffusion"):
+                raise ValueError('conditioning-demanding contexts require DDPM')
+            n_steps = self.DiffMLPs.train_diffusion.num_timesteps
+            ordinary_t = torch.randint(n_steps, (b, l), device=device)
+            demanding_t = torch.randint(n_steps // 2, n_steps, (b, l), device=device)
+            token_t = torch.where(demanding[:, None], demanding_t, ordinary_t)[sequence_mask]
+            token_t = token_t.repeat(self.diffmlps_batch_mul)
+            output = self.DiffMLPs(z=z, target=target, t=token_t)
+        elif shared_timesteps:
             if not hasattr(self.DiffMLPs, "train_diffusion"):
                 raise ValueError("Shared diffusion timesteps require the DDPM branch")
             # Each sequence shares one timestep across its tokens and replicas.
@@ -488,6 +512,9 @@ class ContactConditioning(nn.Module):
         self.state_embedding = nn.Embedding(num_states, state_dim)
         self.state_position_side = nn.Embedding(2 * max_motion_tokens, 16)
         self.state_projection = nn.Linear(state_dim + 16, hidden_dim)
+        self.ordered_state_projection = nn.Linear(4 * state_dim, hidden_dim)
+        nn.init.zeros_(self.ordered_state_projection.weight)
+        nn.init.zeros_(self.ordered_state_projection.bias)
 
     def forward(self, geometry, states, token_count, valid_token_mask):
         b = states.shape[0]
@@ -503,31 +530,56 @@ class ContactConditioning(nn.Module):
             geometry, self.geometry_side(sides)[None].expand(b, -1, -1)
         ), dim=-1))
         embedded = self.state_embedding(states)
-        per_foot_tokens = embedded.reshape(b, 2, token_count, 4, -1).mean(3)
+        phase_features = embedded.reshape(b, 2, token_count, 4, -1)
+        per_foot_tokens = phase_features.mean(3)
         state_tokens = per_foot_tokens.permute(0, 2, 1, 3).reshape(b, 2 * token_count, -1)
+        ordered = (phase_features - per_foot_tokens.unsqueeze(3)).permute(0, 2, 1, 3, 4)
+        ordered = ordered.reshape(b, 2 * token_count, 4 * embedded.shape[-1])
         positions = torch.arange(2 * token_count, device=states.device)
         position_side = self.state_position_side(positions)[None].expand(b, -1, -1)
-        contact_tokens = self.state_projection(torch.cat((state_tokens, position_side), dim=-1))
+        contact_tokens = (self.state_projection(torch.cat((state_tokens, position_side), dim=-1)) +
+                          self.ordered_state_projection(ordered))
         valid_side_tokens = valid_token_mask.repeat_interleave(2, dim=1)
         return geometry_tokens, contact_tokens, ~valid_side_tokens
 
 
 class ContactCrossAttention(nn.Module):
     """Separate pre-normalized cross-attention residual with a zero output projection."""
-    def __init__(self, hidden_size, num_heads):
+    def __init__(self, hidden_size, num_heads, aligned_local=False):
         super().__init__()
         self.norm = nn.LayerNorm(hidden_size)
         self.attention = nn.MultiheadAttention(
             hidden_size, num_heads, dropout=0.0, batch_first=True
         )
         self.output = nn.Linear(hidden_size, hidden_size)
+        self.aligned_local = aligned_local
         nn.init.zeros_(self.output.weight)
         nn.init.zeros_(self.output.bias)
 
     def forward(self, query, keys, key_padding_mask=None):
         normalized = self.norm(query)
+        attn_mask = None
+        if self.aligned_local:
+            batch, query_len = query.shape[:2]
+            key_len = keys.shape[1]
+            if key_len != 2 * query_len:
+                raise ValueError('aligned contact attention expects two time-interleaved keys per motion token')
+            q = torch.arange(query_len, device=query.device)[:, None]
+            kt = torch.arange(key_len, device=query.device)[None, :] // 2
+            allowed = (q - kt).abs() <= 1
+            if key_padding_mask is None:
+                per_batch = allowed[None].expand(batch, -1, -1).clone()
+            else:
+                valid_lengths = (~key_padding_mask).sum(1) // 2
+                per_batch = allowed[None].expand(batch, -1, -1).clone()
+                for i, n in enumerate(valid_lengths.tolist()):
+                    if n < 1:
+                        raise ValueError('each sequence needs at least one valid contact token')
+                    per_batch[i, n:, :2] = True
+            attn_mask = (~per_batch).repeat_interleave(self.attention.num_heads, dim=0)
         attended = self.attention(
-            normalized, keys, keys, key_padding_mask=key_padding_mask, need_weights=False
+            normalized, keys, keys, key_padding_mask=key_padding_mask,
+            attn_mask=attn_mask, need_weights=False
         )[0]
         return query + self.output(attended)
 
@@ -587,7 +639,8 @@ class Attention(nn.Module):
 
 class MARTransBlock(nn.Module):
     def __init__(self, hidden_size, num_heads, mlp_size=1024, drop_out=0.2,
-                 contact_conditioning=False, contact_attention_heads=8):
+                 contact_conditioning=False, contact_attention_heads=8,
+                 contact_attention_mode='global'):
         super().__init__()
         self.norm1 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
         self.attn = Attention(hidden_size, num_heads, drop_out_rate=drop_out)
@@ -597,7 +650,8 @@ class MARTransBlock(nn.Module):
                 hidden_size, contact_attention_heads
             )
             self.contact_cross_attn = ContactCrossAttention(
-                hidden_size, contact_attention_heads
+                hidden_size, contact_attention_heads,
+                aligned_local=(contact_attention_mode == 'aligned_local')
             )
         self.norm2 = nn.LayerNorm(hidden_size, elementwise_affine=False, eps=1e-6)
         mlp_hidden_dim = mlp_size

@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "checkpoint_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "hybrids": [
+    "H2_ema_backbone_raw_conditioner",
+    "H3_raw_backbone_ema_conditioner"
+  ],
+  "plan_names": [
+    "natural",
+    "stick",
+    "slide",
+    "air"
+  ],
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "motion_indices": [
+    179,
+    10,
+    222,
+    20,
+    92,
+    238,
+    7,
+    72
+  ],
+  "mar": 18,
+  "cfg": 4.5,
+  "sampler": "native DDPM p_sample_loop",
+  "attention": "aligned local; two contact keys per temporal token at l-1,l,l+1",
+  "contact_ordered_projection": "zero-initialized, so unused at step 0"
+}
