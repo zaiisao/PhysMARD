@@ -30,5 +30,81 @@
   "MAR": 18,
   "CFG": 4.5,
   "temperature": 1.0,
-  "sampler": "native p_sample_loop"
+  "sampler": "native p_sample_loop",
+  "fps": 20,
+  "coordinate_units": "meters",
+  "normalization": "generated_physical is denormalized HumanML3D 67D feature space; normalization for the frozen AE decoder is undone with HumanML3D Mean.npy/Std.npy",
+  "array_shapes": {
+    "generated_physical": [
+      64,
+      196,
+      67
+    ],
+    "world_joints": [
+      64,
+      196,
+      22,
+      3
+    ],
+    "support_points": [
+      64,
+      2,
+      196,
+      3,
+      3
+    ],
+    "panel_index": [
+      64
+    ],
+    "seed": [
+      64
+    ],
+    "lengths": [
+      64
+    ],
+    "plan": [
+      64
+    ],
+    "contact_states": [
+      64,
+      2,
+      196
+    ],
+    "geometry": [
+      64,
+      12
+    ],
+    "captions": [
+      64
+    ],
+    "motion_ids": [
+      64
+    ],
+    "categories": [
+      64
+    ],
+    "frame_mask": [
+      64,
+      196
+    ]
+  },
+  "array_dtypes": {
+    "generated_physical": "float32",
+    "world_joints": "float32",
+    "support_points": "float32",
+    "panel_index": "int64",
+    "seed": "int64",
+    "lengths": "int64",
+    "plan": "<U7",
+    "contact_states": "int16",
+    "geometry": "float32",
+    "captions": "<U255",
+    "motion_ids": "<U7",
+    "categories": "<U20",
+    "frame_mask": "bool"
+  },
+  "joint_convention": "22-joint HumanML3D canonical recover_from_ric ordering; XYZ world coordinates",
+  "contact_state_axis": "[sample, left/right foot, frame] P3 state IDs",
+  "geometry_features": "P3 posterior geometry conditioning; exact 12D features per sample",
+  "frame_mask": "True for valid original frames; padding to 196 is zero-filled"
 }

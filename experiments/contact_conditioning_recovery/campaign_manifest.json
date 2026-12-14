@@ -51,7 +51,11 @@
     "target": "actual clean latent; same data/noise/mask/timestep stream across arms",
     "update_target": 3000,
     "checkpoint_updates": [0, 100, 300, 1000, 2000, 3000],
-    "paired_stream_hashes_match_through_update": 1000
+    "paired_stream_hashes_match_through_update": 2000,
+    "checkpoint_artifacts": {
+      "L_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_002000.pt", "sha256": "a8235140df6d545f737b3c1687ad93c6cf11cc97f07478366415b5178d266dc7"},
+      "S_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_002000.pt", "sha256": "c8d0d6cd8c6d7e34319a020daf3dcb9cf619c0b07952617a87ecc0f15144c256"}
+    }
   },
   "validation": {
     "split": "HumanML3D validation/dev panel only",

@@ -17,7 +17,7 @@ def main():
             x=torch.load(path,map_location='cpu',weights_only=False)
             if step==0: histories[arm]=x['history']
             else: histories[arm].extend(x['history'][len(histories[arm]):])
-            init=start[arm][0]['raw_contact']
+            init=start[arm]['raw_contact']
             def dist(state_a,state_b):return float(torch.sqrt(sum((state_a[k].float()-state_b[k].float()).square().sum() for k in state_a)))
             raw=x['raw_contact'];ema=x['ema_contact']
             summaries.append(dict(arm=arm,step=step,raw_from_init_l2=dist(raw,init),ema_from_init_l2=dist(ema,init),raw_ema_l2=dist(raw,ema),checkpoint=str(path)))

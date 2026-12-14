@@ -95,22 +95,33 @@ def main():
                     pts=support_point_positions(world[:,[7,8]].transpose(0,1),world[:,[10,11]].transpose(0,1),geom)
                     j=world.cpu().numpy(); sp=pts.cpu().numpy()
                     row=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),motion_id=str(inp['motion_ids'][mi]),
-                        panel_index=mi,seed=seed,plan=names[pidx],category=panel[mi]['category'])
+                        panel_index=mi,seed=seed,plan=names[pidx],category=panel[mi]['category'],caption=captions[bi])
                     row.update(probe.metrics(j,sp,case_data[mi]['plans'][0,:,:n],tuple(case_data[mi]['interval']),tuple(case_data[mi]['interior'])))
                     rows.append(row); motions.append(np.pad(physical,((0,196-n),(0,0))).astype(np.float32))
                     joints_all.append(np.pad(j,((0,196-n),(0,0),(0,0))).astype(np.float32))
                     supports.append(np.pad(sp,((0,0),(0,196-n),(0,0),(0,0))).astype(np.float32))
-                    meta.append((mi,seed,n,names[pidx]))
+                    meta.append((mi,seed,n,names[pidx],captions[bi],inp['geometry'][mi],paths[bi]))
     out=Path(args.output); out.mkdir(parents=True,exist_ok=True); stem=f'{args.arm}_{args.variant}_step{delta["step"]}'
     probe.write_csv(out/f'{stem}_per_case.csv',rows)
     np.savez_compressed(out/f'{stem}_generated.npz',generated_physical=np.stack(motions),
         world_joints=np.stack(joints_all),support_points=np.stack(supports),panel_index=np.asarray([x[0] for x in meta]),
-        seed=np.asarray([x[1] for x in meta]),lengths=np.asarray([x[2] for x in meta]),plan=np.asarray([x[3] for x in meta]))
+        seed=np.asarray([x[1] for x in meta]),lengths=np.asarray([x[2] for x in meta]),plan=np.asarray([x[3] for x in meta]),
+        captions=np.asarray([x[4] for x in meta]),geometry=np.asarray([x[5] for x in meta],dtype=np.float32),
+        contact_states=np.stack([np.pad(x[6],((0,0),(0,196-x[2]))) for x in meta]).astype(np.int16),
+        motion_ids=np.asarray([str(inp['motion_ids'][x[0]]) for x in meta]),
+        categories=np.asarray([panel[x[0]]['category'] for x in meta]),
+        frame_mask=np.arange(196)[None,:]<np.asarray([x[2] for x in meta])[:,None])
     manifest=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),checkpoint=str(checkpoint),
         checkpoint_sha256=sha256_file(checkpoint),base='S2-B EMA backbone + raw contact conditioner (H2)',
         base_sha256=sha256_file(BASE/'runs/t2m/S2-B/model/it003000.tar'),ae_sha256=sha256_file(AE_PATH),
-        panel_indices=indices,seeds=list(probe.SEEDS),plans=['natural','stick','slide','air'],
-        MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop')
+        panel_indices=indices,seeds=list(probe.SEEDS),plans=['natural','shifted','stick','slide','air'],
+        MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop',fps=20,
+        arrays=dict(generated_physical='[N,196,67] float32, denormalized HumanML3D features',
+            world_joints='[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order',
+            support_points='[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]',
+            contact_states='[N,2,196] int16; [left/right,frame], P3 state IDs',
+            geometry='[N,12] float32 P3 geometry features',frame_mask='[N,196] bool',
+            captions='[N] strings',motion_ids='[N] strings'))
     (out/f'{stem}_manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
     print(f'Generated {len(rows)} paired {args.arm} EMA cases at update {delta["step"]}.',flush=True)
 
