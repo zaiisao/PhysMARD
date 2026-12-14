@@ -3,7 +3,7 @@
   "date": "2026-12-15",
   "branch": "research/contact-conditioning-recovery",
   "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
-  "status": "in progress",
+  "status": "initial matched arms complete; expanded generation evaluation in progress",
   "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
   "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
   "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
@@ -51,10 +51,12 @@
     "target": "actual clean latent; same data/noise/mask/timestep stream across arms",
     "update_target": 3000,
     "checkpoint_updates": [0, 100, 300, 1000, 2000, 3000],
-    "paired_stream_hashes_match_through_update": 2000,
+    "paired_stream_hashes_match_through_update": 3000,
     "checkpoint_artifacts": {
       "L_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_002000.pt", "sha256": "a8235140df6d545f737b3c1687ad93c6cf11cc97f07478366415b5178d266dc7"},
-      "S_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_002000.pt", "sha256": "c8d0d6cd8c6d7e34319a020daf3dcb9cf619c0b07952617a87ecc0f15144c256"}
+      "S_2000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_002000.pt", "sha256": "c8d0d6cd8c6d7e34319a020daf3dcb9cf619c0b07952617a87ecc0f15144c256"},
+      "L_3000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_003000.pt", "sha256": "1577532cc4ac0ba76c944544c194df18f99d4bc3991c69bbbf54e5d380ba5a04"},
+      "S_3000": {"path": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_003000.pt", "sha256": "53f7cb992927a1700ef9338e4c2e78f1970dc304095399ed3b34bad189438c27"}
     }
   },
   "validation": {
@@ -71,11 +73,14 @@
     "results/stage0_hybrid/",
     "results/validation_utilization/",
     "results/generation_01000/",
-    "results/generation_02000/"
+    "results/generation_02000/",
+    "results/training_dynamics/"
   ],
   "pending": [
-    "step-2000 and step-3000 matched validation",
-    "checkpoint hashes, final paired generation and executive summary"
+    "expanded 32-motion generation evaluation",
+    "adaptive continuation decision and final paired generation",
+    "text-only deployment-prior evaluation if posterior-conditioned control is established",
+    "final checkpoint selection and executive summary"
   ],
   "storage_note": "Large adapter delta checkpoints and generated arrays are kept under /tmp/physmard_contact_conditioning_recovery_20261215 rather than Git. The parent disks were not writable from this worktree session."
 }

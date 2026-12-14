@@ -1,0 +1,13 @@
+arm,step,raw_from_init_l2,ema_from_init_l2,raw_ema_l2,checkpoint
+L,0,0.0,0.0,0.0,/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_000000.pt
+L,100,1.5555758476257324,0.4947504997253418,1.0976651906967163,/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_000100.pt
+L,300,4.644143581390381,3.2906055450439453,1.5382486581802368,/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_000300.pt
+L,1000,9.298895835876465,8.664664268493652,1.510546326637268,/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_001000.pt
+L,2000,13.628244400024414,13.252325057983398,1.1260347366333008,/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_002000.pt
+L,3000,15.921682357788086,15.769096374511719,1.0882118940353394,/tmp/physmard_contact_conditioning_recovery_20261215/L/checkpoint_003000.pt
+S,0,0.0,0.0,0.0,/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_000000.pt
+S,100,1.111862063407898,0.33912068605422974,0.8090282678604126,/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_000100.pt
+S,300,3.391200542449951,2.389575958251953,1.2356072664260864,/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_000300.pt
+S,1000,6.525176525115967,5.968158721923828,1.312681794166565,/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_001000.pt
+S,2000,9.124507904052734,8.769289016723633,1.0710550546646118,/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_002000.pt
+S,3000,12.105676651000977,11.72422981262207,1.0633716583251953,/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_003000.pt
