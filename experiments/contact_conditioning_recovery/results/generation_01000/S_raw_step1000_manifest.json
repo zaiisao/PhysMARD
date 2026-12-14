@@ -1,0 +1,34 @@
+{
+  "arm": "S",
+  "variant": "raw",
+  "step": 1000,
+  "checkpoint": "/tmp/physmard_contact_conditioning_recovery_20261215/S/checkpoint_001000.pt",
+  "checkpoint_sha256": "a5887c92d3c4f1e1b68cb5c245324281d3262df8ce4865e5b90e3328097b843c",
+  "base": "S2-B EMA backbone + raw contact conditioner (H2)",
+  "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "panel_indices": [
+    179,
+    10,
+    222,
+    20,
+    92,
+    238,
+    7,
+    72
+  ],
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "plans": [
+    "natural",
+    "stick",
+    "slide",
+    "air"
+  ],
+  "MAR": 18,
+  "CFG": 4.5,
+  "temperature": 1.0,
+  "sampler": "native p_sample_loop"
+}

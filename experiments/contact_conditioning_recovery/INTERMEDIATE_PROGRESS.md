@@ -18,7 +18,15 @@ At update 1,000, high-noise/all-mask EMA correct-plan MSE is lower for L than S 
 
 At update 300, EMA utilization contrast is +0.000264 (CI [+0.000070,+0.000509]); the correct-plan MSE contrast is -0.000185 (CI [-0.000456,+0.000130]). At update 100, EMA contrasts were +0.000065 (CI [+0.000024,+0.000119]) and -0.000067 (CI [-0.000129,-0.000007]), respectively. The common initialization itself already has a positive wrong-minus-correct difference. Therefore the evidence to date supports a growing correct-training advantage in reconstruction, but does not yet establish robust contact utilization across conditions. Ordinary partial-mask results remain near zero.
 
-The point estimates at update 1,000 are larger but less precise than at earlier milestones. Native generation screening is running now; training is not being stopped or retuned on this early result.
+The point estimates at update 1,000 are larger but less precise than at earlier milestones. Training is not being stopped or retuned on this early result.
+
+## Native generation at update 1,000
+
+The native `p_sample_loop` screen covers the same eight stratified cases and two seeds as the H2 hybrid reference, with natural/stick/slide/air plans. Results, generated physical arrays, and per-motion records are in `results/generation_01000/`. The generated archive contains both raw and differential-EMA outputs.
+
+On EMA weights, the L-minus-S paired slide-minus-stick speed contrast is +0.0323 m/s (8-motion cluster CI [-0.0148,+0.0853], positive on 6/8 motions), below the provisional +0.05 target and unresolved. The L-minus-S airborne-minus-stick clearance contrast is +0.00650 m (CI [+0.00152,+0.01113], positive on 7/8), directionally consistent but below the +0.02 target. Raw weights have similar screening contrasts (+0.0382 m/s sliding, CI [+0.00957,+0.0752]; +0.0118 m airborne, CI [+0.00567,+0.0183]). These comparisons are exploratory because there are only eight source motions.
+
+Absolute metrics remain a guardrail: L EMA's natural-plan fixed sticking speed is 0.627 m/s and mean absolute fixed support height is 0.0460 m; S EMA is 0.650 m/s and 0.0539 m. Relative to H2 initialization, L's fixed sticking speed changes by +0.0234 m/s (CI [-0.0084,+0.0598]), so improvement is not established; support height changes by -0.00636 m (CI [-0.0167,+0.00212]). L's root path increases by 0.170 m (CI [+0.00369,+0.360]) over the short panel, while pose RMS is essentially preserved. EMA CLIP alignment is 0.700 for L and 0.689 for S; L-H2 is +0.0165 (CI [-0.00032,+0.0337]), while matching distance worsens by +0.221 (CI [+0.0277,+0.434]). This mixed screen does not meet the contact-adherence gate and does not establish stable semantic or physical improvement.
 
 ## Stage 0 generation reference
 

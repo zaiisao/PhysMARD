@@ -18,7 +18,7 @@ def read(path):
 def mean_ci(values): return assets.cluster_ci(np.asarray(values,dtype=float))
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--inputs',nargs='+',required=True);ap.add_argument('--output',required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--inputs',nargs='+',required=True);ap.add_argument('--baseline');ap.add_argument('--output',required=True);a=ap.parse_args()
     rows=[]
     for p in a.inputs:rows.extend(read(p))
     grouped={}
@@ -55,6 +55,21 @@ def main():
                 if p:vals.append(float(np.mean(p)))
             result['paired_L_minus_S'].append(dict(variant=var,contrast=contrast,motion_cluster_ci=mean_ci(vals),
                 n_source_motions=len(vals),positive_motion_fraction=float(np.mean(np.asarray(vals)>0)) if vals else None))
+    if a.baseline:
+        base=[r for r in read(a.baseline) if r.get('hybrid')=='H2_ema_backbone_raw_conditioner' and r['plan']=='natural']
+        b={(r['panel_index'],r['seed']):r for r in base}
+        result['paired_H2_initializer']=[]
+        metrics=('fixed_stick_speed_mps','fixed_contact_height_abs_m','root_path_m','pose_rms_m','clip_alignment','matching_distance')
+        for arm,var in sorted({(r['arm'],r['variant']) for r in rows}):
+            for metric in metrics:
+                vals=[]
+                for mi in motions:
+                    ds=[grouped[(arm,var,mi,sd,'natural')][metric]-b[(mi,sd)][metric]
+                        for sd in sorted({r['seed'] for r in rows})
+                        if (arm,var,mi,sd,'natural') in grouped and (mi,sd) in b and metric in grouped[(arm,var,mi,sd,'natural')] and metric in b[(mi,sd)]]
+                    if ds:vals.append(float(np.mean(ds)))
+                if vals:result['paired_H2_initializer'].append(dict(arm=arm,variant=var,metric=metric,
+                    difference_minus_H2_motion_cluster_ci=mean_ci(vals),positive_motion_fraction=float(np.mean(np.asarray(vals)>0))))
     Path(a.output).write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')
     print(f"Summarized {len(rows)} generation rows over {len(motions)} source motions.",flush=True)
 if __name__=='__main__':main()

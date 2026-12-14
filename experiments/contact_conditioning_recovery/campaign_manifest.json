@@ -1,0 +1,76 @@
+{
+  "campaign": "PhysMARD contact-conditioning recovery",
+  "date": "2026-12-15",
+  "branch": "research/contact-conditioning-recovery",
+  "start_commit": "4080f91a3b15015e5edf50abf3c3df748c984d5e",
+  "status": "in progress",
+  "artifact_root": "/tmp/physmard_contact_conditioning_recovery_20261215",
+  "worktree": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
+  "environment": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
+  "training_devices": ["cuda:0", "cuda:2"],
+  "evaluation_devices": ["cuda:1", "cuda:3"],
+  "shared_initialization": "S2-B EMA backbone + raw state/contact conditioner (H2); geometry conditioner from EMA backbone",
+  "initialization_checkpoint": {
+    "path": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "entries": ["mardm", "ema_mardm"]
+  },
+  "autoencoder": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "frozen": true
+  },
+  "frozen_p3_posterior": {
+    "path": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+    "sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "config": "configs/physmard_p3_scheme2_adaptation.json",
+    "frozen": true
+  },
+  "normalization": {
+    "mean": "/disk4/jaehoon/HumanML3D/Mean.npy",
+    "mean_sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "std": "/disk4/jaehoon/HumanML3D/Std.npy",
+    "std_sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+  },
+  "arms": {
+    "L": "correct frozen P3 contact paths",
+    "S": "per-foot randomized nonzero whole-token circular shifts, preserving token histograms"
+  },
+  "training": {
+    "objective": "native direct-xstart denoising reconstruction only; no physical NLL",
+    "backbone_frozen": true,
+    "trainable_parameters": "contact state embedding/position-side/projection/ordered projection and contact cross-attention only",
+    "batch_size": 16,
+    "optimizer": "AdamW, betas (0.9, 0.99), weight decay 1e-5",
+    "learning_rate": 0.0001,
+    "warmup_updates": 75,
+    "contact_parameter_ema_decay": 0.99,
+    "conditioning_demanding_probability": 0.25,
+    "conditioning_demanding_context": "all valid tokens masked; timestep sampled from upper half of 50-step schedule",
+    "ordinary_context_probability": 0.75,
+    "target": "actual clean latent; same data/noise/mask/timestep stream across arms",
+    "update_target": 3000,
+    "checkpoint_updates": [0, 100, 300, 1000, 2000, 3000],
+    "paired_stream_hashes_match_through_update": 1000
+  },
+  "validation": {
+    "split": "HumanML3D validation/dev panel only",
+    "panel": "private/experiments/recovery_closeout_20261203/dev_panel_256.json; fixed 32-motion subset for denoising screen",
+    "seed": 2026121602,
+    "denoising_conditions": ["partial-mask t=0..49", "all-mask t=25..49"],
+    "plan_conditions": ["correct", "circularly shifted", "contact disabled"],
+    "native_generation_sampler": "DiffMLPs.sample / p_sample_loop; MAR=18, CFG=4.5, temperature=1",
+    "generation_screen": "existing stratified eight-motion panel, two matched seeds, natural/stick/slide/air plans",
+    "training_and_evaluation_data_separated": true
+  },
+  "completed_artifacts": [
+    "results/stage0_hybrid/",
+    "results/validation_utilization/",
+    "results/generation_01000/"
+  ],
+  "pending": [
+    "step-2000 and step-3000 matched validation",
+    "checkpoint hashes, final paired generation and executive summary"
+  ],
+  "storage_note": "Large adapter delta checkpoints and generated arrays are kept under /tmp/physmard_contact_conditioning_recovery_20261215 rather than Git. The parent disks were not writable from this worktree session."
+}
