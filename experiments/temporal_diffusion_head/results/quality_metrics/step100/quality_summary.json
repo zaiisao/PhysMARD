@@ -1,0 +1,267 @@
+{
+  "reference": {
+    "count": 32
+  },
+  "generations": {
+    "T0_step0100_ema_mar18_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_ema_mar18_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 3.152229094353359,
+      "diversity": 9.867718696594238,
+      "r_precision_top1_top2_top3": [
+        0.59375,
+        0.8125,
+        0.875
+      ],
+      "matching_distance": 3.547701735049486,
+      "clip_alignment": 0.6575369437923655
+    },
+    "T0_step0100_ema_mar18_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_ema_mar18_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 1.8601688648707295,
+      "diversity": 9.375943183898926,
+      "r_precision_top1_top2_top3": [
+        0.65625,
+        0.90625,
+        0.9375
+      ],
+      "matching_distance": 2.662407962605357,
+      "clip_alignment": 0.7138959746807814
+    },
+    "T0_step0100_ema_mar1_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_ema_mar1_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 7.845152190628383,
+      "diversity": 7.03955078125,
+      "r_precision_top1_top2_top3": [
+        0.65625,
+        0.875,
+        0.90625
+      ],
+      "matching_distance": 3.3895183727145195,
+      "clip_alignment": 0.6369420774281025
+    },
+    "T0_step0100_ema_mar1_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_ema_mar1_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 5.338532941305175,
+      "diversity": 7.790631294250488,
+      "r_precision_top1_top2_top3": [
+        0.5,
+        0.71875,
+        0.875
+      ],
+      "matching_distance": 3.19734313338995,
+      "clip_alignment": 0.6835497682914138
+    },
+    "T0_step0100_raw_mar18_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_raw_mar18_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 4.1941670262818604,
+      "diversity": 9.948124885559082,
+      "r_precision_top1_top2_top3": [
+        0.625,
+        0.8125,
+        0.875
+      ],
+      "matching_distance": 3.477504823356867,
+      "clip_alignment": 0.5896502633113414
+    },
+    "T0_step0100_raw_mar18_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_raw_mar18_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 2.2001606622944507,
+      "diversity": 9.229677200317383,
+      "r_precision_top1_top2_top3": [
+        0.65625,
+        0.84375,
+        0.90625
+      ],
+      "matching_distance": 2.9139031302183867,
+      "clip_alignment": 0.6656460389494896
+    },
+    "T0_step0100_raw_mar1_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_raw_mar1_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 5.746549390534398,
+      "diversity": 7.461695194244385,
+      "r_precision_top1_top2_top3": [
+        0.5625,
+        0.75,
+        0.84375
+      ],
+      "matching_distance": 3.391334757208824,
+      "clip_alignment": 0.5702415296109393
+    },
+    "T0_step0100_raw_mar1_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T0_step0100_raw_mar1_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 4.9454505540918205,
+      "diversity": 7.833599090576172,
+      "r_precision_top1_top2_top3": [
+        0.5625,
+        0.75,
+        0.875
+      ],
+      "matching_distance": 3.220744341611862,
+      "clip_alignment": 0.671866956166923
+    },
+    "T1_step0100_ema_mar18_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_ema_mar18_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 3.3407719320024967,
+      "diversity": 9.878010749816895,
+      "r_precision_top1_top2_top3": [
+        0.59375,
+        0.75,
+        0.84375
+      ],
+      "matching_distance": 3.5679925810545683,
+      "clip_alignment": 0.6554544967366382
+    },
+    "T1_step0100_ema_mar18_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_ema_mar18_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 1.8947896634975763,
+      "diversity": 9.413476943969727,
+      "r_precision_top1_top2_top3": [
+        0.65625,
+        0.875,
+        0.9375
+      ],
+      "matching_distance": 2.658835034817457,
+      "clip_alignment": 0.7099378239363432
+    },
+    "T1_step0100_ema_mar1_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_ema_mar1_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 7.952734162943855,
+      "diversity": 7.025456428527832,
+      "r_precision_top1_top2_top3": [
+        0.65625,
+        0.875,
+        0.90625
+      ],
+      "matching_distance": 3.3956360425800085,
+      "clip_alignment": 0.6368379844352603
+    },
+    "T1_step0100_ema_mar1_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_ema_mar1_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 5.408921796581865,
+      "diversity": 7.773574352264404,
+      "r_precision_top1_top2_top3": [
+        0.5,
+        0.71875,
+        0.875
+      ],
+      "matching_distance": 3.206036064773798,
+      "clip_alignment": 0.6843789350241423
+    },
+    "T1_step0100_raw_mar18_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_raw_mar18_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 4.0463680112281395,
+      "diversity": 9.805750846862793,
+      "r_precision_top1_top2_top3": [
+        0.5625,
+        0.75,
+        0.8125
+      ],
+      "matching_distance": 3.5341360326856375,
+      "clip_alignment": 0.5849955367157236
+    },
+    "T1_step0100_raw_mar18_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_raw_mar18_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 2.4115216454849815,
+      "diversity": 9.356789588928223,
+      "r_precision_top1_top2_top3": [
+        0.71875,
+        0.90625,
+        0.9375
+      ],
+      "matching_distance": 2.7652577105909586,
+      "clip_alignment": 0.6804753113538027
+    },
+    "T1_step0100_raw_mar1_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_raw_mar1_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 6.755800145572309,
+      "diversity": 7.1539692878723145,
+      "r_precision_top1_top2_top3": [
+        0.5625,
+        0.75,
+        0.84375
+      ],
+      "matching_distance": 3.4665965102612972,
+      "clip_alignment": 0.5558328712359071
+    },
+    "T1_step0100_raw_mar1_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/T1_step0100_raw_mar1_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 5.125947024985123,
+      "diversity": 7.764982223510742,
+      "r_precision_top1_top2_top3": [
+        0.5625,
+        0.71875,
+        0.875
+      ],
+      "matching_distance": 3.284772403538227,
+      "clip_alignment": 0.6633985275402665
+    },
+    "base_step0100_raw_mar18_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/base_step0100_raw_mar18_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 3.4313814657896557,
+      "diversity": 9.723777770996094,
+      "r_precision_top1_top2_top3": [
+        0.5,
+        0.75,
+        0.84375
+      ],
+      "matching_distance": 3.6655407082289457,
+      "clip_alignment": 0.650310151046142
+    },
+    "base_step0100_raw_mar18_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/base_step0100_raw_mar18_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 1.8557533397062258,
+      "diversity": 9.316183090209961,
+      "r_precision_top1_top2_top3": [
+        0.59375,
+        0.84375,
+        0.9375
+      ],
+      "matching_distance": 2.800958827137947,
+      "clip_alignment": 0.7037767954170704
+    },
+    "base_step0100_raw_mar1_cfg1_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/base_step0100_raw_mar1_cfg1_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 7.803450705427977,
+      "diversity": 6.993555068969727,
+      "r_precision_top1_top2_top3": [
+        0.65625,
+        0.84375,
+        0.90625
+      ],
+      "matching_distance": 3.3710783533751965,
+      "clip_alignment": 0.6345295123755932
+    },
+    "base_step0100_raw_mar1_cfg4.5_seed7011_n32": {
+      "archive": "/disk4/jaehoon/MARDM/temporal_diffusion_head/generations/base_step0100_raw_mar1_cfg4.5_seed7011_n32.npz",
+      "count": 32,
+      "fid_small_panel": 5.363353239512946,
+      "diversity": 7.780459403991699,
+      "r_precision_top1_top2_top3": [
+        0.5,
+        0.71875,
+        0.875
+      ],
+      "matching_distance": 3.182244323194027,
+      "clip_alignment": 0.6825743736699224
+    }
+  }
+}

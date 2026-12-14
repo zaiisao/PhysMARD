@@ -26,6 +26,8 @@ class DiffMLPs_DDPM(nn.Module):
         # Modified by JA: select continuous-latent ELBO or the original noise MSE.
         self.train_diffusion = create_diffusion(timestep_respacing="", noise_schedule="cosine", use_kl=use_kl)
         self.gen_diffusion = create_diffusion(timestep_respacing=num_sampling_steps, noise_schedule="cosine")
+        self.last_training_timesteps = None
+        self.last_training_token_losses = None
 
     def forward(self, target, z, mask=None, t=None, temporal_meta=None):
         if t is None:
@@ -46,6 +48,8 @@ class DiffMLPs_DDPM(nn.Module):
             self.net, target, t, model_kwargs, noise=noise,
         )
         loss = loss_dict["loss"]
+        self.last_training_timesteps = t.detach()
+        self.last_training_token_losses = loss.detach()
 
         if mask is not None:
             loss = (loss * mask).sum() / mask.sum()
@@ -83,7 +87,7 @@ class DiffMLPs_DDPM(nn.Module):
             reduced_steps, 0., diff_dict, model_pred_mode='eps',
         )
 
-    def sample(self, z, temperature=1.0, cfg=1.0, temporal_meta=None):
+    def sample(self, z, temperature=1.0, cfg=1.0, temporal_meta=None, return_trace=False):
         device = z.device
         if not cfg == 1.0:
             noise = torch.randn(z.shape[0] // 2, self.in_channels).to(device)
@@ -99,11 +103,19 @@ class DiffMLPs_DDPM(nn.Module):
                 model_kwargs['temporal_meta'] = temporal_meta
             sample_fn = self.net.forward
 
+        if return_trace:
+            trace = []
+            final = None
+            for step_output in self.gen_diffusion.p_sample_loop_progressive(
+                    sample_fn, noise.shape, noise, clip_denoised=False, model_kwargs=model_kwargs,
+                    progress=False, temperature=temperature):
+                final = step_output
+                trace.append(step_output['pred_xstart'])
+            return final['sample'], trace
         sampled_token_latent = self.gen_diffusion.p_sample_loop(
             sample_fn, noise.shape, noise, clip_denoised=False, model_kwargs=model_kwargs, progress=False,
             temperature=temperature
         )
-
         return sampled_token_latent
 
 class DiffMLPs_SiT(nn.Module):

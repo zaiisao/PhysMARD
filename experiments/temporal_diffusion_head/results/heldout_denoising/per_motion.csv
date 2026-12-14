@@ -1,0 +1,1089 @@
+arm,weights,step,validation_key,loader_motion_key,caption,length_frames,mask_fraction,epsilon_mse
+base,raw,0,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.040858855333984444
+base,raw,0,1,012808,someone is stretching out their core,196,0.8571428656578064,0.030059395481571084
+base,raw,0,2,013022,a man is executing salsa dance steps.,136,1.0,0.05064842566374703
+base,raw,0,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.03432875245962548
+base,raw,0,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.04598226512115542
+base,raw,0,5,005095,the persons is walking forward.,68,0.29411765933036804,0.0205016060401249
+base,raw,0,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.04387275308812712
+base,raw,0,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.03778366772302286
+base,raw,0,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.021947471774183214
+base,raw,0,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11743658828285675
+base,raw,0,10,006353,a person uses sign language.,196,0.5306122303009033,0.04512364159014536
+base,raw,0,11,008496,person is wading up paper towels,76,0.9473684430122375,0.04122372752655994
+base,raw,0,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.023947164794084198
+base,raw,0,13,011782,the person is doing knee squats,40,0.0,
+base,raw,0,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.020512410760532545
+base,raw,0,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.03478192440197266
+base,raw,0,16,001426,a person walks back and forth,196,0.5510203838348389,0.025574353748231294
+base,raw,0,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.02222774054349025
+base,raw,0,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05788079092807103
+base,raw,0,19,005876,person slides to the right.,180,0.9555555582046509,0.02958529907294199
+base,raw,0,20,006834,a man shrugs both shoulders.,88,1.0,0.030426354957564235
+base,raw,0,21,004792,a person stumbles backward without falling.,64,0.1875,0.03207916288617222
+base,raw,0,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.04782691253133938
+base,raw,0,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.03353378712795348
+base,raw,0,24,005441,the man is jogging on the spot,104,1.0,0.04620689470004016
+base,raw,0,25,000510,the person is moving something.,88,0.9090909361839294,0.01824680924264612
+base,raw,0,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03679681513318839
+base,raw,0,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.04140485049219933
+base,raw,0,28,004152,a person picking up something heavy,192,0.1041666641831398,0.029527688850248524
+base,raw,0,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.031435088847846036
+base,raw,0,30,012136,walking forward and then back.,112,0.0714285746216774,0.09263752993865637
+base,raw,0,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.03175933134011407
+base,raw,0,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.026892871376882493
+base,raw,0,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.020619278552872215
+base,raw,0,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.012384747079158842
+base,raw,0,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.025031297088305923
+base,raw,0,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.07355609784180059
+base,raw,0,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.018340563168294466
+base,raw,0,38,006230,the man is moving something to the left,196,0.7551020383834839,0.031758325750062696
+base,raw,0,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.008413460272379325
+base,raw,0,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07857097578817047
+base,raw,0,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.021126827192318842
+base,raw,0,42,007558,a person claps their hands together.,60,0.0,
+base,raw,0,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.032599701673499716
+base,raw,0,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07301872733625009
+base,raw,0,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.0236653335362072
+base,raw,0,46,009055,the person is doing a fat kick lunge,152,1.0,0.046531975417924275
+base,raw,0,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.00867412212801355
+base,raw,0,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.02939024055708893
+base,raw,0,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.02098857079520005
+base,raw,0,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.037087763869914685
+base,raw,0,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.037300393930870104
+base,raw,0,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.0241910479406215
+base,raw,0,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05595179182500942
+base,raw,0,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.013902850129670696
+base,raw,0,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.004494583099585725
+base,raw,0,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.04668734280789977
+base,raw,0,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.05463730285850159
+base,raw,0,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.036385496976592026
+base,raw,0,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.06250737193959645
+base,raw,0,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07804224711253482
+base,raw,0,61,006504,a person throws something with their right arm.,64,0.3125,0.04098675406276016
+base,raw,0,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.061958703725157764
+base,raw,0,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.058454388063472966
+T0,raw,16,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.034894497088013544
+T0,raw,16,1,012808,someone is stretching out their core,196,0.8571428656578064,0.026621921615168548
+T0,raw,16,2,013022,a man is executing salsa dance steps.,136,1.0,0.04818522397125194
+T0,raw,16,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.03145593504812338
+T0,raw,16,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.044052528979837254
+T0,raw,16,5,005095,the persons is walking forward.,68,0.29411765933036804,0.018179389365468524
+T0,raw,16,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.03735083133896671
+T0,raw,16,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.03434263315658998
+T0,raw,16,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.02106047369306907
+T0,raw,16,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11608038411372945
+T0,raw,16,10,006353,a person uses sign language.,196,0.5306122303009033,0.040115874408456875
+T0,raw,16,11,008496,person is wading up paper towels,76,0.9473684430122375,0.035165582515168756
+T0,raw,16,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.021121598728865192
+T0,raw,16,13,011782,the person is doing knee squats,40,0.0,
+T0,raw,16,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.018370034823874448
+T0,raw,16,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.031074700429335758
+T0,raw,16,16,001426,a person walks back and forth,196,0.5510203838348389,0.02303668310893651
+T0,raw,16,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.019178849519307227
+T0,raw,16,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05721305067241441
+T0,raw,16,19,005876,person slides to the right.,180,0.9555555582046509,0.0247977186515929
+T0,raw,16,20,006834,a man shrugs both shoulders.,88,1.0,0.027268662375966167
+T0,raw,16,21,004792,a person stumbles backward without falling.,64,0.1875,0.030446067699813284
+T0,raw,16,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.042544283935664375
+T0,raw,16,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.03050566166225508
+T0,raw,16,24,005441,the man is jogging on the spot,104,1.0,0.04395564673842063
+T0,raw,16,25,000510,the person is moving something.,88,0.9090909361839294,0.01649122678468302
+T0,raw,16,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03442074655524794
+T0,raw,16,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.04007197979603916
+T0,raw,16,28,004152,a person picking up something heavy,192,0.1041666641831398,0.02533786367766879
+T0,raw,16,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.030315408937108382
+T0,raw,16,30,012136,walking forward and then back.,112,0.0714285746216774,0.08419788185710786
+T0,raw,16,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.03041895010983353
+T0,raw,16,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.025171018401996054
+T0,raw,16,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.017231407444582788
+T0,raw,16,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.010572716209571809
+T0,raw,16,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.022540652011996013
+T0,raw,16,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.06543348438460977
+T0,raw,16,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.017040946173048205
+T0,raw,16,38,006230,the man is moving something to the left,196,0.7551020383834839,0.026578481297710333
+T0,raw,16,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.007337877463271525
+T0,raw,16,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07647222134061546
+T0,raw,16,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.01867039747375543
+T0,raw,16,42,007558,a person claps their hands together.,60,0.0,
+T0,raw,16,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.030813083509675227
+T0,raw,16,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07071391390897533
+T0,raw,16,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.02170129913657937
+T0,raw,16,46,009055,the person is doing a fat kick lunge,152,1.0,0.04479579305715513
+T0,raw,16,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.00832466367410234
+T0,raw,16,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.02688821029200231
+T0,raw,16,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.01814216320773691
+T0,raw,16,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.03574685112851677
+T0,raw,16,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.0355655838025183
+T0,raw,16,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.022544448595726862
+T0,raw,16,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05300392554454447
+T0,raw,16,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.0120750609850802
+T0,raw,16,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.003893732853612164
+T0,raw,16,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.039315432291232355
+T0,raw,16,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.051105243757555055
+T0,raw,16,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.03288345486816979
+T0,raw,16,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.056088573004646806
+T0,raw,16,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07552509016363729
+T0,raw,16,61,006504,a person throws something with their right arm.,64,0.3125,0.03810485954927571
+T0,raw,16,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.06031141170575685
+T0,raw,16,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.0565612502076429
+T0,ema,16,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.04068550784177205
+T0,ema,16,1,012808,someone is stretching out their core,196,0.8571428656578064,0.02995979687995844
+T0,ema,16,2,013022,a man is executing salsa dance steps.,136,1.0,0.05057505288761925
+T0,ema,16,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.034244150188402746
+T0,ema,16,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.04591901283596156
+T0,ema,16,5,005095,the persons is walking forward.,68,0.29411765933036804,0.020433918176786393
+T0,ema,16,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.04370211218284727
+T0,ema,16,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.03768404125438855
+T0,ema,16,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.02191586676053703
+T0,ema,16,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11739090967395782
+T0,ema,16,10,006353,a person uses sign language.,196,0.5306122303009033,0.04498001850928491
+T0,ema,16,11,008496,person is wading up paper towels,76,0.9473684430122375,0.04105511982622071
+T0,ema,16,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.02386636760214363
+T0,ema,16,13,011782,the person is doing knee squats,40,0.0,
+T0,ema,16,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.020447886217355587
+T0,ema,16,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.03468011344514372
+T0,ema,16,16,001426,a person walks back and forth,196,0.5510203838348389,0.025501982079731533
+T0,ema,16,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.02213991672441706
+T0,ema,16,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.0578582228945379
+T0,ema,16,19,005876,person slides to the right.,180,0.9555555582046509,0.029455289461005778
+T0,ema,16,20,006834,a man shrugs both shoulders.,88,1.0,0.03033432938797308
+T0,ema,16,21,004792,a person stumbles backward without falling.,64,0.1875,0.03202399330378588
+T0,ema,16,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.04766695699557507
+T0,ema,16,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.03344395200256258
+T0,ema,16,24,005441,the man is jogging on the spot,104,1.0,0.04613932323914364
+T0,ema,16,25,000510,the person is moving something.,88,0.9090909361839294,0.018190182840544366
+T0,ema,16,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03672673139587254
+T0,ema,16,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.041360088651686056
+T0,ema,16,28,004152,a person picking up something heavy,192,0.1041666641831398,0.02940987702240818
+T0,ema,16,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.031397282116076154
+T0,ema,16,30,012136,walking forward and then back.,112,0.0714285746216774,0.0924163569288794
+T0,ema,16,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.03171470316360333
+T0,ema,16,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.026840155533307097
+T0,ema,16,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.020526276993357042
+T0,ema,16,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.012327065695535567
+T0,ema,16,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.024961261132303708
+T0,ema,16,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.07332124488099605
+T0,ema,16,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.018299154187713742
+T0,ema,16,38,006230,the man is moving something to the left,196,0.7551020383834839,0.03162645526523143
+T0,ema,16,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.008376219814522301
+T0,ema,16,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07850353254907531
+T0,ema,16,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.021054105847554183
+T0,ema,16,42,007558,a person claps their hands together.,60,0.0,
+T0,ema,16,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.032541255110326496
+T0,ema,16,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07294809415484173
+T0,ema,16,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.02360795151684475
+T0,ema,16,46,009055,the person is doing a fat kick lunge,152,1.0,0.046474564412739325
+T0,ema,16,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.00866215567521067
+T0,ema,16,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.02931835402644222
+T0,ema,16,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.020905586290988747
+T0,ema,16,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.0370431047417283
+T0,ema,16,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.037244666574747017
+T0,ema,16,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.024136039827862988
+T0,ema,16,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05586184880576184
+T0,ema,16,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.013843502222152892
+T0,ema,16,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.004474541290619527
+T0,ema,16,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.04650685924002573
+T0,ema,16,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.05452985826148757
+T0,ema,16,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.036281698081412676
+T0,ema,16,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.062341152324607824
+T0,ema,16,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07796110366825815
+T0,ema,16,61,006504,a person throws something with their right arm.,64,0.3125,0.04089995478207129
+T0,ema,16,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.06190507734776395
+T0,ema,16,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05839600291137879
+T1,raw,16,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.03829932504231692
+T1,raw,16,1,012808,someone is stretching out their core,196,0.8571428656578064,0.02761591433684208
+T1,raw,16,2,013022,a man is executing salsa dance steps.,136,1.0,0.04876980820841602
+T1,raw,16,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.0321483952445266
+T1,raw,16,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.04461289843193545
+T1,raw,16,5,005095,the persons is walking forward.,68,0.29411765933036804,0.01947806465323083
+T1,raw,16,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.03989804933745986
+T1,raw,16,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.03510406362976599
+T1,raw,16,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.021566862997133285
+T1,raw,16,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11628432854990933
+T1,raw,16,10,006353,a person uses sign language.,196,0.5306122303009033,0.04232764844202673
+T1,raw,16,11,008496,person is wading up paper towels,76,0.9473684430122375,0.03665883831647281
+T1,raw,16,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.022016116011648344
+T1,raw,16,13,011782,the person is doing knee squats,40,0.0,
+T1,raw,16,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.019049327130932606
+T1,raw,16,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.03203679464181014
+T1,raw,16,16,001426,a person walks back and forth,196,0.5510203838348389,0.023990337298123957
+T1,raw,16,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.019734181285538298
+T1,raw,16,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05739924005657875
+T1,raw,16,19,005876,person slides to the right.,180,0.9555555582046509,0.02601073452912482
+T1,raw,16,20,006834,a man shrugs both shoulders.,88,1.0,0.027928328631581033
+T1,raw,16,21,004792,a person stumbles backward without falling.,64,0.1875,0.03124049667167128
+T1,raw,16,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.045226753793182674
+T1,raw,16,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.03130901122840442
+T1,raw,16,24,005441,the man is jogging on the spot,104,1.0,0.044343394668885594
+T1,raw,16,25,000510,the person is moving something.,88,0.9090909361839294,0.016867473104775856
+T1,raw,16,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03526154950923815
+T1,raw,16,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.04041269374044987
+T1,raw,16,28,004152,a person picking up something heavy,192,0.1041666641831398,0.02762002428571577
+T1,raw,16,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.030606753822605637
+T1,raw,16,30,012136,walking forward and then back.,112,0.0714285746216774,0.08794572008264367
+T1,raw,16,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.03094978518248144
+T1,raw,16,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.025455773944296805
+T1,raw,16,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.018188975394048824
+T1,raw,16,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.011599167652457254
+T1,raw,16,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.023213132252749347
+T1,raw,16,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.06868260269655163
+T1,raw,16,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01740590442087913
+T1,raw,16,38,006230,the man is moving something to the left,196,0.7551020383834839,0.02798392591356222
+T1,raw,16,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.007765415083156313
+T1,raw,16,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07700166338472628
+T1,raw,16,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.019491594277951663
+T1,raw,16,42,007558,a person claps their hands together.,60,0.0,
+T1,raw,16,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.03109206803494165
+T1,raw,16,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07114387477061113
+T1,raw,16,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.022072033132073038
+T1,raw,16,46,009055,the person is doing a fat kick lunge,152,1.0,0.045144503880094
+T1,raw,16,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.008517208260400366
+T1,raw,16,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.02734477631253997
+T1,raw,16,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.018547390413004905
+T1,raw,16,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.03639486734416344
+T1,raw,16,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.03589017559783741
+T1,raw,16,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.022977205167990178
+T1,raw,16,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05448834069511577
+T1,raw,16,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.012807305797105073
+T1,raw,16,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.004225046690407908
+T1,raw,16,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.042405033287877814
+T1,raw,16,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.05238360663946063
+T1,raw,16,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.033809799964988736
+T1,raw,16,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.05770103703217602
+T1,raw,16,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07661558332392815
+T1,raw,16,61,006504,a person throws something with their right arm.,64,0.3125,0.039084049333177974
+T1,raw,16,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.06061965449229636
+T1,raw,16,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05691538542707852
+T1,ema,16,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.04077845821605782
+T1,ema,16,1,012808,someone is stretching out their core,196,0.8571428656578064,0.029994622602858033
+T1,ema,16,2,013022,a man is executing salsa dance steps.,136,1.0,0.0506005128447936
+T1,ema,16,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.03427217339257684
+T1,ema,16,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.0459445035114825
+T1,ema,16,5,005095,the persons is walking forward.,68,0.29411765933036804,0.0204710831054399
+T1,ema,16,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.04376983465884704
+T1,ema,16,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.03771303922558429
+T1,ema,16,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.02193395677022636
+T1,ema,16,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11740468010725635
+T1,ema,16,10,006353,a person uses sign language.,196,0.5306122303009033,0.04504636343902418
+T1,ema,16,11,008496,person is wading up paper towels,76,0.9473684430122375,0.04110405438061409
+T1,ema,16,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.023895383014226383
+T1,ema,16,13,011782,the person is doing knee squats,40,0.0,
+T1,ema,16,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.02047354971248821
+T1,ema,16,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.03471247866642252
+T1,ema,16,16,001426,a person walks back and forth,196,0.5510203838348389,0.025531146340485807
+T1,ema,16,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.022163205471972307
+T1,ema,16,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.057867183200869476
+T1,ema,16,19,005876,person slides to the right.,180,0.9555555582046509,0.029494523844605706
+T1,ema,16,20,006834,a man shrugs both shoulders.,88,1.0,0.03036169938216269
+T1,ema,16,21,004792,a person stumbles backward without falling.,64,0.1875,0.032052210583060514
+T1,ema,16,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.04775045809310541
+T1,ema,16,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.03347422365395687
+T1,ema,16,24,005441,the man is jogging on the spot,104,1.0,0.04615790492282311
+T1,ema,16,25,000510,the person is moving something.,88,0.9090909361839294,0.018208593509621097
+T1,ema,16,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03675336487580235
+T1,ema,16,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.04137685113528278
+T1,ema,16,28,004152,a person picking up something heavy,192,0.1041666641831398,0.029473120720649604
+T1,ema,16,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.03141186505672522
+T1,ema,16,30,012136,walking forward and then back.,112,0.0714285746216774,0.09250323117885273
+T1,ema,16,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.031735295703478744
+T1,ema,16,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.026855125154005084
+T1,ema,16,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.020554334473672498
+T1,ema,16,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.012359206311703019
+T1,ema,16,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.024984555409913043
+T1,ema,16,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.0734247566811569
+T1,ema,16,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01831342472340631
+T1,ema,16,38,006230,the man is moving something to the left,196,0.7551020383834839,0.03166175184376059
+T1,ema,16,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.008394139403833378
+T1,ema,16,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07852795108046848
+T1,ema,16,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.021082187832831778
+T1,ema,16,42,007558,a person claps their hands together.,60,0.0,
+T1,ema,16,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.03255820778739841
+T1,ema,16,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07296922582411623
+T1,ema,16,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.02362261821843796
+T1,ema,16,46,009055,the person is doing a fat kick lunge,152,1.0,0.04649494751452279
+T1,ema,16,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.008668644132285408
+T1,ema,16,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.029336973576725857
+T1,ema,16,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.02092433545954009
+T1,ema,16,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.037065816953724025
+T1,ema,16,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.03726254134657443
+T1,ema,16,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.024157483624003363
+T1,ema,16,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05590713080300702
+T1,ema,16,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.01387107278133044
+T1,ema,16,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.004485179550101748
+T1,ema,16,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.04657441441031551
+T1,ema,16,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.05457471117225741
+T1,ema,16,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.03631467783935867
+T1,ema,16,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.06238515434440867
+T1,ema,16,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07799974981753621
+T1,ema,16,61,006504,a person throws something with their right arm.,64,0.3125,0.04093371911403665
+T1,ema,16,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.06192232376317564
+T1,ema,16,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05841215491745196
+T0,raw,100,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.011198335887456778
+T0,raw,100,1,012808,someone is stretching out their core,196,0.8571428656578064,0.01698967826554768
+T0,raw,100,2,013022,a man is executing salsa dance steps.,136,1.0,0.039712609210897316
+T0,raw,100,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.01979453965451166
+T0,raw,100,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03995680102466517
+T0,raw,100,5,005095,the persons is walking forward.,68,0.29411765933036804,0.008860756110516376
+T0,raw,100,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.013672576969196704
+T0,raw,100,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.022253660671277577
+T0,raw,100,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.01833189814351499
+T0,raw,100,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11093876574022943
+T0,raw,100,10,006353,a person uses sign language.,196,0.5306122303009033,0.0230837622159295
+T0,raw,100,11,008496,person is wading up paper towels,76,0.9473684430122375,0.01532030164465444
+T0,raw,100,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.011280373300740559
+T0,raw,100,13,011782,the person is doing knee squats,40,0.0,
+T0,raw,100,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.011736171297553274
+T0,raw,100,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.020000473658910778
+T0,raw,100,16,001426,a person walks back and forth,196,0.5510203838348389,0.015292538508624097
+T0,raw,100,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.008636793148859094
+T0,raw,100,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05495610529760597
+T0,raw,100,19,005876,person slides to the right.,180,0.9555555582046509,0.00877226292344181
+T0,raw,100,20,006834,a man shrugs both shoulders.,88,1.0,0.016040335063735256
+T0,raw,100,21,004792,a person stumbles backward without falling.,64,0.1875,0.024703689142673586
+T0,raw,100,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.022260898862441536
+T0,raw,100,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.01838138650127803
+T0,raw,100,24,005441,the man is jogging on the spot,104,1.0,0.036567226388097666
+T0,raw,100,25,000510,the person is moving something.,88,0.9090909361839294,0.009257114921638276
+T0,raw,100,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.028042152385281835
+T0,raw,100,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.03562781823484329
+T0,raw,100,28,004152,a person picking up something heavy,192,0.1041666641831398,0.020826563720765988
+T0,raw,100,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.027170680040521925
+T0,raw,100,30,012136,walking forward and then back.,112,0.0714285746216774,0.05473829479160486
+T0,raw,100,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.027192680441937858
+T0,raw,100,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.019340712770372193
+T0,raw,100,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.010825579053583652
+T0,raw,100,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.004348410588863772
+T0,raw,100,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.013425161138863922
+T0,raw,100,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.03671915176528273
+T0,raw,100,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01317456555105829
+T0,raw,100,38,006230,the man is moving something to the left,196,0.7551020383834839,0.00922128545563602
+T0,raw,100,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004352340546574851
+T0,raw,100,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06742989779255974
+T0,raw,100,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.011248572797285306
+T0,raw,100,42,007558,a person claps their hands together.,60,0.0,
+T0,raw,100,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.026144862461023877
+T0,raw,100,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.062403646678923945
+T0,raw,100,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.01472643354853582
+T0,raw,100,46,009055,the person is doing a fat kick lunge,152,1.0,0.03901061980803589
+T0,raw,100,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.007162850786698982
+T0,raw,100,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.01840461486278159
+T0,raw,100,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.007315201501114643
+T0,raw,100,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.03020941174393308
+T0,raw,100,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.028991917483855358
+T0,raw,100,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.0168546699838771
+T0,raw,100,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.041806827359323506
+T0,raw,100,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.004903529012517538
+T0,raw,100,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0016462466883240268
+T0,raw,100,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.011029651761873538
+T0,raw,100,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.03941311753617905
+T0,raw,100,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.020322880555301837
+T0,raw,100,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.030698982663226262
+T0,raw,100,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06750912792085728
+T0,raw,100,61,006504,a person throws something with their right arm.,64,0.3125,0.027574302881839687
+T0,raw,100,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05461194839280443
+T0,raw,100,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05071158945839728
+T0,ema,100,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.03419829676628675
+T0,ema,100,1,012808,someone is stretching out their core,196,0.8571428656578064,0.026313596760636365
+T0,ema,100,2,013022,a man is executing salsa dance steps.,136,1.0,0.04795997869726253
+T0,ema,100,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.031165386356999236
+T0,ema,100,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.04385508262129332
+T0,ema,100,5,005095,the persons is walking forward.,68,0.29411765933036804,0.01790867234412872
+T0,ema,100,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.03657339302256279
+T0,ema,100,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.033939123672584975
+T0,ema,100,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.020952439634129405
+T0,ema,100,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11603351288135855
+T0,ema,100,10,006353,a person uses sign language.,196,0.5306122303009033,0.03949863406733829
+T0,ema,100,11,008496,person is wading up paper towels,76,0.9473684430122375,0.034632122592989215
+T0,ema,100,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.02081669007395359
+T0,ema,100,13,011782,the person is doing knee squats,40,0.0,
+T0,ema,100,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.018142260780643064
+T0,ema,100,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.030688210582100413
+T0,ema,100,16,001426,a person walks back and forth,196,0.5510203838348389,0.02276353932858102
+T0,ema,100,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.018839798391430424
+T0,ema,100,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05713675971959934
+T0,ema,100,19,005876,person slides to the right.,180,0.9555555582046509,0.024304641835104036
+T0,ema,100,20,006834,a man shrugs both shoulders.,88,1.0,0.026917504488127717
+T0,ema,100,21,004792,a person stumbles backward without falling.,64,0.1875,0.030358456840379706
+T0,ema,100,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.041956190466104694
+T0,ema,100,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.030098208180379515
+T0,ema,100,24,005441,the man is jogging on the spot,104,1.0,0.043780613432283226
+T0,ema,100,25,000510,the person is moving something.,88,0.9090909361839294,0.016288644157384624
+T0,ema,100,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03422748870666363
+T0,ema,100,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.039915221849184945
+T0,ema,100,28,004152,a person picking up something heavy,192,0.1041666641831398,0.02493165029118245
+T0,ema,100,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.03020417261457722
+T0,ema,100,30,012136,walking forward and then back.,112,0.0714285746216774,0.08330862224829616
+T0,ema,100,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.030245745318867333
+T0,ema,100,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.02499456403408355
+T0,ema,100,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.016939021980413277
+T0,ema,100,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.010389120525724138
+T0,ema,100,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.022256726515311846
+T0,ema,100,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.06446281998008392
+T0,ema,100,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.016937355813297472
+T0,ema,100,38,006230,the man is moving something to the left,196,0.7551020383834839,0.025982879134898138
+T0,ema,100,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.007236601515614893
+T0,ema,100,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.0762841046685935
+T0,ema,100,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.018378869622409866
+T0,ema,100,42,007558,a person claps their hands together.,60,0.0,
+T0,ema,100,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.030631983239667687
+T0,ema,100,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07049694294606265
+T0,ema,100,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.02150291333221373
+T0,ema,100,46,009055,the person is doing a fat kick lunge,152,1.0,0.044652432910879725
+T0,ema,100,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.008263665874892467
+T0,ema,100,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.02662979719060582
+T0,ema,100,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.01783137812193066
+T0,ema,100,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.03556708487386376
+T0,ema,100,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.03537132994720293
+T0,ema,100,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.022412773751057102
+T0,ema,100,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05267217709342731
+T0,ema,100,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.011868846024299273
+T0,ema,100,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0038176157904672436
+T0,ema,100,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.038320612671554954
+T0,ema,100,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.050800102402623955
+T0,ema,100,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.03252648165406364
+T0,ema,100,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.05527291885250128
+T0,ema,100,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.0753353885809247
+T0,ema,100,61,006504,a person throws something with their right arm.,64,0.3125,0.03787469642120413
+T0,ema,100,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.06018741756647812
+T0,ema,100,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05641143387446333
+T1,raw,100,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.018122973443799612
+T1,raw,100,1,012808,someone is stretching out their core,196,0.8571428656578064,0.017263699057019993
+T1,raw,100,2,013022,a man is executing salsa dance steps.,136,1.0,0.03983174189702635
+T1,raw,100,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.01983934273970511
+T1,raw,100,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03991583327808405
+T1,raw,100,5,005095,the persons is walking forward.,68,0.29411765933036804,0.011513823366112775
+T1,raw,100,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.014379491350529646
+T1,raw,100,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.022560999575436527
+T1,raw,100,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.019405781757086515
+T1,raw,100,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11059809987864355
+T1,raw,100,10,006353,a person uses sign language.,196,0.5306122303009033,0.023836325693292356
+T1,raw,100,11,008496,person is wading up paper towels,76,0.9473684430122375,0.015461233716956081
+T1,raw,100,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.01204896090227218
+T1,raw,100,13,011782,the person is doing knee squats,40,0.0,
+T1,raw,100,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.011643558021905146
+T1,raw,100,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.02035585383533831
+T1,raw,100,16,001426,a person walks back and forth,196,0.5510203838348389,0.015795861176835995
+T1,raw,100,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.008969908317764445
+T1,raw,100,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05501271692836391
+T1,raw,100,19,005876,person slides to the right.,180,0.9555555582046509,0.009077142665435446
+T1,raw,100,20,006834,a man shrugs both shoulders.,88,1.0,0.016194963581008116
+T1,raw,100,21,004792,a person stumbles backward without falling.,64,0.1875,0.02640073205232814
+T1,raw,100,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.026277522985158914
+T1,raw,100,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.01839653251336131
+T1,raw,100,24,005441,the man is jogging on the spot,104,1.0,0.03678258304297252
+T1,raw,100,25,000510,the person is moving something.,88,0.9090909361839294,0.009295428706354868
+T1,raw,100,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.028148871153872837
+T1,raw,100,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.03567208174354164
+T1,raw,100,28,004152,a person picking up something heavy,192,0.1041666641831398,0.01772547160580871
+T1,raw,100,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.027461263414856198
+T1,raw,100,30,012136,walking forward and then back.,112,0.0714285746216774,0.05718089425499784
+T1,raw,100,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.027106633755045968
+T1,raw,100,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.019516094266994816
+T1,raw,100,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.010767863762178904
+T1,raw,100,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.006249325579119613
+T1,raw,100,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.013629075722699207
+T1,raw,100,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.037802896677425854
+T1,raw,100,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01329957243017686
+T1,raw,100,38,006230,the man is moving something to the left,196,0.7551020383834839,0.009595671822722038
+T1,raw,100,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004520958201510439
+T1,raw,100,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06749863802591184
+T1,raw,100,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.011450430509171383
+T1,raw,100,42,007558,a person claps their hands together.,60,0.0,
+T1,raw,100,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.026615483909154136
+T1,raw,100,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.062264734769254274
+T1,raw,100,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.014923415926958634
+T1,raw,100,46,009055,the person is doing a fat kick lunge,152,1.0,0.03903428054955408
+T1,raw,100,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.007534227530413773
+T1,raw,100,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.01867341218553056
+T1,raw,100,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.0073242225656334385
+T1,raw,100,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.03175462193956429
+T1,raw,100,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.028963244318568268
+T1,raw,100,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.016884428611228942
+T1,raw,100,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.04424401487403884
+T1,raw,100,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.005451645834546071
+T1,raw,100,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0025338979030493647
+T1,raw,100,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.013890262945324139
+T1,raw,100,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.039973935338915405
+T1,raw,100,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.02076997403034641
+T1,raw,100,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.03099558072891442
+T1,raw,100,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06848816348883702
+T1,raw,100,61,006504,a person throws something with their right arm.,64,0.3125,0.02818780771776801
+T1,raw,100,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05446065212732799
+T1,raw,100,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05091701540383857
+T1,ema,100,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.03799715610754598
+T1,ema,100,1,012808,someone is stretching out their core,196,0.8571428656578064,0.02730580158612654
+T1,ema,100,2,013022,a man is executing salsa dance steps.,136,1.0,0.04852625807587388
+T1,ema,100,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.031843361634420704
+T1,ema,100,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.04443406337314455
+T1,ema,100,5,005095,the persons is walking forward.,68,0.29411765933036804,0.019359487565452582
+T1,ema,100,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.0392783942664691
+T1,ema,100,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.0347257932913889
+T1,ema,100,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.021535573760047555
+T1,ema,100,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11620947488495403
+T1,ema,100,10,006353,a person uses sign language.,196,0.5306122303009033,0.041928086970563945
+T1,ema,100,11,008496,person is wading up paper towels,76,0.9473684430122375,0.03612053366032342
+T1,ema,100,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.021754262100495744
+T1,ema,100,13,011782,the person is doing knee squats,40,0.0,
+T1,ema,100,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.018850459062377922
+T1,ema,100,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.031642686278102794
+T1,ema,100,16,001426,a person walks back and forth,196,0.5510203838348389,0.02378859715773379
+T1,ema,100,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.01938531217630144
+T1,ema,100,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.057336282476561404
+T1,ema,100,19,005876,person slides to the right.,180,0.9555555582046509,0.02550415827785358
+T1,ema,100,20,006834,a man shrugs both shoulders.,88,1.0,0.027557731819342735
+T1,ema,100,21,004792,a person stumbles backward without falling.,64,0.1875,0.031214160400850233
+T1,ema,100,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.044943204535532764
+T1,ema,100,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.030946624588159465
+T1,ema,100,24,005441,the man is jogging on the spot,104,1.0,0.04411885758792358
+T1,ema,100,25,000510,the person is moving something.,88,0.9090909361839294,0.016673708544067266
+T1,ema,100,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.03509077091829597
+T1,ema,100,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.040268495710051866
+T1,ema,100,28,004152,a person picking up something heavy,192,0.1041666641831398,0.02740819829796237
+T1,ema,100,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.03050101176617121
+T1,ema,100,30,012136,walking forward and then back.,112,0.0714285746216774,0.0873881725819956
+T1,ema,100,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.03084594932415012
+T1,ema,100,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.02525762423363176
+T1,ema,100,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.01789351203264874
+T1,ema,100,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.011525589811390092
+T1,ema,100,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.022962601209943194
+T1,ema,100,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.0679387367377381
+T1,ema,100,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01732654911354205
+T1,ema,100,38,006230,the man is moving something to the left,196,0.7551020383834839,0.027411972415442555
+T1,ema,100,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.007697649223359804
+T1,ema,100,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07682579148968216
+T1,ema,100,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.019255157792144928
+T1,ema,100,42,007558,a person claps their hands together.,60,0.0,
+T1,ema,100,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.030880308803280816
+T1,ema,100,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.07088764178616676
+T1,ema,100,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.02187809269250595
+T1,ema,100,46,009055,the person is doing a fat kick lunge,152,1.0,0.04499211686590187
+T1,ema,100,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.008498029199472512
+T1,ema,100,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.02705808880611065
+T1,ema,100,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.018208036336773148
+T1,ema,100,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.03630829369632755
+T1,ema,100,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.035699826826125804
+T1,ema,100,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.022839993959496496
+T1,ema,100,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.05431799535108439
+T1,ema,100,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.012646170674997848
+T1,ema,100,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.004203827628771251
+T1,ema,100,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.04173167311785164
+T1,ema,100,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.05215307595420294
+T1,ema,100,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.03348297028021209
+T1,ema,100,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.056856265975840065
+T1,ema,100,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07649921762958911
+T1,ema,100,61,006504,a person throws something with their right arm.,64,0.3125,0.038888846118061336
+T1,ema,100,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.060470584455505676
+T1,ema,100,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05674328465643834
+T0,raw,300,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.00959774419243331
+T0,raw,300,1,012808,someone is stretching out their core,196,0.8571428656578064,0.016483166073937485
+T0,raw,300,2,013022,a man is executing salsa dance steps.,136,1.0,0.038919107107229886
+T0,raw,300,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.018990004251384602
+T0,raw,300,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03772129797407369
+T0,raw,300,5,005095,the persons is walking forward.,68,0.29411765933036804,0.008602755356696435
+T0,raw,300,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.013353549522649059
+T0,raw,300,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.021808691041325462
+T0,raw,300,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.018259595381096005
+T0,raw,300,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.10966376313785986
+T0,raw,300,10,006353,a person uses sign language.,196,0.5306122303009033,0.022133748355722325
+T0,raw,300,11,008496,person is wading up paper towels,76,0.9473684430122375,0.014859131760709311
+T0,raw,300,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.010832199080499722
+T0,raw,300,13,011782,the person is doing knee squats,40,0.0,
+T0,raw,300,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.010937773838052705
+T0,raw,300,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.01829391734702911
+T0,raw,300,16,001426,a person walks back and forth,196,0.5510203838348389,0.014571555233959333
+T0,raw,300,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.008315891114438676
+T0,raw,300,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05445638999767003
+T0,raw,300,19,005876,person slides to the right.,180,0.9555555582046509,0.00831453404858029
+T0,raw,300,20,006834,a man shrugs both shoulders.,88,1.0,0.015716126688031098
+T0,raw,300,21,004792,a person stumbles backward without falling.,64,0.1875,0.023892302514771774
+T0,raw,300,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.021722351315474953
+T0,raw,300,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.01737146063514956
+T0,raw,300,24,005441,the man is jogging on the spot,104,1.0,0.03627523777910168
+T0,raw,300,25,000510,the person is moving something.,88,0.9090909361839294,0.008176298548278282
+T0,raw,300,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.026593040954579802
+T0,raw,300,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.03523132823556807
+T0,raw,300,28,004152,a person picking up something heavy,192,0.1041666641831398,0.013783536296978127
+T0,raw,300,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.026470254027682695
+T0,raw,300,30,012136,walking forward and then back.,112,0.0714285746216774,0.053303421307646204
+T0,raw,300,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.026426864640877915
+T0,raw,300,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.01911233516458803
+T0,raw,300,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.008024156787167372
+T0,raw,300,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.004144254000129877
+T0,raw,300,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.013169011224339269
+T0,raw,300,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.0354212050648736
+T0,raw,300,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.012573039660700098
+T0,raw,300,38,006230,the man is moving something to the left,196,0.7551020383834839,0.008771955694101052
+T0,raw,300,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004317756462796751
+T0,raw,300,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.0661830314512675
+T0,raw,300,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.010893511107724407
+T0,raw,300,42,007558,a person claps their hands together.,60,0.0,
+T0,raw,300,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.0255499161228272
+T0,raw,300,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06176844495133323
+T0,raw,300,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.014415858778167083
+T0,raw,300,46,009055,the person is doing a fat kick lunge,152,1.0,0.03825007601661032
+T0,raw,300,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.00706824058033817
+T0,raw,300,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.017648504082973554
+T0,raw,300,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.0067570360734963385
+T0,raw,300,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.029496216218500525
+T0,raw,300,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.02850342680005966
+T0,raw,300,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.016521399459452368
+T0,raw,300,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.04069321836504969
+T0,raw,300,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.0044017202511895444
+T0,raw,300,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0015861163774388842
+T0,raw,300,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.010318991285203083
+T0,raw,300,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.038093823470388026
+T0,raw,300,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.020024630747918437
+T0,raw,300,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.027175373453751997
+T0,raw,300,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06681348821803113
+T0,raw,300,61,006504,a person throws something with their right arm.,64,0.3125,0.027342653497180437
+T0,raw,300,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05368097890839082
+T0,raw,300,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.04999198873330433
+T0,ema,300,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.015695266803959385
+T0,ema,300,1,012808,someone is stretching out their core,196,0.8571428656578064,0.017966505301523113
+T0,ema,300,2,013022,a man is executing salsa dance steps.,136,1.0,0.04119700572354144
+T0,ema,300,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.022388305352488595
+T0,ema,300,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03964873395818506
+T0,ema,300,5,005095,the persons is walking forward.,68,0.29411765933036804,0.010742296764510684
+T0,ema,300,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.01758528029848308
+T0,ema,300,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.02415558024383012
+T0,ema,300,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.018739582737907767
+T0,ema,300,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11209318237592925
+T0,ema,300,10,006353,a person uses sign language.,196,0.5306122303009033,0.025561456537616323
+T0,ema,300,11,008496,person is wading up paper towels,76,0.9473684430122375,0.018573756548095035
+T0,ema,300,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.013070786034542394
+T0,ema,300,13,011782,the person is doing knee squats,40,0.0,
+T0,ema,300,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.012602770130237891
+T0,ema,300,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.021139359849736427
+T0,ema,300,16,001426,a person walks back and forth,196,0.5510203838348389,0.01624858183196112
+T0,ema,300,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.010548898181999297
+T0,ema,300,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.055335267577382705
+T0,ema,300,19,005876,person slides to the right.,180,0.9555555582046509,0.011648825523014578
+T0,ema,300,20,006834,a man shrugs both shoulders.,88,1.0,0.018079429294051475
+T0,ema,300,21,004792,a person stumbles backward without falling.,64,0.1875,0.025921643933543237
+T0,ema,300,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.026421980976617004
+T0,ema,300,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.020830701389422758
+T0,ema,300,24,005441,the man is jogging on the spot,104,1.0,0.03788210198259689
+T0,ema,300,25,000510,the person is moving something.,88,0.9090909361839294,0.010951910713993129
+T0,ema,300,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.028640324779013508
+T0,ema,300,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.036291823674901025
+T0,ema,300,28,004152,a person picking up something heavy,192,0.1041666641831398,0.01711333348066546
+T0,ema,300,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.02741046758357599
+T0,ema,300,30,012136,walking forward and then back.,112,0.0714285746216774,0.06060616620743531
+T0,ema,300,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.027167542246248698
+T0,ema,300,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.020302274440155088
+T0,ema,300,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.010093938021086882
+T0,ema,300,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.0055299046645814086
+T0,ema,300,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.01499717881449071
+T0,ema,300,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.0419207876099487
+T0,ema,300,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.013546793495801726
+T0,ema,300,38,006230,the man is moving something to the left,196,0.7551020383834839,0.011953488973066103
+T0,ema,300,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004750401548335503
+T0,ema,300,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06950514574467283
+T0,ema,300,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.012093323366570985
+T0,ema,300,42,007558,a person claps their hands together.,60,0.0,
+T0,ema,300,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.026424242827033595
+T0,ema,300,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06409337860428163
+T0,ema,300,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.01613088650758852
+T0,ema,300,46,009055,the person is doing a fat kick lunge,152,1.0,0.0399651679851415
+T0,ema,300,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.007322559085878311
+T0,ema,300,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.019612037384887322
+T0,ema,300,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.00928691736332136
+T0,ema,300,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.031429003926115744
+T0,ema,300,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.030316961505841972
+T0,ema,300,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.017940578856359933
+T0,ema,300,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.04381665272740065
+T0,ema,300,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.006465998610656243
+T0,ema,300,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.002162475007935427
+T0,ema,300,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.015843141204868516
+T0,ema,300,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.041487442442679635
+T0,ema,300,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.02244290456552075
+T0,ema,300,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.03526739755499067
+T0,ema,300,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06882478225224986
+T0,ema,300,61,006504,a person throws something with their right arm.,64,0.3125,0.02987295965285739
+T0,ema,300,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05556270696884578
+T0,ema,300,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05133196055844855
+T1,raw,300,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.009664752994770728
+T1,raw,300,1,012808,someone is stretching out their core,196,0.8571428656578064,0.016720575702579697
+T1,raw,300,2,013022,a man is executing salsa dance steps.,136,1.0,0.03907798686165787
+T1,raw,300,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.01913152404410104
+T1,raw,300,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03785553640222674
+T1,raw,300,5,005095,the persons is walking forward.,68,0.29411765933036804,0.008598390784754883
+T1,raw,300,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.013654654097455718
+T1,raw,300,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.021969675553961236
+T1,raw,300,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.018502860912121832
+T1,raw,300,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.10964329136277229
+T1,raw,300,10,006353,a person uses sign language.,196,0.5306122303009033,0.021968412460969724
+T1,raw,300,11,008496,person is wading up paper towels,76,0.9473684430122375,0.014900974119882449
+T1,raw,300,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.011099473726503536
+T1,raw,300,13,011782,the person is doing knee squats,40,0.0,
+T1,raw,300,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.011186086755025406
+T1,raw,300,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.01867911879535792
+T1,raw,300,16,001426,a person walks back and forth,196,0.5510203838348389,0.01454551125870138
+T1,raw,300,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.008424565626854827
+T1,raw,300,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05465695818773903
+T1,raw,300,19,005876,person slides to the right.,180,0.9555555582046509,0.00853194271541386
+T1,raw,300,20,006834,a man shrugs both shoulders.,88,1.0,0.015718728297956244
+T1,raw,300,21,004792,a person stumbles backward without falling.,64,0.1875,0.024476191831733256
+T1,raw,300,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.021928989143513416
+T1,raw,300,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.01752602411888802
+T1,raw,300,24,005441,the man is jogging on the spot,104,1.0,0.03626983991853194
+T1,raw,300,25,000510,the person is moving something.,88,0.9090909361839294,0.008380060099807452
+T1,raw,300,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.02672534252469045
+T1,raw,300,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.03553405554521305
+T1,raw,300,28,004152,a person picking up something heavy,192,0.1041666641831398,0.016924452776584074
+T1,raw,300,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.02656607280683553
+T1,raw,300,30,012136,walking forward and then back.,112,0.0714285746216774,0.05510426122054923
+T1,raw,300,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.026797424575656457
+T1,raw,300,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.0191434189099103
+T1,raw,300,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.008706073075218763
+T1,raw,300,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.004129676992306486
+T1,raw,300,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.013261146998334689
+T1,raw,300,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.03399528694111117
+T1,raw,300,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01297688298914831
+T1,raw,300,38,006230,the man is moving something to the left,196,0.7551020383834839,0.008821620964374381
+T1,raw,300,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004395643170482799
+T1,raw,300,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06629857091659991
+T1,raw,300,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.010999557448599262
+T1,raw,300,42,007558,a person claps their hands together.,60,0.0,
+T1,raw,300,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.025402057820277452
+T1,raw,300,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06167055312998484
+T1,raw,300,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.014607013402357032
+T1,raw,300,46,009055,the person is doing a fat kick lunge,152,1.0,0.03826855549452471
+T1,raw,300,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.007157282259868225
+T1,raw,300,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.017619234423345544
+T1,raw,300,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.006900352333205875
+T1,raw,300,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.029718778522775127
+T1,raw,300,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.028540773705784925
+T1,raw,300,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.01664064950819011
+T1,raw,300,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.041211968595234794
+T1,raw,300,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.004496543655113783
+T1,raw,300,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0016479600089951418
+T1,raw,300,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.010687714543337279
+T1,raw,300,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.038674224467129155
+T1,raw,300,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.020214703606325202
+T1,raw,300,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.02875521895243259
+T1,raw,300,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06669463667094533
+T1,raw,300,61,006504,a person throws something with their right arm.,64,0.3125,0.0274170980846975
+T1,raw,300,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05367986198689323
+T1,raw,300,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.050093731503132385
+T1,ema,300,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.022313007476138107
+T1,ema,300,1,012808,someone is stretching out their core,196,0.8571428656578064,0.018718127065291072
+T1,ema,300,2,013022,a man is executing salsa dance steps.,136,1.0,0.04161689224982932
+T1,ema,300,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.02317466036338769
+T1,ema,300,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.039823228417820225
+T1,ema,300,5,005095,the persons is walking forward.,68,0.29411765933036804,0.013265515202147072
+T1,ema,300,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.02040519707792127
+T1,ema,300,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.02470173495791197
+T1,ema,300,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.01976760837715119
+T1,ema,300,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.11212720966182133
+T1,ema,300,10,006353,a person uses sign language.,196,0.5306122303009033,0.028219498172312833
+T1,ema,300,11,008496,person is wading up paper towels,76,0.9473684430122375,0.01954155327348417
+T1,ema,300,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.014164536833876891
+T1,ema,300,13,011782,the person is doing knee squats,40,0.0,
+T1,ema,300,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.01328618215008576
+T1,ema,300,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.02185080982096559
+T1,ema,300,16,001426,a person walks back and forth,196,0.5510203838348389,0.01720686917326896
+T1,ema,300,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.010892213731818225
+T1,ema,300,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05551294493385025
+T1,ema,300,19,005876,person slides to the right.,180,0.9555555582046509,0.012521098570877532
+T1,ema,300,20,006834,a man shrugs both shoulders.,88,1.0,0.01843383660905767
+T1,ema,300,21,004792,a person stumbles backward without falling.,64,0.1875,0.027624398144325824
+T1,ema,300,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.031203989323633625
+T1,ema,300,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.0216651204331356
+T1,ema,300,24,005441,the man is jogging on the spot,104,1.0,0.03810123822278491
+T1,ema,300,25,000510,the person is moving something.,88,0.9090909361839294,0.011255544987579923
+T1,ema,300,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.029390487700912935
+T1,ema,300,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.03666485009330245
+T1,ema,300,28,004152,a person picking up something heavy,192,0.1041666641831398,0.01984681094691041
+T1,ema,300,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.027688094296192158
+T1,ema,300,30,012136,walking forward and then back.,112,0.0714285746216774,0.06604261534084799
+T1,ema,300,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.027824431282939398
+T1,ema,300,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.020437266591064446
+T1,ema,300,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.010697577404297429
+T1,ema,300,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.007359043420001399
+T1,ema,300,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.015816144021300715
+T1,ema,300,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.044741913788837136
+T1,ema,300,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.014068351335611493
+T1,ema,300,38,006230,the man is moving something to the left,196,0.7551020383834839,0.013116573755453559
+T1,ema,300,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.005245979251526478
+T1,ema,300,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.07021681889843118
+T1,ema,300,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.01281123512103477
+T1,ema,300,42,007558,a person claps their hands together.,60,0.0,
+T1,ema,300,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.026478988708807567
+T1,ema,300,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06428985369437178
+T1,ema,300,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.016427746203823645
+T1,ema,300,46,009055,the person is doing a fat kick lunge,152,1.0,0.04028187625015945
+T1,ema,300,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.007710959453106625
+T1,ema,300,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.019830732593432838
+T1,ema,300,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.009677539180756867
+T1,ema,300,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.032835684626082766
+T1,ema,300,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.030596238348733366
+T1,ema,300,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.01834659701344208
+T1,ema,300,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.04654585821117507
+T1,ema,300,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.007441177598957438
+T1,ema,300,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0028775263963325415
+T1,ema,300,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.02034678321820138
+T1,ema,300,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.04312696293420921
+T1,ema,300,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.02346725569929861
+T1,ema,300,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.03660968054049994
+T1,ema,300,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.07029352127938182
+T1,ema,300,61,006504,a person throws something with their right arm.,64,0.3125,0.031132779608742566
+T1,ema,300,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05573982328354285
+T1,ema,300,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.05154611684438931
+T0,raw,1000,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.006793403294674742
+T0,raw,1000,1,012808,someone is stretching out their core,196,0.8571428656578064,0.015318660768744372
+T0,raw,1000,2,013022,a man is executing salsa dance steps.,136,1.0,0.038389435047279485
+T0,raw,1000,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.01814986082267158
+T0,raw,1000,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03495250224492535
+T0,raw,1000,5,005095,the persons is walking forward.,68,0.29411765933036804,0.008131090935421526
+T0,raw,1000,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.012747438263164334
+T0,raw,1000,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.021203633098361194
+T0,raw,1000,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.017608186695724726
+T0,raw,1000,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.10838975169684772
+T0,raw,1000,10,006353,a person uses sign language.,196,0.5306122303009033,0.018790346714957613
+T0,raw,1000,11,008496,person is wading up paper towels,76,0.9473684430122375,0.013443088797935666
+T0,raw,1000,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.010441663113934655
+T0,raw,1000,13,011782,the person is doing knee squats,40,0.0,
+T0,raw,1000,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.010389162206942833
+T0,raw,1000,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.017576647622239473
+T0,raw,1000,16,001426,a person walks back and forth,196,0.5510203838348389,0.013151711952256543
+T0,raw,1000,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.007790437146791697
+T0,raw,1000,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05358104247560342
+T0,raw,1000,19,005876,person slides to the right.,180,0.9555555582046509,0.007672146643651717
+T0,raw,1000,20,006834,a man shrugs both shoulders.,88,1.0,0.015487614491989503
+T0,raw,1000,21,004792,a person stumbles backward without falling.,64,0.1875,0.023553107627473462
+T0,raw,1000,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.021321153503170837
+T0,raw,1000,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.015990498063092672
+T0,raw,1000,24,005441,the man is jogging on the spot,104,1.0,0.03563553145256894
+T0,raw,1000,25,000510,the person is moving something.,88,0.9090909361839294,0.006695920625179497
+T0,raw,1000,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.024052648126070702
+T0,raw,1000,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.034165869358616874
+T0,raw,1000,28,004152,a person picking up something heavy,192,0.1041666641831398,0.011516771820970462
+T0,raw,1000,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.025575863663107157
+T0,raw,1000,30,012136,walking forward and then back.,112,0.0714285746216774,0.05122113566903863
+T0,raw,1000,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.02573971611491288
+T0,raw,1000,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.01862696413017299
+T0,raw,1000,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.006616579592125216
+T0,raw,1000,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.0035418815390585224
+T0,raw,1000,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.012646739731472303
+T0,raw,1000,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.02949060211681677
+T0,raw,1000,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.011153238236537228
+T0,raw,1000,38,006230,the man is moving something to the left,196,0.7551020383834839,0.008362136805427892
+T0,raw,1000,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004235888776975116
+T0,raw,1000,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06581759820401203
+T0,raw,1000,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.01041174711681947
+T0,raw,1000,42,007558,a person claps their hands together.,60,0.0,
+T0,raw,1000,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.024326979351826594
+T0,raw,1000,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06118714934801778
+T0,raw,1000,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.013871023632652526
+T0,raw,1000,46,009055,the person is doing a fat kick lunge,152,1.0,0.037414948726923046
+T0,raw,1000,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.006698046044220973
+T0,raw,1000,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.01688377284603009
+T0,raw,1000,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.006484016143859763
+T0,raw,1000,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.028952561883422524
+T0,raw,1000,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.028146715046301674
+T0,raw,1000,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.01643552776749857
+T0,raw,1000,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.039686126219748985
+T0,raw,1000,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.004092460650281282
+T0,raw,1000,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0015317504094127798
+T0,raw,1000,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.009343005375058056
+T0,raw,1000,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.037067035387610366
+T0,raw,1000,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.019294621964062182
+T0,raw,1000,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.025373613317798218
+T0,raw,1000,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06561771283691087
+T0,raw,1000,61,006504,a person throws something with their right arm.,64,0.3125,0.026550926267009344
+T0,raw,1000,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05286931552682685
+T0,raw,1000,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.04938464698476464
+T0,ema,1000,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.007287561285920674
+T0,ema,1000,1,012808,someone is stretching out their core,196,0.8571428656578064,0.01548389765849563
+T0,ema,1000,2,013022,a man is executing salsa dance steps.,136,1.0,0.03844222729083627
+T0,ema,1000,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.01831823563940776
+T0,ema,1000,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.035022272333712
+T0,ema,1000,5,005095,the persons is walking forward.,68,0.29411765933036804,0.00816926608531503
+T0,ema,1000,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.012864529517066651
+T0,ema,1000,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.02125922013671465
+T0,ema,1000,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.017694046371616423
+T0,ema,1000,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.10853864219825482
+T0,ema,1000,10,006353,a person uses sign language.,196,0.5306122303009033,0.019014143848975297
+T0,ema,1000,11,008496,person is wading up paper towels,76,0.9473684430122375,0.013616757234053188
+T0,ema,1000,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.010527272084332115
+T0,ema,1000,13,011782,the person is doing knee squats,40,0.0,
+T0,ema,1000,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.010436577654218127
+T0,ema,1000,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.017670561623210807
+T0,ema,1000,16,001426,a person walks back and forth,196,0.5510203838348389,0.013310604236890126
+T0,ema,1000,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.007906945566578037
+T0,ema,1000,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05368276681890295
+T0,ema,1000,19,005876,person slides to the right.,180,0.9555555582046509,0.007774209674375185
+T0,ema,1000,20,006834,a man shrugs both shoulders.,88,1.0,0.015541432045459012
+T0,ema,1000,21,004792,a person stumbles backward without falling.,64,0.1875,0.023612945036196226
+T0,ema,1000,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.021449723401019583
+T0,ema,1000,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.016225879003741284
+T0,ema,1000,24,005441,the man is jogging on the spot,104,1.0,0.03577457106495366
+T0,ema,1000,25,000510,the person is moving something.,88,0.9090909361839294,0.006945630756399623
+T0,ema,1000,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.02414654051813892
+T0,ema,1000,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.034279985027751536
+T0,ema,1000,28,004152,a person picking up something heavy,192,0.1041666641831398,0.011569973845689674
+T0,ema,1000,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.025735996927717164
+T0,ema,1000,30,012136,walking forward and then back.,112,0.0714285746216774,0.05182881768268999
+T0,ema,1000,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.02583678855206437
+T0,ema,1000,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.018750092204754765
+T0,ema,1000,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.006684024263663827
+T0,ema,1000,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.0036853890840575334
+T0,ema,1000,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.012660409506248757
+T0,ema,1000,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.030313482701886742
+T0,ema,1000,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.011298389250961398
+T0,ema,1000,38,006230,the man is moving something to the left,196,0.7551020383834839,0.008236456764525673
+T0,ema,1000,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004239428077312368
+T0,ema,1000,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06586681100113007
+T0,ema,1000,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.010428177746405254
+T0,ema,1000,42,007558,a person claps their hands together.,60,0.0,
+T0,ema,1000,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.024567895062129235
+T0,ema,1000,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.061230016007041796
+T0,ema,1000,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.013930536903613497
+T0,ema,1000,46,009055,the person is doing a fat kick lunge,152,1.0,0.03756654570689103
+T0,ema,1000,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.006795480064283765
+T0,ema,1000,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.0169826698441154
+T0,ema,1000,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.006482470249415605
+T0,ema,1000,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.028999992152504008
+T0,ema,1000,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.028163525774521365
+T0,ema,1000,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.01643277577131812
+T0,ema,1000,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.039754791107043275
+T0,ema,1000,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.004153739811954438
+T0,ema,1000,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0015079902514116839
+T0,ema,1000,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.009406023148130771
+T0,ema,1000,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.03726620397995656
+T0,ema,1000,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.019540301941378856
+T0,ema,1000,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.02552780043313558
+T0,ema,1000,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06587642904014501
+T0,ema,1000,61,006504,a person throws something with their right arm.,64,0.3125,0.026603733915544582
+T0,ema,1000,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05303592897998106
+T0,ema,1000,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.04949923774635882
+T1,raw,1000,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.007277138208640584
+T1,raw,1000,1,012808,someone is stretching out their core,196,0.8571428656578064,0.015382985305352901
+T1,raw,1000,2,013022,a man is executing salsa dance steps.,136,1.0,0.03847228705137026
+T1,raw,1000,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.01813218411556907
+T1,raw,1000,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03526623060561424
+T1,raw,1000,5,005095,the persons is walking forward.,68,0.29411765933036804,0.008097418492980069
+T1,raw,1000,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.01303491900997709
+T1,raw,1000,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.021398296536105147
+T1,raw,1000,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.01789567107334733
+T1,raw,1000,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.10837689819607021
+T1,raw,1000,10,006353,a person uses sign language.,196,0.5306122303009033,0.01901806749314206
+T1,raw,1000,11,008496,person is wading up paper towels,76,0.9473684430122375,0.013221682799667178
+T1,raw,1000,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.010762250215576028
+T1,raw,1000,13,011782,the person is doing knee squats,40,0.0,
+T1,raw,1000,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.010484689335638765
+T1,raw,1000,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.017581076633297544
+T1,raw,1000,16,001426,a person walks back and forth,196,0.5510203838348389,0.01322023796779427
+T1,raw,1000,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.007747590227154433
+T1,raw,1000,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05366096270310144
+T1,raw,1000,19,005876,person slides to the right.,180,0.9555555582046509,0.007700333697315262
+T1,raw,1000,20,006834,a man shrugs both shoulders.,88,1.0,0.015523166361411066
+T1,raw,1000,21,004792,a person stumbles backward without falling.,64,0.1875,0.023788214338613518
+T1,raw,1000,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.021341936887135187
+T1,raw,1000,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.016343789838356316
+T1,raw,1000,24,005441,the man is jogging on the spot,104,1.0,0.03581503560991013
+T1,raw,1000,25,000510,the person is moving something.,88,0.9090909361839294,0.006542821941911825
+T1,raw,1000,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.024300933206588174
+T1,raw,1000,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.03466693287282396
+T1,raw,1000,28,004152,a person picking up something heavy,192,0.1041666641831398,0.012552398316620384
+T1,raw,1000,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.025532504205919983
+T1,raw,1000,30,012136,walking forward and then back.,112,0.0714285746216774,0.05161689289525384
+T1,raw,1000,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.02580538118476957
+T1,raw,1000,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.018847422986709716
+T1,raw,1000,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.0066370436301012355
+T1,raw,1000,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.0034743158430501353
+T1,raw,1000,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.012578647227536223
+T1,raw,1000,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.028571423285433814
+T1,raw,1000,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.01147680971605171
+T1,raw,1000,38,006230,the man is moving something to the left,196,0.7551020383834839,0.008296347591592191
+T1,raw,1000,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.004271131032169251
+T1,raw,1000,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.0659583349848011
+T1,raw,1000,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.010501453652864257
+T1,raw,1000,42,007558,a person claps their hands together.,60,0.0,
+T1,raw,1000,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.024516155789569893
+T1,raw,1000,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06108507357886101
+T1,raw,1000,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.013909316854499464
+T1,raw,1000,46,009055,the person is doing a fat kick lunge,152,1.0,0.03750803714530392
+T1,raw,1000,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.0068155335347910295
+T1,raw,1000,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.016788010974778445
+T1,raw,1000,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.006517374635526115
+T1,raw,1000,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.029109258571803697
+T1,raw,1000,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.02815767828627592
+T1,raw,1000,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.016572576125327032
+T1,raw,1000,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.040088624085001356
+T1,raw,1000,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.004231830180651741
+T1,raw,1000,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0015685426296840888
+T1,raw,1000,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.009496561200876386
+T1,raw,1000,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.03738094183452255
+T1,raw,1000,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.019850722986458486
+T1,raw,1000,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.025769043442121782
+T1,raw,1000,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06567875366863518
+T1,raw,1000,61,006504,a person throws something with their right arm.,64,0.3125,0.02668453765945742
+T1,raw,1000,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.05279822855141981
+T1,raw,1000,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.049428691830240845
+T1,ema,1000,0,012698,person has arms extended to side of body shoulder height then moves both hands into centre and holds together,192,0.0625,0.007996690923998054
+T1,ema,1000,1,012808,someone is stretching out their core,196,0.8571428656578064,0.015780397910237384
+T1,ema,1000,2,013022,a man is executing salsa dance steps.,136,1.0,0.038579373840227214
+T1,ema,1000,3,003172,"a person signals a travel violation, a double dribble violation, and then pretends to pick up and put something down twice.",196,0.9387755393981934,0.018398761430074483
+T1,ema,1000,4,008859,person  assumes a position  on the floor,180,0.8222222328186035,0.03528998346027456
+T1,ema,1000,5,005095,the persons is walking forward.,68,0.29411765933036804,0.008205559066846035
+T1,ema,1000,6,012044,someone slowly walks in a circle.,148,0.45945945382118225,0.013093967728898004
+T1,ema,1000,7,002345,man walks in place like on a treadmil,192,0.8958333134651184,0.02141547752144952
+T1,ema,1000,8,008039,this person sways back then forward as if to catch something.,52,0.07692307978868484,0.01792285731062293
+T1,ema,1000,9,006393,man quickly spins in clockwise circle while flailing his arms.,156,0.8205128312110901,0.10855743057254585
+T1,ema,1000,10,006353,a person uses sign language.,196,0.5306122303009033,0.019260190364058453
+T1,ema,1000,11,008496,person is wading up paper towels,76,0.9473684430122375,0.013788758346385698
+T1,ema,1000,12,006516,the person was drying his right arm.,196,0.6734693646430969,0.010740769426995415
+T1,ema,1000,13,011782,the person is doing knee squats,40,0.0,
+T1,ema,1000,14,E_001798,person carefully takes two steps backwards.,160,0.6499999761581421,0.010542414741743973
+T1,ema,1000,15,001798,person turns body slightly and moves backwards,160,0.949999988079071,0.017590952401023013
+T1,ema,1000,16,001426,a person walks back and forth,196,0.5510203838348389,0.013461270175968012
+T1,ema,1000,17,006016,the person pick some thing up and tilted it on its side.,180,1.0,0.007902732473747972
+T1,ema,1000,18,001874,a man moves his arms by his sides.,44,0.6363636255264282,0.05383694023164155
+T1,ema,1000,19,005876,person slides to the right.,180,0.9555555582046509,0.007920800777905834
+T1,ema,1000,20,006834,a man shrugs both shoulders.,88,1.0,0.015468123699644242
+T1,ema,1000,21,004792,a person stumbles backward without falling.,64,0.1875,0.023804159866510115
+T1,ema,1000,22,013926,"person takes something from a shelf, walks away with it, walks back and throws it",196,0.12244898080825806,0.021623154561287567
+T1,ema,1000,23,003470,person bends down and sits on there knees with body upright and hands off the ground,124,0.6451612710952759,0.01669497528400825
+T1,ema,1000,24,005441,the man is jogging on the spot,104,1.0,0.03598612546067251
+T1,ema,1000,25,000510,the person is moving something.,88,0.9090909361839294,0.0070240096565612475
+T1,ema,1000,26,005109,a person sits down on the ground then stands back up,196,0.6326530575752258,0.024378748816337566
+T1,ema,1000,27,013358,"a person begins in a t-pose, before reaching their right hand upwards and left down, they then swap to left arm up and right down",76,0.8421052694320679,0.034791964246323914
+T1,ema,1000,28,004152,a person picking up something heavy,192,0.1041666641831398,0.012814342421188485
+T1,ema,1000,29,012332,the man walks and picked up something from the ground place it in his place and walks back,160,0.925000011920929,0.025707884997049207
+T1,ema,1000,30,012136,walking forward and then back.,112,0.0714285746216774,0.05239863651513588
+T1,ema,1000,31,013212,person makes move to scratch left armpit with left arm before dancing with arms waving in 's' figure.,196,0.5306122303009033,0.025953077078016716
+T1,ema,1000,32,001297,"with his hands out in front of him, he steps forward and feels around the walls trying to find something.",192,1.0,0.01898413792446263
+T1,ema,1000,33,003229,a person walks forwards then stares down.,192,0.7083333134651184,0.006857699935340754
+T1,ema,1000,34,003621,person picks up objects an moves them.,196,0.10204081982374191,0.0036351423026644626
+T1,ema,1000,35,012065,person waves hands and arms in side out in front of them then right arm in front and then arms moving front to back,196,0.7755101919174194,0.012752086198145806
+T1,ema,1000,36,008433,"a person waves with left arm, then right arm",64,0.5625,0.02945329193769592
+T1,ema,1000,37,000803,"a person lifts up only their left arm above shoulder height, lowers their left arm and lifts up both arms above shoulder height, lowers both arms and then lifts as high as they can before bringing both arms back down to shoulder height.",100,0.5600000023841858,0.011751082594335978
+T1,ema,1000,38,006230,the man is moving something to the left,196,0.7551020383834839,0.008363753097050043
+T1,ema,1000,39,010018,the person is acting like a monkey.,196,0.3265306055545807,0.0043321615901277255
+T1,ema,1000,40,001742,"person appears to be tap dancing, then kicks steps to the left and then to the right.",92,0.6521739363670349,0.06599954999498246
+T1,ema,1000,41,004469,a person walks slowly in place without moving.,192,0.6666666865348816,0.010657033432039498
+T1,ema,1000,42,007558,a person claps their hands together.,60,0.0,
+T1,ema,1000,43,000783,a person walks slowly hunched over to the right.,192,1.0,0.02471939081859394
+T1,ema,1000,44,011622,"a person is leaping a few feet, turning direction, then leaping another few feet.",196,1.0,0.06118082599975739
+T1,ema,1000,45,012188,the person is walking and crossing his legs.,172,0.8139534592628479,0.01401115603377028
+T1,ema,1000,46,009055,the person is doing a fat kick lunge,152,1.0,0.03757053437000554
+T1,ema,1000,47,007732,"a person moves both arms straight in front, and bends them at the elbow",44,0.1818181872367859,0.006886896533615072
+T1,ema,1000,48,014273,this person walks to the left and picks something up from the floor.,196,1.0,0.016831398870301793
+T1,ema,1000,49,008539,"a person squatting slightly , then lifting both right and left arms above them.",172,0.8372092843055725,0.006528455743338984
+T1,ema,1000,50,C_009750,a person uses their arms like a trex.,196,0.22448979318141937,0.029273575911991593
+T1,ema,1000,51,009750,man moves quickly around in a funny way,192,0.9791666865348816,0.02824419929543473
+T1,ema,1000,52,013260,a person who is poised to walk takes an awkward step as he moves five steps forward.,64,0.625,0.016492715889398823
+T1,ema,1000,53,000645,man gets up from a sitting position.,196,0.08163265138864517,0.04042219907933031
+T1,ema,1000,54,014290,a person is stomping their right leg.,84,0.2380952388048172,0.00432464469486149
+T1,ema,1000,55,014112,moving arm up and down near chest.,196,0.020408162847161293,0.0015609226938977372
+T1,ema,1000,56,008576,a person is jumping with no enthusiasm.,108,0.29629629850387573,0.009742562879637262
+T1,ema,1000,57,007297,a person swings left arm in a windmill fashion; first clockwise then counter clockwise.,196,0.5918367505073547,0.03763608759116574
+T1,ema,1000,58,011751,a man walks in a circle with his arms swinging loosely at his side.,196,0.7142857313156128,0.019964884418420425
+T1,ema,1000,59,010162,a person slowly walked forward and grabbed something with right hand,168,0.8571428656578064,0.025987123379309196
+T1,ema,1000,60,G_006504,"from a standstill position, a person seems to make the motion of throwing a ball with their right hand.",56,0.5714285969734192,0.06595100880849714
+T1,ema,1000,61,006504,a person throws something with their right arm.,64,0.3125,0.02696733696429874
+T1,ema,1000,62,T_013804,a person raised the hands up and moved in every direction,196,0.9387755393981934,0.052972147984331495
+T1,ema,1000,63,013804,dancing link barathanatiyam on the floor.,196,0.9591836929321289,0.04951522472107714

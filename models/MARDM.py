@@ -198,12 +198,13 @@ class MARDM(nn.Module):
         # [replica, motion, original_time] explicitly; they never infer time
         # adjacency from compacted selected-token order.
         temporal_meta = None
+        selected_flat = sequence_mask.reshape(b * l).nonzero(as_tuple=True)[0]
+        selected_samples_for_details = torch.div(selected_flat, l, rounding_mode='floor')
         temporal_net = getattr(self.DiffMLPs, 'net', None)
         if (temporal_net is not None and len(getattr(temporal_net, 'temporal_adapters', {}))
                 and temporal_net.active_temporal_adapter is not None):
             adapter_name = temporal_net.active_temporal_adapter
-            selected_flat = sequence_mask.reshape(b * l).nonzero(as_tuple=True)[0]
-            selected_samples = torch.div(selected_flat, l, rounding_mode='floor')
+            selected_samples = selected_samples_for_details
             selected_positions = selected_flat.remainder(l)
             selected_count = selected_flat.numel()
             replicas = torch.arange(self.diffmlps_batch_mul, device=device).repeat_interleave(selected_count)
@@ -295,11 +296,16 @@ class MARDM(nn.Module):
                 "noisy_tokens": noisy_tokens,
                 "token_cond": z,
                 "token_t": token_t,
+                "diffusion_timesteps": getattr(self.DiffMLPs, 'last_training_timesteps', None),
+                "diffusion_token_losses": getattr(self.DiffMLPs, 'last_training_token_losses', None),
+                "selected_sample_ids_replicated": selected_samples_for_details.repeat(self.diffmlps_batch_mul),
+                "mask_fraction_per_sequence": sequence_mask.float().sum(dim=1) / non_pad_mask.float().sum(dim=1).clamp_min(1),
             }
         return loss
 
     def forward_with_CFG(self, latents, cond_vector, padding_mask, cfg=3, mask=None, force_mask=False, hard_pseudo_reorder=False,
-                         contact=None):
+                         contact=None, return_trace=False):
+        input_latents = latents
         if hard_pseudo_reorder:
             reorder_mask = mask.clone()
         else:
@@ -347,16 +353,40 @@ class MARDM(nn.Module):
                 'positions': positions,
             }
 
-        output = self.DiffMLPs.sample(mixed_logits, 1, cfg, temporal_meta=temporal_meta)
+        sample_kwargs = {}
+        if temporal_meta is not None:
+            sample_kwargs['temporal_meta'] = temporal_meta
+        if return_trace:
+            sample_kwargs['return_trace'] = True
+        sampled = self.DiffMLPs.sample(mixed_logits, 1, cfg, **sample_kwargs)
+        if return_trace:
+            output, token_trace = sampled
+        else:
+            output = sampled
+            token_trace = None
         if cfg != 1:
             scaled_logits, _ = output.chunk(2, dim=0)
         else:
             scaled_logits = output
         if mask is not None:
-            effective_batch = b if cfg == 1 else b // 2
+            effective_batch = latents.shape[0]
             latents = latents.reshape(effective_batch * l, self.ae_dim)
             latents[mask.reshape(effective_batch * l)] = scaled_logits
             scaled_logits = latents.reshape(effective_batch, l, self.ae_dim)
+
+        if return_trace:
+            effective_batch = input_latents.shape[0]
+            if mask is not None:
+                trace_sequences = []
+                for prediction in token_trace:
+                    if cfg != 1:
+                        prediction = prediction[:prediction.shape[0] // 2]
+                    full = input_latents.reshape(effective_batch * l, self.ae_dim).clone()
+                    full[mask.reshape(effective_batch * l)] = prediction
+                    trace_sequences.append(full.view(effective_batch, l, self.ae_dim))
+            else:
+                trace_sequences = [p.view(effective_batch, l, self.ae_dim) for p in token_trace]
+            return scaled_logits, trace_sequences
 
         return scaled_logits
     
@@ -372,6 +402,7 @@ class MARDM(nn.Module):
                  hard_pseudo_reorder=False,
                  geometry=None,
                  contact_states=None,
+                 return_trace=False,
                  ):
         device = next(self.parameters()).device
         l = max(m_lens)
@@ -397,6 +428,7 @@ class MARDM(nn.Module):
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros(b, l, self.ae_dim).to(device),
                           self.mask_latent.repeat(b, l, 1))
         masked_rand_schedule = torch.where(padding_mask, 1e5, torch.rand_like(padding_mask, dtype=torch.float))
+        generation_trace = []
 
         for timestep, steps_until_x0 in zip(torch.linspace(0, 1, timesteps, device=device), reversed(range(timesteps))):
             rand_mask_prob = cosine_schedule(timestep)
@@ -406,14 +438,22 @@ class MARDM(nn.Module):
             is_mask = (ranks < num_masked.unsqueeze(-1))
 
             latents = torch.where(is_mask.unsqueeze(-1), self.mask_latent.repeat(b, l, 1), latents)
-            logits = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
-                                                  cfg=cond_scale, mask=is_mask, force_mask=force_mask, hard_pseudo_reorder=hard_pseudo_reorder,
-                                                  contact=contact)
+            result = self.forward_with_CFG(latents, cond_vector=cond_vector, padding_mask=padding_mask,
+                                           cfg=cond_scale, mask=is_mask, force_mask=force_mask,
+                                           hard_pseudo_reorder=hard_pseudo_reorder, contact=contact,
+                                           return_trace=return_trace)
+            if return_trace:
+                logits, trace = result
+                generation_trace.append(trace)
+            else:
+                logits = result
             latents = torch.where(is_mask.unsqueeze(-1), logits, latents)
 
             masked_rand_schedule = masked_rand_schedule.masked_fill(~is_mask, 1e5)
 
         latents = torch.where(padding_mask.unsqueeze(-1), torch.zeros_like(latents), latents)
+        if return_trace:
+            return latents.permute(0,2,1), generation_trace
         return latents.permute(0,2,1)
 
     @torch.no_grad()
