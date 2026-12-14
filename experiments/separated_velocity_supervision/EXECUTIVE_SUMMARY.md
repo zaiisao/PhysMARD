@@ -1,0 +1,17 @@
+# Executive summary
+
+## Recommendation
+
+**Do not authorize a matched 1,000-update training pilot yet.** The decoder-level mechanism is plausible and passes the local P1 criterion, but the advantage did not transfer reliably to held-out shared denoiser updates. A fixed-reference B6 score improved after reversible updates, but this was accompanied by significant native epsilon-MSE degradation and no resolved improvement in independent held-out reconstruction metrics. The small P3 screen found changes close to zero or statistically unresolved. A training pilot should wait for a more convincing held-out parameter response that does not trade away the native objective.
+
+## Evidence by gate
+
+- **P1 — decoder response:** At a matched 2.5% latent-error budget, E and F reduced root and root-relative foot velocity RMSE compared with world-foot-only B on held-out source clusters. E increased world-foot velocity RMSE by about 0.00181 m/s versus B; F increased it by about 0.00054 m/s while retaining approximately 97.6% of B's world-foot improvement versus no correction. F also modestly improved whole-body position RMSE relative to B. Thus the hybrid geometry preserved most of the world-foot benefit while reducing component errors. Fixed-reference B6 preferred B: E and F had slightly worse B6 NLL than B, although each still improved over no correction. This is an objective trade-off, not a universal win.
+- **P2 — actual one-step parameter response:** Calibration-only reversible AdamW updates generalized poorly by independent reconstruction metrics: root, relative-foot, world-foot, whole-position, and derivative response intervals largely crossed zero. Fixed-reference B6 NLL improved on held-out motions for B/E/F (E: −0.991 nats, 95% source-cluster bootstrap interval [−1.779, −0.286]; F: −1.588 [−2.466, −0.864]), but native epsilon MSE worsened significantly (B +4.14e−5, E +4.68e−5, F +1.295e−4; all intervals above zero). This is evidence of a proxy-objective trade-off, not broad reconstruction improvement.
+- **P3 — native generation:** A 33-row / 30-source-cluster held-out panel with two matched seeds, MAR 1/18, CFG 1/4.5, and identical stochastic streams showed near-zero changes in physical and semantic measures. Some tiny root travel or swing-speed differences had bootstrap intervals excluding zero, but were not practically meaningful; most contact and jitter contrasts were unresolved. CLIP shifts were tiny and R-precision was unchanged in this panel. FID was not estimated because this panel is too small. The fixed-reference B6 improvements from P2 were strongly attenuated in native sampling.
+
+## Interpretation
+
+Separated component supervision has useful **local decoder correction geometry**, but the current one-step shared-parameter update does not convert that geometry into dependable held-out changes. The optimizer response modestly changes the B6 proxy while damaging native epsilon fit, and those changes do not materially propagate to generated motions. This does not establish that longer or better-calibrated training cannot work; it establishes that this preflight is insufficient justification for spending a 1,000-update pilot.
+
+All changes were reversible diagnostics. There was no persistent training, test-partition selection, checkpoint modification, or sampler tuning. See the full report for uncertainty, provenance, limitations, and reproduction details.

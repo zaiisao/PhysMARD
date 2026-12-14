@@ -1,0 +1,1639 @@
+{
+  "input": "experiments/separated_velocity_supervision/results/p1_b6/fixed_reference_b6.csv",
+  "bootstrap_replicates": 2000,
+  "seed": 69431,
+  "comparisons": [
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -315.4704879760742,
+        "ci95": [
+          -442.1497045389811,
+          -209.2067744064332
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 27.09091593424479,
+        "ci95": [
+          19.234092763264975,
+          35.77112758636475
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 6.762145487467448,
+        "ci95": [
+          4.152252438863119,
+          9.351093406677242
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -315.9343551635742,
+        "ci95": [
+          -441.5601504643758,
+          -209.3449917729697
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 150.8102798461914,
+        "ci95": [
+          88.88169439951578,
+          215.77298661549884
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 89.49456634521485,
+        "ci95": [
+          46.11335678100586,
+          131.15037473042804
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -328.6582804361979,
+        "ci95": [
+          -456.4398957379659,
+          -227.41414496739708
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 33.99478251139323,
+        "ci95": [
+          22.268821538289387,
+          46.87063467661538
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 8.44256591796875,
+        "ci95": [
+          2.2972364298502606,
+          14.712371648152665
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -329.2921798706055,
+        "ci95": [
+          -457.8998902956645,
+          -222.02927430470788
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 164.4234713236491,
+        "ci95": [
+          101.15696990331014,
+          233.5153481674194
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 97.08734664916992,
+        "ci95": [
+          52.652301381429034,
+          139.76045457204182
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -5069.030171712239,
+        "ci95": [
+          -6773.952018636068,
+          -3419.519521077474
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 558.8905883789063,
+        "ci95": [
+          386.2137343343099,
+          743.1274147542317
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 132.92181396484375,
+        "ci95": [
+          84.25206776936848,
+          186.88643391927081
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -5068.399841308594,
+        "ci95": [
+          -6838.271533813477,
+          -3465.723132425945
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 2752.5500528971356,
+        "ci95": [
+          1779.386416015625,
+          3838.302651672363
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 1489.3581176757812,
+        "ci95": [
+          846.6328868611654,
+          2198.010919087727
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -5228.3174499511715,
+        "ci95": [
+          -6992.733267822266,
+          -3609.3947393290205
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 633.412607828776,
+        "ci95": [
+          440.5133221944173,
+          868.0375152587889
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 169.6033508300781,
+        "ci95": [
+          115.0567561340332,
+          231.6641677856445
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -5228.168733723958,
+        "ci95": [
+          -6919.436094156901,
+          -3588.9684867350265
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 2939.228019205729,
+        "ci95": [
+          1898.7009210205078,
+          4038.570592346191
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 1641.89228515625,
+        "ci95": [
+          1049.3521263631185,
+          2352.938975524902
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -190.10561091105143,
+        "ci95": [
+          -274.5118025271098,
+          -117.2613304011027
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 14.894524892171225,
+        "ci95": [
+          10.20268491744995,
+          20.064516137440997
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 3.5405784606933595,
+        "ci95": [
+          2.0707510693868003,
+          5.102511870066325
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -190.35340067545573,
+        "ci95": [
+          -268.50964261372883,
+          -120.03840855916341
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 90.13392766316731,
+        "ci95": [
+          49.64850529352824,
+          136.33010716756183
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 51.519612630208336,
+        "ci95": [
+          23.386909662882488,
+          78.85916381835935
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -195.01712977091472,
+        "ci95": [
+          -279.63238794962564,
+          -119.36466092427573
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 12.593472290039063,
+        "ci95": [
+          7.120790634155274,
+          18.640141474405926
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 1.563989766438802,
+        "ci95": [
+          -1.7038317362467448,
+          3.7660824457804356
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -194.96836573282877,
+        "ci95": [
+          -276.3036091041565,
+          -125.20118431727097
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 92.19656677246094,
+        "ci95": [
+          50.98603154500325,
+          141.38162829081216
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 54.06062520345052,
+        "ci95": [
+          23.610806681315104,
+          83.42772481282552
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -447.66457239786786,
+        "ci95": [
+          -609.8821280988058,
+          -302.1097006225588
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 61.12574310302735,
+        "ci95": [
+          35.612865613301594,
+          90.8796086502075
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 16.999893697102866,
+        "ci95": [
+          7.337432950337728,
+          30.270097783406573
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -447.7480059305827,
+        "ci95": [
+          -605.9806924756368,
+          -289.7440134302777
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 209.86281127929686,
+        "ci95": [
+          124.61672999064128,
+          304.5447893778483
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 116.20763651529948,
+        "ci95": [
+          54.67410115559896,
+          178.92364578247063
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -448.8988505045573,
+        "ci95": [
+          -609.0090469233195,
+          -300.1888745117188
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 55.12734629313151,
+        "ci95": [
+          35.48554739634196,
+          78.55998326619465
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 16.759124755859375,
+        "ci95": [
+          9.972871576944987,
+          24.431843694051096
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -449.44797846476234,
+        "ci95": [
+          -601.0137490653991,
+          -302.1439485867819
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 214.65505294799806,
+        "ci95": [
+          129.22964644749962,
+          311.76842399597155
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "calibration",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 121.10682093302408,
+        "ci95": [
+          58.608731784820556,
+          184.66726795832315
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -294.19358139038087,
+        "ci95": [
+          -380.91634573618575,
+          -216.93099189758306
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 25.766054534912108,
+        "ci95": [
+          18.090410391489662,
+          34.58850983301799
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 5.7800137837727865,
+        "ci95": [
+          2.7734350458780925,
+          8.889462839762366
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -294.32037353515625,
+        "ci95": [
+          -382.3863281758626,
+          -215.38783245086674
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 186.2760965983073,
+        "ci95": [
+          129.8472714106242,
+          250.576894340515
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 118.74664052327473,
+        "ci95": [
+          82.98080071767171,
+          161.9407708485921
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -283.3877464294434,
+        "ci95": [
+          -362.11570781707763,
+          -215.5854561805726
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 29.801041412353516,
+        "ci95": [
+          17.960617440541586,
+          43.51932443618773
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 9.802569580078124,
+        "ci95": [
+          4.862328974405925,
+          17.028647816975912
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -283.0606386820475,
+        "ci95": [
+          -354.02375639597574,
+          -215.6627651913961
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 176.80182088216145,
+        "ci95": [
+          128.60816958109535,
+          230.1355775197347
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 112.47839558919271,
+        "ci95": [
+          81.13328290303548,
+          147.56632128397624
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -4542.024955240885,
+        "ci95": [
+          -6287.848578491211,
+          -2956.2714813232433
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 579.6194986979167,
+        "ci95": [
+          370.36935648600263,
+          820.2309236653637
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 173.74972330729167,
+        "ci95": [
+          103.5871119181315,
+          255.00627461751301
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -4541.78833618164,
+        "ci95": [
+          -6364.56940709432,
+          -2994.5153921000165
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 2558.3679728190104,
+        "ci95": [
+          1538.1476114908855,
+          3670.9953393554683
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 1391.2228474934896,
+        "ci95": [
+          814.3120407104493,
+          2049.7847506713865
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -4669.154155476888,
+        "ci95": [
+          -6509.941911697388,
+          -2866.2416194152834
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 529.485282389323,
+        "ci95": [
+          321.08335194905595,
+          763.494939066569
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 141.60318603515626,
+        "ci95": [
+          77.29111928304037,
+          215.2398412068684
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -4668.945974731445,
+        "ci95": [
+          -6641.506778157552,
+          -3001.983510258993
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 2677.605928548177,
+        "ci95": [
+          1587.6093134562175,
+          3927.6577756245924
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "all",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 1455.4812418619792,
+        "ci95": [
+          847.0158182271322,
+          2159.7910514831533
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -175.2013203938802,
+        "ci95": [
+          -223.32124820709228,
+          -133.08511276245122
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 13.747285715738933,
+        "ci95": [
+          9.208965244293212,
+          18.990538050333658
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 3.4872922261555988,
+        "ci95": [
+          1.561649678548177,
+          5.459766089121498
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -175.30776494344076,
+        "ci95": [
+          -224.33862066904706,
+          -130.97627910614017
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 107.89932378133138,
+        "ci95": [
+          78.41417114257813,
+          141.0304304122925
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 69.82589289347331,
+        "ci95": [
+          49.10398014704387,
+          92.87551118850708
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -171.65862731933595,
+        "ci95": [
+          -220.23182691574098,
+          -126.93549891153978
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 14.814214833577473,
+        "ci95": [
+          8.382831242879233,
+          23.357472457885738
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 4.530612945556641,
+        "ci95": [
+          1.4207711219787598,
+          8.85184631983439
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -171.3086954752604,
+        "ci95": [
+          -220.73360297520958,
+          -128.33494629542034
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 105.76351165771484,
+        "ci95": [
+          75.23258130391439,
+          136.75220469156898
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 0,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 68.57487233479817,
+        "ci95": [
+          48.496423924764,
+          90.29051526387532
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -371.71959533691404,
+        "ci95": [
+          -487.3435307566325,
+          -270.2308060455323
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 44.2235595703125,
+        "ci95": [
+          26.861664301554363,
+          66.79990852355955
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 10.802077229817709,
+        "ci95": [
+          4.620675252278646,
+          18.436597213745102
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -371.5177256266276,
+        "ci95": [
+          -484.46174138387045,
+          -271.8165954844157
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 211.50692545572917,
+        "ci95": [
+          137.8236409250895,
+          290.4267920939127
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 0,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 122.90846761067708,
+        "ci95": [
+          79.26625315348306,
+          172.80281257629395
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_world_foot",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -380.4024500528971,
+        "ci95": [
+          -500.39090344746904,
+          -276.28061096191425
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_root_plus_relative_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 44.17503356933594,
+        "ci95": [
+          26.420262298583985,
+          67.00905957539875
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_hybrid_foot",
+      "reference": "B_world_foot",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 10.894925435384115,
+        "ci95": [
+          5.648211199442546,
+          17.3564681371053
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "B_gaussian",
+      "reference": "A_uncorrected",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": -380.63822072347006,
+        "ci95": [
+          -503.86368597666427,
+          -274.71335919698083
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "E_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 209.89814300537108,
+        "ci95": [
+          134.85812699635824,
+          293.7980126825968
+        ],
+        "clusters": 30
+      }
+    },
+    {
+      "split": "heldout",
+      "mask": "partial_50",
+      "timestep": 24,
+      "replication": 1,
+      "objective": "F_gaussian",
+      "reference": "B_gaussian",
+      "budget_fraction": 0.025,
+      "b6_nll_difference_nats": {
+        "mean": 121.34178415934245,
+        "ci95": [
+          71.06450487772624,
+          174.04026643117263
+        ],
+        "clusters": 30
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "objective": "Native epsilon MSE plus equal-component velocity MSE; reversible one-step AdamW; no persistent training",
+  "device": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "cuda": "12.1",
+  "checkpoint": {
+    "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "weights": "ema_mardm",
+    "raw_optimizer_state_present": true,
+    "optimizer_moments_used": false,
+    "reason": "saved opt_mardm moments correspond to raw mardm weights; the canonical evaluation initializer is EMA, so all arms use the same fresh zero-moment AdamW state"
+  },
+  "autoencoder_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "panel_sha256": "35aa568acb2becbdcdd7aeca2e2252544668d56a044d99e22ef9febc6b010673",
+  "calibration_motion_indices": [
+    1,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    11,
+    13,
+    16,
+    17,
+    21,
+    22,
+    23,
+    26,
+    27,
+    30,
+    34,
+    37,
+    39,
+    41,
+    43,
+    47,
+    49,
+    53,
+    55,
+    56,
+    57,
+    59,
+    62,
+    63
+  ],
+  "heldout_motion_indices": [
+    0,
+    2,
+    8,
+    9,
+    12,
+    14,
+    15,
+    18,
+    19,
+    20,
+    24,
+    25,
+    28,
+    29,
+    31,
+    32,
+    33,
+    35,
+    36,
+    38,
+    40,
+    42,
+    44,
+    45,
+    46,
+    48,
+    50,
+    51,
+    52,
+    54,
+    58,
+    60,
+    61
+  ],
+  "update_conditions": {
+    "mask": "partial_50",
+    "timestep": 0,
+    "replication": 0,
+    "dropout": "model.train; one fixed dropout/conditioning-dropout realization shared across losses",
+    "seed": 271214
+  },
+  "evaluation_conditions": [
+    "partial_50_t0_rep0",
+    "partial_50_t0_rep1",
+    "partial_50_t24_rep0",
+    "partial_50_t24_rep1",
+    "all_t0_rep0",
+    "all_t0_rep1",
+    "all_t24_rep0",
+    "all_t24_rep1"
+  ],
+  "adamw": {
+    "lr": 2e-06,
+    "weight_decay": 1e-05,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "eps": 1e-08,
+    "steps": 1,
+    "initial_state": "fresh zero moments, identical per intervention"
+  },
+  "lambda_phys": 14.65857205514852,
+  "native_gradient_norm": 2.814120472665508,
+  "native_parameter_group_norms": {
+    "MARTransformer": 0.4018878710983176,
+    "DiffMLPs.net": 2.767995047788778,
+    "input_process": 0.237076998879248,
+    "position_enc": 0.0,
+    "cond_emb": 0.19894250454355314,
+    "mask_latent": 0.013415127444520341
+  },
+  "physical_gradient_summaries": {
+    "B_world_foot": {
+      "physical_gradient_norm": 0.01919778039824218,
+      "physical_to_native_gradient_ratio": 0.00682194688703509,
+      "cosine_with_native_gradient": 0.11967835319013122,
+      "parameter_group_norms": {
+        "MARTransformer": 0.003144690664471489,
+        "DiffMLPs.net": 0.018386229343549897,
+        "input_process": 0.004372908536216464,
+        "position_enc": 0.0,
+        "cond_emb": 0.001218429792966239,
+        "mask_latent": 7.323348823926452e-05
+      }
+    },
+    "E_root_plus_relative_foot": {
+      "physical_gradient_norm": 0.02200560942286144,
+      "physical_to_native_gradient_ratio": 0.007819711215852083,
+      "cosine_with_native_gradient": 0.10161530813234107,
+      "parameter_group_norms": {
+        "MARTransformer": 0.003690632945446522,
+        "DiffMLPs.net": 0.02096983140699365,
+        "input_process": 0.005400924976932398,
+        "position_enc": 0.0,
+        "cond_emb": 0.0013092035907374777,
+        "mask_latent": 9.077801123312567e-05
+      }
+    },
+    "F_hybrid_foot": {
+      "physical_gradient_norm": 0.0409346718730933,
+      "physical_to_native_gradient_ratio": 0.014546168961387914,
+      "cosine_with_native_gradient": 0.11075015218274649,
+      "parameter_group_norms": {
+        "MARTransformer": 0.0067681765162148555,
+        "DiffMLPs.net": 0.03910294427257519,
+        "input_process": 0.009718571016565295,
+        "position_enc": 0.0,
+        "cond_emb": 0.002514708572267179,
+        "mask_latent": 0.00015657398122246032
+      }
+    }
+  },
+  "adam_update_norms": {
+    "B_world_foot": {
+      "combined_update_norm": 0.03352078981840356,
+      "incremental_physical_update_norm": 0.01606574533357813,
+      "physical_only_update_norm": 0.026417765623312137,
+      "matched_parameter_factor": 0.9991958193278108,
+      "matched_incremental_factor": 1.0,
+      "matched_incremental_target_norm": 0.01606574533357813
+    },
+    "E_root_plus_relative_foot": {
+      "combined_update_norm": 0.03352287832584964,
+      "incremental_physical_update_norm": 0.016535462344017315,
+      "physical_only_update_norm": 0.026598616863324057,
+      "matched_parameter_factor": 0.9991335684706955,
+      "matched_incremental_factor": 0.9715933548958712,
+      "matched_incremental_target_norm": 0.01606574533357813
+    },
+    "F_hybrid_foot": {
+      "combined_update_norm": 0.03356261570365895,
+      "incremental_physical_update_norm": 0.022011141140747825,
+      "physical_only_update_norm": 0.02858613133214958,
+      "matched_parameter_factor": 0.9979506169259518,
+      "matched_incremental_factor": 0.7298915231540012,
+      "matched_incremental_target_norm": 0.01606574533357813
+    }
+  },
+  "restore_checks": {
+    "D0_native": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "B_world_foot_combined": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "B_world_foot_physical_only": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "E_root_plus_relative_foot_combined": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "E_root_plus_relative_foot_physical_only": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "F_hybrid_foot_combined": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "F_hybrid_foot_physical_only": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    }
+  },
+  "matched_incremental_target_norm": 0.01606574533357813,
+  "attenuation_scales": [
+    0.01,
+    0.1,
+    0.3,
+    1.0
+  ],
+  "variant_count": 22,
+  "evaluation_rows": 11264,
+  "panel_limit": 64,
+  "limitations": "Single reversible update and one calibration noise/mask/timestep; this is a directional feasibility screen, not evidence for persistent training."
+}

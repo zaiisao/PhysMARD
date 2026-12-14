@@ -1,0 +1,112 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "b6_sha256": "0a6b22e659561d07f07b567411ed4d7c8f5b5838a79bec23df3928c7e4ced16f",
+  "panel_sha256": "35aa568acb2becbdcdd7aeca2e2252544668d56a044d99e22ef9febc6b010673",
+  "evaluator_checkpoint_root": "/disk1/jaehoon/MARDM/checkpoints",
+  "panel_count": 33,
+  "heldout_source_clusters": [
+    "000510",
+    "001297",
+    "001742",
+    "001798",
+    "001874",
+    "003229",
+    "004152",
+    "005441",
+    "005876",
+    "006230",
+    "006393",
+    "006504",
+    "006516",
+    "006834",
+    "007558",
+    "008039",
+    "008433",
+    "009055",
+    "009750",
+    "011622",
+    "011751",
+    "012065",
+    "012188",
+    "012332",
+    "012698",
+    "013022",
+    "013212",
+    "013260",
+    "014273",
+    "014290"
+  ],
+  "training_update": "one reversible actual AdamW step; calibration motions only; native eps + equal-component B/E/F objective; no persistent training",
+  "update_lambda": 14.65857205514852,
+  "optimizer": {
+    "lr": 2e-06,
+    "weight_decay": 1e-05,
+    "betas": [
+      0.9,
+      0.99
+    ],
+    "eps": 1e-08,
+    "moments": "fresh identical zero moments"
+  },
+  "generation": {
+    "mar": [
+      1,
+      18
+    ],
+    "cfg": [
+      1.0,
+      4.5
+    ],
+    "temperature": 1.0,
+    "seeds": [
+      712046,
+      712047
+    ],
+    "matched_randomness": "per-batch seed = base seed + batch_start*100003, identical across arms and conditions"
+  },
+  "metrics": "B6 contact paths re-inferred independently for each generated output; B6 sticking NLL/speed and coverage are separate from B6-independent geometry/temporal metrics; CLIP alignment and within-panel R-precision use frozen official evaluator",
+  "sampler_note": "Local parity implementation of the repository MARDM.generate loop. Repository forward_with_CFG duplicates the mask selector for cfg=1 and raises a tensor-size error; this path uses the same MAR cosine schedule, masks, native DiffMLPs.sample, CFG mixing and temperature 1, selecting conditional outputs directly at cfg=1.",
+  "restoration_checks": {
+    "A_native_adamw": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "B_world_foot": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "E_root_plus_relative_foot": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    },
+    "F_hybrid_foot": {
+      "optimizer_state_entries_after_step": 159,
+      "optimizer_restored_to_fresh_state": true,
+      "model_restored_exactly": true,
+      "buffers_restored_exactly": true,
+      "rng_restored_exactly": true
+    }
+  },
+  "csv_rows": 1056,
+  "array_shape": [
+    4,
+    2,
+    4,
+    33,
+    196,
+    22,
+    3
+  ],
+  "limitations": "Small 30-source-cluster screen; FID and diversity benchmark claims are not supported. Generated motions are not framewise compared to paired recorded trajectories."
+}

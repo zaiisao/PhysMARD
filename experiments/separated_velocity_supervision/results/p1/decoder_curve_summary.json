@@ -1,0 +1,726 @@
+{
+  "bootstrap_replicates": 2000,
+  "seed": 84017,
+  "rows": [
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.08164387254510075,
+      "ci95": [
+        0.058282949139208846,
+        0.10874127894203411
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.07959097098636751,
+      "ci95": [
+        0.05707917625251382,
+        0.10552553176860478
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.07499789588463802,
+      "ci95": [
+        0.05447219927364494,
+        0.0982945231026776
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.07284703373598554,
+      "ci95": [
+        0.0527077950592308,
+        0.0960773556474208
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.0828131393312166,
+      "ci95": [
+        0.055395664152359435,
+        0.11616685551249728
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.08135143967578189,
+      "ci95": [
+        0.057998647745330034,
+        0.10843544094406148
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.07900069106059769,
+      "ci95": [
+        0.05649656982471545,
+        0.1050356368641951
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.07350457808778933,
+      "ci95": [
+        0.05293520513741533,
+        0.09678693926526462
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.06987152946569646,
+      "ci95": [
+        0.049517240027897064,
+        0.09304573516565139
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.07703124249586836,
+      "ci95": [
+        0.048860846697740865,
+        0.11090157910176393
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.081464090331768,
+      "ci95": [
+        0.058112339549891985,
+        0.10856147585240737
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.07922869770787658,
+      "ci95": [
+        0.056722674443386495,
+        0.10521755875594681
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.07408280638124175,
+      "ci95": [
+        0.05355426584296705,
+        0.09735343097590764
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.07100512673379854,
+      "ci95": [
+        0.05069008511516343,
+        0.09419501446327191
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_horizontal_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.07914350514532999,
+      "ci95": [
+        0.05115757417632267,
+        0.11285328770267848
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.15791045744282503,
+      "ci95": [
+        0.12085892125087168,
+        0.19614469247101804
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.15417289207379023,
+      "ci95": [
+        0.11794744459710393,
+        0.19162613318130994
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.14516155880255005,
+      "ci95": [
+        0.11050339672062544,
+        0.18130050284694882
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.13797242805516968,
+      "ci95": [
+        0.10224304361784985,
+        0.17568711541461132
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.1477136126688371,
+      "ci95": [
+        0.10098524146131238,
+        0.2008008197507976
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.1576913515975078,
+      "ci95": [
+        0.12067960347956978,
+        0.19592097412957807
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.15373152177470426,
+      "ci95": [
+        0.11753504390199669,
+        0.19111221373329557
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.14406025297784555,
+      "ci95": [
+        0.10938989653341316,
+        0.1800277764132867
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.1357830261035512,
+      "ci95": [
+        0.09991025275663319,
+        0.17363099820469496
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.14393031155069672,
+      "ci95": [
+        0.09590093010974426,
+        0.1985689653985125
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.15772309792072822,
+      "ci95": [
+        0.12070246480735175,
+        0.1959596949520831
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.15379977336463826,
+      "ci95": [
+        0.11759606945312892,
+        0.19121041968565747
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.1442463310575113,
+      "ci95": [
+        0.10952814308577218,
+        0.1802904779681315
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.13623545147789023,
+      "ci95": [
+        0.1003389559603529,
+        0.17416011930163947
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "root_relative_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.1450673151388764,
+      "ci95": [
+        0.09737102306180168,
+        0.1988141060527801
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.17075693545863033,
+      "ci95": [
+        0.12836326966977987,
+        0.21790838840751284
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.16586227339381973,
+      "ci95": [
+        0.12444508322398178,
+        0.21154683880810618
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.15386042974423614,
+      "ci95": [
+        0.11450783505034633,
+        0.1977752988453721
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.1436570393682147,
+      "ci95": [
+        0.10355795199004934,
+        0.18958964562753683
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.15432864923340578,
+      "ci95": [
+        0.0987709588271876,
+        0.2188275960190609
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.1711137071251869,
+      "ci95": [
+        0.12877002224007936,
+        0.2183223952841168
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.16657602907003216,
+      "ci95": [
+        0.1251791337711814,
+        0.21228625909572774
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.15567204489993552,
+      "ci95": [
+        0.11645429499369735,
+        0.19936325392212398
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.14722436053988833,
+      "ci95": [
+        0.10708188940118998,
+        0.19284951988599883
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.15942348343320187,
+      "ci95": [
+        0.10402776879778443,
+        0.22448376990800414
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.17085529641403502,
+      "ci95": [
+        0.1284748192295277,
+        0.2180194350065818
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.16606347819479803,
+      "ci95": [
+        0.12464749320573174,
+        0.21175533153528028
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.15440268422321726,
+      "ci95": [
+        0.1150489455528247,
+        0.19820059645917096
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.14482902904041112,
+      "ci95": [
+        0.10468153548729606,
+        0.19046555462052733
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "world_foot_velocity_rmse_m_s",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.1562965931541597,
+      "ci95": [
+        0.10059508823906073,
+        0.2211188880778693
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.06509606831978697,
+      "ci95": [
+        0.02717015799188948,
+        0.11320561255747968
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.06210586440653666,
+      "ci95": [
+        0.025960527165638573,
+        0.10857881607439349
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.05415538528881977,
+      "ci95": [
+        0.02224215049544288,
+        0.0946303515021148
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.044469396893521966,
+      "ci95": [
+        0.017942621530052296,
+        0.08028560298266162
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "B_world_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.03883589657693543,
+      "ci95": [
+        0.013614483605998585,
+        0.07122494343869804
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.06507746586247473,
+      "ci95": [
+        0.027168321112798217,
+        0.11317294592307701
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.062069439050231566,
+      "ci95": [
+        0.025954833487813172,
+        0.10848168576597071
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.05406874641527186,
+      "ci95": [
+        0.0222861029807453,
+        0.09441600478054472
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.04431467950772154,
+      "ci95": [
+        0.01782872884195831,
+        0.07967793885709651
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "E_root_plus_relative_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.03874793170253724,
+      "ci95": [
+        0.013729037841916732,
+        0.07075576635652094
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.005,
+      "mean": 0.06505741790388735,
+      "ci95": [
+        0.02715818882541407,
+        0.11314884337000236
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.01,
+      "mean": 0.06202980632994695,
+      "ci95": [
+        0.025915884252102544,
+        0.10843984211613376
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.025,
+      "mean": 0.053987875558404994,
+      "ci95": [
+        0.02214596560203988,
+        0.09432085901035799
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.05,
+      "mean": 0.04419879429283961,
+      "ci95": [
+        0.017773846450821192,
+        0.0796982158104369
+      ],
+      "clusters": 30
+    },
+    {
+      "split": "heldout",
+      "metric": "whole_joint_position_rmse_m",
+      "objective": "F_hybrid_foot",
+      "budget_fraction": 0.1,
+      "mean": 0.03865386860574593,
+      "ci95": [
+        0.013651478284011542,
+        0.07074049990236514
+      ],
+      "clusters": 30
+    }
+  ]
+}

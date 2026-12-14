@@ -1,0 +1,30 @@
+{
+  "experiment": "separated_velocity_supervision",
+  "branch": "research/separated-velocity-supervision",
+  "persistent_training": false,
+  "base_model": "official pretrained MARDM-DDPM-XL EMA weights",
+  "diffusion_parameterization": "native epsilon prediction; 50-step cosine DDPM",
+  "frozen_autoencoder": true,
+  "panel": "temporal-diffusion-head references/heldout_denoising_inputs.npz, 64 validation rows, seed 8137",
+  "fps": 20,
+  "horizontal_axes": ["x", "z"],
+  "foot_joint_indices": [7, 8, 10, 11],
+  "root_joint_index": 0,
+  "nonterminal_timesteps": [0, 4, 9, 24, 40],
+  "separate_terminal_timestep": 49,
+  "mask_conditions": ["partial_50_percent", "all_mask"],
+  "noise_replications": 2,
+  "latent_correction_budget_fraction": [0.005, 0.01, 0.025, 0.05, 0.1],
+  "objectives": {
+    "A": "no correction",
+    "B": "world-foot horizontal velocity MSE",
+    "C": "root horizontal velocity MSE",
+    "D": "root-relative world-oriented foot horizontal velocity MSE",
+    "E": "root plus root-relative foot velocity MSE",
+    "F": "root plus root-relative foot plus world-foot velocity MSE",
+    "G": "root plus all 21 root-relative joint velocity MSE",
+    "H": "root plus all root-relative plus all world joint velocity MSE"
+  },
+  "normalization": "HumanML3D training Mean.npy/Std.npy, identical to saved held-out pipeline",
+  "split_policy": "source-motion-cluster disjoint calibration and held-out groups; no test partition"
+}

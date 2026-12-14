@@ -1,0 +1,19 @@
+{
+  "checkpoint_sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+  "rows": [
+    {
+      "mar": 1,
+      "cfg": 4.5,
+      "rmse": 0.0,
+      "max_abs": 0.0
+    },
+    {
+      "mar": 18,
+      "cfg": 4.5,
+      "rmse": 0.0,
+      "max_abs": 0.0
+    }
+  ],
+  "tolerance_max_abs": 1e-05,
+  "device": "NVIDIA RTX A6000"
+}
