@@ -1,0 +1,2274 @@
+{
+  "selected": [
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "best_lag_abs_frames_P0",
+      "n": 30,
+      "mean": 1.5359981684981685,
+      "ci95": [
+        1.3553075396825398,
+        1.7239872557997553
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "best_lag_abs_frames_P1",
+      "n": 30,
+      "mean": 1.4133343508343508,
+      "ci95": [
+        1.209029761904762,
+        1.59068432030932
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "oracle_norm_gain_P0",
+      "n": 30,
+      "mean": 0.15101655596687114,
+      "ci95": [
+        0.1159652165012121,
+        0.18786430429911455
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "oracle_norm_gain_P1",
+      "n": 30,
+      "mean": 0.13125602265844696,
+      "ci95": [
+        0.09845585875398304,
+        0.16896897029130092
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "zero_norm_delta",
+      "n": 30,
+      "mean": -0.02879848176066262,
+      "ci95": [
+        -0.06081664296136003,
+        0.0033686180446470325
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_height_P0",
+      "n": 32,
+      "mean": 0.03643682812689804,
+      "ci95": [
+        0.015086509556858798,
+        0.06483755216422649
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_height_P1",
+      "n": 32,
+      "mean": 0.023026617887808243,
+      "ci95": [
+        -0.012693222822672396,
+        0.056736757009348354
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_height_delta",
+      "n": 32,
+      "mean": -0.01341021023908979,
+      "ci95": [
+        -0.03818186644270099,
+        0.0021548688813163575
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_speed_P0",
+      "n": 32,
+      "mean": 0.11413908283908107,
+      "ci95": [
+        0.06364904240932037,
+        0.1740672359435329
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_speed_P1",
+      "n": 32,
+      "mean": 0.12299892438370813,
+      "ci95": [
+        0.05639343777089678,
+        0.2023772354107429
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_speed_delta",
+      "n": 32,
+      "mean": 0.008859841544627052,
+      "ci95": [
+        -0.03253741786185623,
+        0.04862400877646271
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_height_P0",
+      "n": 32,
+      "mean": 0.01848563199067333,
+      "ci95": [
+        0.007290301195528931,
+        0.033710840781756506
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_height_P1",
+      "n": 32,
+      "mean": 0.01402028621256856,
+      "ci95": [
+        0.0035550141062230998,
+        0.030426845860062383
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_height_delta",
+      "n": 32,
+      "mean": -0.00446534577810477,
+      "ci95": [
+        -0.011410580447209212,
+        0.001558137809473314
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_speed_P0",
+      "n": 32,
+      "mean": 0.10346876292334571,
+      "ci95": [
+        0.04108587995518322,
+        0.17224324713439973
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_speed_P1",
+      "n": 32,
+      "mean": 0.09058363670669115,
+      "ci95": [
+        0.03789092331994063,
+        0.16016942627149988
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_speed_delta",
+      "n": 32,
+      "mean": -0.012885126216654573,
+      "ci95": [
+        -0.055071796582333334,
+        0.028593938309783573
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "dc",
+      "metric": "normalized_residual_delta",
+      "n": 30,
+      "mean": -0.01800862359297349,
+      "ci95": [
+        -0.08578219866541259,
+        0.046690398207434564
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "dc",
+      "metric": "residual_energy_delta",
+      "n": 30,
+      "mean": -0.14090689425976705,
+      "ci95": [
+        -0.21499292150796806,
+        -0.07137110872646595
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "high",
+      "metric": "normalized_residual_delta",
+      "n": 30,
+      "mean": -0.022216775372921323,
+      "ci95": [
+        -0.05109666053318654,
+        0.006657504298865299
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "high",
+      "metric": "residual_energy_delta",
+      "n": 30,
+      "mean": -0.015425002983258088,
+      "ci95": [
+        -0.02403320543788283,
+        -0.008286076989231325
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "low",
+      "metric": "normalized_residual_delta",
+      "n": 30,
+      "mean": -0.04619091587633677,
+      "ci95": [
+        -0.07144070936113146,
+        -0.021629872900665266
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "low",
+      "metric": "residual_energy_delta",
+      "n": 30,
+      "mean": -0.20231152269752634,
+      "ci95": [
+        -0.31925071898322366,
+        -0.1143894604058294
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "mid",
+      "metric": "normalized_residual_delta",
+      "n": 30,
+      "mean": -0.022525818026420865,
+      "ci95": [
+        -0.0424813658275632,
+        -0.0022180543374762437
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "mid",
+      "metric": "residual_energy_delta",
+      "n": 30,
+      "mean": -0.07075538220232178,
+      "ci95": [
+        -0.13541678382870928,
+        -0.023629606765941256
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "flat_pitch_abs_deg_delta",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "height_abs_delta",
+      "n": 28,
+      "mean": -0.025780888814117022,
+      "ci95": [
+        -0.03443155650782613,
+        -0.017563418605563628
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "height_signed_delta",
+      "n": 28,
+      "mean": -0.027425524519312513,
+      "ci95": [
+        -0.03665869216587093,
+        -0.018876466988750305
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "penetration_over_10mm_delta",
+      "n": 28,
+      "mean": 0.03250974101241796,
+      "ci95": [
+        0.0031818836680129583,
+        0.06241365509103349
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "flat_pitch_abs_deg_delta",
+      "n": 31,
+      "mean": -2.562310763508441,
+      "ci95": [
+        -3.398868864675756,
+        -1.8826597131984402
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "height_abs_delta",
+      "n": 32,
+      "mean": -0.009020210825044157,
+      "ci95": [
+        -0.012108100833342758,
+        -0.006337793945463589
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "height_signed_delta",
+      "n": 32,
+      "mean": -0.010101623993141868,
+      "ci95": [
+        -0.013188910330251656,
+        -0.007153722469599086
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "penetration_over_10mm_delta",
+      "n": 32,
+      "mean": 0.023715454946828893,
+      "ci95": [
+        0.005151927793075492,
+        0.04309637665650489
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "flat_pitch_abs_deg_delta",
+      "n": 31,
+      "mean": -2.562310763508441,
+      "ci95": [
+        -3.37965046527665,
+        -1.84831764851135
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "height_abs_delta",
+      "n": 31,
+      "mean": -0.008807697968878765,
+      "ci95": [
+        -0.01248971181902667,
+        -0.005755739135138966
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "height_signed_delta",
+      "n": 31,
+      "mean": -0.010198618382921642,
+      "ci95": [
+        -0.013835520011561391,
+        -0.006895417632945618
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "penetration_over_10mm_delta",
+      "n": 31,
+      "mean": 0.025426658671012563,
+      "ci95": [
+        0.004174845878629687,
+        0.048615002925134355
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "cancellation_delta",
+      "n": 28,
+      "mean": 0.04400368182104031,
+      "ci95": [
+        -0.0068184727924588484,
+        0.10413319494782945
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "normalized_residual_delta",
+      "n": 28,
+      "mean": -0.04400368182104031,
+      "ci95": [
+        -0.0985328458760145,
+        0.0076198867318969625
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "speed_delta",
+      "n": 28,
+      "mean": -0.18617536048315583,
+      "ci95": [
+        -0.24972847669354947,
+        -0.12010110058989647
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:slide_likelihood",
+      "metric": "cancellation_delta",
+      "n": 30,
+      "mean": 0.0007507472334686331,
+      "ci95": [
+        -0.05513218089434239,
+        0.054331728026737705
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:slide_likelihood",
+      "metric": "normalized_residual_delta",
+      "n": 30,
+      "mean": -0.0007507472334686312,
+      "ci95": [
+        -0.054776901866033276,
+        0.053348585097092824
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:slide_likelihood",
+      "metric": "speed_delta",
+      "n": 30,
+      "mean": -0.15229890691381226,
+      "ci95": [
+        -0.2163670512736679,
+        -0.09570995178422229
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:stick",
+      "metric": "cancellation_delta",
+      "n": 32,
+      "mean": 0.028362615847280323,
+      "ci95": [
+        0.006126909256295988,
+        0.05265508424014946
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:stick",
+      "metric": "normalized_residual_delta",
+      "n": 32,
+      "mean": -0.02836261584728033,
+      "ci95": [
+        -0.05293127044961751,
+        -0.006333264743092086
+      ]
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:stick",
+      "metric": "speed_delta",
+      "n": 32,
+      "mean": -0.1234349712742395,
+      "ci95": [
+        -0.16161063599533304,
+        -0.08903434891498314
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "best_lag_abs_frames_P0",
+      "n": 32,
+      "mean": 1.6161830357142857,
+      "ci95": [
+        1.4125145709325395,
+        1.818006882440476
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "best_lag_abs_frames_P1",
+      "n": 32,
+      "mean": 1.5559613997113997,
+      "ci95": [
+        1.3654752886002883,
+        1.7399603456439394
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "oracle_norm_gain_P0",
+      "n": 32,
+      "mean": 0.16009090349612753,
+      "ci95": [
+        0.12637408880551584,
+        0.1956701357189917
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "oracle_norm_gain_P1",
+      "n": 32,
+      "mean": 0.13834814657245187,
+      "ci95": [
+        0.11109987511070261,
+        0.16406388160646262
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "lag",
+      "plan": "natural",
+      "region": "fixed_stick",
+      "metric": "zero_norm_delta",
+      "n": 32,
+      "mean": -0.04196399940178769,
+      "ci95": [
+        -0.07194234732080049,
+        -0.016691775184417272
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_height_P0",
+      "n": 32,
+      "mean": 0.02807192920008674,
+      "ci95": [
+        0.012206265960503513,
+        0.052508587989468614
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_height_P1",
+      "n": 32,
+      "mean": 0.015804453808110942,
+      "ci95": [
+        0.00199572891649647,
+        0.03751582433505972
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_height_delta",
+      "n": 32,
+      "mean": -0.012267475391975797,
+      "ci95": [
+        -0.022274029805730605,
+        -0.003132018031098294
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_speed_P0",
+      "n": 32,
+      "mean": 0.13674014026013243,
+      "ci95": [
+        0.0644936836941976,
+        0.21276104548265856
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_speed_P1",
+      "n": 32,
+      "mean": 0.04163134208049328,
+      "ci95": [
+        -0.015359112251983852,
+        0.1017264514957867
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "air",
+      "region": "air-stick",
+      "metric": "left_pad_speed_delta",
+      "n": 32,
+      "mean": -0.09510879817963916,
+      "ci95": [
+        -0.15633006491703055,
+        -0.03508245970615311
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_height_P0",
+      "n": 32,
+      "mean": 0.012974128789210225,
+      "ci95": [
+        0.00199571297136572,
+        0.026477057934098398
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_height_P1",
+      "n": 32,
+      "mean": 0.009972056785045424,
+      "ci95": [
+        -0.0006037306045982401,
+        0.02642331632399873
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_height_delta",
+      "n": 32,
+      "mean": -0.0030020720041648015,
+      "ci95": [
+        -0.010642370072037012,
+        0.005887521297863715
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_speed_P0",
+      "n": 32,
+      "mean": 0.10000368400828152,
+      "ci95": [
+        0.049157148749762944,
+        0.1630405476827402
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_speed_P1",
+      "n": 32,
+      "mean": 0.03238571469056474,
+      "ci95": [
+        -0.014338463855194624,
+        0.08607430830520377
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "plan_response",
+      "plan": "slide",
+      "region": "slide-stick",
+      "metric": "left_pad_speed_delta",
+      "n": 32,
+      "mean": -0.06761796931771678,
+      "ci95": [
+        -0.10797053987427863,
+        -0.02471466671411667
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "dc",
+      "metric": "normalized_residual_delta",
+      "n": 32,
+      "mean": -0.045904397950687695,
+      "ci95": [
+        -0.10190269504046844,
+        0.009641567324385177
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "dc",
+      "metric": "residual_energy_delta",
+      "n": 32,
+      "mean": -0.18189709324882714,
+      "ci95": [
+        -0.26336729841534856,
+        -0.11258054654352935
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "high",
+      "metric": "normalized_residual_delta",
+      "n": 32,
+      "mean": -0.02477120140611716,
+      "ci95": [
+        -0.052103750118932805,
+        -0.0009342510489977034
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "high",
+      "metric": "residual_energy_delta",
+      "n": 32,
+      "mean": -0.01507803714930928,
+      "ci95": [
+        -0.02661549851401442,
+        -0.004905086411521305
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "low",
+      "metric": "normalized_residual_delta",
+      "n": 32,
+      "mean": -0.057529878450240955,
+      "ci95": [
+        -0.08565299243286753,
+        -0.029643627897084614
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "low",
+      "metric": "residual_energy_delta",
+      "n": 32,
+      "mean": -0.26723538950825104,
+      "ci95": [
+        -0.35264300186268577,
+        -0.18983948486134652
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "mid",
+      "metric": "normalized_residual_delta",
+      "n": 32,
+      "mean": -0.01198872665665661,
+      "ci95": [
+        -0.038227909155783404,
+        0.012439584984963625
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "spectrum",
+      "plan": "natural",
+      "region": "mid",
+      "metric": "residual_energy_delta",
+      "n": 32,
+      "mean": -0.11609623158434382,
+      "ci95": [
+        -0.20743775852155316,
+        -0.049529668286888436
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "flat_pitch_abs_deg_delta",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "height_abs_delta",
+      "n": 29,
+      "mean": -0.014417673709948457,
+      "ci95": [
+        -0.025707900610580647,
+        -0.003140622456818297
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "height_signed_delta",
+      "n": 29,
+      "mean": -0.01553940578388137,
+      "ci95": [
+        -0.02750097499746888,
+        -0.004656678474276454
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "penetration_over_10mm_delta",
+      "n": 29,
+      "mean": 0.04900168491989967,
+      "ci95": [
+        0.020613926278483657,
+        0.07770296158471396
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "flat_pitch_abs_deg_delta",
+      "n": 32,
+      "mean": -2.7395858357738136,
+      "ci95": [
+        -3.374824415821669,
+        -2.1815905420793054
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "height_abs_delta",
+      "n": 32,
+      "mean": -0.012980247656608336,
+      "ci95": [
+        -0.01905014524308174,
+        -0.008391085001622113
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "height_signed_delta",
+      "n": 32,
+      "mean": -0.013990018707807202,
+      "ci95": [
+        -0.020963428211735306,
+        -0.009124596967063444
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:contact",
+      "metric": "penetration_over_10mm_delta",
+      "n": 32,
+      "mean": 0.016405577299634013,
+      "ci95": [
+        -0.007380334702027966,
+        0.03913662115820242
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "flat_pitch_abs_deg_delta",
+      "n": 32,
+      "mean": -2.7395858357738136,
+      "ci95": [
+        -3.377261314415512,
+        -2.147295118883043
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "height_abs_delta",
+      "n": 32,
+      "mean": -0.012177774806607568,
+      "ci95": [
+        -0.018079890493595003,
+        -0.007532552332053708
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "height_signed_delta",
+      "n": 32,
+      "mean": -0.013005548334446646,
+      "ci95": [
+        -0.019363854698947705,
+        -0.008248589267123014
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_geometry",
+      "plan": "natural",
+      "region": "fixed_natural:flat",
+      "metric": "penetration_over_10mm_delta",
+      "n": 32,
+      "mean": 0.008010699433919969,
+      "ci95": [
+        -0.01717135076457322,
+        0.03116740629135095
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "cancellation_delta",
+      "n": 29,
+      "mean": 0.004800183010586352,
+      "ci95": [
+        -0.053636988445647994,
+        0.0635079436943313
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "normalized_residual_delta",
+      "n": 29,
+      "mean": -0.004800183010586353,
+      "ci95": [
+        -0.06266833426703021,
+        0.05710931402160838
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:air",
+      "metric": "speed_delta",
+      "n": 29,
+      "mean": -0.09797635186564202,
+      "ci95": [
+        -0.16068346162894723,
+        -0.020043014399433536
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:slide_likelihood",
+      "metric": "cancellation_delta",
+      "n": 30,
+      "mean": 0.036575619641539624,
+      "ci95": [
+        -0.014008549288953436,
+        0.08890350309795066
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:slide_likelihood",
+      "metric": "normalized_residual_delta",
+      "n": 30,
+      "mean": -0.03657561964153962,
+      "ci95": [
+        -0.0860454897116684,
+        0.015259374969157321
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:slide_likelihood",
+      "metric": "speed_delta",
+      "n": 30,
+      "mean": -0.1555137938045864,
+      "ci95": [
+        -0.2038406553128218,
+        -0.10425329089106251
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:stick",
+      "metric": "cancellation_delta",
+      "n": 32,
+      "mean": 0.04125960945166644,
+      "ci95": [
+        0.01712494181390626,
+        0.06558955819069477
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:stick",
+      "metric": "normalized_residual_delta",
+      "n": 32,
+      "mean": -0.04125960945166644,
+      "ci95": [
+        -0.0671958782310287,
+        -0.01908440013923034
+      ]
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "analysis": "state_velocity",
+      "plan": "natural",
+      "region": "fixed_natural:stick",
+      "metric": "speed_delta",
+      "n": 32,
+      "mean": -0.15243181865604571,
+      "ci95": [
+        -0.18299429659309968,
+        -0.12325385222902861
+      ]
+    }
+  ],
+  "prior_differences": [
+    {
+      "metric": "bilateral_air_delta",
+      "n": 32,
+      "mean": -0.043838960008634936,
+      "ci95": [
+        -0.1029860256371253,
+        0.008280545272519901
+      ]
+    },
+    {
+      "metric": "both_stick_delta",
+      "n": 32,
+      "mean": -0.04550451976276888,
+      "ci95": [
+        -0.12582336041598993,
+        0.02301772350739711
+      ]
+    },
+    {
+      "metric": "dwell_air_frames_delta",
+      "n": 28,
+      "mean": -3.044347383982477,
+      "ci95": [
+        -6.8844090061724,
+        0.6828137809611022
+      ]
+    },
+    {
+      "metric": "dwell_slide_frames_delta",
+      "n": 30,
+      "mean": 0.19296345614675217,
+      "ci95": [
+        -0.5052279022267607,
+        0.8980907360886811
+      ]
+    },
+    {
+      "metric": "dwell_stick_frames_delta",
+      "n": 32,
+      "mean": -1.9594117359808245,
+      "ci95": [
+        -6.402515948125089,
+        2.171356143469289
+      ]
+    },
+    {
+      "metric": "geom_0_delta",
+      "n": 32,
+      "mean": 0.029422829626128078,
+      "ci95": [
+        0.017357602264382876,
+        0.04150759343174286
+      ]
+    },
+    {
+      "metric": "geom_10_delta",
+      "n": 32,
+      "mean": -0.001836247742176056,
+      "ci95": [
+        -0.008833320625126363,
+        0.005139892548322667
+      ]
+    },
+    {
+      "metric": "geom_11_delta",
+      "n": 32,
+      "mean": 0.0022453520577983,
+      "ci95": [
+        -0.005911628141438996,
+        0.010118967778362275
+      ]
+    },
+    {
+      "metric": "geom_1_delta",
+      "n": 32,
+      "mean": -0.013134614564478397,
+      "ci95": [
+        -0.021102484152652323,
+        -0.005063964938744904
+      ]
+    },
+    {
+      "metric": "geom_2_delta",
+      "n": 32,
+      "mean": 0.02184010110795498,
+      "ci95": [
+        0.007580271922051907,
+        0.03655872386880218
+      ]
+    },
+    {
+      "metric": "geom_3_delta",
+      "n": 32,
+      "mean": 0.006066827103495598,
+      "ci95": [
+        -0.00018921297742053862,
+        0.012503044051118191
+      ]
+    },
+    {
+      "metric": "geom_4_delta",
+      "n": 32,
+      "mean": -0.022456683218479156,
+      "ci95": [
+        -0.03576549934223294,
+        -0.009460322279483083
+      ]
+    },
+    {
+      "metric": "geom_5_delta",
+      "n": 32,
+      "mean": -0.013295559561811388,
+      "ci95": [
+        -0.019127381971338765,
+        -0.007728739336016592
+      ]
+    },
+    {
+      "metric": "geom_6_delta",
+      "n": 32,
+      "mean": 0.005041436990723014,
+      "ci95": [
+        -0.002845946466550231,
+        0.013260707625886414
+      ]
+    },
+    {
+      "metric": "geom_7_delta",
+      "n": 32,
+      "mean": -0.0014820918440818787,
+      "ci95": [
+        -0.007699373993091285,
+        0.004379853699356314
+      ]
+    },
+    {
+      "metric": "geom_8_delta",
+      "n": 32,
+      "mean": 0.008810892701148987,
+      "ci95": [
+        0.0030699106864631176,
+        0.014232447277754546
+      ]
+    },
+    {
+      "metric": "geom_9_delta",
+      "n": 32,
+      "mean": 0.004903548862785101,
+      "ci95": [
+        -0.0038040544139221312,
+        0.013545270531903951
+      ]
+    },
+    {
+      "metric": "mixed_four_frame_block_delta",
+      "n": 32,
+      "mean": 0.02963648877207692,
+      "ci95": [
+        -0.02130212849265848,
+        0.08255305989301974
+      ]
+    },
+    {
+      "metric": "occ_air_delta",
+      "n": 32,
+      "mean": 0.0170109001915667,
+      "ci95": [
+        -0.037714764288169667,
+        0.07099077737422221
+      ]
+    },
+    {
+      "metric": "occ_flat_slide_delta",
+      "n": 32,
+      "mean": -0.0017428718915269547,
+      "ci95": [
+        -0.01856182228161077,
+        0.013285425401870988
+      ]
+    },
+    {
+      "metric": "occ_flat_stick_delta",
+      "n": 32,
+      "mean": -0.00676924238671859,
+      "ci95": [
+        -0.07515224610993386,
+        0.06467050126283724
+      ]
+    },
+    {
+      "metric": "occ_forefoot_slide_delta",
+      "n": 32,
+      "mean": 0.0023326321965299185,
+      "ci95": [
+        -0.013034240080553261,
+        0.01662136616516338
+      ]
+    },
+    {
+      "metric": "occ_forefoot_stick_delta",
+      "n": 32,
+      "mean": -0.014636199391935022,
+      "ci95": [
+        -0.062402967755173455,
+        0.02755560981429503
+      ]
+    },
+    {
+      "metric": "occ_tip_slide_delta",
+      "n": 32,
+      "mean": 0.0037790154685204825,
+      "ci95": [
+        -0.004708832411772984,
+        0.01122216801429418
+      ]
+    },
+    {
+      "metric": "occ_tip_stick_delta",
+      "n": 32,
+      "mean": 2.5765813563477947e-05,
+      "ci95": [
+        -0.028128751434593837,
+        0.02584442101875791
+      ]
+    },
+    {
+      "metric": "switch_rate_delta",
+      "n": 32,
+      "mean": 0.012284667161713541,
+      "ci95": [
+        -0.025811510259236687,
+        0.047826107921470316
+      ]
+    }
+  ],
+  "correlations": [
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "air",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.08512494325640738,
+      "spearman": 0.3120967741935484
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "air",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.22363418933068377,
+      "spearman": 0.43588709677419357
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "air",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.42937127906045375,
+      "spearman": 0.7153225806451613
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "air",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.46550978686106237,
+      "spearman": -0.5137096774193549
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "air",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.22303343744452303,
+      "spearman": -0.05080645161290323
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.16753264426084322,
+      "spearman": 0.40967741935483876
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.3084667341152289,
+      "spearman": 0.5383064516129034
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.4327019558152613,
+      "spearman": 0.6560483870967743
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.26616767602084007,
+      "spearman": -0.2548387096774194
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.3874180089878056,
+      "spearman": -0.16048387096774194
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.16586998738163963,
+      "spearman": 0.3399193548387097
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.45791233247007934,
+      "spearman": 0.5766129032258065
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.22640681590457254,
+      "spearman": 0.328225806451613
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": 0.0283612211503987,
+      "spearman": 0.21733870967741936
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.015812452634247597,
+      "spearman": 0.24153225806451614
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.12228489279033801,
+      "spearman": 0.26290322580645165
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.26688973532378274,
+      "spearman": 0.4556451612903226
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.4076385895490076,
+      "spearman": 0.5572580645161291
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": 0.06332651802691354,
+      "spearman": -0.11209677419354838
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.09474748270507528,
+      "spearman": -0.04637096774193549
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.16562023016238736,
+      "spearman": 0.24395161290322584
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.35181706627367154,
+      "spearman": 0.5987903225806452
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.37132335998037674,
+      "spearman": 0.5415322580645162
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.09646729384994869,
+      "spearman": -0.10120967741935485
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.031309102820407046,
+      "spearman": 0.06491935483870968
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "air",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.26774373819608627,
+      "spearman": 0.28024193548387105
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "air",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.3247684954042235,
+      "spearman": 0.4911290322580646
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "air",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.4488475607480692,
+      "spearman": 0.6366935483870968
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "air",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": 0.024710891249895166,
+      "spearman": 0.024596774193548387
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "air",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.2778885056199444,
+      "spearman": -0.11612903225806454
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "natural",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.2171574185396328,
+      "spearman": 0.26008064516129037
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "natural",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.36349408148234125,
+      "spearman": 0.49879032258064526
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "natural",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.4336614376089333,
+      "spearman": 0.655241935483871
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "natural",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": 0.05770125727961302,
+      "spearman": 0.06411290322580646
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "natural",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.27610090894234957,
+      "spearman": -0.029032258064516134
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "shifted",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.23017605255179974,
+      "spearman": 0.4370967741935484
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "shifted",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.42292664072921987,
+      "spearman": 0.5794354838709679
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "shifted",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.3371225059835005,
+      "spearman": 0.4947580645161291
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "shifted",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.16699607294591984,
+      "spearman": 0.07419354838709677
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "shifted",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": 0.14997513663773882,
+      "spearman": 0.2725806451612903
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "slide",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.18472078799437222,
+      "spearman": 0.325
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "slide",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.4097926665451739,
+      "spearman": 0.5524193548387096
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "slide",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.42622324261316225,
+      "spearman": 0.7040322580645162
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "slide",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.07643953370581208,
+      "spearman": 0.04395161290322581
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "slide",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.032660749131045275,
+      "spearman": 0.11451612903225807
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "stick",
+      "x": "height",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.23184420970016978,
+      "spearman": 0.3241935483870968
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "stick",
+      "x": "pitch",
+      "y": "speed",
+      "n": 31,
+      "pearson": 0.2612607981122754,
+      "spearman": 0.3685483870967742
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "stick",
+      "x": "height",
+      "y": "pitch",
+      "n": 31,
+      "pearson": 0.3875343854227326,
+      "spearman": 0.6625000000000001
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "stick",
+      "x": "height",
+      "y": "norm",
+      "n": 31,
+      "pearson": 0.1357692727925815,
+      "spearman": 0.21088709677419357
+    },
+    {
+      "source": "posterior_conditioned",
+      "variant": "raw",
+      "plan": "stick",
+      "x": "pitch",
+      "y": "norm",
+      "n": 31,
+      "pearson": -0.09742955164591986,
+      "spearman": 0.07983870967741936
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "air",
+      "x": "height",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.07604664764772252,
+      "spearman": 0.29398826979472137
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "air",
+      "x": "pitch",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.39319506885538885,
+      "spearman": 0.44391495601173014
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "air",
+      "x": "height",
+      "y": "pitch",
+      "n": 32,
+      "pearson": 0.3488210959856264,
+      "spearman": 0.5509530791788856
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "air",
+      "x": "height",
+      "y": "norm",
+      "n": 32,
+      "pearson": -0.29141191934373945,
+      "spearman": 0.0219941348973607
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "air",
+      "x": "pitch",
+      "y": "norm",
+      "n": 32,
+      "pearson": 0.29878650464066514,
+      "spearman": 0.4215542521994134
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "height",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.001324858813887894,
+      "spearman": 0.15065982404692083
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "pitch",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.18033999903204495,
+      "spearman": 0.2441348973607038
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "height",
+      "y": "pitch",
+      "n": 32,
+      "pearson": 0.2132629406194934,
+      "spearman": 0.4395161290322581
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "height",
+      "y": "norm",
+      "n": 32,
+      "pearson": -0.3115375589213854,
+      "spearman": -0.12463343108504396
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "natural",
+      "x": "pitch",
+      "y": "norm",
+      "n": 32,
+      "pearson": 0.2821042864884125,
+      "spearman": 0.3321114369501466
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "height",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.45283607278327226,
+      "spearman": 0.6195014662756597
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "pitch",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.43762339066148226,
+      "spearman": 0.4420821114369501
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "height",
+      "y": "pitch",
+      "n": 32,
+      "pearson": 0.4764054241911546,
+      "spearman": 0.7269061583577713
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "height",
+      "y": "norm",
+      "n": 32,
+      "pearson": 0.2966387766042105,
+      "spearman": 0.17778592375366567
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "shifted",
+      "x": "pitch",
+      "y": "norm",
+      "n": 32,
+      "pearson": 0.20363598439507916,
+      "spearman": 0.1722873900293255
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "height",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.32947214267225644,
+      "spearman": 0.2859237536656891
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "pitch",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.4757691328644616,
+      "spearman": 0.45894428152492656
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "height",
+      "y": "pitch",
+      "n": 32,
+      "pearson": 0.5178371552270928,
+      "spearman": 0.5784457478005864
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "height",
+      "y": "norm",
+      "n": 32,
+      "pearson": -0.08708737571797624,
+      "spearman": 0.056451612903225805
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "slide",
+      "x": "pitch",
+      "y": "norm",
+      "n": 32,
+      "pearson": 0.22423067846864858,
+      "spearman": 0.28995601173020524
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "height",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.11732313875400213,
+      "spearman": 0.24376832844574778
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "pitch",
+      "y": "speed",
+      "n": 32,
+      "pearson": 0.20863950040263204,
+      "spearman": 0.23277126099706744
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "height",
+      "y": "pitch",
+      "n": 32,
+      "pearson": 0.32570566726548356,
+      "spearman": 0.5872434017595308
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "height",
+      "y": "norm",
+      "n": 32,
+      "pearson": -0.33409468771378836,
+      "spearman": -0.1539589442815249
+    },
+    {
+      "source": "text_prior",
+      "variant": "ema",
+      "plan": "stick",
+      "x": "pitch",
+      "y": "norm",
+      "n": 32,
+      "pearson": 0.24062738232485048,
+      "spearman": 0.2313049853372434
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "step": 5000,
+  "variant": "ema",
+  "device": "cuda:0",
+  "mode": "all",
+  "indices": [
+    0,
+    68,
+    145,
+    254
+  ],
+  "trainable_names": [
+    "MARTransformer.0.contact_cross_attn.norm.weight",
+    "MARTransformer.0.contact_cross_attn.norm.bias",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+    "MARTransformer.0.contact_cross_attn.output.weight",
+    "MARTransformer.0.contact_cross_attn.output.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_position_side.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias",
+    "contact_adapter.ordered_state_projection.weight",
+    "contact_adapter.ordered_state_projection.bias",
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "timesteps": [
+    4,
+    24,
+    44
+  ],
+  "mc_samples": 8,
+  "coef": 2.6145414873273006e-09,
+  "limitations": [
+    "Frozen evaluation-mode, one noise draw per motion and time; not training-mode dropout or actual AdamW response.",
+    "Single-call and two-call share a masked context; full-mask two-call is the manuscript proxy. Partial two-call is diagnostic only.",
+    "Directions use unit Euclidean parameter-gradient norm; not actual optimizer updates.",
+    "Temporal MSE diagnostic not historical calibrated E3 NLL.",
+    "Conditional DDPM completions hold outer context fixed; not native MAR generations; no stochastic parameter-gradient reference.",
+    "Small descriptive validation panel; no training or test access."
+  ],
+  "status": "complete",
+  "elapsed_seconds": 22.19501304626465,
+  "gradient_records": 6300,
+  "risk_records": 8
+}
