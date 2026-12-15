@@ -1,0 +1,56 @@
+{
+  "campaign": "PhysMARD Scheme 1 joint training",
+  "manuscript": {
+    "file": "/home/sogang/.codex/attachments/50a9d480-ef4a-4071-a38c-3f22e7a723d8/Phys_Informed_Variatioal_MDM.pdf",
+    "sha256": "f8dc13cf56303b85cc44968836aaa8408bfa51f1b9739ceb212f4dfb4ad6f79d",
+    "objective": "maximize -A -B + C - D; implementation minimizes A+B-C+D",
+    "terms": {
+      "A": "native MARDM masked-autoregressive direct-xstart denoising loss conditioned on sampled geometry and exact FFBS contact paths",
+      "B": "Eq. 51 standardized contact residual on an all-mask Eq. 108 clean estimate, weighted c_PIDM/(2 Sigma_k)",
+      "C": "per-foot exact log partition log Z of the measured motion under the geometry-conditioned Markov contact prior and Eq. 51 observation factors",
+      "D": "full-covariance KL(q_phi(g|f(x0)) || p_eta(g|m)); per-foot 0.1-nat free-bits floor"
+    },
+    "guards": [
+      "term B detaches sampled geometry inside the physical residual",
+      "term B reads posterior tolerances through stop-gradient",
+      "term C is differentiable through the exact log-space forward recursion",
+      "term D uses exact triangular-solve Gaussian KL",
+      "discrete FFBS state paths are sampled without gradients",
+      "geometry sampling is pathwise reparameterized"
+    ],
+    "kl_floor_note": "The manuscript requires a non-annealed minimum-nats floor on (D), but does not state a numeric value in the inspected text. The campaign uses 0.1 nat per foot and reports this as an explicit campaign setting, not a manuscript constant."
+  },
+  "arms": {
+    "J0": "A, frozen fitted P3 posterior",
+    "J1": "A+B, frozen fitted P3 posterior, Scheme 2 control",
+    "J2": "A-C+D, joint posterior, no sampled physical residual",
+    "J3": "A+B-C+D, complete joint Scheme 1 objective"
+  },
+  "initialization": {
+    "generator_ema_delta": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "generator_base": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "posterior": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+    "autoencoder": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "generator_trainable_set": "P0's 18 contact-conditioning and conditioning-facing head parameters; frozen backbone and frozen geometry-attention path",
+    "optimizer": "Fresh, matched AdamW states. The P0 artifact contains EMA trainable deltas and moments associated with raw parameters, so those moments are not reused with EMA weights."
+  },
+  "training": {
+    "updates_initial": 1000,
+    "milestones": [100, 300, 1000],
+    "batch_size": 4,
+    "generator_learning_rate": 1e-4,
+    "posterior_learning_rate": 1e-5,
+    "tolerance_learning_rate": 1e-6,
+    "optimizer": "AdamW, betas=(0.9, 0.99), weight_decay=1e-5",
+    "warmup_updates": 75,
+    "gradient_clip": "none; norms logged to match the existing P0 continuation policy",
+    "seed": 2026121601,
+    "data": "HumanML3D train split only; no test partition access"
+  },
+  "physics": {
+    "c_pidm": 2.6145e-9,
+    "estimator": "all-mask one-step x0 estimate at sampled DDPM timestep using the native direct-xstart schedule and frozen differentiable AE",
+    "reduction": "existing manuscript Eq. 51 residual and inverse-posterior-variance Eq. 110 weighting",
+    "contact_conditioning": "aligned-local contact cross-attention with ordered four-frame states"
+  }
+}
