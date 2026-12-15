@@ -1,0 +1,866 @@
+{
+  "full|4|world_vel": {
+    "n": 16,
+    "median_ratio": 33.494819804532085,
+    "p90_ratio": 541.1760728778776,
+    "scale_for_10pct": 0.0029855362884044926
+  },
+  "full|4|separate": {
+    "n": 16,
+    "median_ratio": 75.27774192373802,
+    "p90_ratio": 1230.6803953847489,
+    "scale_for_10pct": 0.001328413916842876
+  },
+  "full|4|separate_local": {
+    "n": 16,
+    "median_ratio": 35.58249842743365,
+    "p90_ratio": 564.3995276436881,
+    "scale_for_10pct": 0.002810370390486726
+  },
+  "full|4|height": {
+    "n": 16,
+    "median_ratio": 0.04555185344326021,
+    "p90_ratio": 0.24821013981481824,
+    "scale_for_10pct": 2.1953003542339036
+  },
+  "full|4|pitch": {
+    "n": 16,
+    "median_ratio": 0.08496870851455893,
+    "p90_ratio": 0.1408730660930672,
+    "scale_for_10pct": 1.176903847877899
+  },
+  "full|4|velocity": {
+    "n": 16,
+    "median_ratio": 0.23291087191774373,
+    "p90_ratio": 0.5489707627114917,
+    "scale_for_10pct": 0.42934878555311334
+  },
+  "full|4|physics": {
+    "n": 16,
+    "median_ratio": 0.2572479335280966,
+    "p90_ratio": 0.6167156078093923,
+    "scale_for_10pct": 0.38873004198137906
+  },
+  "full|4|stick_raw": {
+    "n": 16,
+    "median_ratio": 15.943082964913048,
+    "p90_ratio": 32.09005826511329,
+    "scale_for_10pct": 0.0062723125897341395
+  },
+  "full|4|stick_norm": {
+    "n": 16,
+    "median_ratio": 36.26565025506768,
+    "p90_ratio": 146.5960249552296,
+    "scale_for_10pct": 0.0027574302210678333
+  },
+  "full|4|stick_refnorm": {
+    "n": 16,
+    "median_ratio": 39.79663333298363,
+    "p90_ratio": 153.57527573880753,
+    "scale_for_10pct": 0.0025127753687928054
+  },
+  "full|4|penetration": {
+    "n": 16,
+    "median_ratio": 2096.8967503572503,
+    "p90_ratio": 5034.690039466297,
+    "scale_for_10pct": 4.768952023172477e-05
+  },
+  "full|4|air_height_ref": {
+    "n": 16,
+    "median_ratio": 1.2712336389251178,
+    "p90_ratio": 1.8418584278215797,
+    "scale_for_10pct": 0.07866374593780752
+  },
+  "full|24|world_vel": {
+    "n": 16,
+    "median_ratio": 20.254313975629678,
+    "p90_ratio": 398.5265877215619,
+    "scale_for_10pct": 0.004937219800202645
+  },
+  "full|24|separate": {
+    "n": 16,
+    "median_ratio": 38.07920714343594,
+    "p90_ratio": 800.7014245383981,
+    "scale_for_10pct": 0.0026261050978115736
+  },
+  "full|24|separate_local": {
+    "n": 16,
+    "median_ratio": 19.983865738477732,
+    "p90_ratio": 407.4099537313893,
+    "scale_for_10pct": 0.00500403682193761
+  },
+  "full|24|height": {
+    "n": 16,
+    "median_ratio": 0.0011625029934211996,
+    "p90_ratio": 0.006194682142376227,
+    "scale_for_10pct": 86.02128387274429
+  },
+  "full|24|pitch": {
+    "n": 16,
+    "median_ratio": 0.0031801280285346954,
+    "p90_ratio": 0.006544669318291206,
+    "scale_for_10pct": 31.445274876583163
+  },
+  "full|24|velocity": {
+    "n": 16,
+    "median_ratio": 0.03180945131380386,
+    "p90_ratio": 0.08151128373820733,
+    "scale_for_10pct": 3.14371973956698
+  },
+  "full|24|physics": {
+    "n": 16,
+    "median_ratio": 0.03366005258369917,
+    "p90_ratio": 0.08305061344934148,
+    "scale_for_10pct": 2.9708806827125347
+  },
+  "full|24|stick_raw": {
+    "n": 16,
+    "median_ratio": 26.452607054222952,
+    "p90_ratio": 36.26328091896539,
+    "scale_for_10pct": 0.0037803457252821434
+  },
+  "full|24|stick_norm": {
+    "n": 16,
+    "median_ratio": 51.237881323500346,
+    "p90_ratio": 77.18370477775889,
+    "scale_for_10pct": 0.0019516810105521445
+  },
+  "full|24|stick_refnorm": {
+    "n": 16,
+    "median_ratio": 61.122842821212984,
+    "p90_ratio": 176.76894066632246,
+    "scale_for_10pct": 0.00163604955830514
+  },
+  "full|24|penetration": {
+    "n": 16,
+    "median_ratio": 537.6679088418391,
+    "p90_ratio": 999.7390963045013,
+    "scale_for_10pct": 0.0001859884109791944
+  },
+  "full|24|air_height_ref": {
+    "n": 16,
+    "median_ratio": 1.5613232338823302,
+    "p90_ratio": 2.7125414105715664,
+    "scale_for_10pct": 0.06404823666867725
+  },
+  "full|44|world_vel": {
+    "n": 16,
+    "median_ratio": 19.024501512997652,
+    "p90_ratio": 115.38067444464194,
+    "scale_for_10pct": 0.0052563795131073164
+  },
+  "full|44|separate": {
+    "n": 16,
+    "median_ratio": 33.0519466806254,
+    "p90_ratio": 117.30643514622435,
+    "scale_for_10pct": 0.0030255404005785427
+  },
+  "full|44|separate_local": {
+    "n": 16,
+    "median_ratio": 18.021668389992847,
+    "p90_ratio": 114.46474506859067,
+    "scale_for_10pct": 0.005548875821926035
+  },
+  "full|44|height": {
+    "n": 16,
+    "median_ratio": 0.00010353980605842107,
+    "p90_ratio": 0.0002667124730711421,
+    "scale_for_10pct": 965.8121239243603
+  },
+  "full|44|pitch": {
+    "n": 16,
+    "median_ratio": 0.0002061528366369653,
+    "p90_ratio": 0.0005784715304120076,
+    "scale_for_10pct": 485.07700224421257
+  },
+  "full|44|velocity": {
+    "n": 16,
+    "median_ratio": 0.0049743429117165994,
+    "p90_ratio": 0.031099879472295096,
+    "scale_for_10pct": 20.103157698368435
+  },
+  "full|44|physics": {
+    "n": 16,
+    "median_ratio": 0.005055367006395273,
+    "p90_ratio": 0.031149603989537387,
+    "scale_for_10pct": 19.780957519700426
+  },
+  "full|44|stick_raw": {
+    "n": 16,
+    "median_ratio": 36.39877133875342,
+    "p90_ratio": 122.43549276499601,
+    "scale_for_10pct": 0.0027473454823331075
+  },
+  "full|44|stick_norm": {
+    "n": 16,
+    "median_ratio": 40.32239577824375,
+    "p90_ratio": 76.92691304715328,
+    "scale_for_10pct": 0.0024800113701070247
+  },
+  "full|44|stick_refnorm": {
+    "n": 16,
+    "median_ratio": 78.16747683608503,
+    "p90_ratio": 457.0474220339727,
+    "scale_for_10pct": 0.0012793044376972428
+  },
+  "full|44|penetration": {
+    "n": 16,
+    "median_ratio": 133.863059607843,
+    "p90_ratio": 366.4165004115255,
+    "scale_for_10pct": 0.0007470320810905851
+  },
+  "full|44|air_height_ref": {
+    "n": 16,
+    "median_ratio": 1.0811280112405734,
+    "p90_ratio": 3.5675069581993593,
+    "scale_for_10pct": 0.09249598471253366
+  },
+  "full|all|world_vel": {
+    "n": 48,
+    "median_ratio": 23.270860543231606,
+    "p90_ratio": 486.3650909589702,
+    "scale_for_10pct": 0.004297219684429989
+  },
+  "full|all|separate": {
+    "n": 48,
+    "median_ratio": 44.77995163830937,
+    "p90_ratio": 1122.382303755059,
+    "scale_for_10pct": 0.002233142206309346
+  },
+  "full|all|separate_local": {
+    "n": 48,
+    "median_ratio": 22.478542326070393,
+    "p90_ratio": 523.9702073470393,
+    "scale_for_10pct": 0.004448687043377407
+  },
+  "full|all|height": {
+    "n": 48,
+    "median_ratio": 0.0011625029934211996,
+    "p90_ratio": 0.07131729254201956,
+    "scale_for_10pct": 86.02128387274429
+  },
+  "full|all|pitch": {
+    "n": 48,
+    "median_ratio": 0.0031801280285346954,
+    "p90_ratio": 0.09675887489866515,
+    "scale_for_10pct": 31.445274876583163
+  },
+  "full|all|velocity": {
+    "n": 48,
+    "median_ratio": 0.04342289809919039,
+    "p90_ratio": 0.36139621298207214,
+    "scale_for_10pct": 2.302932424537193
+  },
+  "full|all|physics": {
+    "n": 48,
+    "median_ratio": 0.04347023274495507,
+    "p90_ratio": 0.5339374890033097,
+    "scale_for_10pct": 2.300424766223629
+  },
+  "full|all|stick_raw": {
+    "n": 48,
+    "median_ratio": 22.014332488476192,
+    "p90_ratio": 59.6582674243769,
+    "scale_for_10pct": 0.004542495215439616
+  },
+  "full|all|stick_norm": {
+    "n": 48,
+    "median_ratio": 43.77273617500842,
+    "p90_ratio": 92.94916932924554,
+    "scale_for_10pct": 0.0022845270535565457
+  },
+  "full|all|stick_refnorm": {
+    "n": 48,
+    "median_ratio": 61.96742896846585,
+    "p90_ratio": 169.14800944307476,
+    "scale_for_10pct": 0.0016137509924913662
+  },
+  "full|all|penetration": {
+    "n": 48,
+    "median_ratio": 537.6679088418391,
+    "p90_ratio": 2552.7906924624376,
+    "scale_for_10pct": 0.0001859884109791944
+  },
+  "full|all|air_height_ref": {
+    "n": 48,
+    "median_ratio": 1.3188033307392066,
+    "p90_ratio": 2.618927813170764,
+    "scale_for_10pct": 0.07582631744184987
+  },
+  "partial|4|world_vel": {
+    "n": 16,
+    "median_ratio": 10.124558456509739,
+    "p90_ratio": 202.20032688621174,
+    "scale_for_10pct": 0.00987697393714029
+  },
+  "partial|4|separate": {
+    "n": 16,
+    "median_ratio": 18.964799543258547,
+    "p90_ratio": 443.7033083798225,
+    "scale_for_10pct": 0.005272926812218651
+  },
+  "partial|4|separate_local": {
+    "n": 16,
+    "median_ratio": 10.056804686936404,
+    "p90_ratio": 207.1888953236293,
+    "scale_for_10pct": 0.009943516167704647
+  },
+  "partial|4|height": {
+    "n": 16,
+    "median_ratio": 0.029255237424241125,
+    "p90_ratio": 0.1035840350949761,
+    "scale_for_10pct": 3.4181913668948454
+  },
+  "partial|4|pitch": {
+    "n": 16,
+    "median_ratio": 0.03940895037177779,
+    "p90_ratio": 0.06237464580243395,
+    "scale_for_10pct": 2.5374946314635602
+  },
+  "partial|4|velocity": {
+    "n": 16,
+    "median_ratio": 0.20489771839671567,
+    "p90_ratio": 0.34261833089637383,
+    "scale_for_10pct": 0.488048382297667
+  },
+  "partial|4|physics": {
+    "n": 16,
+    "median_ratio": 0.24997559844452744,
+    "p90_ratio": 0.3595867136436075,
+    "scale_for_10pct": 0.40003904629991793
+  },
+  "partial|4|stick_raw": {
+    "n": 16,
+    "median_ratio": 12.300004127761,
+    "p90_ratio": 20.7054455626471,
+    "scale_for_10pct": 0.008130078572437296
+  },
+  "partial|4|stick_norm": {
+    "n": 16,
+    "median_ratio": 33.82767020542459,
+    "p90_ratio": 125.54918760220177,
+    "scale_for_10pct": 0.0029561598358010493
+  },
+  "partial|4|stick_refnorm": {
+    "n": 16,
+    "median_ratio": 35.08064759746346,
+    "p90_ratio": 117.67010764806271,
+    "scale_for_10pct": 0.0028505745146857153
+  },
+  "partial|4|penetration": {
+    "n": 16,
+    "median_ratio": 884.2328507907907,
+    "p90_ratio": 2446.218780078227,
+    "scale_for_10pct": 0.00011309238274801439
+  },
+  "partial|4|air_height_ref": {
+    "n": 16,
+    "median_ratio": 0.16065107275358473,
+    "p90_ratio": 0.43856010843149584,
+    "scale_for_10pct": 0.6224670541315674
+  },
+  "partial|24|world_vel": {
+    "n": 16,
+    "median_ratio": 8.880691417335605,
+    "p90_ratio": 176.63311676176747,
+    "scale_for_10pct": 0.011260384501683554
+  },
+  "partial|24|separate": {
+    "n": 16,
+    "median_ratio": 18.485897303377904,
+    "p90_ratio": 370.56395474524845,
+    "scale_for_10pct": 0.00540952913233631
+  },
+  "partial|24|separate_local": {
+    "n": 16,
+    "median_ratio": 8.737924675633668,
+    "p90_ratio": 179.14101631822115,
+    "scale_for_10pct": 0.011444365076624797
+  },
+  "partial|24|height": {
+    "n": 16,
+    "median_ratio": 0.002706924984730123,
+    "p90_ratio": 0.006893523161091725,
+    "scale_for_10pct": 36.9422871206643
+  },
+  "partial|24|pitch": {
+    "n": 16,
+    "median_ratio": 0.0032881334207198777,
+    "p90_ratio": 0.005724458236039962,
+    "scale_for_10pct": 30.41239122775827
+  },
+  "partial|24|velocity": {
+    "n": 16,
+    "median_ratio": 0.01708945773105674,
+    "p90_ratio": 0.03085567319343474,
+    "scale_for_10pct": 5.851560744275087
+  },
+  "partial|24|physics": {
+    "n": 16,
+    "median_ratio": 0.018665638162294874,
+    "p90_ratio": 0.03227451316962025,
+    "scale_for_10pct": 5.357438043666939
+  },
+  "partial|24|stick_raw": {
+    "n": 16,
+    "median_ratio": 10.253792744807882,
+    "p90_ratio": 15.688905120213247,
+    "scale_for_10pct": 0.009752488907154485
+  },
+  "partial|24|stick_norm": {
+    "n": 16,
+    "median_ratio": 24.759260433335022,
+    "p90_ratio": 109.05605782036378,
+    "scale_for_10pct": 0.004038892852605703
+  },
+  "partial|24|stick_refnorm": {
+    "n": 16,
+    "median_ratio": 27.365211022929717,
+    "p90_ratio": 108.45626169051124,
+    "scale_for_10pct": 0.0036542747620768763
+  },
+  "partial|24|penetration": {
+    "n": 16,
+    "median_ratio": 456.6294979051507,
+    "p90_ratio": 2020.9332448902685,
+    "scale_for_10pct": 0.00021899592658547787
+  },
+  "partial|24|air_height_ref": {
+    "n": 16,
+    "median_ratio": 0.16934617166917088,
+    "p90_ratio": 0.6470589283226816,
+    "scale_for_10pct": 0.5905064107109355
+  },
+  "partial|44|world_vel": {
+    "n": 16,
+    "median_ratio": 11.404439209409656,
+    "p90_ratio": 128.3334999820505,
+    "scale_for_10pct": 0.008768515326688864
+  },
+  "partial|44|separate": {
+    "n": 16,
+    "median_ratio": 22.229782618832076,
+    "p90_ratio": 285.35030696404056,
+    "scale_for_10pct": 0.004498469540376184
+  },
+  "partial|44|separate_local": {
+    "n": 16,
+    "median_ratio": 11.633988841945902,
+    "p90_ratio": 130.4465943983437,
+    "scale_for_10pct": 0.008595504203979793
+  },
+  "partial|44|height": {
+    "n": 16,
+    "median_ratio": 0.000411143637483039,
+    "p90_ratio": 0.0010587923760359416,
+    "scale_for_10pct": 243.22399979769924
+  },
+  "partial|44|pitch": {
+    "n": 16,
+    "median_ratio": 0.0005213132807935521,
+    "p90_ratio": 0.0008389977723641095,
+    "scale_for_10pct": 191.82323505700504
+  },
+  "partial|44|velocity": {
+    "n": 16,
+    "median_ratio": 0.0024505299212652792,
+    "p90_ratio": 0.004723549876550654,
+    "scale_for_10pct": 40.80750009710843
+  },
+  "partial|44|physics": {
+    "n": 16,
+    "median_ratio": 0.002688555077962001,
+    "p90_ratio": 0.004750236210478137,
+    "scale_for_10pct": 37.19470016429894
+  },
+  "partial|44|stick_raw": {
+    "n": 16,
+    "median_ratio": 7.430400397416845,
+    "p90_ratio": 12.257954906820839,
+    "scale_for_10pct": 0.01345822494771139
+  },
+  "partial|44|stick_norm": {
+    "n": 16,
+    "median_ratio": 17.266648049788223,
+    "p90_ratio": 94.90676183818977,
+    "scale_for_10pct": 0.0057915120359001305
+  },
+  "partial|44|stick_refnorm": {
+    "n": 16,
+    "median_ratio": 19.829884624607807,
+    "p90_ratio": 90.34975519354829,
+    "scale_for_10pct": 0.005042893687636762
+  },
+  "partial|44|penetration": {
+    "n": 16,
+    "median_ratio": 350.9792126819034,
+    "p90_ratio": 1575.9760816123623,
+    "scale_for_10pct": 0.0002849171585857741
+  },
+  "partial|44|air_height_ref": {
+    "n": 16,
+    "median_ratio": 0.162368959039498,
+    "p90_ratio": 0.5767515146530215,
+    "scale_for_10pct": 0.6158812656775975
+  },
+  "partial|all|world_vel": {
+    "n": 48,
+    "median_ratio": 10.218507039132888,
+    "p90_ratio": 236.2403656211329,
+    "scale_for_10pct": 0.009786165397453766
+  },
+  "partial|all|separate": {
+    "n": 48,
+    "median_ratio": 19.749736919394472,
+    "p90_ratio": 492.91273242186026,
+    "scale_for_10pct": 0.0050633585858958375
+  },
+  "partial|all|separate_local": {
+    "n": 48,
+    "median_ratio": 10.056804686936404,
+    "p90_ratio": 237.13624037894775,
+    "scale_for_10pct": 0.009943516167704647
+  },
+  "partial|all|height": {
+    "n": 48,
+    "median_ratio": 0.0025724682797396677,
+    "p90_ratio": 0.034650287849441554,
+    "scale_for_10pct": 38.87317126029634
+  },
+  "partial|all|pitch": {
+    "n": 48,
+    "median_ratio": 0.0031876464241856863,
+    "p90_ratio": 0.04641091012783439,
+    "scale_for_10pct": 31.371107925040942
+  },
+  "partial|all|velocity": {
+    "n": 48,
+    "median_ratio": 0.01708945773105674,
+    "p90_ratio": 0.27550406835700214,
+    "scale_for_10pct": 5.851560744275087
+  },
+  "partial|all|physics": {
+    "n": 48,
+    "median_ratio": 0.018665638162294874,
+    "p90_ratio": 0.2875249231213567,
+    "scale_for_10pct": 5.357438043666939
+  },
+  "partial|all|stick_raw": {
+    "n": 48,
+    "median_ratio": 10.213829326790428,
+    "p90_ratio": 18.08704573510219,
+    "scale_for_10pct": 0.00979064724899058
+  },
+  "partial|all|stick_norm": {
+    "n": 48,
+    "median_ratio": 24.759260433335022,
+    "p90_ratio": 115.18160698228311,
+    "scale_for_10pct": 0.004038892852605703
+  },
+  "partial|all|stick_refnorm": {
+    "n": 48,
+    "median_ratio": 27.365211022929717,
+    "p90_ratio": 111.5285549137328,
+    "scale_for_10pct": 0.0036542747620768763
+  },
+  "partial|all|penetration": {
+    "n": 48,
+    "median_ratio": 480.4325071313759,
+    "p90_ratio": 2561.635860469173,
+    "scale_for_10pct": 0.00020814578221838487
+  },
+  "partial|all|air_height_ref": {
+    "n": 48,
+    "median_ratio": 0.16065107275358473,
+    "p90_ratio": 0.6275571316153745,
+    "scale_for_10pct": 0.6224670541315674
+  },
+  "all|4|world_vel": {
+    "n": 32,
+    "median_ratio": 20.597755939103934,
+    "p90_ratio": 471.4287029195206,
+    "scale_for_10pct": 0.0048548978003062175
+  },
+  "all|4|separate": {
+    "n": 32,
+    "median_ratio": 32.45245373474119,
+    "p90_ratio": 1066.2065027743915,
+    "scale_for_10pct": 0.0030814310935430877
+  },
+  "all|4|separate_local": {
+    "n": 32,
+    "median_ratio": 20.761488107285487,
+    "p90_ratio": 507.0860361754834,
+    "scale_for_10pct": 0.004816610422299577
+  },
+  "all|4|height": {
+    "n": 32,
+    "median_ratio": 0.03303699934164737,
+    "p90_ratio": 0.15247588221617778,
+    "scale_for_10pct": 3.0269092833118534
+  },
+  "all|4|pitch": {
+    "n": 32,
+    "median_ratio": 0.04748592844519795,
+    "p90_ratio": 0.10882328365477865,
+    "scale_for_10pct": 2.105887012726453
+  },
+  "all|4|velocity": {
+    "n": 32,
+    "median_ratio": 0.21284858753125652,
+    "p90_ratio": 0.4543370395035142,
+    "scale_for_10pct": 0.46981754100348516
+  },
+  "all|4|physics": {
+    "n": 32,
+    "median_ratio": 0.2572479335280966,
+    "p90_ratio": 0.5978088504038546,
+    "scale_for_10pct": 0.38873004198137906
+  },
+  "all|4|stick_raw": {
+    "n": 32,
+    "median_ratio": 14.519153711933317,
+    "p90_ratio": 26.195489055174875,
+    "scale_for_10pct": 0.006887453772034236
+  },
+  "all|4|stick_norm": {
+    "n": 32,
+    "median_ratio": 33.82767020542459,
+    "p90_ratio": 130.39366068822423,
+    "scale_for_10pct": 0.0029561598358010493
+  },
+  "all|4|stick_refnorm": {
+    "n": 32,
+    "median_ratio": 35.08064759746346,
+    "p90_ratio": 126.19552566465433,
+    "scale_for_10pct": 0.0028505745146857153
+  },
+  "all|4|penetration": {
+    "n": 32,
+    "median_ratio": 1003.5560318516352,
+    "p90_ratio": 3801.4735328442216,
+    "scale_for_10pct": 9.964565687029213e-05
+  },
+  "all|4|air_height_ref": {
+    "n": 32,
+    "median_ratio": 0.46160493154402116,
+    "p90_ratio": 1.6269370600686412,
+    "scale_for_10pct": 0.21663546718513224
+  },
+  "all|24|world_vel": {
+    "n": 32,
+    "median_ratio": 18.5906927792035,
+    "p90_ratio": 284.6343020718399,
+    "scale_for_10pct": 0.005379035692089168
+  },
+  "all|24|separate": {
+    "n": 32,
+    "median_ratio": 30.084979542629156,
+    "p90_ratio": 595.8681740397428,
+    "scale_for_10pct": 0.0033239178327611686
+  },
+  "all|24|separate_local": {
+    "n": 32,
+    "median_ratio": 17.956951435899455,
+    "p90_ratio": 287.8319631736797,
+    "scale_for_10pct": 0.0055688740016348465
+  },
+  "all|24|height": {
+    "n": 32,
+    "median_ratio": 0.0015049550772380633,
+    "p90_ratio": 0.009087367056214265,
+    "scale_for_10pct": 66.44716610646138
+  },
+  "all|24|pitch": {
+    "n": 32,
+    "median_ratio": 0.0031801280285346954,
+    "p90_ratio": 0.005947779471250095,
+    "scale_for_10pct": 31.445274876583163
+  },
+  "all|24|velocity": {
+    "n": 32,
+    "median_ratio": 0.022814228376065674,
+    "p90_ratio": 0.06665016612802212,
+    "scale_for_10pct": 4.38322955094592
+  },
+  "all|24|physics": {
+    "n": 32,
+    "median_ratio": 0.024673652334139106,
+    "p90_ratio": 0.06852023264940789,
+    "scale_for_10pct": 4.052906259915051
+  },
+  "all|24|stick_raw": {
+    "n": 32,
+    "median_ratio": 13.839386741740348,
+    "p90_ratio": 35.038435975268655,
+    "scale_for_10pct": 0.007225753703261614
+  },
+  "all|24|stick_norm": {
+    "n": 32,
+    "median_ratio": 33.53024961655893,
+    "p90_ratio": 88.99879946913985,
+    "scale_for_10pct": 0.002982381614916906
+  },
+  "all|24|stick_refnorm": {
+    "n": 32,
+    "median_ratio": 39.31119057878683,
+    "p90_ratio": 150.8526076870632,
+    "scale_for_10pct": 0.0025438049198632556
+  },
+  "all|24|penetration": {
+    "n": 32,
+    "median_ratio": 537.6679088418391,
+    "p90_ratio": 1063.389071546117,
+    "scale_for_10pct": 0.0001859884109791944
+  },
+  "all|24|air_height_ref": {
+    "n": 32,
+    "median_ratio": 0.6995706401331885,
+    "p90_ratio": 2.550428385179828,
+    "scale_for_10pct": 0.14294482109906928
+  },
+  "all|44|world_vel": {
+    "n": 32,
+    "median_ratio": 12.937458905155676,
+    "p90_ratio": 129.33845898241773,
+    "scale_for_10pct": 0.007729493151097024
+  },
+  "all|44|separate": {
+    "n": 32,
+    "median_ratio": 22.229782618832076,
+    "p90_ratio": 135.52766270225732,
+    "scale_for_10pct": 0.004498469540376184
+  },
+  "all|44|separate_local": {
+    "n": 32,
+    "median_ratio": 11.917978598054418,
+    "p90_ratio": 127.91551245878883,
+    "scale_for_10pct": 0.008390684643142821
+  },
+  "all|44|height": {
+    "n": 32,
+    "median_ratio": 0.00013578331566766486,
+    "p90_ratio": 0.0006047080142256544,
+    "scale_for_10pct": 736.4675071328649
+  },
+  "all|44|pitch": {
+    "n": 32,
+    "median_ratio": 0.00026183732563292254,
+    "p90_ratio": 0.0007229424265725458,
+    "scale_for_10pct": 381.91651919097643
+  },
+  "all|44|velocity": {
+    "n": 32,
+    "median_ratio": 0.004217931905415043,
+    "p90_ratio": 0.015392956725354841,
+    "scale_for_10pct": 23.708301187038735
+  },
+  "all|44|physics": {
+    "n": 32,
+    "median_ratio": 0.004433672126440833,
+    "p90_ratio": 0.015447745205102014,
+    "scale_for_10pct": 22.554667361087848
+  },
+  "all|44|stick_raw": {
+    "n": 32,
+    "median_ratio": 10.736995325263347,
+    "p90_ratio": 76.90831688381964,
+    "scale_for_10pct": 0.009313592580664302
+  },
+  "all|44|stick_norm": {
+    "n": 32,
+    "median_ratio": 30.937434073485452,
+    "p90_ratio": 89.32919353694972,
+    "scale_for_10pct": 0.0032323301202831097
+  },
+  "all|44|stick_refnorm": {
+    "n": 32,
+    "median_ratio": 35.10196343627118,
+    "p90_ratio": 98.59250162461069,
+    "scale_for_10pct": 0.002848843489383534
+  },
+  "all|44|penetration": {
+    "n": 32,
+    "median_ratio": 208.58058000733052,
+    "p90_ratio": 554.354729971912,
+    "scale_for_10pct": 0.00047943101892077163
+  },
+  "all|44|air_height_ref": {
+    "n": 32,
+    "median_ratio": 0.6245319523975152,
+    "p90_ratio": 2.268020616330037,
+    "scale_for_10pct": 0.16011990998396491
+  },
+  "all|all|world_vel": {
+    "n": 96,
+    "median_ratio": 17.872639726543298,
+    "p90_ratio": 318.5173688326554,
+    "scale_for_10pct": 0.005595144395569415
+  },
+  "all|all|separate": {
+    "n": 96,
+    "median_ratio": 25.991799182624877,
+    "p90_ratio": 671.534564755282,
+    "scale_for_10pct": 0.0038473673675829445
+  },
+  "all|all|separate_local": {
+    "n": 96,
+    "median_ratio": 16.86414176463679,
+    "p90_ratio": 320.8550760473164,
+    "scale_for_10pct": 0.005929741423882874
+  },
+  "all|all|height": {
+    "n": 96,
+    "median_ratio": 0.0016858342483419813,
+    "p90_ratio": 0.04683052781593434,
+    "scale_for_10pct": 59.31781258943461
+  },
+  "all|all|pitch": {
+    "n": 96,
+    "median_ratio": 0.0031801280285346954,
+    "p90_ratio": 0.0634888512744326,
+    "scale_for_10pct": 31.445274876583163
+  },
+  "all|all|velocity": {
+    "n": 96,
+    "median_ratio": 0.024885943822282288,
+    "p90_ratio": 0.31990379232595156,
+    "scale_for_10pct": 4.018332626406653
+  },
+  "all|all|physics": {
+    "n": 96,
+    "median_ratio": 0.027286518788500178,
+    "p90_ratio": 0.3377639684189954,
+    "scale_for_10pct": 3.6648134111612913
+  },
+  "all|all|stick_raw": {
+    "n": 96,
+    "median_ratio": 12.300004127761,
+    "p90_ratio": 37.17113273514387,
+    "scale_for_10pct": 0.008130078572437296
+  },
+  "all|all|stick_norm": {
+    "n": 96,
+    "median_ratio": 31.34995355108488,
+    "p90_ratio": 111.34571234919255,
+    "scale_for_10pct": 0.0031897973895575185
+  },
+  "all|all|stick_refnorm": {
+    "n": 96,
+    "median_ratio": 37.56045317634441,
+    "p90_ratio": 123.63931753424822,
+    "scale_for_10pct": 0.0026623746931514676
+  },
+  "all|all|penetration": {
+    "n": 96,
+    "median_ratio": 504.89648894808533,
+    "p90_ratio": 2568.416804653939,
+    "scale_for_10pct": 0.00019806039889154833
+  },
+  "all|all|air_height_ref": {
+    "n": 96,
+    "median_ratio": 0.6361502415631166,
+    "p90_ratio": 1.9635915083784794,
+    "scale_for_10pct": 0.15719557027013775
+  }
+}
