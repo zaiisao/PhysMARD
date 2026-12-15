@@ -34,22 +34,36 @@ def attention_stats(module,q,k,pad,mode,query_ids):
     nq=module.norm(q);w=att.in_proj_weight;b=att.in_proj_bias
     qv=F.linear(nq,w[:d],None if b is None else b[:d]);kv=F.linear(k,w[d:2*d],None if b is None else b[d:2*d]);vv=F.linear(k,w[2*d:],None if b is None else b[2*d:])
     qh=qv.reshape(q.shape[0],q.shape[1],h,dh).transpose(1,2);kh=kv.reshape(k.shape[0],k.shape[1],h,dh).transpose(1,2);vh=vv.reshape(k.shape[0],k.shape[1],h,dh).transpose(1,2)
-    logits=qh@kh.transpose(-2,-1)/math.sqrt(dh);accessible=torch.ones((q.shape[0],k.shape[1]),dtype=torch.bool,device=q.device) if pad is None else ~pad
-    logits=logits.masked_fill(~accessible[:,None,None,:],-torch.inf);p=logits.softmax(-1)
-    count=accessible.sum(-1).clamp_min(1).float();ent=-(p*p.clamp_min(1e-30).log()).sum(-1)/count.log().clamp_min(1e-8)[:,None,None]
+    logits=qh@kh.transpose(-2,-1)/math.sqrt(dh)
+    key_valid=torch.ones((q.shape[0],k.shape[1]),dtype=torch.bool,device=q.device) if pad is None else ~pad
+    if module.aligned_local:
+        qidx=torch.arange(q.shape[1],device=q.device)[:,None];kidx=torch.arange(k.shape[1],device=q.device)[None,:]//2
+        local=(qidx-kidx).abs()<=1
+        accessible=key_valid[:,None,:]&local[None]
+    else:
+        accessible=key_valid[:,None,:].expand(-1,q.shape[1],-1)
+        local=None
+    logits=logits.masked_fill(~accessible[:,None],-torch.inf);p=logits.softmax(-1)
+    count=accessible.sum(-1).clamp_min(1).float();ent=-(p*p.clamp_min(1e-30).log()).sum(-1)/count.log().clamp_min(1e-8)[:,None,:]
     result={'attn_normalized_entropy':float(ent.mean().detach()),'accessible_keys_mean':float(count.mean()),
       'query_rms':rms(qv),'key_rms':rms(kv),'value_rms':rms(vv),
       'query_proj_weight_fro':float(w[:d].norm().detach()),'key_proj_weight_fro':float(w[d:2*d].norm().detach()),
       'value_proj_weight_fro':float(w[2*d:].norm().detach()),'out_proj_weight_fro':float(att.out_proj.weight.norm().detach()),
       'output_projection_weight_fro':float(module.output.weight.norm().detach())}
-    if pad is not None:
+    if local is not None:
         # Contact keys are interleaved [token0-left, token0-right, ...].
-        qidx=torch.arange(q.shape[1],device=q.device)[:,None];kidx=torch.arange(k.shape[1],device=q.device)[None,:]//2
-        local=(qidx-kidx).abs()<=1;localmass=(p*local[None,None,None]).sum(-1)
-        localcount=(local[None]&accessible[:,None,:]).sum(-1).clamp_min(1)
-        result.update(local_mass=float(localmass.mean().detach()),uniform_local_mass=float((localcount/count[:,None]).mean()),
-                      local_mass_enrichment=float((localmass.mean()/(localcount/count[:,None]).mean().clamp_min(1e-8)).detach()))
-        half=k.shape[1]//2;result['left_key_mass']=float(p[...,0::2].sum(-1).mean().detach());result['right_key_mass']=float(p[...,1::2].sum(-1).mean().detach())
+        localmass=(p*local[None,None]).sum(-1);localcount=accessible.sum(-1).clamp_min(1).float();uniform=localcount/count
+        exact=(qidx-kidx)==0;adjacent=(qidx-kidx).abs()==1
+        exactmass=(p*exact[None,None]).sum(-1);exact_uniform=(accessible&exact[None]).sum(-1).float()/localcount
+        adjacentmass=(p*adjacent[None,None]).sum(-1)
+        dist=(qidx-kidx).abs().float()
+        expected_distance=(p*dist[None,None]).sum(-1)
+        result.update(local_mass=float(localmass.mean().detach()),uniform_local_mass=float(uniform.mean()),
+                      local_mass_enrichment=float((localmass.mean()/uniform.mean().clamp_min(1e-8)).detach()),
+                      same_time_mass=float(exactmass.mean().detach()),uniform_same_time_mass=float(exact_uniform.mean()),
+                      same_time_enrichment=float((exactmass.mean()/exact_uniform.mean().clamp_min(1e-8)).detach()),
+                      adjacent_time_mass=float(adjacentmass.mean().detach()),expected_token_distance=float(expected_distance.mean().detach()))
+        result['left_key_mass']=float(p[...,0::2].sum(-1).mean().detach());result['right_key_mass']=float(p[...,1::2].sum(-1).mean().detach())
     else:
         result.update(left_key_mass=float(p[...,0].sum(-1).mean().detach()),right_key_mass=float(p[...,1].sum(-1).mean().detach()))
     return result
@@ -152,7 +166,11 @@ def main():
               'q_state_occupancy':ownocc.cpu().tolist(),'saved_P3_state_occupancy':p3occ.cpu().tolist()})
     def write(path,rows):
         if not rows:return
-        with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+        fields=[]
+        for row in rows:
+            for key in row:
+                if key not in fields:fields.append(key)
+        with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=fields,extrasaction='raise');w.writeheader();w.writerows(rows)
     write(out/'attention_modules.csv',att_rows);write(out/'counterfactual_responses.csv',cf_rows);write(out/'posterior_shift.csv',post_rows)
     manifest={'arm':args.arm,'step':int(ck['step']),'variant':'raw and EMA generator checkpoints','motion_indices':ids,
       'panel':str(PANEL),'panel_split':'HumanML3D validation','reference_motion_source':str(GEN),'conditions_source':str(COND),
