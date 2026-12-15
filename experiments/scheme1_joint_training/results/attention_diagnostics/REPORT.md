@@ -1,0 +1,23 @@
+# Scheme 1 geometry/contact attention diagnostics
+
+## Scope
+
+Read-only diagnostics use the matched J0–J3 checkpoints at +0, +100, +300 and +1,000. Each checkpoint was evaluated on eight stratified HumanML3D validation motions, with raw and EMA generator weights. The denoising probes use fixed P3 geometry/contact conditions across all arms, all-mask context, DDPM index 24, and identical noise for each motion's counterfactual pair. This isolates generator response from posterior reassignment. No training or checkpoint changes were made by the diagnostics.
+
+## Main observations
+
+- Geometry cross-attention has two valid static keys per query, one per foot. Its accessible-key-normalized entropy at initialization is 1.000. Its residual RMS is only 0.0006995 of incoming hidden-state RMS. Swapping geometry changes denoising outputs by approximately 2e-06 RMS at J3 +1,000 raw, with decoded root/foot/body changes around 10^-5 m. The geometry pathway is therefore weak in this probe.
+- Contact attention can access 5.88 valid keys on average because the architecture hard-masks to the current and adjacent four-frame tokens for both feet. Its normalized entropy within those accessible keys is 0.911; same-time mass is 0.340 against a uniform-accessible baseline of 0.343 (enrichment 0.990). The mask guarantees all attention mass is local, while the distribution within that neighborhood is close to uniform.
+- The contact residual-to-hidden ratio declines from 0.311 at initialization to 0.163 at J3 +1,000 raw. A one-token contact shift remains measurable: denoiser output RMS changes from 0.0113 at J0 +0 to 0.0097 at J3 +1,000 raw. This is sensitivity, not evidence that the prediction moves in a physically correct direction.
+- Contact changes are spatially broad. At J3 +1,000 raw, target-foot changes are approximately 0.0104 m, root change 0.0096 m, and upper-body change 0.0098 m. Time-bin changes are also distributed, with early/middle/late RMS values 0.0063/0.0117/0.0116 m. This does not establish foot- or interval-localized control.
+- The paired fixed-P3 counterfactual response does not show a clear improvement for joint-posterior arms over frozen-posterior arms at matched updates. For J3, q-mean deviation from saved P3 geometry changes from 0.0245 to 0.0421 and q-to-text-prior KL changes from 6.275 to 7.876 nats/foot. These use generated-reference motions and saved P3 conditions, not paired GT posterior targets; they show posterior change but do not prove posterior accommodation.
+- Across updates 301–1,000, median native-vs-physics generator gradient norms are 0.01223 vs 0.0009159 for J1 and 0.01224 vs 0.0009281 for J3. Median A/B cosines are 0.013 and 0.013, respectively. C and D gradients are much larger in raw norm in posterior groups; for J3 their medians are 208 for C on geometry-posterior parameters and 383 for D on geometry-population parameters. Those groups use lower learning rates, so raw norm does not compare update magnitude.
+- The P0 trainable set freezes geometry cross-attention parameters. Thus geometry has no actual parameter-update gradient in this campaign; per-objective gradients are logged for the generator group and posterior groups. Contact-attention parameters are trainable, but their per-update gradients are aggregated into the generator group rather than separated module-by-module. The attention/input sensitivity and module projection statistics above are direct module-level measures.
+
+## Interpretation
+
+The attention gate is not simply global: aligned-local support is enforced by the mask. Within the allowed contact neighborhood, attention does not strongly favor the same-time key. The contact path still affects denoising, but the response is diffuse across body regions and does not strengthen relative to the frozen-posterior control by +1,000. Geometry attention remains the clearest underused pathway. Joint posterior training changes posterior statistics, but these diagnostics do not show that such changes improve the generator's use of geometry or contact. Native MAR18 generation is not part of this attention probe and must be interpreted separately.
+
+## Limitations
+
+This is an eight-motion mechanistic screen, not a generation-quality evaluation. The geometry swap pairs unrelated validation cases and may be conservative or atypical. A shifted-plan response is not an adherence score. Entropy is normalized by the valid keys actually accessible after padding and aligned-local masking. Because the local mask forces local mass to one, no local-mass enrichment claim is made. Contact attention's same-time enrichment compares the same-token keys against a uniform distribution over the allowed neighborhood. Raw/EMA comparisons are paired but small-panel.

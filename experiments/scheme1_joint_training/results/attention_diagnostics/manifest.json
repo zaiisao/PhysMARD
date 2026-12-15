@@ -1,0 +1,529 @@
+{
+  "root": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216",
+  "diagnostics": [
+    {
+      "arm": "J0",
+      "step": 0,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J0",
+      "step": 100,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J0",
+      "step": 300,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J0",
+      "step": 1000,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J1",
+      "step": 0,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J1",
+      "step": 100,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J1",
+      "step": 300,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J1",
+      "step": 1000,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J2",
+      "step": 0,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J2",
+      "step": 100,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J2",
+      "step": 300,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J2",
+      "step": 1000,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J3",
+      "step": 0,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J3",
+      "step": 100,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J3",
+      "step": 300,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    },
+    {
+      "arm": "J3",
+      "step": 1000,
+      "variant": "raw and EMA generator checkpoints",
+      "motion_indices": [
+        0,
+        2,
+        3,
+        5,
+        9,
+        10,
+        29,
+        251
+      ],
+      "panel": "/home/sogang/.codex/worktrees/scheme1-joint-training/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+      "panel_split": "HumanML3D validation",
+      "reference_motion_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/natural_48k_reference.npz",
+      "conditions_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+      "condition_source_for_counterfactuals": "fixed saved P3 conditions across arms, isolating generator sensitivity",
+      "denoising_probe": "all-mask denoising at DDPM index 24, common motion-specific Gaussian noise across counterfactuals",
+      "geometry_intervention": "exchange P3 geometry with next stratified validation-panel case; contact state held fixed",
+      "contact_intervention": "circular one-token (four-frame) state shift; geometry held fixed",
+      "previous_attention_diagnostic": "manuscript_reconciliation_workspace/physmard_attention_probe_results/summary.json; S2-A raw native contact attention had normalized entropy 0.999997, local mass 0.106384 vs uniform 0.106393; aligned-local mask yielded normalized entropy 0.433569 and 11.39x local-mass enrichment. Prior probe did not separately measure geometry attention.",
+      "notes": "Reference motions are saved 48k-model generations for the validation prompt panel; they are reused only as denoising probes. The P3 conditions are fixed for counterfactual comparisons, avoiding posterior reclassification as evidence of generator utilization."
+    }
+  ],
+  "checkpoints": [
+    {
+      "arm": "J0",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_000000.pt",
+      "sha256": "f2447f334e772559df5cc706754b0e24a97f385fd5423f630039986363c719f2",
+      "bytes": 245872610
+    },
+    {
+      "arm": "J0",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_000100.pt",
+      "sha256": "f06301738e6c723a93165dde921fabdef9855352d82e0920dff643609eec5daf",
+      "bytes": 355558546
+    },
+    {
+      "arm": "J0",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_000300.pt",
+      "sha256": "545da7fca3707afc570967489b37f4551ff7506bb561a5f51e083632e03c1f44",
+      "bytes": 355670802
+    },
+    {
+      "arm": "J0",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_001000.pt",
+      "sha256": "5cd7c83ef58b2ad58da77ff2359eab407a97bac7aa7cdc58bc1f439ac96adab4",
+      "bytes": 356064210
+    },
+    {
+      "arm": "J1",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_000000.pt",
+      "sha256": "f2447f334e772559df5cc706754b0e24a97f385fd5423f630039986363c719f2",
+      "bytes": 245872610
+    },
+    {
+      "arm": "J1",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_000100.pt",
+      "sha256": "a720741dddbc0710784335e479f2d22ee681f40478be7fbdc18221b66e363038",
+      "bytes": 355576914
+    },
+    {
+      "arm": "J1",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_000300.pt",
+      "sha256": "5db16adfd963f2fb8862391d36cba2ce9367d3e842244133454dd5025d09ec53",
+      "bytes": 355725778
+    },
+    {
+      "arm": "J1",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_001000.pt",
+      "sha256": "b33cfa9328c0913477c23e5b95ca66acdadb5cbd2f81b4e5cbd0a5bd27db86d8",
+      "bytes": 356247314
+    },
+    {
+      "arm": "J2",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_000000.pt",
+      "sha256": "1acfdd24e3af53c4797aaeeb564d400ca2260e8509175c97cc8ed44c027f8135",
+      "bytes": 245873506
+    },
+    {
+      "arm": "J2",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_000100.pt",
+      "sha256": "05a7c93d98458a30e0fafd98d4fcd577d47187842b41002255c5ec63276d6640",
+      "bytes": 408724298
+    },
+    {
+      "arm": "J2",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_000300.pt",
+      "sha256": "d7fe815105fe1038720dc2c329012d4558fa6f6a2f5e6a5ea372af7405c8c772",
+      "bytes": 408986378
+    },
+    {
+      "arm": "J2",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_001000.pt",
+      "sha256": "1c740855ef3cdee5447b631c3153d719179201754faae8fea706be19a58a762d",
+      "bytes": 409904074
+    },
+    {
+      "arm": "J3",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_000000.pt",
+      "sha256": "1acfdd24e3af53c4797aaeeb564d400ca2260e8509175c97cc8ed44c027f8135",
+      "bytes": 245873506
+    },
+    {
+      "arm": "J3",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_000100.pt",
+      "sha256": "2bdaf5e13e5664bbaab170936b5a49aee23c4faa953dfb02c96398c4ad6efbfe",
+      "bytes": 408742666
+    },
+    {
+      "arm": "J3",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_000300.pt",
+      "sha256": "15af8dc580029e597671ebaf8f09906e73854134020f8e3c2603273698bd44ae",
+      "bytes": 409041354
+    },
+    {
+      "arm": "J3",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+      "sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+      "bytes": 410087114
+    }
+  ],
+  "split": "validation panel; 8 stratified motions",
+  "native_generation_performed": false,
+  "attention_entropy": "Shannon entropy divided by log(number of valid keys accessible to each query). Contact allowed support is \u00b11 token and keys are interleaved left/right. Geometry has two static foot keys.",
+  "counterfactuals": "All-mask t=24 with common per-motion Gaussian noise; geometry swaps to another selected motion while contact is fixed, contact shifts by one four-frame token while geometry is fixed. Fixed P3 conditions are used across all arms.",
+  "limitations": [
+    "Counterfactual output differences measure sensitivity, not whether the change follows the requested physical direction.",
+    "Decoded motion differences are distributed across the skeleton; no causal localization or generation-level adherence claim is made.",
+    "Posterior shift comparisons use generated reference motions and saved P3 conditions, which are not paired ground-truth posterior targets.",
+    "Training gradient summaries are objective gradient magnitudes by trainable parameter group from the exact logged run; they are not recomputed per attention submodule."
+  ]
+}
