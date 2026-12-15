@@ -11,9 +11,9 @@
 
 - No full Eq.51 coefficient sweep, normalized-cancellation training, root detachment, generic CFG, temporal-head training, token shuffling, or proportional GT attenuation.
 - Do not repeat the failed one-step latent/output teacher update unchanged.
-- Do not claim sampler erasure or launch sampler-aware training without a valid mid-trajectory correction-survival test.
+- The MAR-boundary correction-survival mechanism has been screened. Do not treat its selection-coupled support-speed result as independent validation or learned behavior.
 - Do not replace P3 solely from the short corrected-index fit.
 
 ## Open gates
 
-The corrected posterior's long-run calibration, independent-panel correction behavior, and actual native-sampler correction survival remain open. These are more valuable than another retrospective reproduction of established movement-suppression findings.
+The corrected posterior's long-run calibration and independent-panel correction behavior remain open. The late MAR-boundary intervention provides evidence that bounded corrections can influence terminal samples, but the support-speed measure is selection-coupled and swing speed decreased modestly. A disjoint source-panel test with independent geometric measures is more valuable than another retrospective reproduction of established movement-suppression findings.

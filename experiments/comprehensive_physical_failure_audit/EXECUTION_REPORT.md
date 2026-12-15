@@ -84,13 +84,20 @@ Result: **2 passed** in 1.61 seconds.
 ### Explicitly incomplete
 
 - No second independent generation panel was available for external validation of the guarded policy.
-- No valid correction injection into an incomplete native sampler trajectory was performed; sampler erasure or amplification remains unresolved.
+- The initial campaign had no native sampler correction-survival intervention. This gap is now partly closed by the complete-MAR-boundary injection in `SAMPLER_CORRECTION_SURVIVAL_REPORT.md`; incomplete-token states were deliberately not decoded as complete motions. The screen uses a fixed-path metric for both candidate selection and evaluation and is not independent validation.
 - The corrected posterior fit is only 64 updates, has compressed uncertainty, and does not establish a production replacement or downstream generator effect.
 - The reversible parameter studies are one-step and small-panel. They do not establish that a multi-update learning rule is impossible.
 - No persistent training was launched because the actual-AdamW teacher gate failed.
 - Direct gradient variance over posterior draws and split-half reliability were not estimated as a dedicated study; fixed-path gradients and common-random-number comparisons are available instead.
 - The GT perturbation suite covers root drift/jitter, heading, vertical alignment, selected local corruption, and pivot semantics, but not every proposed phase, geometry, or anatomically constrained limb perturbation.
-- A complete module-by-module denoiser parameter-gradient decomposition and a valid corrected-motion injection partway through native reverse sampling were not completed. Thus the exact point among gradient aggregation, AdamW preconditioning, shared parameterization, and sampler dynamics is not fully isolated.
+- A complete module-by-module denoiser parameter-gradient decomposition was not completed. Thus the exact point among gradient aggregation, AdamW preconditioning, and shared parameterization is not fully isolated. The separate MAR-boundary intervention shows late correction can influence final sampled outputs, but does not establish sampler gradients or learned correction.
+
+## Native sampler correction-survival follow-up (2026-12-16)
+
+- Executed on GPU 0 with the MARDM Python environment. Other GPU processes were left untouched.
+- A five-motion/one-seed smoke screen achieved exact native-vs-instrumented parity and accepted 7/15 boundary interventions. The expanded panel selected 16 validation motions spanning five categories and ran two seeds at MAR boundaries 4, 9, and 14, producing 96 paired branches with exact forward parity (`max abs = 0`).
+- The guarded intervention accepted 29/96 branches. Across all attempted branches, terminal fixed-path support-speed change averaged `−0.0113 m/s`, source-cluster 95% CI `[−0.0169, −0.0064]`; the stage-14 mean was `−0.0261 m/s`, CI `[−0.0374, −0.0157]`. The same metric is used for acceptance and evaluation. Root-travel change was small/unresolved; swing speed decreased `0.00628 m/s` on average with source-bootstrap CI `[−0.00973, −0.00336]`. Treat this as a transfer mechanism screen with a movement-preservation caution, not independent physical validation.
+- Numerical results, generated paired motions, manifest, analysis code, and interpretation are under `results/sampler_correction_survival/` and `SAMPLER_CORRECTION_SURVIVAL_REPORT.md`.
 - Oracle conditions cover known-state synthetic cases and inferred/conditioned paths on GT and generated motions, but no independent verified human contact annotations were available to establish state accuracy on the generated panel.
 
 No result here supports a claim that the learned generator has solved physical coordination. The best current remedy is an inference-time candidate whose generalization remains to be verified.

@@ -1,0 +1,215 @@
+{
+  "status": "complete",
+  "checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "checkpoint_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "base_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "base_checkpoint_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "conditions": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+  "conditions_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+  "panel": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+  "device": "cuda:0",
+  "device_name": "NVIDIA RTX A6000",
+  "selected_panel_indices": [
+    0,
+    2,
+    3,
+    5,
+    29,
+    110,
+    115,
+    121,
+    128,
+    131,
+    172,
+    250,
+    251,
+    252,
+    254,
+    255
+  ],
+  "seeds": [
+    2026121618,
+    2026121619
+  ],
+  "mar_stages": [
+    3,
+    8,
+    13
+  ],
+  "mar_steps": 18,
+  "ddpm_sampler": "native respaced 50-step GaussianDiffusion.p_sample_loop; same forward_with_CFG/DiffMLPs.sample path",
+  "injection": "at MAR boundary after complete clean latent estimates for all valid tokens; AE-decode complete estimate; fixed-intent smooth support correction; AE encode; replace only tokens not selected at next MAR iteration; continue remaining native MAR/DDPM steps",
+  "contact_plan": "P3 geometry with left flat-stick interval from existing make_plans; prescribed proxy, not ground-truth contact",
+  "parity": [
+    {
+      "motion_id": "M014280",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M014280",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M005441",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M005441",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M009433",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M009433",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M012187",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M012187",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "001637",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "001637",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M012044",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M012044",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M009125",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M009125",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M013013",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M013013",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "010029",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "010029",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "010182",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "010182",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "000557",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "000557",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "008511",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "008511",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M007821",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M007821",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M012267",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M012267",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M002891",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "M002891",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "014434",
+      "seed": 2026121618,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "motion_id": "014434",
+      "seed": 2026121619,
+      "custom_vs_native_max_abs": 0.0
+    }
+  ],
+  "forward_parity_max_abs": 0.0,
+  "rng": "prefix state captures Python, NumPy, CPU Torch, and all visible CUDA RNG states; correction restores the post-prefix RNG state before continuation",
+  "thresholds": {
+    "root_noncontact_rms_max_m": 0.005,
+    "max_leg_bone_delta_m": 0.01,
+    "min_measured_fixed_path_speed_reduction": 0.05
+  },
+  "caveat": "Single/few-motion mechanistic screen. It tests MAR-boundary correction transfer, not differentiable gradients through discrete MAR reveals. P3 plan is a prescribed proxy. Terminal response may reflect downstream conditioning on corrected frozen tokens."
+}

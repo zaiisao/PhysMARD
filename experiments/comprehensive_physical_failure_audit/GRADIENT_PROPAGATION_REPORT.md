@@ -10,7 +10,7 @@
 | Frozen AE | 10-output and 320-output latent trust-region tests | Part of the coordinate correction is decoder-realizable under root/noncontact and bone limits. The full target is not always feasible. |
 | Denoiser clean prediction | Latent/output teacher one-step AdamW probes | No meaningful held-out transfer was established. This is the earliest measured failure in the learning path. |
 | Shared parameters / native generation | Same-step small paired generation screen after reversible updates | No consistent generation benefit. This does not establish impossibility after longer training. |
-| Subsequent native sampler steps | No experiment injected a corrected latent into an incomplete native sampling trajectory and tracked it through all later steps in this campaign | **Unresolved.** Do not attribute the denoiser-update failure to sampler erasure. |
+| Subsequent native sampler steps | Matched-RNG correction injection at complete MAR boundaries, replacing only tokens that remain revealed | Late-stage fixed-path support-speed effects survive native continuation on a 16-source/two-seed screen; early-stage effects are near zero. This is not evidence of learned correction or full-sampler gradients. |
 
 ## Quantitative localization
 
@@ -20,4 +20,4 @@ The two reversible shared-denoiser corrections produced incremental AdamW displa
 
 ## Decision
 
-The frozen AE is not an absolute feasibility barrier, but it attenuates and constrains the oracle target. The strongest supported correction is currently an inference-time operation on completed posterior-conditioned outputs. A learned correction and a correction surviving an interrupted native sampler remain unproven. No full Jacobian construction or long training is justified by the current evidence.
+The frozen AE is not an absolute feasibility barrier, but it attenuates and constrains the oracle target. The strongest supported correction is currently an inference-time operation on completed posterior-conditioned outputs. A learned correction remains unproven. The new MAR-boundary intervention shows that bounded late corrections can affect terminal samples, although the same fixed-path support metric selects and scores the correction and a small swing-speed decrease is present. No full Jacobian construction or long training is justified by the current evidence. See `SAMPLER_CORRECTION_SURVIVAL_REPORT.md`.
