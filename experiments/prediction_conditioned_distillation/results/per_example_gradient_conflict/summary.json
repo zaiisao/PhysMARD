@@ -1,0 +1,20 @@
+{
+  "train": {
+    "motions": 8,
+    "mean_cosine": 0.340178182303054,
+    "median_cosine": 0.45785321056641837,
+    "positive_fraction": 0.75,
+    "strong_conflict_fraction": 0.0,
+    "mean_weighted_aux_native_ratio": 0.18349116430543444,
+    "mean_oracle_speed_gain_mps": 0.0679267008427083
+  },
+  "validation": {
+    "motions": 8,
+    "mean_cosine": 0.6584533382360885,
+    "median_cosine": 0.6611564310366824,
+    "positive_fraction": 1.0,
+    "strong_conflict_fraction": 0.0,
+    "mean_weighted_aux_native_ratio": 0.1943867613059183,
+    "mean_oracle_speed_gain_mps": 0.02358801599432106
+  }
+}

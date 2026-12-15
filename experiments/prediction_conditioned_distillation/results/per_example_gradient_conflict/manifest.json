@@ -1,0 +1,15 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000300.pt",
+  "checkpoint_sha256": "99fe9515489f99f77dd5f6b5709f034539fd447c70df0df4694a1b3eba77311d",
+  "source_contexts": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/fixed_contexts.pt",
+  "source_contexts_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "method": "one stochastic context per source, fixed crop/caption/P3 geometry/contact path; frozen P0 teacher computes correction; C +300 student native and correction gradients measured separately per motion",
+  "optimizer_steps": 0,
+  "parameters_modified": false,
+  "test_partition_accessed": false,
+  "gate": "positive per-motion native/auxiliary cosine is a diagnostic condition only; validation examples are not used to train"
+}

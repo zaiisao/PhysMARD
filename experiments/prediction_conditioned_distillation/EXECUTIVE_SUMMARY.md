@@ -66,6 +66,13 @@ student.
   `−0.063 m/s` `[−0.089,−0.037]` for train sources and `−0.077 m/s`
   `[−0.107,−0.051]` for validation sources. This rules out naive cross-context
   target averaging as a fix.
+- A per-motion screen at C +300 found positive native/target gradient cosine
+  on 6/8 train sources and 8/8 disjoint validation sources, with mean cosines
+  `0.340` and `0.658`. These were newly generated contexts, not an exact
+  replay of the minibatches with near-`−1` cosine. The mismatch points to
+  stochastic-context or minibatch dependence. It justifies one reversible
+  train-only conflict-gated AdamW comparison, but does not yet establish a
+  useful training rule.
 
 ## Recommendation
 
@@ -90,3 +97,5 @@ The reversible optimizer-state comparison is under
 `ADAMW_REVERSIBLE_DIAGNOSTIC.md`.
 The context-repeatability and leave-one-context-out test is in
 `TARGET_CONTEXT_CONSISTENCY.md` and `results/target_context_consistency/`.
+The per-motion gradient screen is in `PER_EXAMPLE_GRADIENT_CONFLICT.md` and
+`results/per_example_gradient_conflict/`.
