@@ -1,0 +1,585 @@
+{
+  "panel_motions": [
+    "005144",
+    "007821",
+    "009058",
+    "010753",
+    "M007960",
+    "M009606",
+    "M013022",
+    "M014432"
+  ],
+  "seed_values": [
+    2026121501,
+    2026121502
+  ],
+  "plans": [
+    "natural",
+    "shifted",
+    "stick",
+    "slide",
+    "air"
+  ],
+  "sampler": "native p_sample_loop; MAR=18; CFG=4.5; temperature=1",
+  "raw_ema": "separate evaluation; the checkpoint delta and EMA/raw weights are read from the saved +1000 artifacts",
+  "bootstrap": "4,000 source-motion-cluster bootstrap draws; seed pair averaged within each source motion before resampling",
+  "input_archives": [
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_raw_step1000_generated.npz",
+      "bytes": 6030408,
+      "sha256": "57b3ed2bbd48e8fbb703d7c7020b696b6916c5ab35dbe9770fc84b0366592fc7"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_ema_step1000_generated.npz",
+      "bytes": 6030298,
+      "sha256": "a516e971867fcec3ab22587edbdc95943d90f0e0753360d5cb7af33b926f4483"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J1/J1_raw_step1000_generated.npz",
+      "bytes": 6040328,
+      "sha256": "681525518da3c4a2fd2a88fdafd6654ec5456312cd50deeb42c8f8a5774f9a82"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J1/J1_ema_step1000_generated.npz",
+      "bytes": 6038352,
+      "sha256": "384a885814c89720c922e212fe8e6c95d57ec415290021406e2e86ecf08991d2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J2/J2_raw_step1000_generated.npz",
+      "bytes": 6027940,
+      "sha256": "c402e54aa03a9dfae2c5e95bf9b837a17277e7134885908ea5642563d03e3a6c"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J2/J2_ema_step1000_generated.npz",
+      "bytes": 6028852,
+      "sha256": "af78cd084ef745608c87d488d288568c9e605569246388a25747f3abc04300a6"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J3/J3_raw_step1000_generated.npz",
+      "bytes": 6043986,
+      "sha256": "e1ead62f96889eac6674971be23943edcd84d6967ec6f0409c330b9a1e95bfb0"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J3/J3_ema_step1000_generated.npz",
+      "bytes": 6038694,
+      "sha256": "7582bab6384f57dd6b3c9d3c5a7c0b0d2cf6c66607565bc985441a4b2c8fafb9"
+    }
+  ],
+  "evaluation_manifests": [
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_raw_step1000_manifest.json",
+      "sha256": "4152dbee923164aa35241a651d596a3ae1fe168d034749d9b19710ab897659e2",
+      "manifest": {
+        "arm": "J0",
+        "variant": "raw",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_001000.pt",
+        "checkpoint_sha256": "5cd7c83ef58b2ad58da77ff2359eab407a97bac7aa7cdc58bc1f439ac96adab4",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_ema_step1000_manifest.json",
+      "sha256": "0b26cb58f56043070e3b0d5405b077566cb9f5b7c0a7ef731f607b186b2533c7",
+      "manifest": {
+        "arm": "J0",
+        "variant": "ema",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_001000.pt",
+        "checkpoint_sha256": "5cd7c83ef58b2ad58da77ff2359eab407a97bac7aa7cdc58bc1f439ac96adab4",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J1/J1_raw_step1000_manifest.json",
+      "sha256": "d07bf2806a5de85a05054a99cff9fb438398b0309c3733632976c9e2bc677d6e",
+      "manifest": {
+        "arm": "J1",
+        "variant": "raw",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_001000.pt",
+        "checkpoint_sha256": "b33cfa9328c0913477c23e5b95ca66acdadb5cbd2f81b4e5cbd0a5bd27db86d8",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J1/J1_ema_step1000_manifest.json",
+      "sha256": "c22b7239a1061c7d723969f508ebe45aa426e2d41d9b22e89815a5ef0744d594",
+      "manifest": {
+        "arm": "J1",
+        "variant": "ema",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_001000.pt",
+        "checkpoint_sha256": "b33cfa9328c0913477c23e5b95ca66acdadb5cbd2f81b4e5cbd0a5bd27db86d8",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J2/J2_raw_step1000_manifest.json",
+      "sha256": "07df0750a12ad6fac45d49eee212911cff411624d9e2c0cc27722a6385ccadbf",
+      "manifest": {
+        "arm": "J2",
+        "variant": "raw",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_001000.pt",
+        "checkpoint_sha256": "1c740855ef3cdee5447b631c3153d719179201754faae8fea706be19a58a762d",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J2/J2_ema_step1000_manifest.json",
+      "sha256": "e74f555548f9f4f757ce7aa86de500b9f690f1ebb8629d0df46e77f5dd182fa3",
+      "manifest": {
+        "arm": "J2",
+        "variant": "ema",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_001000.pt",
+        "checkpoint_sha256": "1c740855ef3cdee5447b631c3153d719179201754faae8fea706be19a58a762d",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J3/J3_raw_step1000_manifest.json",
+      "sha256": "f052d8735031bc2e368874921c6f54fa6c07f28476fcc0a6d420a1a48fd54d43",
+      "manifest": {
+        "arm": "J3",
+        "variant": "raw",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+        "checkpoint_sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J3/J3_ema_step1000_manifest.json",
+      "sha256": "d7f261201e6591915e3416eeea93831588e957f7740fbea1d2c2ad7576e88201",
+      "manifest": {
+        "arm": "J3",
+        "variant": "ema",
+        "step": 1000,
+        "checkpoint": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+        "checkpoint_sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+        "base": "S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta",
+        "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+        "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+        "condition_source": "frozen P3 posterior conditions",
+        "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+        "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+        "panel_indices": [
+          179,
+          10,
+          222,
+          20,
+          92,
+          238,
+          7,
+          72
+        ],
+        "seeds": [
+          2026121501,
+          2026121502
+        ],
+        "plans": [
+          "natural",
+          "shifted",
+          "stick",
+          "slide",
+          "air"
+        ],
+        "MAR": 18,
+        "CFG": 4.5,
+        "temperature": 1.0,
+        "sampler": "native p_sample_loop",
+        "fps": 20,
+        "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+        "contact_state_definitions": {
+          "0": "airborne",
+          "1": "flat_sticking",
+          "2": "flat_sliding",
+          "3": "forefoot_sticking",
+          "4": "forefoot_sliding",
+          "5": "toe_tip_sticking",
+          "6": "toe_tip_sliding"
+        },
+        "arrays": {
+          "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+          "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+          "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+          "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+          "geometry": "[N,12] float32 P3 geometry features",
+          "frame_mask": "[N,196] bool",
+          "captions": "[N] strings",
+          "motion_ids": "[N] strings"
+        }
+      }
+    }
+  ],
+  "input_per_case_files": [
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_raw_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_ema_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J1/J1_raw_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J1/J1_ema_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J2/J2_raw_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J2/J2_ema_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J3/J3_raw_step1000_per_case.csv",
+    "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J3/J3_ema_step1000_per_case.csv"
+  ],
+  "semantic_scoring": "existing HumanML3D evaluator CLIP alignment and matching distance"
+}
