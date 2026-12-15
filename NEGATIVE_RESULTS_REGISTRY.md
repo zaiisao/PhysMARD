@@ -245,6 +245,20 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Decision: do not train on cross-context-averaged correction targets. Any further work must change the correction formulation or resolve native/target incompatibility, then pass absolute disjoint prediction recovery before rollout training.
 - Source: `research/prediction-conditioned-distillation` commit `cdfff2b`, `TARGET_CONTEXT_CONSISTENCY.md`, and `results/target_context_consistency/`.
 
+
+### N31 — Regenerated per-motion contexts show positive cosine despite fixed-batch opposition — UNRESOLVED MECHANISM
+- Closest prior: N28/N29 measured near-antiparallel gradients on two repeated minibatches and actual AdamW response. This diagnostic regenerates one stochastic context and prediction-conditioned target per source at C +300, with source crop/caption/P3 geometry/contact fixed, then measures per-example gradients over eight train and eight held-out sources.
+- Native/target cosine was positive on 6/8 train sources and 8/8 validation sources, with means `0.340` and `0.658`; no example had cosine below `−0.5`. Weighted target/native norm ratios averaged `0.183` and `0.194`. Exact optimizer contexts were unavailable, and the regenerated masks/timesteps/noise/targets differ from N28. This points to stochastic-context or minibatch dependence, not a proven contradiction in the same gradient calculation.
+- Decision: use only as motivation for the small reversible gate in N32. Do not infer that positive cosine is a sufficient training signal.
+- Source: `research/prediction-conditioned-distillation` commit `b563bed`, `PER_EXAMPLE_GRADIENT_CONFLICT.md`, and `results/per_example_gradient_conflict/`.
+
+### N32 — Positive-cosine per-example gating weakens held-out target recovery without measurable physical gain — FAILED OPTIMIZATION GATE
+- Closest prior: N31's per-example alignment screen and N29's optimizer-state comparison. From C +300, three actual AdamW updates shared the exact saved moments and weights. The gate was selected from eight train sources only and included auxiliary gradients for 6/8 positive-cosine examples, with the full example/token denominator. Eight disjoint validation sources scored native-only, unfiltered, and gated updates.
+- The gated incremental auxiliary parameter displacement was `0.00407` versus `0.02028` for unfiltered, an approximately 80% reduction. Held-out normalized target-recovery change was `+0.0103` gated versus `+0.0423` unfiltered; paired unfiltered-minus-gated difference `+0.0321` `[+0.0096,+0.0594]`. Fixed support-speed changes were `−0.000050` gated and `−0.000070 m/s` unfiltered; the paired difference was tiny and unresolved. Root and non-contact responses were below 1 mm RMS. Parameter restoration error was exactly zero.
+- Interpretation: the gate attenuated the auxiliary response but did not improve the physical metric. The unfiltered update slightly improved a normalized target score, but not enough to establish physical transfer. This is one step on eight held-out motions and not generation evidence.
+- Decision: do not continue the current distillation objective with positive-cosine gating. No native-generation benefit has been demonstrated, and the campaign's success criterion remains unmet.
+- Source: `research/prediction-conditioned-distillation` commit `a86a30e`, `REVERSIBLE_PER_EXAMPLE_GATE.md`, and `results/reversible_per_example_gate/`.
+
 For each proposed candidate record before execution:
 
 - Name and mechanism:
