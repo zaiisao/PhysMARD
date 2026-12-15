@@ -237,6 +237,14 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Decision: do not continue the same target/coefficient or treat larger parameter displacement as useful learning. Any next method must first improve absolute target recovery on disjoint fixed prediction contexts while preserving the native reconstruction response.
 - Source: `research/prediction-conditioned-distillation` commit `4770553`, `ADAMW_REVERSIBLE_DIAGNOSTIC.md`, and `results/fixed_context_source_fit/adamw_reversible/`.
 
+
+### N30 — Leave-one-context-out target averaging destroys the one-step physical gain — FAILED AS A TARGET-SMOOTHING REMEDY
+- Closest prior: N27–N29 measured negative sustained recovery, native/target gradient conflict, and AdamW response. This test holds each motion crop, caption, P3 geometry, and contact path fixed while varying four MAR masks/noise/model draws. It then applies the mean latent correction from the other contexts to the current context's selected tokens. This tests target stability and cross-context transfer, not training or inference deployment.
+- Per-source correction-vector cosine on overlapping selected tokens averaged `0.201` `[0.044,0.388]` for eight training sources and `0.279` `[0.103,0.463]` for eight disjoint validation sources, with source-cluster intervals. The own-context target reduced decoded fixed-path support speed by `0.0525 m/s` and `0.0579 m/s` on train and validation sources. The leave-one-context-out target increased support speed by `0.0105 m/s` `[0.0054,0.0168]` and `0.0188 m/s` `[0.0083,0.0312]`. LOO coverage was at least 94.6%, so sparse token overlap is not the explanation.
+- Interpretation: targets retain some cross-context alignment but are too context-specific for naive averaging. This does not establish that the target is unlearnable, but rules out averaging as the immediate target-denoising remedy. No training or native generation was run.
+- Decision: do not train on cross-context-averaged correction targets. Any further work must change the correction formulation or resolve native/target incompatibility, then pass absolute disjoint prediction recovery before rollout training.
+- Source: `research/prediction-conditioned-distillation` commit `cdfff2b`, `TARGET_CONTEXT_CONSISTENCY.md`, and `results/target_context_consistency/`.
+
 For each proposed candidate record before execution:
 
 - Name and mechanism:
