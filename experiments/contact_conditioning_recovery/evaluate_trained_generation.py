@@ -42,7 +42,7 @@ def stratified_indices(panel,n):
     return sorted(chosen)
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S','P0','P1','H2'),required=True)
+    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S','P0','P1','H2','J0','J1','J2','J3'),required=True)
     ap.add_argument('--checkpoint'); ap.add_argument('--device',default='cuda:1')
     ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema','h2'),default='ema')
     ap.add_argument('--n-motions',type=int,default=8)
@@ -121,7 +121,7 @@ def main():
         categories=np.asarray([panel[x[0]]['category'] for x in meta]),
         frame_mask=np.arange(196)[None,:]<np.asarray([x[2] for x in meta])[:,None])
     manifest=dict(arm=args.arm,variant=args.variant,step=int(delta['step']),checkpoint=str(checkpoint),
-        checkpoint_sha256=sha256_file(checkpoint),base='S2-B EMA backbone + raw contact conditioner (H2)',
+        checkpoint_sha256=sha256_file(checkpoint),base='S2-B EMA backbone and P0 EMA contact-conditioning initialization, plus this arm checkpoint delta',
         base_sha256=sha256_file(BASE/'runs/t2m/S2-B/model/it003000.tar'),ae_sha256=sha256_file(AE_PATH),
         condition_source=('text-only fitted deployment prior archive' if args.condition_archive else 'frozen P3 posterior conditions'),
         condition_archive=str(condition_path),condition_archive_sha256=sha256_file(condition_path),
