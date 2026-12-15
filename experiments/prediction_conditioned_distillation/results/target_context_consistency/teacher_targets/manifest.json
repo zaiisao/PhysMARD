@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "seed_rule": "2026121800 + source_index*101 + draw_index",
+  "draws_per_source": 4,
+  "train_sources": 8,
+  "validation_sources": 8,
+  "contexts": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/fixed_contexts.pt",
+  "contexts_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "p0": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "model": "frozen P0 EMA; no parameter gradients or optimizer steps",
+  "held_fixed": [
+    "normalized motion crop",
+    "caption",
+    "P3 geometry draw",
+    "P3 contact-state path"
+  ],
+  "varied": [
+    "MARDM selected-token mask",
+    "diffusion timestep/noise",
+    "model stochastic draws"
+  ],
+  "target": "existing smooth fixed-intent support-point projection applied to coherent one-step clean estimate and encoded with frozen AE",
+  "cosine": "pairwise cosine on the intersection of selected valid latent tokens; no intersection or zero-norm pairs recorded as NaN",
+  "test_partition_accessed": false
+}

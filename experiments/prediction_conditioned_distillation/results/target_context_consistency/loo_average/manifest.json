@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "input_archive": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/target_context_consistency_full/target_corrections.npz",
+  "input_sha256": "0d1295c7b5b43b2ae05e0a3e2af7f10bf16eb0434001f79c4a453a5bf4976fa8",
+  "ae": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "method": "mean latent correction from other stochastic contexts for the same source, fixed caption/crop/P3 geometry/states; applied only to current draw selected valid tokens; decode with same frozen AE; score fixed support path",
+  "interpretation": "offline target-aggregation feasibility diagnostic only; no checkpoint changes or training; not an inference-time method",
+  "test_partition_accessed": false
+}

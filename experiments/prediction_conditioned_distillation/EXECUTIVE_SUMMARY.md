@@ -56,6 +56,16 @@ student.
   parameter-space differences, held-out support-speed changes were at most
   about `0.00011 m/s`, and target-recovery differences were small. This is
   optimizer-mechanism evidence, not a successful correction.
+- Four stochastic MAR/noise contexts per source showed only moderate target
+  direction repeatability. Mean pairwise cosine on overlapping selected
+  tokens was `0.201` for eight train sources and `0.279` for eight disjoint
+  validation sources. Applying a leave-one-context-out mean correction
+  reversed the intended fixed-path effect. Own-context targets reduced
+  support speed by `0.052–0.058 m/s`, while averaged targets increased it by
+  `0.010–0.019 m/s`. The paired difference in speed reduction was
+  `−0.063 m/s` `[−0.089,−0.037]` for train sources and `−0.077 m/s`
+  `[−0.107,−0.051]` for validation sources. This rules out naive cross-context
+  target averaging as a fix.
 
 ## Recommendation
 
@@ -78,3 +88,5 @@ hashes in the manifests. The source-fit gate, gradient interactions, and
 The reversible optimizer-state comparison is under
 `results/fixed_context_source_fit/adamw_reversible/` and described in
 `ADAMW_REVERSIBLE_DIAGNOSTIC.md`.
+The context-repeatability and leave-one-context-out test is in
+`TARGET_CONTEXT_CONSISTENCY.md` and `results/target_context_consistency/`.
