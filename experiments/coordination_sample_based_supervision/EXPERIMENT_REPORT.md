@@ -20,9 +20,17 @@ K=3 remains selected for cost. The sampled estimator still differentiates only t
 
 ## Status and artifact interpretation
 
-The original A run is unaffected because it has no auxiliary physical path. Its checkpoints may be reused as the native-only reference. The original B/C runs, logs, and checkpoints are retained in server storage for provenance, but are marked invalid for corrected comparisons because of the double denormalization and, for C, the incorrect gradient-tail depth. Corrected B/C restarts use a separate output root, both begin from the original P0 checkpoint with matching inherited optimizer initialization, and use the corrected coefficients above. No old artifacts are overwritten.
+The original A run is unaffected because it has no auxiliary physical path. Its checkpoints may be reused as the native-only reference. The original B/C runs, logs, and checkpoints are retained in server storage for provenance, but are marked invalid for corrected comparisons because of the double denormalization and, for C, the incorrect gradient-tail depth. Corrected B/C restarts used a separate output root, began from the original P0 checkpoint with matching inherited optimizer initialization, and used the corrected coefficients above. No old artifacts were overwritten.
 
-Training logs now measure separate native and auxiliary gradient norms, weighted auxiliary/native ratio, and their cosine every 100 updates on the actual training batch. These measurements are diagnostic and do not modify gradients or optimizer updates.
+Corrected B completed +1,000. Its monitored weighted auxiliary/native gradient ratios at +100, +200, +300, +400, +500, +600, +700, +800, +900, and +1,000 were 1.18, 0.57, 0.032, 0.019, 0.049, 0.287, 0.154, 0.351, 0.241, and 0.190. Cosines varied by batch and were generally small. This confirms that initialization calibration did not predict a stable per-update ratio. The coefficient was held constant as specified, and the diagnostics did not modify updates.
+
+Corrected C reached a valid +300 checkpoint and was stopped after continued root/relative component-energy inflation. The +300 batch had root energy 2.59, relative energy 3.46, world energy 1.11, denominator 6.05, and coordination ratio 0.184. Immediately preceding batches also had root and relative energies above 1.5 and denominator above 4. The objective value fell as these energies grew, consistent with denominator exploitation. The +300 checkpoint and full saved history are preserved. Updates after +300 were not saved and were discarded when stopping.
+
+Training logs measure separate native and auxiliary gradient norms, weighted auxiliary/native ratio, and their cosine every 100 updates on the actual training batch. These measurements are diagnostic and do not modify gradients or optimizer updates. Corrected raw/EMA generation evaluation is complete for B+1,000 vs A+1,000 and C+300 vs A+300 on the paired eight-motion panel.
+
+The corrected generation screen found no support for extending B to +3,000. Raw B−A at +1,000 increased fixed-path sticking speed by 0.052 m/s [0.008, 0.099] and root path by 0.381 m [0.206, 0.529]. EMA B−A changes in fixed sticking speed (+0.007 m/s [−0.025, 0.049]) and root path (+0.076 m [−0.018, 0.155]) were unresolved. The EMA difference-in-differences for slide-minus-stick target speed was +0.010 m/s [−0.036, 0.063], also unresolved.
+
+Raw C−A at +300 showed severe degradation in fixed sticking speed (+1.173 m/s [0.911, 1.465]), root path (+5.56 m [3.37, 8.39]), near-floor speed (+1.076 m/s [0.695, 1.555]), and CLIP alignment (−0.313 [−0.453, −0.182]). EMA C−A physical changes were smaller and mostly unresolved, but the raw checkpoint and training trace support stopping C. Full compact results and the small-panel limitation are documented in `results/corrected_progress/INTERMEDIATE_GENERATION_REPORT.md`.
 
 ## Files
 

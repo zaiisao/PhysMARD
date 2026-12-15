@@ -1,0 +1,162 @@
+[
+  {
+    "arm": "A",
+    "variant": "raw",
+    "additional_updates": 1000,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/evaluation/A_plus1000_raw/P0_raw_step6000_generated.npz",
+      "size_bytes": 6045557,
+      "sha256": "1eea9c03157d79d39f346fd42d44b7afc58205468e4c2a52132c3c880ca884cd"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/evaluation/A_plus1000_raw/P0_raw_step6000_per_case.csv",
+      "size_bytes": 44364,
+      "sha256": "a2723d8605b5e505b5d77f6ecc0892daaf66420f7e624c07f024e1994b1d93d5"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/evaluation/A_plus1000_raw/P0_raw_step6000_manifest.json",
+      "size_bytes": 2089,
+      "sha256": "6412df479448d1ba578aee8c3b33341cb890297309826561a31d6be59e127fb9"
+    }
+  },
+  {
+    "arm": "A",
+    "variant": "ema",
+    "additional_updates": 1000,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/evaluation/A_plus1000_ema/P0_ema_step6000_generated.npz",
+      "size_bytes": 6042443,
+      "sha256": "d3b82dbdc5cffb184f39dee8fcc8de08125a7966d7c7668fc01b2e908b30b051"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/evaluation/A_plus1000_ema/P0_ema_step6000_per_case.csv",
+      "size_bytes": 44208,
+      "sha256": "a5076d0ae3aa8021da94cf17b3924227519bdd56118d44004aebd1001cb45a17"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/evaluation/A_plus1000_ema/P0_ema_step6000_manifest.json",
+      "size_bytes": 2089,
+      "sha256": "399782f846b176051588def555ed54bbec5aa83d284abc274756f0e37383a600"
+    }
+  },
+  {
+    "arm": "B",
+    "variant": "raw",
+    "additional_updates": 1000,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/B_plus1000_raw/P0_raw_step6000_generated.npz",
+      "size_bytes": 6024531,
+      "sha256": "0b521f39562ab8a67c5052f419b4e44f6cf5497c6759ad84d8f6e108d68bc2c1"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/B_plus1000_raw/P0_raw_step6000_per_case.csv",
+      "size_bytes": 44313,
+      "sha256": "884ec02357f490701b420904ff12e28963608b74025ad4a0cf67a7446f50f904"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/B_plus1000_raw/P0_raw_step6000_manifest.json",
+      "size_bytes": 2099,
+      "sha256": "be8123449764ccc8f82cb938d192e5a3eee3e0ecd2888d42677a7ef0deaa5f30"
+    }
+  },
+  {
+    "arm": "B",
+    "variant": "ema",
+    "additional_updates": 1000,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/B_plus1000_ema/P0_ema_step6000_generated.npz",
+      "size_bytes": 6036767,
+      "sha256": "0a70f844b887e796f5f15ffd9b5b3efcb78d85f6ef0ebe7312e7010954d5556a"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/B_plus1000_ema/P0_ema_step6000_per_case.csv",
+      "size_bytes": 44041,
+      "sha256": "36e3cf31a290298e6ea96737445690d5c57f5227814e746e1d8ccf83565266a1"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/B_plus1000_ema/P0_ema_step6000_manifest.json",
+      "size_bytes": 2099,
+      "sha256": "b1cc141a9ef672cafd107002e683ea7f30483a295d0e943b8e2ef0110d227e55"
+    }
+  },
+  {
+    "arm": "A",
+    "variant": "raw",
+    "additional_updates": 300,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/A_plus0300_raw/P0_raw_step5300_generated.npz",
+      "size_bytes": 6039924,
+      "sha256": "5190f14d4af98f94f6045f909e452ad1ec0d30d8ce343da8e50bec106a644f86"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/A_plus0300_raw/P0_raw_step5300_per_case.csv",
+      "size_bytes": 44208,
+      "sha256": "90ea343668a12df4950a04234948f50fca4b9e36e2d478bb1692028fcffa4f69"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/A_plus0300_raw/P0_raw_step5300_manifest.json",
+      "size_bytes": 2089,
+      "sha256": "e5342641d59b4464f13ef09e7936250f11ec48e1db1644a452dd4415fe7d94c2"
+    }
+  },
+  {
+    "arm": "A",
+    "variant": "ema",
+    "additional_updates": 300,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/A_plus0300_ema/P0_ema_step5300_generated.npz",
+      "size_bytes": 6041051,
+      "sha256": "49eaaa9437c5799871d54786e982c7f1a41aaed7751dc558c2e04317cde2f8f3"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/A_plus0300_ema/P0_ema_step5300_per_case.csv",
+      "size_bytes": 44521,
+      "sha256": "6d8c8edb1f5dff95a9f709dac14f6d92a6f442f32b71281416a02cf4d431b12a"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/A_plus0300_ema/P0_ema_step5300_manifest.json",
+      "size_bytes": 2089,
+      "sha256": "944db437a842e38e2f917568e78df00fb23c52ab5a73a51eb178905a762efcde"
+    }
+  },
+  {
+    "arm": "C",
+    "variant": "raw",
+    "additional_updates": 300,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/C_plus0300_raw/P0_raw_step5300_generated.npz",
+      "size_bytes": 6005666,
+      "sha256": "26d69c9e156979a0f676c6cc17fc52e13390c5813cb0cb6c8828c003235408b2"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/C_plus0300_raw/P0_raw_step5300_per_case.csv",
+      "size_bytes": 43979,
+      "sha256": "5069ed2c15627c9fd50637c3ce482fb532f212bf452cb64ac9b9fd13ce2ac797"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/C_plus0300_raw/P0_raw_step5300_manifest.json",
+      "size_bytes": 2099,
+      "sha256": "904aabc4848e7af382e0de8e35144050761f1ba1c9365292dd22c0e3050f2ec4"
+    }
+  },
+  {
+    "arm": "C",
+    "variant": "ema",
+    "additional_updates": 300,
+    "generated": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/C_plus0300_ema/P0_ema_step5300_generated.npz",
+      "size_bytes": 6039041,
+      "sha256": "fe9d704238d977cc8358c3ec8f5547aa02b796d4d8e1190160cb11718dc78729"
+    },
+    "per_case_csv": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/C_plus0300_ema/P0_ema_step5300_per_case.csv",
+      "size_bytes": 44440,
+      "sha256": "08a19993f46fcacd8cc5d8c83bd5369aea63720e88670c91916a35622132eb77"
+    },
+    "manifest": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/evaluation/C_plus0300_ema/P0_ema_step5300_manifest.json",
+      "size_bytes": 2099,
+      "sha256": "a23c08ba348171008d1a4182608834d80a00d98d98f6f485b4e0ba111d6f3475"
+    }
+  }
+]

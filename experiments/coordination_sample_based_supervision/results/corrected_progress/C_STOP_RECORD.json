@@ -1,0 +1,25 @@
+{
+  "arm": "C",
+  "valid_saved_update": 300,
+  "termination": "stopped after +300 save",
+  "reason": "persistent root/relative component-energy inflation with falling normalized coordination loss; denominator exploitation matched campaign stop criteria",
+  "last_saved_checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/C/checkpoint_plus0300.pt",
+  "later_unsaved_updates_discarded": true,
+  "selected_batch_at_300": {
+    "root_energy": 2.590002328157425,
+    "relative_energy": 3.4585055708885193,
+    "world_energy": 1.1072538793087006,
+    "denominator": 6.050486445426941,
+    "coordination_loss": 0.18410809338092804
+  },
+  "preceding_batches": {
+    "energies_root_relative_range": "multiple consecutive batches from +270 to +300 exceeded 1.5 in both root and relative energy; denominator exceeded 4"
+  },
+  "native_control": {
+    "checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus1000.pt",
+    "sha256": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8",
+    "size_bytes": 219619118,
+    "reused": true
+  },
+  "corrected_outputs": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215"
+}

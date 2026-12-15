@@ -1,0 +1,59 @@
+{
+  "arm": "P0",
+  "variant": "ema",
+  "step": 5300,
+  "checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/C/checkpoint_plus0300.pt",
+  "checkpoint_sha256": "98b1c32516a0f3d75c793f39a700ec35f1b8e28d0ae2f1bc170dd98552013452",
+  "base": "S2-B EMA backbone + raw contact conditioner (H2)",
+  "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "condition_source": "frozen P3 posterior conditions",
+  "condition_archive": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+  "condition_archive_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+  "panel_indices": [
+    179,
+    10,
+    222,
+    20,
+    92,
+    238,
+    7,
+    72
+  ],
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "plans": [
+    "natural",
+    "shifted",
+    "stick",
+    "slide",
+    "air"
+  ],
+  "MAR": 18,
+  "CFG": 4.5,
+  "temperature": 1.0,
+  "sampler": "native p_sample_loop",
+  "fps": 20,
+  "coordinate_units": "world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)",
+  "contact_state_definitions": {
+    "0": "airborne",
+    "1": "flat_sticking",
+    "2": "flat_sliding",
+    "3": "forefoot_sticking",
+    "4": "forefoot_sliding",
+    "5": "toe_tip_sticking",
+    "6": "toe_tip_sliding"
+  },
+  "arrays": {
+    "generated_physical": "[N,196,67] float32, denormalized HumanML3D features",
+    "world_joints": "[N,196,22,3] float32, meters; canonical HumanML3D recover_from_ric joint order",
+    "support_points": "[N,2,196,3,3] float32, meters; [foot,frame,landmark,xyz]",
+    "contact_states": "[N,2,196] int16; [left/right,frame], P3 state IDs",
+    "geometry": "[N,12] float32 P3 geometry features",
+    "frame_mask": "[N,196] bool",
+    "captions": "[N] strings",
+    "motion_ids": "[N] strings"
+  }
+}

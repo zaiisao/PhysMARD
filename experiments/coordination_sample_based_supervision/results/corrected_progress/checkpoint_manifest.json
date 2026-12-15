@@ -1,0 +1,26 @@
+[
+  {
+    "arm": "B",
+    "updates": 1000,
+    "checkpoint_server_path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/B/checkpoint_plus1000.pt",
+    "checkpoint_size_bytes": 219699694,
+    "checkpoint_sha256": "33fca65ac29d195cf5881aa5d7e4e50273ce3aedd48b6890aeb73f7ee136ec86",
+    "device": "NVIDIA RTX A6000",
+    "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+    "coefficient": 0.003935132604914503,
+    "K": 3,
+    "batch_hashes_matched": true
+  },
+  {
+    "arm": "C",
+    "updates": 300,
+    "checkpoint_server_path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_corrected_20261215/C/checkpoint_plus0300.pt",
+    "checkpoint_size_bytes": 219455150,
+    "checkpoint_sha256": "98b1c32516a0f3d75c793f39a700ec35f1b8e28d0ae2f1bc170dd98552013452",
+    "device": "NVIDIA RTX A6000",
+    "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+    "coefficient": 0.04726601794502127,
+    "K": 3,
+    "batch_hashes_matched": true
+  }
+]
