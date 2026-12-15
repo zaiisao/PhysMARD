@@ -18,8 +18,17 @@ This demonstrates that a very large unweighted measurement gradient does not imp
 
 The prior E2 reversible AdamW audit remains the broader optimizer reference, but it used a different direct-z0 checkpoint and objective. Its findings are complementary historical evidence, not a matched control for this P0 probe.
 
+## Existing held-out P0 update evidence
+
+The completed gated-likelihood diagnostics already include a separate P0 raw AdamW update and native MAR=18, CFG=4.5 response on eight disjoint intervention-holdout sources. These results are extracted without rerunning them under `results/gated_update_reconciliation/`. B used inverse posterior-variance weighting, while sampled estimator C used uniform weighting, so their magnitudes are not a clean estimator-only comparison.
+
+Relative to the matched native-only update, B's full Eq.51 candidate reduced fixed-path sticking speed by `0.0111 m/s` (95% source-bootstrap interval `[-0.0295, -0.00016]`) and root travel by `0.0314 m` (`[-0.0855, -0.00125]`). Airborne fraction fell by `0.00676` (`[-0.0134, -0.00142]`). Cancellation change was uncertain (`+0.0148`, interval `[-0.00065, +0.0436]`), and swing-speed change was imprecise (`+0.103`, five measurable sources, interval `[-0.0159, +0.3264]`). This is compatible with movement suppression and does not establish improved coordination.
+
+For C, sticking speed changed by `−0.00219 m/s` (`[-0.00404, -0.00049]`), root travel by `−0.0104 m` (`[-0.0338, +0.00594]`), airborne fraction by `−0.00318` (`[-0.00655, -0.00064]`), and penetration depth increased by `0.0000715 m` (`[0.0000313, 0.0001157]`). Cancellation and swing-speed responses were unresolved. The small panel and unequal estimator weighting prevent a claim that C is superior. The results do show that contact-speed reduction alone is not enough to infer physical improvement.
+
 ## Files
 
 - `reversible_p0_adamw_probe.py` reconstructs and runs the bounded probe.
 - `results/reversible_p0_adamw/summary.json` contains gradients, update magnitudes, parameter names, stream IDs, and same-draw objective responses.
 - `results/reversible_p0_adamw/REPORT.md` gives a concise numerical summary.
+- `reconcile_existing_gated_updates.py` extracts existing P0 B/C update outcomes into `results/gated_update_reconciliation/`.

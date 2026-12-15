@@ -1,0 +1,162 @@
+{
+  "description": "Compact extraction of existing P0 B/C reversible updates; no experiments rerun.",
+  "source_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215",
+  "source_runs": [
+    {
+      "directory": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_B_s2_retry",
+      "status": "complete",
+      "device": "NVIDIA RTX A6000",
+      "args": {
+        "repo": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
+        "device": "cuda:0",
+        "output": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_B_s2_retry",
+        "models": [
+          "P0"
+        ],
+        "variants": [
+          "raw",
+          "ema"
+        ],
+        "matrix_motions": 12,
+        "draws": 2,
+        "cal_batches": 2,
+        "cal_size": 4,
+        "holdout_size": 4,
+        "budget": 0.1,
+        "K": 3,
+        "mar": 18,
+        "cfg": 4.5,
+        "seed": 2026121802,
+        "bootstrap": 4000,
+        "skip_reversible": false,
+        "skip_mar": false
+      },
+      "p0_checkpoint": {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+        "size_bytes": 220342700,
+        "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+      },
+      "mode": "eval-mode frozen gradient attribution; one temporary raw AdamW step",
+      "weighting": "B inverse posterior variance, C uniform; equal auxiliary gradient cap with max coefficient 10; no smoothed history",
+      "calibration_sources": [
+        [
+          "010025",
+          "007988",
+          "003906",
+          "M003408"
+        ],
+        [
+          "011709",
+          "M014122",
+          "010644",
+          "001394"
+        ]
+      ],
+      "intervention_holdout_sources": [
+        [
+          "M009726",
+          "M001522",
+          "M001048",
+          "M001219"
+        ],
+        [
+          "M000838",
+          "008504",
+          "M007452",
+          "M012296"
+        ]
+      ]
+    },
+    {
+      "directory": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_C_s2_retry",
+      "status": "complete",
+      "device": "NVIDIA RTX A6000",
+      "args": {
+        "repo": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
+        "device": "cuda:0",
+        "output": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_C_s2_retry",
+        "models": [
+          "P0"
+        ],
+        "variants": [
+          "raw",
+          "ema"
+        ],
+        "matrix_motions": 12,
+        "draws": 2,
+        "cal_batches": 2,
+        "cal_size": 4,
+        "holdout_size": 4,
+        "budget": 0.1,
+        "K": 3,
+        "mar": 18,
+        "cfg": 4.5,
+        "seed": 2026121802,
+        "bootstrap": 4000,
+        "skip_reversible": false,
+        "skip_mar": false
+      },
+      "p0_checkpoint": {
+        "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+        "size_bytes": 220342700,
+        "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+      },
+      "mode": "eval-mode frozen gradient attribution; one temporary raw AdamW step",
+      "weighting": "B inverse posterior variance, C uniform; equal auxiliary gradient cap with max coefficient 10; no smoothed history",
+      "calibration_sources": [
+        [
+          "010025",
+          "007988",
+          "003906",
+          "M003408"
+        ],
+        [
+          "011709",
+          "M014122",
+          "010644",
+          "001394"
+        ]
+      ],
+      "intervention_holdout_sources": [
+        [
+          "M009726",
+          "M001522",
+          "M001048",
+          "M001219"
+        ],
+        [
+          "M000838",
+          "008504",
+          "M007452",
+          "M012296"
+        ]
+      ]
+    }
+  ],
+  "selected_rows": 88,
+  "selection": {
+    "evaluation": [
+      "native_mar",
+      "allmask_ddpm"
+    ],
+    "objective": "full_eq51",
+    "quantity": [
+      "delta_vs_native",
+      "delta_vs_initial"
+    ],
+    "metrics": [
+      "airborne_fraction",
+      "cancellation",
+      "contact_height_abs",
+      "penetration_depth_mean",
+      "penetration_fraction",
+      "relative_energy_stick",
+      "root_energy_stick",
+      "root_travel",
+      "stick_acceleration",
+      "stick_speed",
+      "swing_speed"
+    ]
+  },
+  "output": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/experiments/comprehensive_physical_failure_audit/results/gated_update_reconciliation/p0_full_eq51_reversible_selected.csv"
+}
