@@ -18,6 +18,14 @@ Arm C executes the native direct-xstart DDPM transition (`gen_diffusion.p_sample
 
 The fixed-input full reverse-chain check matched the repository `p_sample_loop` exactly, with maximum absolute difference zero. The preflight restored parameters, optimizer state, EMA, and RNG exactly. It used inherited P0 AdamW state and measured reversible optimizer steps.
 
+## Corrected physical scaling and tail depth
+
+`decode()` returns denormalized physical 67D features. `physical_parts()` now accepts that physical representation without applying normalization again. In `coord_stats()`, the reference AE input is denormalized once before passing into the same physical recovery path. This contract is shared by one-step, two-call, sampled training, and preflight evaluation callers.
+
+`reverse_chain()` now requires keyword-only `total_k` and `checkpoint_tail`, removing the unused positional argument that previously shifted `K` into the wrong parameter. It asserts that exactly `K` reverse transitions run with gradients enabled. Regression tests observe distinct K=3 and K=5 tails and different autograd graphs.
+
+These fixes changed auxiliary calibration materially. The corrected 10% gradient-ratio coefficients are 0.0039351326 for B and 0.0472660179 for C with K=3. The K=5 diagnostic coefficient is 0.0422534272. They supersede the previous coefficients, which are retained only in historical preflight artifacts.
+
 ## Compatibility fixes
 
 The campaign required correcting two existing `forward_with_CFG` shape assumptions for CFG=1 with selected tokens. The mask duplication and latent scatter now branch on whether an unconditional CFG batch exists. The optimizer loader also moves saved Adam moments to the parameter device after moving the model. These changes preserve checkpoint values and allow requested CFG=1 evaluation. No architectural or objective changes were made to the pretrained model.

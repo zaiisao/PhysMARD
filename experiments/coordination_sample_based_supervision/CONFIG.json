@@ -17,8 +17,14 @@
     "epsilon": 1e-12
   },
   "calibrated_coefficients": {
-    "B_one_step": 0.13188920586781083,
-    "C_sampled_K3": 6.316054480144701
+    "B_one_step_corrected": 0.003935132604914503,
+    "C_sampled_K3_corrected": 0.04726601794502127,
+    "C_sampled_K5_diagnostic_only": 0.0422534272300982
+  },
+  "implementation_correction": {
+    "physical_scaling": "decode returns denormalized physical features; coord_stats denormalizes only normalized references, and physical_parts consumes physical features",
+    "sampled_gradient": "reverse_chain uses keyword-only total_k; K=3 or K=5 reverse transitions retain gradients",
+    "supersedes_previous_auxiliary_training": "Previous B/C coefficients and checkpoints are preserved as historical artifacts but are invalidated by these two defects. Corrected B/C restart from the original P0 initializer with fresh matching runs and recalibrated coefficients. A is unaffected and may be reused."
   },
   "calibration_target": "weighted auxiliary parameter-gradient norm / native parameter-gradient norm = 0.10 on the bounded calibration batch, followed by actual inherited-AdamW update measurement",
   "training": {

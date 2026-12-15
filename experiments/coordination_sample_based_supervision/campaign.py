@@ -87,9 +87,10 @@ def valid_contact_mask(states,lengths,device):
     valid=t<(lengths[:,None,None]-1)
     return valid&(prev==cur)&((cur==1)|(cur==3)|(cur==5))
 
-def physical_parts(norm_motion,geom,states,lengths,mean,std):
-    b,frames,_=norm_motion.shape;dev=norm_motion.device
-    physical=norm_motion.float()*std[None,None]+mean[None,None]
+def physical_parts(physical_motion,geom,states,lengths):
+    """Recover coordinates from already-denormalized 67D features."""
+    b,frames,_=physical_motion.shape;dev=physical_motion.device
+    physical=physical_motion.float()
     joints=recover_from_ric(physical,22)
     ankle=torch.stack((joints[:,:,7],joints[:,:,8]),dim=1)
     toe=torch.stack((joints[:,:,10],joints[:,:,11]),dim=1)
@@ -104,11 +105,13 @@ def physical_parts(norm_motion,geom,states,lengths,mean,std):
     st=valid_contact_mask(states,lengths,dev)
     return joints,u,v,w,st
 
-def coord_stats(pred_norm,ref_norm,geom,states,lengths,mean,std):
-    _,u,v,w,st=physical_parts(pred_norm,geom,states,lengths,mean,std)
-    _,ur,vr,wr,_=physical_parts(ref_norm,geom,states,lengths,mean,std)
+def coord_stats(pred_physical,ref_norm,geom,states,lengths,mean,std):
+    """Score physical decoder output against normalized reference exactly once."""
+    ref_physical=ref_norm.float()*std[None,None]+mean[None,None]
+    _,u,v,w,st=physical_parts(pred_physical,geom,states,lengths)
+    _,ur,vr,wr,_=physical_parts(ref_physical,geom,states,lengths)
     rows=[];losses=[]
-    for b in range(pred_norm.shape[0]):
+    for b in range(pred_physical.shape[0]):
         m=st[b]
         if not bool(m.any()):continue
         sq=lambda x:x.square().sum(-1)
@@ -142,18 +145,23 @@ def full_context(model,captions,geom,states,lengths,L):
     ix=(~pad).reshape(-1).nonzero(as_tuple=True)[0]
     return pad,cond,contact,h,ix
 
-def reverse_chain(diff,net,x,h,indices,total_k,checkpoint_tail):
+def reverse_chain(diff,net,x,h,*,total_k,checkpoint_tail):
     T=int(diff.num_timesteps)
     if total_k>T:raise ValueError('K exceeds reverse schedule')
+    differentiable_steps=0
     for step in range(T-1,-1,-1):
         t=torch.full((x.shape[0],),step,device=x.device,dtype=torch.long)
         if step>=total_k:
             with torch.no_grad():x=diff.p_sample(net,x,t,clip_denoised=False,model_kwargs={'c':h})['sample']
             x=x.detach()
         else:
+            if torch.is_grad_enabled():differentiable_steps+=1
             def fn(xx,hh,tt=t):return diff.p_sample(net,xx,tt,clip_denoised=False,model_kwargs={'c':hh})['sample']
             if checkpoint_tail:x=checkpoint(fn,x,h,use_reentrant=False,preserve_rng_state=True)
             else:x=fn(x,h)
+    expected=min(total_k,T) if torch.is_grad_enabled() else 0
+    if differentiable_steps!=expected:
+        raise AssertionError(f'expected {expected} differentiable reverse steps, got {differentiable_steps}')
     return x
 
 def sampled_motion(model,ae,captions,geom,states,lengths,ref_latents,mean,std,K,outer=2,grad=True,tail_checkpoint=True):
@@ -161,9 +169,9 @@ def sampled_motion(model,ae,captions,geom,states,lengths,ref_latents,mean,std,K,
     diff=model.DiffMLPs.gen_diffusion;net=model.DiffMLPs.net
     xT=torch.randn((len(valid_ix),d),device=ref_latents.device)
     if grad:
-        with torch.no_grad():zflat=reverse_chain(diff,net,xT,h.reshape(b*L,-1)[valid_ix],K,False,False)
+        with torch.no_grad():zflat=reverse_chain(diff,net,xT,h.reshape(b*L,-1)[valid_ix],total_k=K,checkpoint_tail=False)
     else:
-        with torch.no_grad():zflat=reverse_chain(diff,net,xT,h.reshape(b*L,-1)[valid_ix],int(diff.num_timesteps),False,False)
+        with torch.no_grad():zflat=reverse_chain(diff,net,xT,h.reshape(b*L,-1)[valid_ix],total_k=int(diff.num_timesteps),checkpoint_tail=False)
     full=torch.zeros((b*L,d),device=ref_latents.device).index_copy(0,valid_ix,zflat).reshape(b,L,d).detach()
     if outer<=1 or not grad:
         return decode(ae,full,mean,std),full
@@ -178,7 +186,7 @@ def sampled_motion(model,ae,captions,geom,states,lengths,ref_latents,mean,std,K,
     h2=model.forward(xctx,cond,pad,contact=contact)
     ix=keep.reshape(-1).nonzero(as_tuple=True)[0]
     init=torch.randn((len(ix),d),device=ref_latents.device)
-    zsel=reverse_chain(diff,net,init,h2.reshape(b*L,-1)[ix],K,True,tail_checkpoint)
+    zsel=reverse_chain(diff,net,init,h2.reshape(b*L,-1)[ix],total_k=K,checkpoint_tail=tail_checkpoint)
     out=full.reshape(b*L,d).index_copy(0,ix,zsel).reshape(b,L,d)
     return decode(ae,out,mean,std),out
 
@@ -248,6 +256,23 @@ def train_batch(args,model,ema,opt,names,ae,p3,mean,std,batch,step,coef):
         closs,cstats=coord_stats(pred,motion,geom,states,frames,mean,std);sample_cost=time.time()-start
     # Contact-free batches are valid native examples and contribute zero auxiliary loss.
     loss=native+(coef*closs if closs is not None and args.arm in ('B','C') else 0.)
+    native_grad_norm=aux_grad_norm=weighted_aux_grad_norm=aux_native_cosine=aux_native_ratio=None
+    # Periodically measure the actual component gradients on the live training batch.
+    # This is diagnostic only and leaves the combined backward/update unchanged.
+    if closs is not None and args.arm in ('B','C') and step%100==0:
+        ps=[p for n,p in model.named_parameters() if n in names]
+        ng=torch.autograd.grad(native,ps,retain_graph=True,allow_unused=True)
+        ag=torch.autograd.grad(closs,ps,retain_graph=True,allow_unused=True)
+        ng=[torch.zeros_like(p) if g is None else g for p,g in zip(ps,ng)]
+        ag=[torch.zeros_like(p) if g is None else g for p,g in zip(ps,ag)]
+        native_grad_norm=float(torch.sqrt(sum(g.float().square().sum() for g in ng)))
+        aux_grad_norm=float(torch.sqrt(sum(g.float().square().sum() for g in ag)))
+        weighted_aux_grad_norm=coef*aux_grad_norm
+        weighted=[coef*g for g in ag]
+        aux_native_cosine=float(sum((a.float()*n.float()).sum() for a,n in zip(weighted,ng))/
+            (torch.sqrt(sum(a.float().square().sum() for a in weighted))*
+             torch.sqrt(sum(n.float().square().sum() for n in ng))+EPS))
+        aux_native_ratio=weighted_aux_grad_norm/(native_grad_norm+EPS)
     opt.zero_grad(set_to_none=True);loss.backward()
     ps=[p for n,p in model.named_parameters() if n in names]
     gn=torch.nn.utils.clip_grad_norm_(ps,float('inf'))
@@ -264,6 +289,9 @@ def train_batch(args,model,ema,opt,names,ae,p3,mean,std,batch,step,coef):
       root_energy=cstats.get('stick_root_energy'),relative_energy=cstats.get('stick_relative_energy'),
       world_energy=cstats.get('stick_world_energy'),denominator=cstats.get('denominator'),
       valid_sticking_transitions=cstats.get('valid_sticking_transitions'),sampled_forward_seconds=sample_cost,
+      native_grad_norm=native_grad_norm,aux_grad_norm=aux_grad_norm,
+      weighted_aux_grad_norm=weighted_aux_grad_norm,weighted_aux_native_grad_ratio=aux_native_ratio,
+      weighted_aux_native_cosine=aux_native_cosine,
       batch_size=len(captions),lr=[g['lr'] for g in opt.param_groups],
       batch_sha256=hashlib.sha256(('\n'.join(captions)).encode()+motion.detach().cpu().numpy().tobytes()+frames.detach().cpu().numpy().tobytes()).hexdigest())
     return row
