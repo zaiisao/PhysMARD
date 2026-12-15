@@ -1,0 +1,40 @@
+{
+  "initializer": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "initialization_policy": "Raw P0 trainable deltas over the documented H2 base, with inherited matching AdamW moments. EMA shadow uses the corresponding P0 EMA deltas. Frozen backbone components remain identical.",
+  "arms": {
+    "A": "Native direct-xstart MARDM objective only",
+    "B": "Native objective plus normalized sticking coordination on the native one-step clean estimate",
+    "C": "Native objective plus normalized sticking coordination on a sampled motion, with two MAR passes and the final three reverse DDPM steps differentiated"
+  },
+  "coordination_objective": {
+    "formula": "mean over examples with valid transitions of E_stick[||U+W||^2] / (E_stick[||U||^2+||W||^2] + 0.01*E_stick_ref[||U_ref||^2+||W_ref||^2] + 1e-5)",
+    "persistent_contact_states": [1, 3, 5],
+    "transition_rule": "same sticking state on both adjacent frames, with both frames valid",
+    "support_geometry": "frozen P3 geometry and canonical support landmarks",
+    "world_relative_velocity": "rotation-aware world support velocity minus root horizontal velocity",
+    "fps": 20,
+    "epsilon": 1e-12
+  },
+  "calibrated_coefficients": {
+    "B_one_step": 0.13188920586781083,
+    "C_sampled_K3": 6.316054480144701
+  },
+  "calibration_target": "weighted auxiliary parameter-gradient norm / native parameter-gradient norm = 0.10 on the bounded calibration batch, followed by actual inherited-AdamW update measurement",
+  "training": {
+    "milestones_additional_updates": [100, 300, 1000, 3000],
+    "batch_size": 4,
+    "conditioning_demanding_probability": 0.25,
+    "optimizer": "inherited P0 AdamW, grouped contact/head learning rates 1e-4/1e-5, betas (0.9,0.99), weight decay 1e-5",
+    "EMA_decay": {"contact_conditioner": 0.99, "conditioning_head": 0.999},
+    "training_split": "HumanML3D train.txt"
+  },
+  "evaluation": {
+    "primary_sampler": "native p_sample_loop",
+    "primary_MAR": 18,
+    "primary_CFG": 4.5,
+    "temperature": 1.0,
+    "secondary_MAR": 1,
+    "validation_only": true
+  }
+}

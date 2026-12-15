@@ -327,7 +327,8 @@ class MARDM(nn.Module):
             mixed_logits = logits
         b, l, d = mixed_logits.size()
         if mask is not None:
-            mask2 = torch.cat([mask, mask], dim=0).reshape(b * l)
+            # CFG=1 has no unconditional half, so retain the original mask batch.
+            mask2 = (torch.cat([mask, mask], dim=0) if cfg != 1 else mask).reshape(b * l)
             mixed_logits = (mixed_logits.reshape(b * l, d))[mask2]
         else:
             mixed_logits = mixed_logits.reshape(b * l, d)
@@ -337,9 +338,10 @@ class MARDM(nn.Module):
         else:
             scaled_logits = output
         if mask is not None:
-            latents = latents.reshape(b//2 * l, self.ae_dim)
-            latents[mask.reshape(b//2 * l)] = scaled_logits
-            scaled_logits = latents.reshape(b//2, l, self.ae_dim)
+            batch_size = b // 2 if cfg != 1 else b
+            latents = latents.reshape(batch_size * l, self.ae_dim)
+            latents[mask.reshape(batch_size * l)] = scaled_logits
+            scaled_logits = latents.reshape(batch_size, l, self.ae_dim)
 
         return scaled_logits
     
