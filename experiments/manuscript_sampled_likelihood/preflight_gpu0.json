@@ -1,0 +1,125 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "batch_sha256": "e21a0a145993a951dc6c2d341e1d7e5fde951825c72d2e091b5d65f631450b75",
+  "valid_frames": [
+    80,
+    84
+  ],
+  "native_loss": 0.010119444690644741,
+  "native_grad_norm": 0.035365380346775055,
+  "estimators": {
+    "B": {
+      "physics_loss": 74.24977111816406,
+      "physics_grad_norm": 407.8785095214844,
+      "alpha": 8.670567220681737e-06,
+      "weighted_ratio": 0.10000000000000002,
+      "gradient_cosine": 0.009053796529769897,
+      "update_norm_native": 0.06510358303785324,
+      "update_norm_combined": 0.06513728946447372,
+      "incremental_update_norm": 0.0024978648871183395,
+      "valid_tokens": 41,
+      "total_valid_tokens": 41,
+      "token_fraction": 1.0,
+      "heldout_completed_sample_nll": 13.117825508117676,
+      "seconds": 1.248060703277588,
+      "component_attribution": {
+        "height": {
+          "loss": 1.0446135997772217,
+          "gradient_norm": 10.79535961151123,
+          "cosine_to_total": 0.11064933985471725,
+          "directional_derivative_against_total": -487.2106628417969
+        },
+        "pitch": {
+          "loss": 5.789304733276367,
+          "gradient_norm": 161.74639892578125,
+          "cosine_to_total": 0.44136127829551697,
+          "directional_derivative_against_total": -29117.875
+        },
+        "velocity": {
+          "loss": 67.41584777832031,
+          "gradient_norm": 366.0312194824219,
+          "cosine_to_total": 0.9159995317459106,
+          "directional_derivative_against_total": -136755.3125
+        },
+        "stick_velocity": {
+          "loss": 32.52571105957031,
+          "gradient_norm": 328.64031982421875,
+          "cosine_to_total": 0.8773203492164612,
+          "directional_derivative_against_total": -117600.6953125
+        },
+        "slide_velocity": {
+          "loss": 0.13178353011608124,
+          "gradient_norm": 6.17646598815918,
+          "cosine_to_total": 0.17496368288993835,
+          "directional_derivative_against_total": -440.7768859863281
+        },
+        "free_velocity": {
+          "loss": 34.75836181640625,
+          "gradient_norm": 102.7785415649414,
+          "cosine_to_total": 0.4462791681289673,
+          "directional_derivative_against_total": -18708.541015625
+        }
+      }
+    },
+    "C": {
+      "physics_loss": 1.386671781539917,
+      "physics_grad_norm": 7.558343410491943,
+      "alpha": 0.00046789856488504354,
+      "weighted_ratio": 0.1,
+      "gradient_cosine": 0.024230575188994408,
+      "update_norm_native": 0.06510358303785324,
+      "update_norm_combined": 0.06516759097576141,
+      "incremental_update_norm": 0.0023060005623847246,
+      "valid_tokens": 41,
+      "total_valid_tokens": 41,
+      "token_fraction": 1.0,
+      "heldout_completed_sample_nll": 13.258905410766602,
+      "seconds": 1.3062071800231934,
+      "component_attribution": {
+        "height": {
+          "loss": 0.023530183359980583,
+          "gradient_norm": 0.22395876049995422,
+          "cosine_to_total": -0.044763267040252686,
+          "directional_derivative_against_total": 0.07577334344387054
+        },
+        "pitch": {
+          "loss": 0.050563253462314606,
+          "gradient_norm": 0.9573473334312439,
+          "cosine_to_total": 0.3034314811229706,
+          "directional_derivative_against_total": -2.195618152618408
+        },
+        "velocity": {
+          "loss": 1.3125783205032349,
+          "gradient_norm": 7.341601848602295,
+          "cosine_to_total": 0.9911845326423645,
+          "directional_derivative_against_total": -55.00117492675781
+        },
+        "stick_velocity": {
+          "loss": 1.3076118230819702,
+          "gradient_norm": 7.361959457397461,
+          "cosine_to_total": 0.9911751747131348,
+          "directional_derivative_against_total": -55.153167724609375
+        },
+        "slide_velocity": {
+          "loss": 0.002727063838392496,
+          "gradient_norm": 0.06175464019179344,
+          "cosine_to_total": -0.3294822871685028,
+          "directional_derivative_against_total": 0.15379007160663605
+        },
+        "free_velocity": {
+          "loss": 0.002239421010017395,
+          "gradient_norm": 0.018530286848545074,
+          "cosine_to_total": 0.009730103425681591,
+          "directional_derivative_against_total": -0.0013627813896164298
+        }
+      }
+    }
+  },
+  "restoration_verified": true,
+  "sampler_forward_parity_max_abs": 0.0,
+  "sampler_differentiable_tokens": 41,
+  "sampler_gradient_steps": 3,
+  "peak_memory_bytes": 4359709696,
+  "elapsed_seconds": 20.383389949798584
+}

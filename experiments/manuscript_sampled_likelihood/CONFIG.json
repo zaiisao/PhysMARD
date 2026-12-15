@@ -1,0 +1,51 @@
+{
+  "experiment": "Original manuscript Eq. 51 likelihood recovery",
+  "branch": "research/manuscript-sampled-likelihood",
+  "initializer": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "base_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "frozen_autoencoder": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "frozen_posterior": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+  "arms": {
+    "A": "Native direct-xstart MARDM objective only. Reuse coordination campaign native control at +0/+100/+300/+1000 because initializer, optimizer moments and train stream match.",
+    "B": "Native objective plus original Eq. 51 on the all-mask one-step DDIM x0 estimate. Uses inverse posterior variance as the manuscript one-step convention.",
+    "C": "Native objective plus original Eq. 51 on one completed all-mask native DDPM sample. Detached prefix and exactly the final K=3 reverse transitions differentiated. Uses uniform sequence-summed Eq. 51 reduction, without carrying one-step posterior variance to the completed-sample objective."
+  },
+  "physical_likelihood": {
+    "implementation": "models/PhysMARD.py::contact_sticking_residual and physics_nll",
+    "components": ["state-dependent support height", "state-dependent pitch", "transition-dependent horizontal velocity"],
+    "contact_geometry": "Frozen P3 geometry and original state-dependent support landmarks",
+    "state_semantics": "Existing seven-state posterior paths, same-state transitions 1/3/5 sticking, existing sliding/free classification",
+    "reduction": "Per-sequence sum of standardized Eq. 51 residual terms, then batch mean, multiplied by original c_pidm=0.0003890523122530724",
+    "calibration": "Frozen P3 calibrated Gaussian means and standard deviations",
+    "coordinate_scaling": "AE decoded features remain normalized until physics_nll performs the sole denormalization"
+  },
+  "gradient_budget": {
+    "policy": "Per-update separate native and physical parameter gradients; weighted physics norm capped at 10% of native norm",
+    "alpha": "min(smoothed_nominal, instantaneous_10_percent_cap, max_alpha=10)",
+    "smoothing": 0.9,
+    "near_zero_physics": "No amplification above the instantaneous cap; bounded max_alpha",
+    "auxiliary_rng": "Forked seed 2028121601 + update; native draws reseeded by seed + update",
+    "note": "Optimization control, not a change to the physical likelihood"
+  },
+  "training": {
+    "device_plan": {"B": "cuda:0", "C": "cuda:2"},
+    "batch_size": 4,
+    "optimizer": "P0 inherited AdamW states and grouped learning rates, betas=(0.9,0.99), weight_decay=1e-5",
+    "EMA": {"contact_conditioner": 0.99, "conditioning_head": 0.999},
+    "milestones_additional_updates": [100, 300, 1000],
+    "seed": 2026121601,
+    "data": "HumanML3D train.txt; same P0 order/cursor and matched per-update native RNG stream",
+    "output_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215"
+  },
+  "preflight": {
+    "status": "passed",
+    "device": "NVIDIA RTX A6000",
+    "batch_size": 2,
+    "differentiable_reverse_steps": 3,
+    "sampler_forward_parity_max_abs": 0.0,
+    "reversible_state_and_rng_restoration": true,
+    "weighted_physics_native_gradient_cap": 0.1
+  }
+}
