@@ -48,6 +48,14 @@ student.
   `[−0.096,+0.349]`) but remained negative on disjoint validation (`−0.249`).
   This suggests some local target accessibility and a strong native/physical
   objective conflict, without held-out transfer.
+- A single reversible AdamW step from the saved +300 states confirmed that the
+  conflict survives optimizer moments. At C, the combined update was almost
+  opposite the native-only update increment (cosines `−0.963` and `−0.899`)
+  and smaller in norm. At A, adding the auxiliary term enlarged the step 2.6–
+  4.3× because the native gradient had become small. Despite these sizable
+  parameter-space differences, held-out support-speed changes were at most
+  about `0.00011 m/s`, and target-recovery differences were small. This is
+  optimizer-mechanism evidence, not a successful correction.
 
 ## Recommendation
 
@@ -67,3 +75,6 @@ generated-motion archives remain on server storage and are identified by
 hashes in the manifests. The source-fit gate, gradient interactions, and
 20,000-replicate paired source-cluster contrasts are under
 `results/fixed_context_source_fit/` and described in `SOURCE_FIT_DIAGNOSTIC.md`.
+The reversible optimizer-state comparison is under
+`results/fixed_context_source_fit/adamw_reversible/` and described in
+`ADAMW_REVERSIBLE_DIAGNOSTIC.md`.

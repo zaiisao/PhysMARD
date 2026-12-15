@@ -1,0 +1,21 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "checkpoint_paths": {
+    "A": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_A_000300.pt",
+    "C": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000300.pt"
+  },
+  "checkpoint_sha256": {
+    "A": "fa51d3f13da8c394024a82c6ccb82f294bd437a0c6975e7183e2947ab7539a38",
+    "C": "99fe9515489f99f77dd5f6b5709f034539fd447c70df0df4694a1b3eba77311d"
+  },
+  "contexts": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/fixed_contexts.pt",
+  "context_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "optimizer_moments": "loaded from each matched +300 checkpoint; same moments cloned for native and combined counterfactual updates",
+  "comparison": "one reversible AdamW step from identical A or C +300 state, native-only versus native+same fixed target; groups 0 and 1, evaluate each train source and disjoint validation source",
+  "coefficient": 0.291686683340165,
+  "updates_persisted": false,
+  "scope": "optimizer-preconditioning diagnostic only; no generation or persistent training"
+}
