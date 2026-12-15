@@ -50,3 +50,22 @@ def test_path_log_prob_keeps_batch_items_paired():
             if j<lengths[i]: s=s+edge[i,j-1,path[i,j-1],path[i,j]]+edge_ll[i,j-1,path[i,j-1],path[i,j]]+frame[i,j,path[i,j]]
         expected.append(s)
     assert torch.allclose(got,torch.stack(expected),atol=1e-6,rtol=1e-6)
+
+def test_fixed_marginal_and_exact_partition_gradients_agree_in_float64():
+    """At a posterior base point, the score gradient equals the expected-factor gradient."""
+    torch.manual_seed(20261216)
+    dtype=torch.float64; b,t,k=2,196,7
+    init=torch.randn(b,k,dtype=dtype)
+    frame=torch.randn(b,t,k,dtype=dtype)*3
+    edge=torch.randn(b,t-1,k,k,dtype=dtype)
+    lengths=torch.tensor([187,173])
+    gamma,xi=exact_edge_marginals(init,frame,edge,lengths)
+    f=frame.detach().clone().requires_grad_(); e=edge.detach().clone().requires_grad_()
+    valid_f=torch.arange(t)[None,:]<lengths[:,None]
+    valid_e=torch.arange(t-1)[None,:]+1<lengths[:,None]
+    expected=-((gamma*f*valid_f[...,None]).sum()+(xi*e*valid_e[...,None,None]).sum())
+    exact=-chain_log_partition_forward(init,f,e,lengths).sum()
+    ge=torch.autograd.grad(expected,(f,e),retain_graph=True)
+    gx=torch.autograd.grad(exact,(f,e))
+    assert torch.allclose(ge[0],gx[0],atol=1e-10,rtol=1e-10)
+    assert torch.allclose(ge[1],gx[1],atol=1e-10,rtol=1e-10)

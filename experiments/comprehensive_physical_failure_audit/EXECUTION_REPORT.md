@@ -88,9 +88,19 @@ Result: **2 passed** in 1.61 seconds.
 - The corrected posterior fit is only 64 updates, has compressed uncertainty, and does not establish a production replacement or downstream generator effect.
 - The reversible parameter studies are one-step and small-panel. They do not establish that a multi-update learning rule is impossible.
 - No persistent training was launched because the actual-AdamW teacher gate failed.
-- Direct gradient variance over posterior draws and split-half reliability were not estimated as a dedicated study; fixed-path gradients and common-random-number comparisons are available instead.
+- Posterior-geometry draw reliability is now measured on 32 validation source motions × GT/AE routes × eight geometry draws. The results and float64 gradient-identity regression are in `results/p3_geometry_gradient_reliability/`. This does not cover gradients through posterior geometry inference or denoiser parameters.
 - The GT perturbation suite covers root drift/jitter, heading, vertical alignment, selected local corruption, and pivot semantics, but not every proposed phase, geometry, or anatomically constrained limb perturbation.
 - A complete module-by-module denoiser parameter-gradient decomposition was not completed. Thus the exact point among gradient aggregation, AdamW preconditioning, and shared parameterization is not fully isolated. The separate MAR-boundary intervention shows late correction can influence final sampled outputs, but does not establish sampler gradients or learned correction.
+
+## P3 geometry-gradient reliability diagnostic (2026-12-16)
+
+- GPU/environment check: host `nvidia-smi` listed four RTX A6000 devices. GPU 0 had 339 MiB used and 0% utilization; GPUs 1 and 3 remained occupied and were not disturbed. MARDM environment PyTorch 2.2.0 reported CUDA available with four devices. The diagnostic used GPU 0 only.
+- Command: `CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u experiments/comprehensive_physical_failure_audit/p3_geometry_gradient_reliability.py --device cuda:0 --motions 32 --draws 8 --bootstrap 5000`.
+- Result: complete, 32 validation sources, 8 q(g|x) geometry draws, GT and frozen-AE feature routes, 5,000 source-bootstrap replicates. No training, optimizer step, or test-partition access.
+- GT fixed-posterior-marginal gradients had mean pairwise cosine 0.99277 (95% CI [0.98942, 0.99537]), split-half cosine 0.99836 ([0.99765, 0.99892]), and norm CV 0.01110. AE results were 0.98957 ([0.97902, 0.99629]), 0.99794 ([0.99600, 0.99910]), and 0.01535. Exact state-marginal scores gave effectively identical draw reliability.
+- At each geometry draw's posterior base point, fixed-marginal and exact state-marginal feature gradients had mean cosine above 0.9999999. Float32 relative L2 discrepancy averaged 0.000345 for GT and 0.000306 for AE, with maxima 0.00219 and 0.00191. This is recorded as a finite-precision diagnostic, not a mathematical mismatch. A new float64 long-chain identity regression passed at 1e-10.
+- Focused regression command covering independent Eq.51 physical-coordinate parity and HMM enumeration/gradient identity: `PYTHONDONTWRITEBYTECODE=1 .../python -m pytest -q -p no:cacheprovider .../test_eq51_manuscript_parity.py .../test_contact_chain_enumeration.py`; result: 4 passed.
+- Interpretation: posterior geometry draw noise is unlikely to be the main source of local gradient-direction instability on this panel. Calibration, intent, decoder/network transfer, and generalization remain distinct open issues.
 
 ## Native sampler correction-survival follow-up (2026-12-16)
 

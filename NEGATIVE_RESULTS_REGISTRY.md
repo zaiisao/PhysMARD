@@ -204,6 +204,14 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Decision: no persistent training. Retain late-stage correction only as a bounded candidate with fail-closed fallback. Larger-panel semantic and geometric confirmation is required before deployment; do not infer sampler-gradient validity or claim native learned coordination.
 - Source and records: `experiments/comprehensive_physical_failure_audit/SAMPLER_CORRECTION_SURVIVAL_REPORT.md`, `results/sampler_correction_survival/`, and `results/sampler_correction_survival_disjoint/`. Native motion archives, source selection, paired CSV, cluster intervals, and checkpoint provenance are committed.
 
+### N26 — P3 measurement gradients are stable across posterior geometry draws — CONDITIONAL
+- Closest prior: fixed-geometry gradient fields and the two-draw common-random-number corruption analyses. The new variable is eight independent `q(g|x)` samples per source, compared on the identical recorded and frozen-AE motion, to test whether posterior geometry sampling itself randomizes the local physical gradient.
+- On 32 validation source motions, GT gradient mean pairwise cosine was `0.99277` (source-bootstrap 95% CI `[0.98942,0.99537]`), split-half cosine `0.99836` `[0.99765,0.99892]`, and gradient norm CV `0.01110`. Frozen-AE reconstruction values were `0.98957` `[0.97902,0.99629]`, `0.99794` `[0.99600,0.99910]`, and `0.01535`.
+- Fixed-posterior-marginal and exact state-marginal gradients at the same geometry/base motion had mean cosine above `0.9999999`; float32 relative L2 discrepancy averaged `3.45e-4` (GT) and `3.06e-4` (AE), with maxima `0.00219` and `0.00191`. A focused float64 chain-gradient identity test passes at `1e-10`, supporting finite-precision accumulation as the explanation for residual differences.
+- Interpretation: geometry-draw variance is unlikely to be the primary source of local gradient-direction instability in this panel. The measurement target may still be misaligned with contact intent, P3 calibration remains affected by its indexing-bug ancestry, and no denoiser update or generalization is established.
+- Avoid: repeating fixed-geometry gradient checks or two-draw variance checks on the same panel. This does not resolve gradients through geometry inference, uncertainty calibration, or shared denoiser transfer.
+- Source: `experiments/comprehensive_physical_failure_audit/CONTACT_GRADIENT_REPORT.md`, `CONTACT_ROBUSTNESS_REPORT.md`, and `results/p3_geometry_gradient_reliability/`.
+
 For each proposed candidate record before execution:
 
 - Name and mechanism:

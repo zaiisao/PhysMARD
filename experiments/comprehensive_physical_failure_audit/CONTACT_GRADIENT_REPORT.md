@@ -35,6 +35,14 @@ At the clean reference, directional derivatives agree to numerical precision, as
 
 This does not mean the posterior's reassignment is incorrect for observed motion. It means the exact marginalized likelihood is less useful as an intended-contact correction signal when observed slip can be explained as a slide state. P3's source-fit ancestry issue remains relevant, and geometry-posterior integration is not included here. Results and paired bootstrap contrasts are under `results/p3_marginal_landscape/`.
 
+## Reliability across posterior geometry draws
+
+To distinguish unstable geometry-sampling noise from downstream transfer failures, 32 of the same validation sources were evaluated as recorded GT and frozen-AE reconstructions. For each route, eight independent reparameterized geometry draws were sampled from the frozen P3 `q(g|x)` encoder. The contact prior and physical input were fixed for each draw, and gradients were measured with respect to denormalized RIC features. Both fixed baseline state-marginal and exact state-marginal measurement scores were evaluated. No denoiser or AE parameter gradient was taken.
+
+Across GT geometry draws, mean pairwise gradient cosine was `0.99277` (source-bootstrap 95% CI `[0.98942, 0.99537]`) and split-half cosine was `0.99836` (`[0.99765, 0.99892]`). The gradient-norm coefficient of variation averaged `0.01110`. AE reconstructions were also consistent, with pairwise cosine `0.98957` (`[0.97902, 0.99629]`), split-half cosine `0.99794` (`[0.99600, 0.99910]`), and norm CV `0.01535`. Fixed-marginal and exact-state gradients at the same posterior base point had cosine above `0.9999999`; their float32 relative L2 discrepancy averaged `3.45e-4` for GT and `3.06e-4` for AE. A small number of draws reached about `0.0022` relative L2, consistent with finite-precision accumulation in the long chain. A direct float64 gradient-identity regression passes at `1e-10` tolerance.
+
+This bounded evidence makes posterior geometry-draw variance an unlikely primary explanation for the observed direction on these examples. It does not establish that the gradient is correctly targeted, that q(g|x) is calibrated, that geometry-posterior gradients should be propagated, or that a shared denoiser update generalizes. The high draw-to-draw alignment is compatible with objective mismatch and optimizer/network transfer limitations remaining the main unresolved stages. Per-draw, per-motion and source-bootstrap outputs are in `results/p3_geometry_gradient_reliability/`.
+
 ## Remaining work
 
 Posterior state marginalization has now been tested exactly at fixed q-mean geometry. Full geometry-posterior integration, gradients through the live variational geometry encoder, and posterior robustness across additional corruptions remain open. Reversible denoiser updates and native sampler propagation are partly covered by existing gated-likelihood and Arm E artifacts and still need final historical reconciliation.
@@ -45,4 +53,5 @@ Posterior state marginalization has now been tested exactly at fixed q-mean geom
 CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u experiments/comprehensive_physical_failure_audit/contact_gradient_field.py --device cuda:0
 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python experiments/comprehensive_physical_failure_audit/summarize_contact_gradients.py
 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -m pytest -q experiments/comprehensive_physical_failure_audit/tests/test_contact_chain_enumeration.py
+CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u experiments/comprehensive_physical_failure_audit/p3_geometry_gradient_reliability.py --device cuda:0 --motions 32 --draws 8 --bootstrap 5000
 ```

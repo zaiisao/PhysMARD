@@ -11,3 +11,9 @@ The exact fixed-geometry P3 state-marginalized score has a weaker gradient towar
 ## Suitability as corrective supervision
 
 The posterior is informative about how the observed motion changes under corruption, but its state-marginalized likelihood is not automatically an intent-preserving correction target. Corrective use should keep prescribed or reference state paths fixed during evaluation and report re-inferred states separately. No additional posterior retraining is justified until a longer matched corrected fit demonstrates stable calibration and downstream benefit.
+
+## Geometry-draw gradient reliability
+
+The 32-source, eight-draw GT/AE gradient-reliability probe found high alignment across independent samples from the frozen posterior geometry encoder. Mean pairwise cosine was `0.99277` for GT and `0.98957` for AE, with split-half cosines `0.99836` and `0.99794`, respectively. Fixed-posterior-marginal and exact state-marginal gradients at each draw's base point were numerically collinear (mean cosine above `0.9999999`). Their float32 relative L2 difference averaged `0.000345` (GT) and `0.000306` (AE), with maxima below `0.0022`; the focused float64 identity regression passes at `1e-10`.
+
+Thus geometry-sample variation is unlikely to randomize the local measurement-gradient direction in this panel. This does not validate P3 calibration or contact intent, and it does not test gradients through geometry inference. See `results/p3_geometry_gradient_reliability/`.

@@ -1,0 +1,21 @@
+route,objective,metric,n_motions,n_draws,mean,median,ci95_low,ci95_high,bootstrap_unit,bootstrap_replicates,bootstrap_seed,interpretation
+gt,fixed_vs_exact_same_geometry_draw,state_gradient_identity_relative_l2,32,256,0.0003448371569128028,0.00010704417127271881,0.00019920990494464163,0.0005199717487205823,source motion cluster,5000,20261292,Numerical consistency diagnostic; fixed marginals and exact state-marginal score have the same analytic derivative at the posterior base point.
+gt,fixed_vs_exact_same_geometry_draw,state_gradient_identity_cosine,32,256,0.9999999259598553,0.9999999776482582,0.9999998684506863,0.9999999713676516,source motion cluster,5000,20261292,Numerical consistency diagnostic; fixed marginals and exact state-marginal score have the same analytic derivative at the posterior base point.
+gt,fixed_posterior_marginals,grad_norm_mean,32,,6085.3430824279785,5692.5361328125,4857.437667655945,7412.345661354063,,5000,20261292,
+gt,fixed_posterior_marginals,grad_norm_cv,32,,0.011101627056632424,0.008320823311805725,0.008417410855054186,0.014220881258734152,,5000,20261292,
+gt,fixed_posterior_marginals,pairwise_cosine_mean,32,,0.9927667829740261,0.9955095105937548,0.989518900706233,0.9952986439290855,,5000,20261292,
+gt,fixed_posterior_marginals,split_half_cosine,32,,0.9983570445328951,0.9987222254276276,0.9976620973553508,0.9989162069745362,,5000,20261292,
+gt,exact_state_marginal,grad_norm_mean,32,,6086.01651763916,5693.200439453125,4899.173906517029,7381.022654247282,,5000,20261292,
+gt,exact_state_marginal,grad_norm_cv,32,,0.01109902066673385,0.00835441518574953,0.00842535352858249,0.014232415797960127,,5000,20261292,
+gt,exact_state_marginal,pairwise_cosine_mean,32,,0.992765617689916,0.9955058555517877,0.9895268974875633,0.9953019968666403,,5000,20261292,
+gt,exact_state_marginal,split_half_cosine,32,,0.9983567912131548,0.9987213611602783,0.997660273918882,0.9989128994755447,,5000,20261292,
+ae,fixed_vs_exact_same_geometry_draw,state_gradient_identity_relative_l2,32,256,0.00030613915234312117,8.55355146995862e-05,0.00016681368829836175,0.00046947534900247944,source motion cluster,5000,20261292,Numerical consistency diagnostic; fixed marginals and exact state-marginal score have the same analytic derivative at the posterior base point.
+ae,fixed_vs_exact_same_geometry_draw,state_gradient_identity_cosine,32,256,0.9999999145511538,0.9999999813735485,0.999999848427251,0.9999999657738954,source motion cluster,5000,20261292,Numerical consistency diagnostic; fixed marginals and exact state-marginal score have the same analytic derivative at the posterior base point.
+ae,fixed_posterior_marginals,grad_norm_mean,32,,7819.241653442383,6997.0732421875,6806.786470794677,8989.297409820556,,5000,20261292,
+ae,fixed_posterior_marginals,grad_norm_cv,32,,0.015345369851274882,0.00845368579030037,0.0076384694635635245,0.029407603822255622,,5000,20261292,
+ae,fixed_posterior_marginals,pairwise_cosine_mean,32,,0.9895671186968684,0.9967709460428783,0.9787352041956704,0.9962695818743669,,5000,20261292,
+ae,fixed_posterior_marginals,split_half_cosine,32,,0.9979400895535946,0.999205082654953,0.9960314105730503,0.9990924065466971,,5000,20261292,
+ae,exact_state_marginal,grad_norm_mean,32,,7820.011672973633,7000.4248046875,6829.384534072876,8945.474970245361,,5000,20261292,
+ae,exact_state_marginal,grad_norm_cv,32,,0.015346607695391867,0.008455360773950815,0.007557558974986023,0.02962784250648837,,5000,20261292,
+ae,exact_state_marginal,pairwise_cosine_mean,32,,0.989566994830966,0.9967709588153022,0.9788510781779353,0.9963042213914117,,5000,20261292,
+ae,exact_state_marginal,split_half_cosine,32,,0.9979402851313353,0.9992049038410187,0.9959491116460413,0.9990905061364174,,5000,20261292,

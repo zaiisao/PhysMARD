@@ -1,6 +1,6 @@
-# Implementation and historical-result bug audit — interim
+# Implementation and historical-result bug audit
 
-This document records confirmed defects found during the campaign. It is not yet a complete repository-wide table. Each claim is scoped to the implementation and artifacts named below.
+This is a targeted audit of the active PhysMARD computation paths and historical artifacts used in this campaign, not a claim that every repository file was inspected. The authoritative manuscript was located at `/home/sogang/.codex/attachments/50a9d480-ef4a-4071-a38c-3f22e7a723d8/Phys_Informed_Variatioal_MDM.pdf`, SHA-256 `f8dc13cf56303b85cc44968836aaa8408bfa51f1b9739ceb212f4dfb4ad6f79d`, 82 pages. The implementation comparison uses the paper's Eqs. (39)–(49), (51)–(56), (108)–(111), and (126).
 
 | Finding | Classification | Evidence | Historical conclusions affected |
 |---|---|---|---|
@@ -16,9 +16,12 @@ This document records confirmed defects found during the campaign. It is not yet
 - Exact HMM enumeration tests pass for log partition, node/edge marginals, FFBS sample frequencies, and paired-batch path scores.
 - Synthetic state/support semantics match the historical B6 map: states 0–4 use pad, states 5–6 use toe tip.
 - The Eq.51 factor partition in the synthetic support-pivot test matches the production implementation to numerical precision.
+- The active `PhysMARD.contact_sticking_residual` matches an independent numerical implementation of Eq. (51) for support selection, height, pitch, destination-selected 20 Hz horizontal support velocity, transition scales, first-frame handling, and valid-length masks. Regression: `tests/test_eq51_manuscript_parity.py`.
+- Manuscript crosswalk: Eq. (41) support-point world map uses the active ball/toe landmarks and continuous `g`; Eq. (43) selects ball for states 0–4 and toe tip for states 5–6; Eqs. (46)–(47) match the flat-pitch target and non-flat Gaussian; Eqs. (48)–(49) match destination-selected point velocity and transition class; Eq. (51) matches the standardized height/pitch/two-velocity sum. The code's valid-length mask is a variable-duration extension of the manuscript's fixed `T=196` batch. Omitting explicit zero first-frame velocity entries leaves the Eq. (51) sum unchanged.
 
-## Still under review
+## Remaining limitations
 
 - Whether P3's source-fit bug materially changed P3 posterior marginals or downstream generator behavior.
 - Complete checkpoint/config provenance for all historical raw/EMA and native/physical comparisons.
-- Potential differences between the author manuscript PDF and preserved implementation-alignment records. The exact PDF location has not yet been confirmed in the accessible server paths.
+- Exact native generator architecture differs from the paper's reference configuration because this audit uses checkpoint-compatible recovered weights. This source audit does not claim architectural equivalence or reproduce all paper tables.
+- Complete checkpoint/config provenance for every historical raw/EMA and native/physical comparison remains report-specific. The audit does not treat unmatched ancestries as matched causal controls.

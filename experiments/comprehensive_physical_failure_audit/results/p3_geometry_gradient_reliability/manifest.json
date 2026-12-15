@@ -1,0 +1,33 @@
+{
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "python_torch": "2.2.0",
+  "seed": 20261215,
+  "motions": 32,
+  "draws_per_motion": 8,
+  "routes": [
+    "recorded_gt",
+    "frozen_ae_reconstruction"
+  ],
+  "split": "HumanML3D validation",
+  "test_partition_accessed": false,
+  "source_panel": "exact first N records from existing posterior_corruption manifest; dataset caption and frame length rechecked",
+  "posterior_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+  "posterior_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "posterior_config": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/configs/physmard_p3_scheme2_adaptation.json",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "frame_rate_hz": 20,
+  "gradient_units": "derivative of sequence-summed P3 measurement compatibility with respect to denormalized 67D RIC physical features; no decoder gradient",
+  "geometry": "reparameterized q(g|x) samples, common epsilon seeds paired between GT and AE routes, g held fixed during each motion derivative",
+  "objectives": {
+    "fixed_posterior_marginals": "negative expected frame/edge measurement log compatibility under baseline exact state marginals held fixed",
+    "exact_state_marginal": "negative seven-state chain log partition including text/geometry state prior and measurement factors"
+  },
+  "limitations": [
+    "Neither score is a normalized density over full motion.",
+    "Geometry posterior sampling is conditional on each route baseline and gradients do not propagate through q(g|x).",
+    "Eight geometry draws estimate local reliability only, not training generalization or generated-motion outcomes.",
+    "Fixed-marginal and exact state-marginal derivatives are analytically identical at the posterior base point; their observed discrepancy is recorded as a float32 numerical diagnostic, with a separate float64 reference test."
+  ]
+}

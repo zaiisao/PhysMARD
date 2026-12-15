@@ -4,6 +4,8 @@ The targeted support-pivot diagnostic, source audit, direct contact-gradient ana
 
 ## Additional completed stages
 
+- P3 geometry-gradient reliability: 32 validation source motions, eight independent frozen q(g|x) draws for recorded and frozen-AE inputs, fixed-marginal and exact state-marginal measurement gradients, per-draw and source-bootstrap records. Gradient directions are highly consistent across geometry draws; see `CONTACT_GRADIENT_REPORT.md` and `results/p3_geometry_gradient_reliability/`.
+
 - Fixed-path contact gradients on saved P0 EMA generation, 192 cases, with 32 source IDs, two seeds, and stick/slide/air plans. Includes B6, P3, and Eq. 51 component gradients through RIC recovery, decomposition verification, source-cluster summaries, and exact P3 HMM tests.
 - Offline reconciliation of the existing eight-shard 128-motion target-feasibility campaign. Added paired 128-source bootstrap summaries and a compact suppression-landscape plot without rerunning motion generation or model evaluation.
 
