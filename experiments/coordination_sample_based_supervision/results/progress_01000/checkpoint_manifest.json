@@ -1,0 +1,7 @@
+{
+  "initializer": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt", "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"},
+  "A_plus1000": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus1000.pt", "sha256": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8"},
+  "B_plus1000": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/B/checkpoint_plus1000.pt", "sha256": "12023fd372a7bb4f9ccd9870ba25456897c7467501fc5a6a0e6e2de507a4e9b7"},
+  "C_last_saved_plus300": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/C/checkpoint_plus0300.pt", "sha256": "121dd03f6338ee73ceaa965677dd7a94ded5ab02e6c2e25076a91c9c6d6137be"},
+  "checkpoint_storage": "Large files remain on server and are not included in Git."
+}

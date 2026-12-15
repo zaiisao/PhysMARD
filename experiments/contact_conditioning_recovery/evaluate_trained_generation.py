@@ -46,6 +46,7 @@ def main():
     ap.add_argument('--checkpoint'); ap.add_argument('--device',default='cuda:1')
     ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema','h2'),default='ema')
     ap.add_argument('--n-motions',type=int,default=8)
+    ap.add_argument('--mar',type=int,default=18); ap.add_argument('--cfg',type=float,default=4.5)
     ap.add_argument('--condition-archive',default=None)
     ap.add_argument('--baseline-h2',action='store_true')
     args=ap.parse_args(); device=torch.device(args.device); torch.cuda.set_device(device); torch.set_num_threads(4)
@@ -93,7 +94,7 @@ def main():
                     ((0,0),(0,maxframes-int(inp['lengths'][mi])))) for mi in case_ids]).astype(np.int64)
                 seed_all(seed+start)
                 with torch.no_grad():
-                    z=model.generate(captions,latent_lengths,timesteps=18,cond_scale=4.5,temperature=1.,
+                    z=model.generate(captions,latent_lengths,timesteps=args.mar,cond_scale=args.cfg,temperature=1.,
                         hard_pseudo_reorder=False,geometry=geometry,
                         contact_states=torch.as_tensor(paths,device=device,dtype=torch.long))
                     decoded=PhysMARD.decoder_time_major(ae.decode(z)).float()
@@ -126,7 +127,7 @@ def main():
         condition_source=('text-only fitted deployment prior archive' if args.condition_archive else 'frozen P3 posterior conditions'),
         condition_archive=str(condition_path),condition_archive_sha256=sha256_file(condition_path),
         panel_indices=indices,seeds=list(probe.SEEDS),plans=['natural','shifted','stick','slide','air'],
-        MAR=18,CFG=4.5,temperature=1.0,sampler='native p_sample_loop',fps=20,
+        MAR=args.mar,CFG=args.cfg,temperature=1.0,sampler='native p_sample_loop',fps=20,
         coordinate_units='world joints/support points in meters; canonical 67D features use mixed HumanML3D units (root angular velocity radians/frame; root/local displacements and heights meters)',
         contact_state_definitions={'0':'airborne','1':'flat_sticking','2':'flat_sliding','3':'forefoot_sticking','4':'forefoot_sliding','5':'toe_tip_sticking','6':'toe_tip_sliding'},
         arrays=dict(generated_physical='[N,196,67] float32, denormalized HumanML3D features',
