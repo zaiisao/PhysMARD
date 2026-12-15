@@ -190,6 +190,12 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Interpretation: this is the strongest current remedy candidate for inference-time correction of posterior-conditioned outputs. It does not show that native generation learned contact coordination or that the full probabilistic likelihood is repaired. Keep no-op/worse cases visible and do not start training from the failed one-step teachers. Next gate is a second panel/seed set plus an explicit fallback rule, if deployment is considered.
 - Source: `experiments/comprehensive_physical_failure_audit/ORACLE_CORRECTION_TRANSFER_REPORT.md`; per-motion and paired bootstrap tables under `results/oracle_support_ik/latent_trust_region_panel320/`. The corrected joint array is server-side at the path and SHA in `evaluation_manifest.json`.
 
+### N24 — Sustained prediction-conditioned physical distillation has not yet recovered the held-out correction by +1,000 updates — PRELIMINARY, NATIVE GENERATION PENDING
+- Closest prior: N22–N23 establish that the smooth fixed-intent support correction can be applied to saved motions, while the eight-step target-fitting study found little held-out transfer. The new variable is sustained shared-parameter training over training-split contexts with matched native-only (A), uncorrected-teacher distillation (B), and prediction-conditioned correction distillation (C), evaluated on disjoint validation sources.
+- All three arms completed +1,000 updates. On the current eight-source held-out panel, the absolute correction-recovery statistic remains negative for every available milestone and arm. At +1,000, paired raw-weight contrasts are B−A `+0.258` `[+0.103,+0.523]`, C−A `+0.262` `[+0.115,+0.513]`, and C−B `+0.004` `[-0.014,+0.019]`. These small-panel contrasts do not establish recovery; C has not separated from uncorrected teacher distillation.
+- The earlier per-milestone source rows used distinct stochastic contexts and must not be read as a longitudinal learning curve. A fixed-context train/validation replay and native generation are in progress. No physical-generation benefit is claimed at this stage.
+- Source: `experiments/prediction_conditioned_distillation/PROGRESS.md`, `results/current_progress/`, and checkpoint/log manifest under `/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/`.
+
 For each proposed candidate record before execution:
 
 - Name and mechanism:

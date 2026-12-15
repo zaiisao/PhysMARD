@@ -57,8 +57,18 @@ def model_state(p0,init):
  return m
 def make_details(model,z,caps,tokens,g,s):
  # MARDM.forward_loss accepts AE layout [B, latent_channels, tokens].
- return MARDM.forward_loss(model,z,caps,tokens,return_details=True,geometry=g,contact_states=s,
-     conditioning_demanding_probability=.25)
+ try:
+  return MARDM.forward_loss(model,z,caps,tokens,return_details=True,geometry=g,contact_states=s,
+      conditioning_demanding_probability=.25)
+ except ValueError as exc:
+  # A valid nonempty sequence always has at least one selected token. If an
+  # upstream stochastic mask draw yields none, consume a fresh matched draw.
+  if 'No valid masked tokens selected' not in str(exc):raise
+  if torch.any(tokens<=0):raise RuntimeError(f'zero-token training/example context: {tokens.detach().cpu().tolist()}') from exc
+  global MASK_RETRIES
+  MASK_RETRIES+=1
+  return MARDM.forward_loss(model,z,caps,tokens,return_details=True,geometry=g,contact_states=s,
+      conditioning_demanding_probability=.25)
 @torch.no_grad()
 def corrected_target(details,z,mask,states,geometry,ae,lengths,mean,std):
  base=unpack_prediction(details,z).detach();coherent=torch.where(mask.unsqueeze(-1),base,z)
@@ -178,7 +188,7 @@ def main():
   opt.step()
   with torch.no_grad():
    for n,p in chosen:ema[n].mul_(.99).add_(p,alpha=.01)
-  row=dict(step=step,native_loss=scalar(native),distill_loss=scalar(aux),weighted_distill_loss=scalar(aux)*a.distill_weight,grad_norm=scalar(grad),lr=lr,feasible_target_count=feasible,no_op_target_count=noops,source_ids=[str(trainset.name_list[i]) for i in ids],batch_sha256=hashlib.sha256('|'.join(caps).encode()+motion.detach().cpu().numpy().tobytes()).hexdigest(),elapsed_seconds=time.time()-start_time);history.append(row)
+  row=dict(step=step,native_loss=scalar(native),distill_loss=scalar(aux),weighted_distill_loss=scalar(aux)*a.distill_weight,grad_norm=scalar(grad),lr=lr,feasible_target_count=feasible,no_op_target_count=noops,empty_mask_retry_count=MASK_RETRIES,source_ids=[str(trainset.name_list[i]) for i in ids],batch_sha256=hashlib.sha256('|'.join(caps).encode()+motion.detach().cpu().numpy().tobytes()).hexdigest(),elapsed_seconds=time.time()-start_time);history.append(row)
   if step%10==0:print(json.dumps(row),flush=True)
   if step in milestones or step==a.updates:
    save_checkpoint(out,step,a.arm,model,ema,opt,names,meta,history,order,cursor,ordergen,dev)
@@ -211,4 +221,5 @@ def main():
  (out/'completion.json').write_text(json.dumps(dict(status='complete',arm=a.arm,step=a.updates,elapsed_seconds=time.time()-start_time),indent=2)+'\n')
 
 initial_trainable={}
+MASK_RETRIES=0
 if __name__=='__main__':main()

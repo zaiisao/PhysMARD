@@ -1,0 +1,445 @@
+{
+  "available_arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "rows": 162,
+  "summary": [
+    {
+      "arm": "A",
+      "step": 100,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -0.41694942116737366,
+      "median": -0.3014991283416748,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -0.04819256067276001,
+      "median": -0.03188079595565796,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.10011565685272217,
+      "median": -0.10011565685272217,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.013098359107971191,
+      "median": -0.013098359107971191,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "A",
+      "step": 300,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -0.9922485798597336,
+      "median": -0.3909836411476135,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "A",
+      "step": 300,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -0.5437760651111603,
+      "median": -0.231997549533844,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "A",
+      "step": 300,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.44612324237823486,
+      "median": -0.44612324237823486,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "A",
+      "step": 300,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.21967601776123047,
+      "median": -0.21967601776123047,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -1.8287494033575058,
+      "median": -0.7847907543182373,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -1.4334240555763245,
+      "median": -0.5260812640190125,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.5115734338760376,
+      "median": -0.5115734338760376,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.3924800157546997,
+      "median": -0.3924800157546997,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -0.3834039866924286,
+      "median": -0.2721850275993347,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -0.044809162616729736,
+      "median": -0.0298614501953125,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.0929797887802124,
+      "median": -0.0929797887802124,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.012387633323669434,
+      "median": -0.012387633323669434,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "B",
+      "step": 300,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -0.8523451238870621,
+      "median": -0.3300436735153198,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "B",
+      "step": 300,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -0.46388041973114014,
+      "median": -0.19180166721343994,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "B",
+      "step": 300,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.37136733531951904,
+      "median": -0.37136733531951904,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "B",
+      "step": 300,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.17860937118530273,
+      "median": -0.17860937118530273,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -1.571001559495926,
+      "median": -0.6844847202301025,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -1.2090758383274078,
+      "median": -0.43406760692596436,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.399419903755188,
+      "median": -0.399419903755188,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.30127406120300293,
+      "median": -0.30127406120300293,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "C",
+      "step": 100,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -0.37824495136737823,
+      "median": -0.25968241691589355,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "C",
+      "step": 100,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -0.04377441108226776,
+      "median": -0.02747654914855957,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "C",
+      "step": 100,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.08722937107086182,
+      "median": -0.08722937107086182,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "C",
+      "step": 100,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.010501861572265625,
+      "median": -0.010501861572265625,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "C",
+      "step": 300,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -0.8496012687683105,
+      "median": -0.3150632977485657,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "C",
+      "step": 300,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -0.4579627960920334,
+      "median": -0.18382799625396729,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "C",
+      "step": 300,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.3554433584213257,
+      "median": -0.3554433584213257,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "C",
+      "step": 300,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.16565680503845215,
+      "median": -0.16565680503845215,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "C",
+      "step": 1000,
+      "variant": "raw_val",
+      "n": 8,
+      "mean": -1.5666276514530182,
+      "median": -0.6737822890281677,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "C",
+      "step": 1000,
+      "variant": "ema_val",
+      "n": 8,
+      "mean": -1.2064478695392609,
+      "median": -0.42601239681243896,
+      "positive": 0,
+      "feasible": 8
+    },
+    {
+      "arm": "C",
+      "step": 1000,
+      "variant": "raw_train_source",
+      "n": 1,
+      "mean": -0.38363003730773926,
+      "median": -0.38363003730773926,
+      "positive": 0,
+      "feasible": 1
+    },
+    {
+      "arm": "C",
+      "step": 1000,
+      "variant": "ema_train_source",
+      "n": 1,
+      "mean": -0.28503596782684326,
+      "median": -0.28503596782684326,
+      "positive": 0,
+      "feasible": 1
+    }
+  ],
+  "paired_contrasts": [
+    {
+      "step": 100,
+      "contrast": "B-A",
+      "n_sources": 8,
+      "mean": 0.03354543447494507,
+      "ci_low": 0.011093161255121232,
+      "ci_high": 0.06099758110940457
+    },
+    {
+      "step": 100,
+      "contrast": "C-A",
+      "n_sources": 8,
+      "mean": 0.03870446979999542,
+      "ci_low": 0.017852748930454253,
+      "ci_high": 0.06404779180884362
+    },
+    {
+      "step": 100,
+      "contrast": "C-B",
+      "n_sources": 8,
+      "mean": 0.005159035325050354,
+      "ci_low": 0.0007406696677207948,
+      "ci_high": 0.009637688845396043
+    },
+    {
+      "step": 300,
+      "contrast": "B-A",
+      "n_sources": 8,
+      "mean": 0.1399034559726715,
+      "ci_low": 0.04784209243953228,
+      "ci_high": 0.2983988530933857
+    },
+    {
+      "step": 300,
+      "contrast": "C-A",
+      "n_sources": 8,
+      "mean": 0.14264731109142303,
+      "ci_low": 0.0547735333442688,
+      "ci_high": 0.2939760994166136
+    },
+    {
+      "step": 300,
+      "contrast": "C-B",
+      "n_sources": 8,
+      "mean": 0.002743855118751526,
+      "ci_low": -0.005901118740439415,
+      "ci_high": 0.011554699763655663
+    },
+    {
+      "step": 1000,
+      "contrast": "B-A",
+      "n_sources": 8,
+      "mean": 0.2577478438615799,
+      "ci_low": 0.10322922803461551,
+      "ci_high": 0.5233119279146194
+    },
+    {
+      "step": 1000,
+      "contrast": "C-A",
+      "n_sources": 8,
+      "mean": 0.2621217519044876,
+      "ci_low": 0.11510434746742249,
+      "ci_high": 0.5126010820269585
+    },
+    {
+      "step": 1000,
+      "contrast": "C-B",
+      "n_sources": 8,
+      "mean": 0.004373908042907715,
+      "ci_low": -0.013853445649147034,
+      "ci_high": 0.018591448664665222
+    }
+  ],
+  "caveat": "Small fixed validation panel. Recovery is measured against the one initial-teacher correction target per motion and does not establish physical improvement or native generation transfer."
+}
