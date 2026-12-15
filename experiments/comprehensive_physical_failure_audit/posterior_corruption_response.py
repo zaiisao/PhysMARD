@@ -9,6 +9,7 @@ each corrupted observation. Common random numbers are used for geometry draws.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import csv
 import json
 import random
@@ -291,6 +292,10 @@ def main():
         'posterior_checkpoint': str(P3_CKPT), 'posterior_config': str(P3_CONFIG),
         'posterior_checkpoint_sha256': conditioner.checkpoint_sha256,
         'ae_checkpoint': str(AE_CKPT),
+        'ae_checkpoint_sha256': hashlib.sha256(AE_CKPT.read_bytes()).hexdigest(),
+        'normalization_mean_sha256': hashlib.sha256((DATA/'Mean.npy').read_bytes()).hexdigest(),
+        'normalization_std_sha256': hashlib.sha256((DATA/'Std.npy').read_bytes()).hexdigest(),
+        'code_commit_at_run': __import__('subprocess').check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'corruption_semantics': {
             'root drift': 'world-X root translation ramp, 0.06 or 0.15 m/s; preserves all bone lengths',
             'root jitter': '5 mm world-X sinusoidal root translation at 3 Hz; preserves all bone lengths',

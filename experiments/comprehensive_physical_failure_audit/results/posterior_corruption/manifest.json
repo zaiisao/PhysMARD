@@ -290,5 +290,17 @@
       "length": 180,
       "dataset_index": 636
     }
-  ]
+  ],
+  "execution_source_commit": "cc3635abdbdf951496253cfef9cf5169c84e9ff7",
+  "execution_worktree_dirty": true,
+  "postrun_code_sha256": {
+    "posterior_corruption_response.py": "2d2c50d6d31dfa7a1e3a025e708edba9eac0b234d6763428d006591675304aba"
+  },
+  "checkpoint_and_data_sha256": {
+    "p3_checkpoint": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "ae_checkpoint": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "b6_checkpoint": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb",
+    "normalization_mean": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "normalization_std": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+  }
 }

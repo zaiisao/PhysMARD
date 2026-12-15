@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "n_sources": 32,
+  "panel_source": "posterior_corruption manifest; HumanML3D validation only",
+  "posterior": "P3 q_mu geometry with fixed baseline soft state marginals and one fixed FFBS path; held constant under corruption",
+  "objectives": [
+    "B6 fixed-posterior measurement NLL",
+    "P3 fixed-posterior measurement NLL",
+    "Eq51 total and height/pitch/velocity components"
+  ],
+  "normalization": "all gradients are with respect to physical 67D motion features after exactly one denormalization; decode inputs/outputs use normalized AE space",
+  "corruptions": [
+    "gt",
+    "root_drift_006mps",
+    "root_drift_015mps",
+    "root_jitter_5mm_3hz",
+    "heading_drift_020rad",
+    "root_raise_30mm"
+  ],
+  "no_training": true,
+  "test_partition_accessed": false,
+  "limitations": [
+    "P3 q_mu geometry is a deterministic geometry representative, not a full posterior geometry integral.",
+    "B6 measurement NLL is evaluated under P3-derived geometry and posterior state marginals for matched geometry/path comparison, not B6-reinferred labels.",
+    "The path measures local alignment with a known rigid corruption direction; it is not a full generator objective or sampling intervention.",
+    "The P3 checkpoint inherits the documented source path-scoring bug ancestry."
+  ],
+  "finite_step_probe": "For P3/B6 full measurement NLL and Eq51 total/sticking-velocity components, apply a normalized negative-gradient step of 5% and 10% of corruption L2 norm, then measure distance to the known uncorrupted reference and objective change. This is an output-feature-space diagnostic, not latent/parameter training.",
+  "execution_source_commit": "cc3635abdbdf951496253cfef9cf5169c84e9ff7",
+  "execution_worktree_dirty": true,
+  "postrun_code_sha256": {
+    "gt_directional_loss_landscape.py": "b05ff78b6d6aa54fd5e5171c0b2d822348ae1d34326d6d1726a447450a5fafd0"
+  },
+  "checkpoint_and_data_sha256": {
+    "p3_checkpoint": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "ae_checkpoint": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "b6_checkpoint": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb",
+    "normalization_mean": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c",
+    "normalization_std": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+  }
+}

@@ -29,6 +29,25 @@ CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u 
 - Posterior: P3 update-64 checkpoint `25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7`; two common-random-number geometry samples per source/condition.
 - Outputs: 1,536 posterior rows, 768 physical geometry rows, 230 paired/absolute summary records, report, manifest, and figure.
 
+## GT/corruption directional landscape
+
+Command:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -u \
+  experiments/comprehensive_physical_failure_audit/gt_directional_loss_landscape.py \
+  --device cuda:0 --motions 32 \
+  --output experiments/comprehensive_physical_failure_audit/results/gt_directional_landscape
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  experiments/comprehensive_physical_failure_audit/summarize_gt_directional_landscape.py
+```
+
+- The same 32 validation source IDs, caption keys, and lengths were reused. GT and AE-reconstruction routes were evaluated under the same six conditions.
+- Baseline P3 q-mean geometry, soft P3 state marginals, and one baseline FFBS path were held fixed across each corruption pair. B6 and P3 measurement NLLs were evaluated under the same P3-derived geometry and marginals. Eq.51 was evaluated under the fixed sampled path.
+- 3,840 per-motion/objective records and 1,272 source-bootstrap metric summaries were produced, with 10,000 resamples. The run used GPU 0. No weights or optimizer states were changed.
+- A paired geometry check across the five rigid corruption conditions found maximum knee–ankle length change `5.96e-8 m` for both GT and AE routes. Mean root-travel increases under the two drift conditions were `0.137 m` and `0.492 m`.
+- A one-motion smoke run completed before the full panel. It caught no further execution errors.
+
 ## Corrections during execution
 
 The first output-aggregation attempts exposed indexing and output-axis mistakes and did not complete. Those were corrected before any results were accepted. A further direct coordinate check found that changing only RIC root-height channel 3 moves the root joint but not the non-root joint heights under `recover_from_ric`. The accepted vertical condition changes root height and every non-root RIC joint-Y channel, and asserts the recovered ankle rises by exactly 30 mm. The initial incomplete/correctness-invalid outputs were overwritten by the accepted run.
