@@ -228,6 +228,15 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Avoid: extending the same target/coefficient to more updates or moving to rollout distillation before held-out prediction recovery. Do not repeat this exact two-context test. Any new candidate should change target structure or resolve native/physical conflict and pass fixed source/held-out recovery plus motion-preservation gates.
 - Source: `research/prediction-conditioned-distillation` commit `7b8841d` with `SOURCE_FIT_DIAGNOSTIC.md`, compact records in `results/fixed_context_source_fit/`, and server-side context/checkpoint hashes in `checkpoint_manifest.json`.
 
+
+### N29 — AdamW moments preserve the target/native conflict and can amplify it when native gradients collapse — CONDITIONAL FAILURE
+- Closest prior: N28 compared raw native/auxiliary gradients and 300-update source recovery. This diagnostic restores the actual A and C +300 optimizer states, then compares one native-only AdamW step with one native-plus-target step from identical raw parameters, moments, RNG, and fixed contexts. The variable is optimizer preconditioning and actual displacement, with no persistent update.
+- At C +300, target/native gradient cosine remained `−0.99969/−0.99926`, with weighted norm ratios near 1. The combined AdamW update was `0.0118–0.0128` L2 versus native-only `0.0269–0.0472`; its incremental physical component had cosine `−0.963/−0.899` with the native update. AdamW moments did not remove the conflict.
+- At A +300, native gradients were small and weighted target/native ratios were `30–51`. Adding the target enlarged the actual update from `0.0127–0.0136` to `0.0335–0.0586`. The larger displacement did not produce a useful held-out correction. Across eight validation sources, support-speed deltas were only `−0.00011` to `−0.00002 m/s`; the target-recovery change was small and denominator-sensitive. Root and non-contact response RMSE were similar between the two one-step branches.
+- Interpretation: optimizer conditioning changes the scale and direction of the conflict, but does not make this target a reliable correction. At the C state it largely cancels the native step. At the A state it risks dominating a small native update. This is a one-step panel diagnostic, not native-generation evidence.
+- Decision: do not continue the same target/coefficient or treat larger parameter displacement as useful learning. Any next method must first improve absolute target recovery on disjoint fixed prediction contexts while preserving the native reconstruction response.
+- Source: `research/prediction-conditioned-distillation` commit `4770553`, `ADAMW_REVERSIBLE_DIAGNOSTIC.md`, and `results/fixed_context_source_fit/adamw_reversible/`.
+
 For each proposed candidate record before execution:
 
 - Name and mechanism:
