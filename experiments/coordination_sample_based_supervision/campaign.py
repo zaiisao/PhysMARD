@@ -246,8 +246,8 @@ def train_batch(args,model,ema,opt,names,ae,p3,mean,std,batch,step,coef):
     elif args.arm=='C':
         start=time.time();pred,_=sampled_motion(model,ae,captions,geom,states,tl,details['clean_sequence'],mean,std,args.K,outer=2,grad=True)
         closs,cstats=coord_stats(pred,motion,geom,states,frames,mean,std);sample_cost=time.time()-start
-    if closs is None:raise RuntimeError('No valid persistent sticking transitions in training batch')
-    loss=native+(coef*closs if args.arm in ('B','C') else 0.)
+    # Contact-free batches are valid native examples and contribute zero auxiliary loss.
+    loss=native+(coef*closs if closs is not None and args.arm in ('B','C') else 0.)
     opt.zero_grad(set_to_none=True);loss.backward()
     ps=[p for n,p in model.named_parameters() if n in names]
     gn=torch.nn.utils.clip_grad_norm_(ps,float('inf'))

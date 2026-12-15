@@ -1,0 +1,12 @@
+{
+  "initializer": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt", "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"},
+  "checkpoint_plus0300": {
+    "A": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus0300.pt", "sha256": "175b6fbbd5166f30636530e1bf055d0f19ff33aebd53b01f07d335450fda1df4"},
+    "B": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/B/checkpoint_plus0300.pt", "sha256": "16fcff37bdb6a08d13a54f82fe15732339941de60a1bd1b8c2d50459273394c9"},
+    "C": {"path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/C/checkpoint_plus0300.pt", "sha256": "121dd03f6338ee73ceaa965677dd7a94ded5ab02e6c2e25076a91c9c6d6137be"}
+  },
+  "status": {"A": "training continues beyond +300", "B": "training continues beyond +300", "C": "stopped after sampled-gradient component-energy inflation; last saved state +300, unsaved process updates discarded"},
+  "C_stop_evidence": {"last_observed_update": 520, "reason": "sticking root/relative component energies inflated and gradient norm became unstable under normalized objective", "raw_trace": "C_stability_trace.txt"},
+  "generation_evaluation": {"initializer": "completed, 8-motion paired panel, 2 seeds, posterior-conditioned, EMA, native MAR=18 CFG=4.5", "A_plus0100": "completed under same settings", "B_plus0100": "in progress", "C_plus0100": "queued"},
+  "large_checkpoint_storage": "Checkpoints remain on server under the paths above and are excluded from Git."
+}
