@@ -9,10 +9,10 @@ Training used the MARDM environment and GPUs 0, 1, and 2 at different times;
 no unrelated process was terminated. A and C completed on GPU 0, while B was
 resumed on GPU 2 after initial slow progress on GPU 1.
 
-The fixed-context reconstruction evaluation and native-generation comparison
-are still in progress. The generation script has correction disabled and uses
-native MAR=18, CFG=4.5, and temperature 1. Checkpoints and generated arrays are
-kept off Git.
+The fixed-context reconstruction evaluation is complete. The native-generation
+comparison is still in progress. It has correction disabled and uses native
+MAR=18, CFG=4.5, and temperature 1. Checkpoints and generated arrays are kept
+off Git.
 
 ## Preliminary held-out target-recovery result
 
@@ -29,9 +29,22 @@ at this checkpoint. At +1,000, B−A is `+0.258` (`[+0.103,+0.523]`), C−A is
 `+0.262` (`[+0.115,+0.513]`), and C−B is `+0.004` (`[-0.014,+0.019]`).
 These are exploratory intervals from only eight source IDs.
 
-The earlier per-milestone training-source values used a different sampled
-context at each milestone and are not a longitudinal source-fit curve. A
-separate fixed-context train/validation evaluation is running to address this.
+The fixed-context replay used eight disjoint training and eight validation
+source IDs with identical contexts across milestones. Its result is stronger
+than the earlier exploratory per-milestone source records: at +1,000, the
+mean recovery is negative for every arm, split, and raw/EMA variant. For raw
+weights, train-source means are A `−0.911`, B `−0.753`, C `−0.754`; held-out
+means are A `−1.549`, B `−1.363`, C `−1.336`. For EMA, train-source means are
+A `−0.674`, B `−0.536`, C `−0.540`; held-out means are A `−1.042`, B `−0.803`,
+C `−0.780`. Thus none of the arms fits the fixed correction target in this
+protocol. C has a small held-out EMA advantage over B at +1,000 (`+0.023`,
+95% paired bootstrap interval `[+0.003,+0.048]`), but both remain substantially
+negative and the result does not establish useful target recovery.
+
+The earlier per-milestone train-source values used a different sampled
+context at each milestone and should not be interpreted longitudinally. The
+fixed replay records are under `results/fixed_context_evaluation/`; its input
+contexts and full checkpoints remain on server storage.
 
 ## Execution note
 
@@ -43,6 +56,7 @@ objective or data change.
 
 ## Decision
 
-No native-generation benefit or learned correction is claimed yet. Continue
-through fixed-context recovery and matched native generation before deciding
-whether any target-learning or sampler-transfer stage has passed.
+No native-generation benefit or learned correction is claimed yet. The fixed
+context result indicates failure to learn the target on both source and held-
+out cases, so the current native-generation evaluation is primarily a
+downstream guardrail and not evidence of successful distillation.
