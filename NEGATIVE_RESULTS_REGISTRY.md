@@ -212,6 +212,14 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Avoid: repeating fixed-geometry gradient checks or two-draw variance checks on the same panel. This does not resolve gradients through geometry inference, uncertainty calibration, or shared denoiser transfer.
 - Source: `experiments/comprehensive_physical_failure_audit/CONTACT_GRADIENT_REPORT.md`, `CONTACT_ROBUSTNESS_REPORT.md`, and `results/p3_geometry_gradient_reliability/`.
 
+### N27 — Sustained prediction-conditioned distillation shows relative target alignment but no absolute recovery — FAILED AS A NATIVE-GENERATION SOLUTION
+- Closest prior: N22/N23 establish coordinate and AE-latent support-correction feasibility but weak shared-denoiser transfer; the prior eight-step fitting study also found poor held-out recovery. The new variable was matched 1,000-update shared-parameter training over HumanML3D train data with a native-only arm, uncorrected-teacher distillation, and prediction-conditioned fixed-intent correction distillation.
+- Arm C's sampled distillation loss fell 17% from the 101–300 to 301–1,000 logged windows. At +1,000, however, recovery toward the correction target was negative on all fixed contexts. On same-source/new-context IDs, EMA C−B was only `+0.0117` `[+0.0065,+0.0175]` for seen IDs and `+0.0078` `[+0.0017,+0.0153]` on disjoint validation; the absolute recovery remained below zero. Exact training-context memorization was not recorded and remains unresolved.
+- Native posterior-conditioned MAR18 generation showed no reliable fixed-plan or independent near-ground physical benefit for C. Raw text-only changes for both B and C included reduced root travel and swing speed, consistent with movement attenuation rather than selective correction. No persistent continuation was launched.
+- Methodological comparison with Correction Training, rollout-based training, guided diffusion distillation, and branch-aware on-policy CFG is documented in the prediction branch. Rollout continuation is not justified until exact source target fitting and positive held-out recovery are established; no result here falsifies rollout-based methods generally.
+- Avoid: another coefficient or LR sweep, repeating the 1,000-update matched campaign, or moving directly to rollout/CFG-branch objectives without a positive target-recovery gate. If resumed, first preserve exact sampled training contexts and quantify source fitting versus held-out recovery with the motion-preservation metrics.
+- Source: `research/prediction-conditioned-distillation` commit `f301553`, `experiments/prediction_conditioned_distillation/EXPERIMENT_REPORT.md`, `METHODOLOGY_REVIEW.md`, and its `results/` artifacts.
+
 For each proposed candidate record before execution:
 
 - Name and mechanism:
