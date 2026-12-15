@@ -68,7 +68,7 @@ def eval_batch(model,clean,captions,lengths,geometry,states,selected,times,noise
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('--arm',choices=('L','S','P0','P1'),required=True)
+    ap.add_argument('--arm',choices=('A','B','C','L','S','P0','P1'),required=True)
     ap.add_argument('--checkpoint',required=True)
     ap.add_argument('--device',required=True)
     ap.add_argument('--output',required=True)
