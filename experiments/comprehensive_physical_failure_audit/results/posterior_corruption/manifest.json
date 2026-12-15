@@ -1,0 +1,294 @@
+{
+  "status": "complete",
+  "seed": 20261215,
+  "posterior_geometry_draws": 2,
+  "n_sources": 32,
+  "conditions": [
+    "gt",
+    "root_drift_006mps",
+    "root_drift_015mps",
+    "root_jitter_5mm_3hz",
+    "heading_drift_020rad",
+    "root_raise_30mm"
+  ],
+  "base_routes": [
+    "gt",
+    "ae"
+  ],
+  "fps": 20.0,
+  "validation_split": "/disk4/jaehoon/HumanML3D/val.txt",
+  "test_partition_accessed": false,
+  "posterior_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+  "posterior_config": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/configs/physmard_p3_scheme2_adaptation.json",
+  "posterior_checkpoint_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "corruption_semantics": {
+    "root drift": "world-X root translation ramp, 0.06 or 0.15 m/s; preserves all bone lengths",
+    "root jitter": "5 mm world-X sinusoidal root translation at 3 Hz; preserves all bone lengths",
+    "heading drift": "0.20 rad linear yaw drift over the sequence; preserves bone lengths",
+    "root raise": "30 mm rigid vertical shift applied to root-height and all non-root RIC joint-Y channels; preserves bone lengths"
+  },
+  "limitations": [
+    "Rigid root perturbations alter both feet and all joints together. This is an observation-robustness probe, not a unilateral foot-slip intervention.",
+    "Posterior source ancestry includes the saved omega_weak=10 fit with the historical path_log_prob batch-indexing defect; see POSTERIOR_PROVENANCE_AUDIT.md.",
+    "P3 is a provisional adapted posterior, not the historical B6 teacher or an exact Eq. 86 posterior."
+  ],
+  "panel": [
+    {
+      "panel_index": 0,
+      "dataset_key": "M012136",
+      "source_id": "M012136",
+      "caption": "a person takes two steps forward, makes a counter counterclockwise turn pivoting to the right and walks back adjacent to original starting point.",
+      "length": 116,
+      "dataset_index": 795
+    },
+    {
+      "panel_index": 1,
+      "dataset_key": "008749",
+      "source_id": "008749",
+      "caption": "the person is putting his hands up straight out to the side and back down again.",
+      "length": 196,
+      "dataset_index": 274
+    },
+    {
+      "panel_index": 2,
+      "dataset_key": "M005809",
+      "source_id": "M005809",
+      "caption": "the person is playing a guitar.",
+      "length": 104,
+      "dataset_index": 1089
+    },
+    {
+      "panel_index": 3,
+      "dataset_key": "012267",
+      "source_id": "012267",
+      "caption": "a person lifts a dumbell with each of their hands.",
+      "length": 160,
+      "dataset_index": 600
+    },
+    {
+      "panel_index": 4,
+      "dataset_key": "M002952",
+      "source_id": "M002952",
+      "caption": "person walking forward one foot at a time",
+      "length": 196,
+      "dataset_index": 1150
+    },
+    {
+      "panel_index": 5,
+      "dataset_key": "M005647",
+      "source_id": "M005647",
+      "caption": "a person bends down, picks something up, and starts walking.",
+      "length": 132,
+      "dataset_index": 1177
+    },
+    {
+      "panel_index": 6,
+      "dataset_key": "M012263",
+      "source_id": "M012263",
+      "caption": "person is standing and puts arms out to side",
+      "length": 168,
+      "dataset_index": 1426
+    },
+    {
+      "panel_index": 7,
+      "dataset_key": "012326",
+      "source_id": "012326",
+      "caption": "a person holds both hands up near their head and then squats down slightly a couple times.",
+      "length": 72,
+      "dataset_index": 736
+    },
+    {
+      "panel_index": 8,
+      "dataset_key": "M013171",
+      "source_id": "M013171",
+      "caption": "a person is sitting down while brushing off their clothes, then stands up, turns counter- counterclockwise, takes a few steps and raises their arms straight out like a \"t\".",
+      "length": 168,
+      "dataset_index": 1195
+    },
+    {
+      "panel_index": 9,
+      "dataset_key": "M014434",
+      "source_id": "M014434",
+      "caption": "a person is running on the spot.",
+      "length": 88,
+      "dataset_index": 1424
+    },
+    {
+      "panel_index": 10,
+      "dataset_key": "003898",
+      "source_id": "003898",
+      "caption": "a person walks in a counter-clockwise circle.",
+      "length": 164,
+      "dataset_index": 304
+    },
+    {
+      "panel_index": 11,
+      "dataset_key": "014529",
+      "source_id": "014529",
+      "caption": "a person walks forward from one end to the other.",
+      "length": 108,
+      "dataset_index": 517
+    },
+    {
+      "panel_index": 12,
+      "dataset_key": "013431",
+      "source_id": "013431",
+      "caption": "a person paces back and forth",
+      "length": 184,
+      "dataset_index": 152
+    },
+    {
+      "panel_index": 13,
+      "dataset_key": "M008906",
+      "source_id": "M008906",
+      "caption": "a person idles, occasionally shaking circulation back into their arms.",
+      "length": 192,
+      "dataset_index": 1229
+    },
+    {
+      "panel_index": 14,
+      "dataset_key": "N_002537",
+      "source_id": "002537",
+      "caption": "a person dances in a box step with their arms up as if they are holding a dance partner.",
+      "length": 192,
+      "dataset_index": 578
+    },
+    {
+      "panel_index": 15,
+      "dataset_key": "001212",
+      "source_id": "001212",
+      "caption": "a man stands left foot forward and leans to his right then up right again.",
+      "length": 92,
+      "dataset_index": 210
+    },
+    {
+      "panel_index": 16,
+      "dataset_key": "M000605",
+      "source_id": "M000605",
+      "caption": "a person walks forward slowly, on a zig-zag trajectory.",
+      "length": 168,
+      "dataset_index": 1203
+    },
+    {
+      "panel_index": 17,
+      "dataset_key": "003722",
+      "source_id": "003722",
+      "caption": "a man is walking in a diagonal line and trips over something then turns around and walks back in the same direction while limping.",
+      "length": 196,
+      "dataset_index": 634
+    },
+    {
+      "panel_index": 18,
+      "dataset_key": "002566",
+      "source_id": "002566",
+      "caption": "the person picks up a phone with their left hand and holds it to their left ear.",
+      "length": 196,
+      "dataset_index": 103
+    },
+    {
+      "panel_index": 19,
+      "dataset_key": "000489",
+      "source_id": "000489",
+      "caption": "a man is standing, swaying a bit, and slightly raising hands, as though he is speaking with someone.",
+      "length": 196,
+      "dataset_index": 557
+    },
+    {
+      "panel_index": 20,
+      "dataset_key": "M009450",
+      "source_id": "M009450",
+      "caption": "the person walks forward slowly then turns around.",
+      "length": 172,
+      "dataset_index": 1234
+    },
+    {
+      "panel_index": 21,
+      "dataset_key": "014078",
+      "source_id": "014078",
+      "caption": "a person on land is teaching the motions used to swim breast stroke.",
+      "length": 160,
+      "dataset_index": 247
+    },
+    {
+      "panel_index": 22,
+      "dataset_key": "M010082",
+      "source_id": "M010082",
+      "caption": "a person slowly walked forward whle grabbing something",
+      "length": 164,
+      "dataset_index": 1467
+    },
+    {
+      "panel_index": 23,
+      "dataset_key": "M000731",
+      "source_id": "M000731",
+      "caption": "a person walks forward, then back and scrubs something with his left hand.",
+      "length": 196,
+      "dataset_index": 1185
+    },
+    {
+      "panel_index": 24,
+      "dataset_key": "M011796",
+      "source_id": "M011796",
+      "caption": "a person takes a steady step to the right side",
+      "length": 80,
+      "dataset_index": 1307
+    },
+    {
+      "panel_index": 25,
+      "dataset_key": "M010601",
+      "source_id": "M010601",
+      "caption": "a person walks forward turns around walks back grabs something above their head.",
+      "length": 196,
+      "dataset_index": 925
+    },
+    {
+      "panel_index": 26,
+      "dataset_key": "M012949",
+      "source_id": "M012949",
+      "caption": "a person is using objects/furniture to help them walk in a straight line",
+      "length": 196,
+      "dataset_index": 1081
+    },
+    {
+      "panel_index": 27,
+      "dataset_key": "M012640",
+      "source_id": "M012640",
+      "caption": "a person walks in a complete circle going in a counterclockwise motion.",
+      "length": 152,
+      "dataset_index": 1267
+    },
+    {
+      "panel_index": 28,
+      "dataset_key": "013287",
+      "source_id": "013287",
+      "caption": "a person extends their right arm and moved it horozonally in front of them",
+      "length": 80,
+      "dataset_index": 335
+    },
+    {
+      "panel_index": 29,
+      "dataset_key": "M008973",
+      "source_id": "M008973",
+      "caption": "a man walks forward slowly.",
+      "length": 128,
+      "dataset_index": 1007
+    },
+    {
+      "panel_index": 30,
+      "dataset_key": "005454",
+      "source_id": "005454",
+      "caption": "moving hand out throwing something.",
+      "length": 120,
+      "dataset_index": 735
+    },
+    {
+      "panel_index": 31,
+      "dataset_key": "013879",
+      "source_id": "013879",
+      "caption": "a person waves with their left hand",
+      "length": 180,
+      "dataset_index": 636
+    }
+  ]
+}
