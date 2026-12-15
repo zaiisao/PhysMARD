@@ -51,7 +51,7 @@ def load_state():
     state.update(delta['ema_contact'])
     return state,delta
 
-def metrics(j,states,g):
+def metrics(j,states,g,interval=None):
     n=len(j);g=torch.as_tensor(g,dtype=torch.float64).reshape(2,6)
     ankles=torch.as_tensor(j[:,[7,8]],dtype=torch.float64).permute(1,0,2)
     toes=torch.as_tensor(j[:,[10,11]],dtype=torch.float64).permute(1,0,2)
@@ -62,6 +62,22 @@ def metrics(j,states,g):
         valid=stick[:-1]&stick[1:]&(sup[:-1]==sup[1:]);ii=np.flatnonzero(valid)
         if len(ii):speeds.extend(np.linalg.norm((pts[side,ii+1,sup[ii+1]][:,[0,2]]-pts[side,ii,sup[ii]][:,[0,2]])*20,axis=-1))
     allp=pts[:,:n,:,1]
+    def geometric_speed(lo=0,hi=None,side_only=None):
+        hi=n if hi is None else min(n,int(hi));lo=max(0,int(lo));vals=[]
+        sides=range(2) if side_only is None else (side_only,)
+        for side in sides:
+            for landmark in range(3):
+                q=pts[side,lo:hi,landmark]
+                if len(q)<2:continue
+                valid=(q[:-1,1]<=.05)&(q[1:,1]<=.05)
+                if valid.any():vals.extend(np.linalg.norm(np.diff(q[:,[0,2]],axis=0)[valid]*20,axis=-1))
+        return float(np.mean(vals)) if vals else float('nan'),len(vals)
+    near_speed,near_count=geometric_speed()
+    near_left_interval=near_right_interval=float('nan')
+    if interval is not None:
+        ilo,ihi=interval
+        near_left_interval,_=geometric_speed(ilo,ihi,0)
+        near_right_interval,_=geometric_speed(ilo,ihi,1)
     links=bone_lengths(j)
     roottravel=float(np.linalg.norm(np.diff(j[:,0][:,[0,2]],axis=0),axis=-1).sum())
     leg=[]
@@ -69,6 +85,10 @@ def metrics(j,states,g):
         leg.append(np.linalg.norm(j[:,u]-j[:,v],axis=-1))
     return {
         'support_speed_mps':float(np.mean(speeds)) if speeds else float('nan'),
+        'geometric_near_ground_speed_mps':near_speed,
+        'geometric_near_ground_transition_count':near_count,
+        'geometric_near_ground_left_interval_speed_mps':near_left_interval,
+        'geometric_near_ground_right_interval_speed_mps':near_right_interval,
         'root_travel_m':roottravel,
         'swing_speed_mps':float(np.mean([np.linalg.norm(np.diff(j[:,a],axis=0)*20,axis=-1).mean() for a in (7,8,10,11)])),
         'pose_amplitude_m':float(np.sqrt(np.mean((j[:,1:]-j[:,0:1]-(j[:,1:]-j[:,0:1]).mean(axis=0,keepdims=True))**2))),
@@ -107,7 +127,7 @@ def decode_world(ae,lat,mean,std,n):
         world=recover_from_ric(feat,22)[0,:n].detach().cpu().numpy()
     return feat,world
 
-def apply_correction(ae,lat,states,g,mean,std,n,valid,frozen,other_tol=.005,bone_tol=.01):
+def apply_correction(ae,lat,states,g,mean,std,n,valid,frozen,interval=None,other_tol=.005,bone_tol=.01):
     feat,base=decode_world(ae,lat,mean,std,n)
     teacher_full,_,_=smooth_field(base,states,g,n,rho=20.)
     target=world_to_ric(torch.as_tensor(teacher_full,device=lat.device,dtype=torch.float32),feat[0])
@@ -116,12 +136,12 @@ def apply_correction(ae,lat,states,g,mean,std,n,valid,frozen,other_tol=.005,bone
     # Only tokens that remain frozen after the next discrete reveal decision
     # are eligible for replacement. Pending tokens keep their native values.
     z0=lat.detach();mask=frozen[...,None]
-    base_metrics=metrics(base,states,g);base_bones=bone_lengths(base)
+    base_metrics=metrics(base,states,g,interval);base_bones=bone_lengths(base)
     non=np.array([q for q in range(22) if q not in (4,5,7,8,10,11)])
     candidates=[]
     for alpha in np.linspace(0,1,9):
         cand=torch.where(mask,z0+float(alpha)*(zt-z0),z0)
-        _,j=decode_world(ae,cand,mean,std,n);m=metrics(j,states,g)
+        _,j=decode_world(ae,cand,mean,std,n);m=metrics(j,states,g,interval)
         root=float(np.sqrt(np.mean((j[:,0]-base[:,0])**2)))
         other=float(np.sqrt(np.mean((j[:,non]-base[:,non])**2)))
         bone=float(np.max(np.abs(bone_lengths(j)-base_bones)))
@@ -144,6 +164,8 @@ def continue_from(model,cond_vec,contact,padding,m_lens,lat,sched,rng,start,tota
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--device',default='cuda:0');ap.add_argument('--motions',type=int,default=5)
+    ap.add_argument('--panel-indices',type=int,nargs='+',default=None,
+                    help='Optional explicit dev-panel indices for a disjoint source screen')
     ap.add_argument('--seeds',type=int,nargs='+',default=[2026121618])
     ap.add_argument('--stages',type=int,nargs='+',default=[3,8,13])
     ap.add_argument('--output',default='/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/offline_oracle_support_20261216/sampler_correction_survival')
@@ -157,16 +179,21 @@ def main():
     # Round-robin categories and spread multiple picks within each category.
     # The initial five-motion screen therefore chooses one representative per
     # category, while larger panels do not silently collapse back to five.
-    if a.motions > sum(len(v) for v in groups.values()):
+    if a.panel_indices is not None:
+        if len(set(a.panel_indices))!=len(a.panel_indices):raise ValueError('Duplicate --panel-indices')
+        if min(a.panel_indices)<0 or max(a.panel_indices)>=len(panel):raise ValueError('--panel-indices outside panel')
+        chosen=sorted(a.panel_indices)
+    elif a.motions > sum(len(v) for v in groups.values()):
         raise ValueError(f"Requested {a.motions} motions from a panel with only {sum(len(v) for v in groups.values())} entries")
-    chosen=[]
-    for c in cats:
-        count=(a.motions + len(cats)-1-cats.index(c))//len(cats)
-        if count > len(groups[c]):
-            raise ValueError(f"Requested {count} {c} motions, only {len(groups[c])} available")
-        positions=np.linspace(0,len(groups[c])-1,count,dtype=int) if count>1 else [len(groups[c])//2]
-        chosen.extend(groups[c][int(pos)] for pos in positions)
-    chosen=sorted(chosen)
+    else:
+        chosen=[]
+        for c in cats:
+            count=(a.motions + len(cats)-1-cats.index(c))//len(cats)
+            if count > len(groups[c]):
+                raise ValueError(f"Requested {count} {c} motions, only {len(groups[c])} available")
+            positions=np.linspace(0,len(groups[c])-1,count,dtype=int) if count>1 else [len(groups[c])//2]
+            chosen.extend(groups[c][int(pos)] for pos in positions)
+        chosen=sorted(chosen)
     ckpt_state,delta=load_state()
     model=physmard_manuscript(ae_dim=512,cond_mode='text',prediction='xstart',use_kl=False,
         contact_conditioning=True,contact_attention_mode='aligned_local',physics_weighting='inverse_variance',
@@ -183,7 +210,7 @@ def main():
       text=[str(panel[mi]['caption'])];ml=torch.tensor([L],device=dev,dtype=torch.long)
       geom=conds['geometry'][mi].astype('f');g=geom.reshape(2,6);gt=torch.as_tensor(geom[None],device=dev)
       natural=conds['contact_states'][mi,:,:n].astype(np.int64)
-      plans,_,_=__import__('physmard_attention_generation_probe').make_plans(natural)
+      plans,interval,_=__import__('physmard_attention_generation_probe').make_plans(natural)
       states=plans[2] # prescribed flat sticking interval on the left foot, P3 g is fixed
       st=torch.as_tensor(states[None],device=dev,dtype=torch.long)
       for seed in a.seeds:
@@ -215,12 +242,12 @@ def main():
         parity_err=float((lat.permute(0,2,1)-native).abs().max().cpu());parity.append(dict(motion_id=str(conds['motion_ids'][mi]),seed=seed,custom_vs_native_max_abs=parity_err))
         if parity_err>1e-6:raise RuntimeError(f'instrumented/native forward parity failed {parity_err}')
         base_final_feat,base_final=decode_world(ae,lat,mean,std,n)
-        baseline_metric=metrics(base_final,states,g)
+        baseline_metric=metrics(base_final,states,g,interval)
         for stage in a.stages:
             sl,ss,rng,frozen=snaps[stage]
             # Keep correction computation RNG-neutral; restore the exact native stream afterward.
             saved_rng=snapshot_rng()
-            corrected,info=apply_correction(ae,sl,states,g,mean,std,n,~padding,frozen)
+            corrected,info=apply_correction(ae,sl,states,g,mean,std,n,~padding,frozen,interval)
             restore_rng(saved_rng)
             if info['accepted']:
                 # Re-decode the actual mixed latent state that enters the next native MAR iteration.
@@ -228,7 +255,7 @@ def main():
             else:
                 _,immediate_j=decode_world(ae,sl,mean,std,n)
             final=continue_from(model,cond_vec,contact,padding,ml,corrected,ss,rng,stage+1,18)
-            _,final_j=decode_world(ae,final,mean,std,n);fm=metrics(final_j,states,g)
+            _,final_j=decode_world(ae,final,mean,std,n);fm=metrics(final_j,states,g,interval)
             base_speed=float(baseline_metric['support_speed_mps']);imm_speed=float(info['immediate']['support_speed_mps']);fin_speed=float(fm['support_speed_mps'])
             row=dict(motion_id=str(conds['motion_ids'][mi]),panel_index=mi,category=str(panel[mi]['category']),seed=seed,
                 plan='prescribed_left_flat_stick',mar_stage=stage+1,mar_total=18,ddpm='native_50_step_p_sample_loop',
@@ -236,6 +263,17 @@ def main():
                 support_speed_before_injection=float(info['base']['support_speed_mps']),support_speed_immediate=float(imm_speed),
                 support_speed_native_final=base_speed,support_speed_intervened_final=fin_speed,
                 immediate_speed_reduction_fraction=float(info['immediate_reduction']),
+                geometric_near_ground_speed_before_injection=float(info['base']['geometric_near_ground_speed_mps']),
+                geometric_near_ground_speed_immediate=float(info['immediate']['geometric_near_ground_speed_mps']),
+                geometric_near_ground_speed_native_final=float(baseline_metric['geometric_near_ground_speed_mps']),
+                geometric_near_ground_speed_intervened_final=float(fm['geometric_near_ground_speed_mps']),
+                geometric_near_ground_left_interval_native_final=float(baseline_metric['geometric_near_ground_left_interval_speed_mps']),
+                geometric_near_ground_left_interval_intervened_final=float(fm['geometric_near_ground_left_interval_speed_mps']),
+                geometric_near_ground_right_interval_native_final=float(baseline_metric['geometric_near_ground_right_interval_speed_mps']),
+                geometric_near_ground_right_interval_intervened_final=float(fm['geometric_near_ground_right_interval_speed_mps']),
+                geometric_near_ground_terminal_delta_mps=float(fm['geometric_near_ground_speed_mps']-baseline_metric['geometric_near_ground_speed_mps']),
+                geometric_near_ground_left_interval_terminal_delta_mps=float(fm['geometric_near_ground_left_interval_speed_mps']-baseline_metric['geometric_near_ground_left_interval_speed_mps']),
+                geometric_near_ground_right_interval_terminal_delta_mps=float(fm['geometric_near_ground_right_interval_speed_mps']-baseline_metric['geometric_near_ground_right_interval_speed_mps']),
                 terminal_speed_delta_mps=fin_speed-base_speed,
                 correction_retention_ratio=float((base_speed-fin_speed)/(float(info['base']['support_speed_mps'])-imm_speed+1e-12)) if info['accepted'] else 0.,
                 root_rmse_immediate_m=float(info['root_rmse_m']),noncontact_rmse_immediate_m=float(info['noncontact_rmse_m']),
@@ -263,6 +301,7 @@ def main():
         selected_panel_indices=chosen,seeds=a.seeds,mar_stages=a.stages,mar_steps=18,ddpm_sampler='native respaced 50-step GaussianDiffusion.p_sample_loop; same forward_with_CFG/DiffMLPs.sample path',
         injection='at MAR boundary after complete clean latent estimates for all valid tokens; AE-decode complete estimate; fixed-intent smooth support correction; AE encode; replace only tokens not selected at next MAR iteration; continue remaining native MAR/DDPM steps',
         contact_plan='P3 geometry with left flat-stick interval from existing make_plans; prescribed proxy, not ground-truth contact',
+        independent_geometric_measure='world-space support-point speed without contact-state labels; a support point is included for a transition when its height is <= 0.05 m at both frames; reports full-sequence and requested left/right interval values',
         parity=parity,forward_parity_max_abs=max(x['custom_vs_native_max_abs'] for x in parity),
         rng='prefix state captures Python, NumPy, CPU Torch, and all visible CUDA RNG states; correction restores the post-prefix RNG state before continuation',
         thresholds=dict(root_noncontact_rms_max_m=.005,max_leg_bone_delta_m=.01,min_measured_fixed_path_speed_reduction=.05),

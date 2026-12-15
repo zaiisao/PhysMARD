@@ -7,7 +7,9 @@ import numpy as np
 
 METRICS=("terminal_speed_delta_mps", "terminal_root_travel_delta_m",
          "terminal_swing_speed_delta_mps", "terminal_pose_amplitude_delta_m",
-         "terminal_penetration_depth_delta_m")
+         "terminal_penetration_depth_delta_m", "geometric_near_ground_terminal_delta_mps",
+         "geometric_near_ground_left_interval_terminal_delta_mps",
+         "geometric_near_ground_right_interval_terminal_delta_mps")
 
 def main():
     ap=argparse.ArgumentParser()
@@ -18,7 +20,7 @@ def main():
     a=ap.parse_args(); rng=np.random.default_rng(a.seed)
     rows=list(csv.DictReader((a.input/"per_case.csv").open()))
     for r in rows:
-        for k in METRICS+("immediate_speed_reduction_fraction",): r[k]=float(r[k])
+        for k in (m for m in METRICS+("immediate_speed_reduction_fraction",) if m in r): r[k]=float(r[k])
         r["mar_stage"]=int(r["mar_stage"]);r["accepted"]=r["accepted"]=="True"
     groups={"all":rows}
     for key in ("mar_stage","category"):
@@ -30,12 +32,18 @@ def main():
         rec=dict(group=name,cases=len(rr),source_motions=len(ids),accepted=sum(r["accepted"] for r in rr),
                  accepted_fraction=float(np.mean([r["accepted"] for r in rr])))
         # Average repeated seeds/stages within a source before resampling sources.
-        for metric in METRICS:
-            byid=np.array([np.mean([r[metric] for r in rr if r["motion_id"]==mid]) for mid in ids])
+        for metric in (m for m in METRICS if m in rr[0]):
+            byid=np.array([np.nanmean([r[metric] for r in rr if r["motion_id"]==mid]) for mid in ids])
+            byid=byid[np.isfinite(byid)]
+            if not len(byid):
+                rec[metric+"_mean"]=None;rec[metric+"_source_cluster_ci95"]=[None,None]
+                rec[metric+"_finite_source_motions"]=0
+                continue
             bs=np.empty(a.bootstrap)
-            for i in range(a.bootstrap): bs[i]=np.mean(byid[rng.integers(0,len(ids),len(ids))])
+            for i in range(a.bootstrap): bs[i]=np.mean(byid[rng.integers(0,len(byid),len(byid))])
             rec[metric+"_mean"]=float(byid.mean())
             rec[metric+"_source_cluster_ci95"]=[float(x) for x in np.quantile(bs,[.025,.975])]
+            rec[metric+"_finite_source_motions"]=int(len(byid))
         acc=[r for r in rr if r["accepted"]]
         rec["immediate_reduction_fraction_mean_accepted"]=float(np.mean([r["immediate_speed_reduction_fraction"] for r in acc])) if acc else None
         rec["terminal_speed_delta_mean_accepted_mps"]=float(np.mean([r["terminal_speed_delta_mps"] for r in acc])) if acc else None

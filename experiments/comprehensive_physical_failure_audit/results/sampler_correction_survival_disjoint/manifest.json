@@ -1,0 +1,305 @@
+{
+  "status": "complete",
+  "checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "checkpoint_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "base_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+  "base_checkpoint_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "conditions": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+  "conditions_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+  "panel": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+  "device": "cuda:0",
+  "device_name": "NVIDIA RTX A6000",
+  "selected_panel_indices": [
+    1,
+    4,
+    12,
+    18,
+    35,
+    69,
+    80,
+    88,
+    94,
+    139,
+    149,
+    152,
+    172,
+    176,
+    179,
+    190,
+    225,
+    241,
+    243,
+    247
+  ],
+  "seeds": [
+    2026121620,
+    2026121621
+  ],
+  "mar_stages": [
+    3,
+    8,
+    13
+  ],
+  "mar_steps": 18,
+  "ddpm_sampler": "native respaced 50-step GaussianDiffusion.p_sample_loop; same forward_with_CFG/DiffMLPs.sample path",
+  "injection": "at MAR boundary after complete clean latent estimates for all valid tokens; AE-decode complete estimate; fixed-intent smooth support correction; AE encode; replace only tokens not selected at next MAR iteration; continue remaining native MAR/DDPM steps",
+  "contact_plan": "P3 geometry with left flat-stick interval from existing make_plans; prescribed proxy, not ground-truth contact",
+  "independent_geometric_measure": "world-space support-point speed without contact-state labels; a support point is included for a transition when its height is <= 0.05 m at both frames; reports full-sequence and requested left/right interval values",
+  "parity": [
+    {
+      "panel_index": 1,
+      "motion_id": "M007353",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 1,
+      "motion_id": "M007353",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 4,
+      "motion_id": "M013763",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 12,
+      "motion_id": "M004387",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 18,
+      "motion_id": "M002537",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 18,
+      "motion_id": "M002537",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 35,
+      "motion_id": "M006150",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 35,
+      "motion_id": "M006150",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 69,
+      "motion_id": "011199",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 69,
+      "motion_id": "011199",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 80,
+      "motion_id": "M005095",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 80,
+      "motion_id": "M005095",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 88,
+      "motion_id": "009088",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 88,
+      "motion_id": "009088",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 94,
+      "motion_id": "M009751",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 94,
+      "motion_id": "M009751",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 139,
+      "motion_id": "M010016",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 139,
+      "motion_id": "M010016",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 149,
+      "motion_id": "M005462",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 149,
+      "motion_id": "M005462",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 152,
+      "motion_id": "M004489",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 152,
+      "motion_id": "M004489",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 172,
+      "motion_id": "000557",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 172,
+      "motion_id": "000557",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 176,
+      "motion_id": "M013529",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 176,
+      "motion_id": "M013529",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 179,
+      "motion_id": "M013022",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 179,
+      "motion_id": "M013022",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 190,
+      "motion_id": "M011089",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 190,
+      "motion_id": "M011089",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 225,
+      "motion_id": "M003470",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 225,
+      "motion_id": "M003470",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 241,
+      "motion_id": "008617",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 241,
+      "motion_id": "008617",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 243,
+      "motion_id": "M004616",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 243,
+      "motion_id": "M004616",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 247,
+      "motion_id": "007960",
+      "seed": 2026121620,
+      "custom_vs_native_max_abs": 0.0
+    },
+    {
+      "panel_index": 247,
+      "motion_id": "007960",
+      "seed": 2026121621,
+      "custom_vs_native_max_abs": 0.0
+    }
+  ],
+  "forward_parity_max_abs": 0.0,
+  "rng": "prefix state captures Python, NumPy, CPU Torch, and all visible CUDA RNG states; correction restores the post-prefix RNG state before continuation",
+  "thresholds": {
+    "root_noncontact_rms_max_m": 0.005,
+    "max_leg_bone_delta_m": 0.01,
+    "min_measured_fixed_path_speed_reduction": 0.05
+  },
+  "caveat": "Single/few-motion mechanistic screen. It tests MAR-boundary correction transfer, not differentiable gradients through discrete MAR reveals. P3 plan is a prescribed proxy. Terminal response may reflect downstream conditioning on corrected frozen tokens.",
+  "source_replacement": {
+    "dropped_duplicate_panel_index": 248,
+    "replacement_panel_index": 179,
+    "note": "One duplicate canonical motion ID (M-prefix variant) was identified and replaced. All 20 canonical source IDs are now unique."
+  }
+}

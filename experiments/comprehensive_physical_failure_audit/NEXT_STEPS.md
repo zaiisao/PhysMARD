@@ -16,4 +16,4 @@
 
 ## Open gates
 
-The corrected posterior's long-run calibration and independent-panel correction behavior remain open. The late MAR-boundary intervention provides evidence that bounded corrections can influence terminal samples, but the support-speed measure is selection-coupled and swing speed decreased modestly. A disjoint source-panel test with independent geometric measures is more valuable than another retrospective reproduction of established movement-suppression findings.
+The corrected posterior's long-run calibration remains open. A 20-source disjoint validation screen now shows a small state-independent near-ground reduction from late MAR-boundary correction, with a small swing-speed decrease and no resolved root-travel or pose-amplitude loss. The support objective is still used to select each per-motion correction. Before deployment or learned distillation, the next gate is a larger, preregistered validation panel with semantic alignment and independent geometric metrics, preserving the same fixed thresholds and fallback.

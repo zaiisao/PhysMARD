@@ -1,0 +1,11 @@
+{
+  "panel": "private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+  "selection_rule": "Four approximately evenly spaced sources per category from stationary, walking, running, jumping, and dancing, excluding every canonical motion ID in the 32-source latent_trust_region_panel320 evaluation set.",
+  "canonical_id_rule": "Treat optional leading M as an identifier prefix and remove it before checking disjointness.",
+  "excluded_source_ids": ["000317", "000454", "000814", "001637", "001995", "004287", "005359", "008511", "010029", "010182", "010753", "011301", "012696", "014030", "014434", "M002891", "M005361", "M005441", "M007189", "M007440", "M007635", "M007821", "M009433", "M009535", "M010174", "M011821", "M012163", "M012187", "M012267", "M013013", "M014280", "M014432"],
+  "panel_indices": [1, 4, 12, 18, 35, 69, 80, 88, 94, 139, 149, 152, 172, 176, 179, 190, 225, 241, 243, 247],
+  "motion_ids": ["M007353", "M013763", "M004387", "M002537", "M006150", "011199", "M005095", "009088", "M009751", "M010016", "M005462", "M004489", "000557", "M013529", "M013022", "M011089", "M003470", "008617", "M004616", "007960"],
+  "categories": ["jumping", "walking", "running", "dancing", "stationary", "running", "walking", "dancing", "jumping", "stationary", "walking", "running", "stationary", "jumping", "dancing", "dancing", "stationary", "jumping", "walking", "running"],
+  "seeds": [2026121620, 2026121621],
+  "mar_stages_zero_based": [3, 8, 13]
+}
