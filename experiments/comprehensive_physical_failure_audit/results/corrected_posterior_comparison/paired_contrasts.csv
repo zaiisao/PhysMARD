@@ -1,0 +1,25 @@
+condition,contrast,metric,n_sources,mean_difference,ci95_low,ci95_high
+gt,corrected_refit_64 minus buggy_source_64,stick_occupancy,32,-0.02333291746942124,-0.036653556924172576,-0.010754767602227046
+gt,corrected_refit_64 minus buggy_source_64,slide_occupancy,32,0.0278759411005467,0.01915288985380812,0.036578583154664564
+gt,corrected_refit_64 minus buggy_source_64,air_occupancy,32,-0.0045430228067081,-0.018086184674427123,0.01138442988685487
+gt,corrected_refit_64 minus buggy_source_64,persistent_stick_transition,32,-0.017716790646945698,-0.03046819592418615,-0.0054412221322850274
+gt,corrected_refit_64 minus buggy_source_64,geometry_mu_l2,32,-0.21598436310887337,-0.22542569609358906,-0.2037181637249887
+gt,corrected_refit_64 minus buggy_source_64,geometry_sd_mean,32,-0.015787137916049687,-0.015873275858712066,-0.01568044462346734
+gt,P3_inherited_buggy_init minus buggy_source_64,stick_occupancy,32,0.08158857554371934,0.055162974203631164,0.11022292198977084
+gt,P3_inherited_buggy_init minus buggy_source_64,slide_occupancy,32,-0.0020465463972243344,-0.012556692072993758,0.010033927451195988
+gt,P3_inherited_buggy_init minus buggy_source_64,air_occupancy,32,-0.07954203266446724,-0.10882138558985985,-0.052200197832627214
+gt,P3_inherited_buggy_init minus buggy_source_64,persistent_stick_transition,32,0.0857087063450308,0.059516099360553215,0.11467137259587616
+gt,P3_inherited_buggy_init minus buggy_source_64,geometry_mu_l2,32,0.6061945734545588,0.6019209331134334,0.6112035981146619
+gt,P3_inherited_buggy_init minus buggy_source_64,geometry_sd_mean,32,-0.006967047738726256,-0.007096314108639502,-0.006814319827390141
+root_drift_015mps,corrected_refit_64 minus buggy_source_64,stick_occupancy,32,-0.0004490760565900665,-0.013861812955226151,0.014162861583324107
+root_drift_015mps,corrected_refit_64 minus buggy_source_64,slide_occupancy,32,0.014752800386304445,0.0040372576257368615,0.025342580990741225
+root_drift_015mps,corrected_refit_64 minus buggy_source_64,air_occupancy,32,-0.014303734565260117,-0.031315982757733694,0.0025580473495537526
+root_drift_015mps,corrected_refit_64 minus buggy_source_64,persistent_stick_transition,32,-0.04286072504234362,-0.061573418041340845,-0.02423118441070856
+root_drift_015mps,corrected_refit_64 minus buggy_source_64,geometry_mu_l2,32,-0.19844005536288023,-0.20985280438326298,-0.18498663930222395
+root_drift_015mps,corrected_refit_64 minus buggy_source_64,geometry_sd_mean,32,-0.01570083788465127,-0.015792997571134046,-0.015587742086563598
+root_drift_015mps,P3_inherited_buggy_init minus buggy_source_64,stick_occupancy,32,0.137823517088691,0.10414137861680502,0.17415777741707641
+root_drift_015mps,P3_inherited_buggy_init minus buggy_source_64,slide_occupancy,32,-0.022816598240751773,-0.06197983531819774,0.01650560093839885
+root_drift_015mps,P3_inherited_buggy_init minus buggy_source_64,air_occupancy,32,-0.11500692429649462,-0.1661649958432939,-0.07254076665420114
+root_drift_015mps,P3_inherited_buggy_init minus buggy_source_64,persistent_stick_transition,32,0.1388105075520798,0.09746883952252575,0.17805130271881353
+root_drift_015mps,P3_inherited_buggy_init minus buggy_source_64,geometry_mu_l2,32,0.611083060503006,0.6064320608973504,0.616543541639112
+root_drift_015mps,P3_inherited_buggy_init minus buggy_source_64,geometry_sd_mean,32,-0.006909548916155476,-0.0070387948831921775,-0.006751430427175366

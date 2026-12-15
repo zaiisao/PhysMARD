@@ -1,5 +1,11 @@
 # GT/corruption fixed-posterior directional loss landscape
 
+## State-marginalized P3 extension
+
+A follow-up on the same 32 validation motions and rigid corruption directions computes P3's exact seven-state chain log-partition at fixed baseline q-mean geometry. This permits state reassignment under each corrupted motion. It is compared with the earlier expected measurement NLL using baseline posterior state marginals. At the clean reference, directional derivatives agree to numerical precision. Under 0.15 m/s root drift, exact reassignment reduces the finite P3 corruption penalty by `179.5` nats (95% CI `[-226.3, -137.3]`) and lowers corrupted-point recovery cosine by `0.107` (`[-0.145, -0.074]`). Under 5 mm, 3 Hz jitter, the recovery-cosine change is smaller at `−0.0118` (`[-0.0198, -0.0051]`). Allowing the posterior to call sustained slip a slide weakens that correction signal. This may be appropriate observation classification, but it limits the likelihood's force as an intended-contact penalty. Geometry remains fixed, and P3 ancestry is not resolved by this comparison.
+
+Full paired rows and source-bootstrap summaries are under `results/p3_marginal_landscape/`.
+
 All gradients are with respect to denormalized physical RIC features. Baseline P3 q_mu geometry and soft state marginals are held fixed for P3/B6 measurement scores. One baseline FFBS path and geometry are held fixed for Eq.51. The conditions move the full root/skeleton rigidly, preserving leg geometry. Bootstrap intervals resample 32 source motions after pairing each source condition.
 
 For `d = corrupted - reference`, a positive derivative at the reference means the objective rises locally under corruption. A positive gradient cosine at the corrupted point means gradient descent points toward the reference along this one-dimensional corruption ray. The 5%/10% probes normalize a feature-space negative-gradient step to that fraction of the corruption L2 norm.

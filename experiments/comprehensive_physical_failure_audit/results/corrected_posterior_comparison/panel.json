@@ -1,0 +1,258 @@
+[
+  {
+    "motion_index": 0,
+    "source_id": "M012136",
+    "key": "M012136",
+    "caption": "walking forward and then back.",
+    "length": 116,
+    "dataset_index": 795
+  },
+  {
+    "motion_index": 1,
+    "source_id": "008749",
+    "key": "008749",
+    "caption": "a person drops their arms in a dejected manner then raises both arms up to a t position. they then lower their arms back down before raising them again and waving both arms in the air as if trying to get somebody's attention. they repeat this motion twice.",
+    "length": 196,
+    "dataset_index": 274
+  },
+  {
+    "motion_index": 2,
+    "source_id": "M005809",
+    "key": "M005809",
+    "caption": "a person lifts their arms as if they're holding a guitar - holding the neck of the guitar with their right hand - and makes one strumming motion with their left hand before dropping their hands back to their sides.",
+    "length": 104,
+    "dataset_index": 1089
+  },
+  {
+    "motion_index": 3,
+    "source_id": "012267",
+    "key": "012267",
+    "caption": "a person is standing and moving their forearms up and down at the same time.",
+    "length": 160,
+    "dataset_index": 600
+  },
+  {
+    "motion_index": 4,
+    "source_id": "M002952",
+    "key": "M002952",
+    "caption": "a person walks forward slowly while swaggering and moving their shoulders back and forth.",
+    "length": 196,
+    "dataset_index": 1150
+  },
+  {
+    "motion_index": 5,
+    "source_id": "M005647",
+    "key": "M005647",
+    "caption": "a person bends down, picks something up, and starts walking.",
+    "length": 132,
+    "dataset_index": 1177
+  },
+  {
+    "motion_index": 6,
+    "source_id": "M012263",
+    "key": "M012263",
+    "caption": "a man is sitting on something at waist height, lowers his arms to his lap, then stretches them back out to his sides at shoulder-height.",
+    "length": 168,
+    "dataset_index": 1426
+  },
+  {
+    "motion_index": 7,
+    "source_id": "012326",
+    "key": "012326",
+    "caption": "the person uses the dumbbells to lift weights",
+    "length": 72,
+    "dataset_index": 736
+  },
+  {
+    "motion_index": 8,
+    "source_id": "M013171",
+    "key": "M013171",
+    "caption": "a person is sitting down while brushing off their clothes, then stands up, turns counter- counterclockwise, takes a few steps and raises their arms straight out like a \"t\".",
+    "length": 168,
+    "dataset_index": 1195
+  },
+  {
+    "motion_index": 9,
+    "source_id": "M014434",
+    "key": "M014434",
+    "caption": "a person is running on the spot.",
+    "length": 88,
+    "dataset_index": 1424
+  },
+  {
+    "motion_index": 10,
+    "source_id": "003898",
+    "key": "003898",
+    "caption": "a person walks in a counter-clockwise circle.",
+    "length": 164,
+    "dataset_index": 304
+  },
+  {
+    "motion_index": 11,
+    "source_id": "014529",
+    "key": "014529",
+    "caption": "a person walks forward from one end to the other.",
+    "length": 108,
+    "dataset_index": 517
+  },
+  {
+    "motion_index": 12,
+    "source_id": "013431",
+    "key": "013431",
+    "caption": "a person paces back and forth",
+    "length": 184,
+    "dataset_index": 152
+  },
+  {
+    "motion_index": 13,
+    "source_id": "M008906",
+    "key": "M008906",
+    "caption": "person is stepping side to side so they can loosen up .",
+    "length": 192,
+    "dataset_index": 1229
+  },
+  {
+    "motion_index": 14,
+    "source_id": "002537",
+    "key": "N_002537",
+    "caption": "a person dances in a box step with their arms up as if they are holding a dance partner.",
+    "length": 192,
+    "dataset_index": 578
+  },
+  {
+    "motion_index": 15,
+    "source_id": "001212",
+    "key": "001212",
+    "caption": "a person staying on the same place, whle left leg placed after right leg",
+    "length": 92,
+    "dataset_index": 210
+  },
+  {
+    "motion_index": 16,
+    "source_id": "M000605",
+    "key": "M000605",
+    "caption": "a person walks forward slowly, on a zig-zag trajectory.",
+    "length": 168,
+    "dataset_index": 1203
+  },
+  {
+    "motion_index": 17,
+    "source_id": "003722",
+    "key": "003722",
+    "caption": "he walks forward directly then stops",
+    "length": 196,
+    "dataset_index": 634
+  },
+  {
+    "motion_index": 18,
+    "source_id": "002566",
+    "key": "002566",
+    "caption": "a person picked up a phone with the left hand and placed the phone on his left ear.",
+    "length": 196,
+    "dataset_index": 103
+  },
+  {
+    "motion_index": 19,
+    "source_id": "000489",
+    "key": "000489",
+    "caption": "a man is standing, swaying a bit, and slightly raising hands, as though he is speaking with someone.",
+    "length": 196,
+    "dataset_index": 557
+  },
+  {
+    "motion_index": 20,
+    "source_id": "M009450",
+    "key": "M009450",
+    "caption": "a person walks forward then turns around and looks at the path they have walked",
+    "length": 172,
+    "dataset_index": 1234
+  },
+  {
+    "motion_index": 21,
+    "source_id": "014078",
+    "key": "014078",
+    "caption": "a person is swimming using breast stroke",
+    "length": 160,
+    "dataset_index": 247
+  },
+  {
+    "motion_index": 22,
+    "source_id": "M010082",
+    "key": "M010082",
+    "caption": "the person is walking forward holding onto the handrail.",
+    "length": 164,
+    "dataset_index": 1467
+  },
+  {
+    "motion_index": 23,
+    "source_id": "M000731",
+    "key": "M000731",
+    "caption": "a man walks forward and grabs a rag, returns to his original place and begins wiping down a window.",
+    "length": 196,
+    "dataset_index": 1185
+  },
+  {
+    "motion_index": 24,
+    "source_id": "M011796",
+    "key": "M011796",
+    "caption": "a person steps once to the right with a wide step.",
+    "length": 80,
+    "dataset_index": 1307
+  },
+  {
+    "motion_index": 25,
+    "source_id": "M010601",
+    "key": "M010601",
+    "caption": "a person walks forward turns around walks back grabs something above their head.",
+    "length": 196,
+    "dataset_index": 925
+  },
+  {
+    "motion_index": 26,
+    "source_id": "M012949",
+    "key": "M012949",
+    "caption": "a person is walking cautiously.",
+    "length": 196,
+    "dataset_index": 1081
+  },
+  {
+    "motion_index": 27,
+    "source_id": "M012640",
+    "key": "M012640",
+    "caption": "a person walks in a counterclockwise circle then stops at original position",
+    "length": 152,
+    "dataset_index": 1267
+  },
+  {
+    "motion_index": 28,
+    "source_id": "013287",
+    "key": "013287",
+    "caption": "the person is moving something from the right to the left.",
+    "length": 80,
+    "dataset_index": 335
+  },
+  {
+    "motion_index": 29,
+    "source_id": "M008973",
+    "key": "M008973",
+    "caption": "a man walks forward slowly.",
+    "length": 128,
+    "dataset_index": 1007
+  },
+  {
+    "motion_index": 30,
+    "source_id": "005454",
+    "key": "005454",
+    "caption": "person through something forward with his right hand.",
+    "length": 120,
+    "dataset_index": 735
+  },
+  {
+    "motion_index": 31,
+    "source_id": "013879",
+    "key": "013879",
+    "caption": "person waves their hand at another person.",
+    "length": 180,
+    "dataset_index": 636
+  }
+]

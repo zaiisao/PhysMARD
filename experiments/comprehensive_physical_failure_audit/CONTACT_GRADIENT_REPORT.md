@@ -27,9 +27,17 @@ The direct contact model does contain a measurable motion-gradient signal, but t
 
 The contact model is therefore not shown to be the sole bottleneck. This experiment supports a coupled diagnosis involving contact measurement objectives and the representation's root/limb parameterization. The AE round trip visibly adds error in synthetic inputs, but existing 128-motion target-feasibility results show it is only one contributor and do not support making it the dominant explanation.
 
+## Exact state-marginalized P3 gradient comparison
+
+An additional paired 32-motion analysis evaluates the exact P3 seven-state log-partition likelihood at fixed baseline q-mean geometry, alongside the expected emission NLL under baseline posterior marginals. This is a measurement likelihood over derived support height, pitch, and velocity features, not a density over the full 67D motion. Unlike the fixed-marginal score, the log-partition score allows state reassignment as motion is corrupted. Geometry is held fixed in both, isolating state reassignment without changing geometry.
+
+At the clean reference, directional derivatives agree to numerical precision, as expected from the posterior-marginal gradient identity. At the corrupted point, reassignment weakens descent toward the known reference. For 0.15 m/s root drift, recovery cosine was `0.731` under exact state marginalization versus `0.838` with baseline state weights fixed. The paired difference was `−0.107` with 95% source-bootstrap interval `[-0.145, -0.074]`. The marginal score's finite corruption penalty was lower by `179.5` nats (`[-226.3, -137.3]`) for the same measurement reduction. For 5 mm, 3 Hz root jitter, the recovery-cosine difference was only `−0.0118` (`[-0.0198, -0.0051]`). Thus state reassignment can absorb a meaningful fraction of a large sustained-slip signal, while its effect is small for this high-frequency perturbation.
+
+This does not mean the posterior's reassignment is incorrect for observed motion. It means the exact marginalized likelihood is less useful as an intended-contact correction signal when observed slip can be explained as a slide state. P3's source-fit ancestry issue remains relevant, and geometry-posterior integration is not included here. Results and paired bootstrap contrasts are under `results/p3_marginal_landscape/`.
+
 ## Remaining work
 
-This is not a substitute for posterior-marginalized gradients, geometry/state robustness under corruption, GT/corrupted-motion paired gradients, a reversible denoiser optimizer comparison, or gradient propagation through the native sampler. Those higher-level effects remain open in the campaign.
+Posterior state marginalization has now been tested exactly at fixed q-mean geometry. Full geometry-posterior integration, gradients through the live variational geometry encoder, and posterior robustness across additional corruptions remain open. Reversible denoiser updates and native sampler propagation are partly covered by existing gated-likelihood and Arm E artifacts and still need final historical reconciliation.
 
 ## Reproduction
 

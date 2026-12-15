@@ -8,7 +8,7 @@ import numpy as np
 def read(path):
  with path.open() as f:return list(csv.DictReader(f))
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parent/'results/gt_directional_landscape');a=ap.parse_args();root=a.root
+ ap=argparse.ArgumentParser();ap.add_argument('--root',type=Path,default=Path(__file__).resolve().parent/'results/gt_directional_landscape');ap.add_argument('--sync-root-report',action='store_true');a=ap.parse_args();root=a.root
  rows=read(root/'per_motion_directional_gradients.csv'); metrics=('finite_delta','dL_at_reference_along_corruption_per_norm','negative_gradient_recovery_cosine_at_corruption','negative_gradient_5pct_origin_distance_reduction','negative_gradient_10pct_origin_distance_reduction','negative_gradient_5pct_objective_delta_from_reference','negative_gradient_10pct_objective_delta_from_reference','grad_l2_at_reference','grad_l2_at_corruption','reference_root_heading_grad','reference_root_translation_grad','reference_contact_foot_grad','reference_noncontact_grad')
  vals=defaultdict(dict)
  for r in rows:
@@ -27,9 +27,9 @@ def main():
   w=csv.DictWriter(f,fieldnames=list(out[0]));w.writeheader();w.writerows(out)
  lookup={(r['route'],r['condition'],r['objective'],r['metric']):r for r in out}
  conditions=('root_drift_006mps','root_drift_015mps','root_jitter_5mm_3hz','heading_drift_020rad','root_raise_30mm')
- objs=('p3_measurement_nll','b6_measurement_nll','eq51_total','eq51_velocity','eq51_height','eq51_pitch')
+ objs=('p3_measurement_nll','p3_marginal_nll','b6_measurement_nll','eq51_total','eq51_velocity','eq51_height','eq51_pitch')
  lines=['# GT/corruption fixed-posterior directional loss landscape','',
-  'All gradients are with respect to denormalized physical RIC features. Baseline P3 q_mu geometry and soft state marginals are held fixed for P3/B6 measurement scores. One baseline FFBS path and geometry are held fixed for Eq.51. The conditions move the full root/skeleton rigidly, preserving leg geometry. Bootstrap intervals resample 32 source motions after pairing each source condition.',
+  'All gradients are with respect to denormalized physical RIC features. Baseline P3 q_mu geometry is fixed for both P3 scores. `p3_measurement_nll` averages emission log densities under baseline soft state marginals; `p3_marginal_nll` instead exactly sums over the seven-state chain under the normalized P3 text/geometry prior, allowing the state posterior to reassign under each perturbed motion. B6 measurement scores use baseline P3 state marginals. One baseline FFBS path and geometry are held fixed for Eq.51. The conditions move the full root/skeleton rigidly, preserving leg geometry. Bootstrap intervals resample 32 source motions after pairing each source condition.',
   '', 'For `d = corrupted - reference`, a positive derivative at the reference means the objective rises locally under corruption. A positive gradient cosine at the corrupted point means gradient descent points toward the reference along this one-dimensional corruption ray. The 5%/10% probes normalize a feature-space negative-gradient step to that fraction of the corruption L2 norm.',
   '', '## Directional and finite-step summary','', '| Route | Condition | Objective | Finite Δ | dL at reference / ||d|| | Recovery cosine at corrupted | 10% step reduces origin distance | dL-positive source fraction | N |','|---|---|---|---:|---:|---:|---:|---:|---:|']
  for route in ('gt','ae'):
@@ -50,13 +50,14 @@ def main():
   '', 'The AE route preserves the broad root-drift and jitter patterns. Therefore, the non-monotone landscape is already present on recorded GT features and is not introduced by AE reconstruction. This supports an objective/representation interaction while stopping short of claims about parameter updates or native generation.',
   '', '## Reading limits','',
   '- A positive full endpoint difference can coexist with a negative directional derivative at the clean reference. That indicates a non-monotone local landscape, not a contradiction.',
-  '- P3 and B6 measurement NLLs use fixed baseline P3 geometry and posterior marginals, which isolates motion sensitivity from posterior relabeling. B6 does not use its own re-inferred contact path here.',
+  '- `p3_marginal_nll` permits state reassignment but holds baseline q-mean geometry fixed. It is a measurement-space likelihood over derived foot measurements, not a normalized density over all 67D motions. The fixed-soft-marginal P3 and B6 scores do not permit reassignment.',
+  '- P3 and B6 measurement NLLs use fixed baseline P3 geometry; B6 uses fixed baseline P3 state marginals. This isolates motion sensitivity from geometry re-inference. B6 does not use its own re-inferred contact path here.',
   '- P3 geometry is the deterministic q-mean representative, not a full geometry-posterior integral. B6 and P3 scores have different learned calibration and Gaussian constants, so their absolute values are not compared.',
   '- Finite feature-space steps do not test AE-latent feasibility, denoiser parameter updates, or native generation. They only test local direction under these controlled rigid corruptions.',
   '- P3 ancestry includes the historical path-score indexing defect documented in `POSTERIOR_PROVENANCE_AUDIT.md`.']
  report='\n'.join(lines)+'\n'
  (root/'LOSS_LANDSCAPE_REPORT.md').write_text(report)
- Path(__file__).resolve().parent.joinpath('LOSS_LANDSCAPE_REPORT.md').write_text(report)
+ if a.sync_root_report: Path(__file__).resolve().parent.joinpath('LOSS_LANDSCAPE_REPORT.md').write_text(report)
  try:
   import matplotlib.pyplot as plt
   show=('root_drift_006mps','root_drift_015mps','root_jitter_5mm_3hz','heading_drift_020rad','root_raise_30mm')

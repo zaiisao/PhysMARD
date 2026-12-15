@@ -1,0 +1,13 @@
+contrast,metric,n_sources,mean_difference,ci95_low,ci95_high
+corrected_refit_64 response-to-drift minus buggy response-to-drift,stick_occupancy,32,0.022883841412831174,0.0010663176137582831,0.046602704659881145
+corrected_refit_64 response-to-drift minus buggy response-to-drift,slide_occupancy,32,-0.013123140714242258,-0.025801062017222882,-0.0008028981793245248
+corrected_refit_64 response-to-drift minus buggy response-to-drift,air_occupancy,32,-0.009760711758552018,-0.037131033228776214,0.015362565438247178
+corrected_refit_64 response-to-drift minus buggy response-to-drift,persistent_stick_transition,32,-0.02514393439539791,-0.04934041488104585,0.00047747274906443873
+corrected_refit_64 response-to-drift minus buggy response-to-drift,geometry_mu_l2,32,0.017544307745993137,0.014671712159179165,0.020463612279854722
+corrected_refit_64 response-to-drift minus buggy response-to-drift,geometry_sd_mean,32,8.630003139841876e-05,6.697057638121517e-05,0.00010495689452909023
+P3_inherited_buggy_init response-to-drift minus buggy response-to-drift,stick_occupancy,32,0.05623494154497167,0.001880579794396912,0.10873120605210715
+P3_inherited_buggy_init response-to-drift minus buggy response-to-drift,slide_occupancy,32,-0.02077005184352744,-0.057595256995293935,0.015965232766138353
+P3_inherited_buggy_init response-to-drift minus buggy response-to-drift,air_occupancy,32,-0.03546489163202737,-0.0904323500254916,0.013876982741687725
+P3_inherited_buggy_init response-to-drift minus buggy response-to-drift,persistent_stick_transition,32,0.05310180120704899,-0.004662726220089993,0.1115777774433809
+P3_inherited_buggy_init response-to-drift minus buggy response-to-drift,geometry_mu_l2,32,0.004888487048447139,0.003922347677871585,0.005826660199090838
+P3_inherited_buggy_init response-to-drift minus buggy response-to-drift,geometry_sd_mean,32,5.749882257078136e-05,3.846563922707281e-05,7.566696149298524e-05

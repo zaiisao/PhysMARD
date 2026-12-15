@@ -17,7 +17,8 @@ import clip
 ROOT=Path(__file__).resolve().parents[2]; sys.path.insert(0,str(ROOT))
 from models.AE import AE_models
 from models.PhysMARD import PhysMARD
-from models.foot_contact.manuscript_posterior import exact_edge_marginals, ffbs_sample
+from models.foot_contact.manuscript_posterior import (exact_edge_marginals, ffbs_sample,
+    chain_log_partition_forward)
 from models.foot_contact.p3_conditioner import P3PosteriorConditioner
 from models.foot_contact.source.geometry import FOOT_JOINTS, load_support_geometry
 from utils.datasets import Text2MotionDataset
@@ -38,7 +39,7 @@ def write_csv(path,rows):
     with path.open('w',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
-def objective_values(phys, geometry, states, gamma, xi, p3, b6, lengths, calibration):
+def objective_values(phys, geometry, states, gamma, xi, p3, b6, lengths, calibration, text):
     n=lengths.item(); j=recover_from_ric(phys[None],22)
     ankle=torch.stack((j[:,:,7],j[:,:,8]),1).reshape(2,196,3)
     toe=torch.stack((j[:,:,10],j[:,:,11]),1).reshape(2,196,3)
@@ -49,12 +50,19 @@ def objective_values(phys, geometry, states, gamma, xi, p3, b6, lengths, calibra
     emask=(torch.arange(195,device=phys.device)[None,:]+1<n)[:,:,None,None]
     p3_frame=-(gamma*pframe*fmask).sum()
     p3_edge=-(xi*pedge*emask).sum()
+    # Exact state-marginalized P3 measurement density at fixed baseline geometry.
+    # State assignments may change under the motion perturbation.
+    with torch.no_grad():
+        sides=torch.tensor([0,1],device=phys.device)
+        init,edge_prior=p3.contact_prior(text.expand(2,-1),geometry,sides,phys.shape[0])
+    p3_marginal=-chain_log_partition_forward(init,pframe,edge_prior+pedge,l2).sum()
     b6_frame=-(gamma*bframe*fmask).sum()
     b6_edge=-(xi*bedge*emask).sum()
     eq=PhysMARD.contact_sticking_residual(j,geometry.reshape(1,12),states[None],lengths,
             contact_calibration=calibration,return_terms=True)
     out={
         'p3_measurement_nll':p3_frame+p3_edge,
+        'p3_marginal_nll':p3_marginal,
         'p3_frame_nll':p3_frame,
         'p3_transition_nll':p3_edge,
         'b6_measurement_nll':b6_frame+b6_edge,
@@ -135,9 +143,9 @@ def main():
                 for label,point in (('reference',base_phys),('corrupted',phys)):
                     leaf=point.detach().clone().requires_grad_(True)
                     values,jets=objective_values(leaf,geometry, state[0],gamma,xi,p3,b6,
-                                                 torch.tensor([n],device=dev),calibration)
+                                                 torch.tensor([n],device=dev),calibration,text)
                     for name,value in values.items():
-                        if name not in ('p3_measurement_nll','p3_frame_nll','p3_transition_nll',
+                        if name not in ('p3_measurement_nll','p3_marginal_nll','p3_frame_nll','p3_transition_nll',
                                         'b6_measurement_nll','b6_frame_nll','b6_transition_nll',
                                         'eq51_total','eq51_height','eq51_pitch','eq51_velocity'):
                             continue
@@ -167,7 +175,7 @@ def main():
                 cor={r['objective']:r for r in results if r['point']=='corrupted'}
                 # Exact finite objective difference and directional recovery sign.
                 for name in values:
-                    if name not in ('p3_measurement_nll','p3_frame_nll','p3_transition_nll',
+                    if name not in ('p3_measurement_nll','p3_marginal_nll','p3_frame_nll','p3_transition_nll',
                                     'b6_measurement_nll','b6_frame_nll','b6_transition_nll',
                                     'eq51_total','eq51_height','eq51_pitch','eq51_velocity'):
                         continue
@@ -191,14 +199,14 @@ def main():
                         'feature_corruption_l2':ref[name]['feature_corruption_l2'],
                         'feature_rmse_corruption':ref[name]['feature_rmse_corruption'],
                     }
-                    if name in ('p3_measurement_nll','b6_measurement_nll','eq51_total','eq51_velocity'):
+                    if name in ('p3_measurement_nll','p3_marginal_nll','b6_measurement_nll','eq51_total','eq51_velocity'):
                         grad=grad_map[('corrupted',name)]
                         grad_norm=grad.norm().clamp_min(1e-12)
                         for fraction in (0.05,0.10):
                             candidate=phys-fraction*direction_norm*grad/grad_norm
                             with torch.no_grad():
                                 candidate_values,_=objective_values(candidate,geometry,state[0],gamma,xi,p3,b6,
-                                    torch.tensor([n],device=dev),calibration)
+                                    torch.tensor([n],device=dev),calibration,text)
                             dnew=(candidate-base_phys).norm()
                             row[f'negative_gradient_{int(fraction*100)}pct_relative_distance'] = float((dnew/direction_norm).cpu())
                             row[f'negative_gradient_{int(fraction*100)}pct_origin_distance_reduction'] = float((1-(dnew/direction_norm)).cpu())
@@ -215,7 +223,7 @@ def main():
         'b6_checkpoint':str(B6_PATH),'b6_checkpoint_sha256':hashlib.sha256(B6_PATH.read_bytes()).hexdigest(),
         'normalization_mean_sha256':hashlib.sha256((DATA/'Mean.npy').read_bytes()).hexdigest(),
         'normalization_std_sha256':hashlib.sha256((DATA/'Std.npy').read_bytes()).hexdigest(),
-        'objectives':['B6 fixed-posterior measurement NLL','P3 fixed-posterior measurement NLL','Eq51 total and height/pitch/velocity components'],
+        'objectives':['B6 fixed-posterior measurement NLL','P3 fixed-posterior expected measurement NLL','P3 exact state-marginalized measurement NLL at fixed baseline geometry','Eq51 total and height/pitch/velocity components'],
         'normalization':'all gradients are with respect to physical 67D motion features after exactly one denormalization; decode inputs/outputs use normalized AE space',
         'corruptions':CONDITIONS,'no_training':True,'test_partition_accessed':False,
         'limitations':['P3 q_mu geometry is a deterministic geometry representative, not a full posterior geometry integral.','B6 measurement NLL is evaluated under P3-derived geometry and posterior state marginals for matched geometry/path comparison, not B6-reinferred labels.','The path measures local alignment with a known rigid corruption direction; it is not a full generator objective or sampling intervention.','The P3 checkpoint inherits the documented source path-scoring bug ancestry.'],

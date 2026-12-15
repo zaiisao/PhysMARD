@@ -1,0 +1,19 @@
+{
+  "seed": 20261215,
+  "panel_count": 32,
+  "condition_names": [
+    "gt",
+    "root_drift_015mps"
+  ],
+  "posterior_paths": {
+    "buggy_source_64": "/disk3/jaehoon/physmard_scheme2_20261204/posterior_fit_512_128_seed20261204_pd/posterior_latest.pt",
+    "corrected_refit_64": "/disk4/jaehoon/physmard_posterior_bug_corrected_20261215/run_512_128_seed20261204/posterior_latest.pt",
+    "P3_inherited_buggy_init": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt"
+  },
+  "posterior_sha256": {
+    "buggy_source_64": "e6e379b6193cac89855473d17ec1e480eaf70cfad938cdd946151d5c15769473",
+    "corrected_refit_64": "5a89e15eec5a92676f051eef40cb16058412fd36bc247ddfc0382cb4c7fd4755",
+    "P3_inherited_buggy_init": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7"
+  },
+  "note": "Geometry posterior moments are encoded directly from observed ankle/toe trajectories. State marginals average four matched geometry draws. This compares posterior inference, not generator causal impact."
+}
