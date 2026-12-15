@@ -1,0 +1,103 @@
+{
+  "status": "complete",
+  "n_outputs": 320,
+  "n_source_motions": 32,
+  "n_conditions": 5,
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "feasible_by_output_constraints": 320,
+  "nonzero_alpha_count": 237,
+  "support_reduction_over_5pct_count": 216,
+  "nonimproving_support_count": 55,
+  "fixed_g_s": true,
+  "contact_reassignment": "none",
+  "metrics": {
+    "alpha": {
+      "mean": 0.568359375,
+      "median": 0.75,
+      "p05": 0.0,
+      "p95": 1.0
+    },
+    "support_speed_reduction_fraction": {
+      "mean": 0.2732377135943983,
+      "median": 0.13637489742957437,
+      "p05": -6.425285910937051e-05,
+      "p95": 0.8624737227609908
+    },
+    "support_speed_delta_mps": {
+      "mean": -0.09512367042100092,
+      "median": -0.055563611089884044,
+      "p05": -0.34692531861394793,
+      "p95": 4.2157449700960826e-05
+    },
+    "root_travel_before_m": {
+      "mean": 2.774438084824942,
+      "median": 2.725570321083069,
+      "p05": 0.12799656018614772,
+      "p95": 6.700490188598633
+    },
+    "root_travel_after_m": {
+      "mean": 2.7750080407597126,
+      "median": 2.730251669883728,
+      "p05": 0.12911539524793628,
+      "p95": 6.70073390007019
+    },
+    "swing_speed_before_mps": {
+      "mean": 1.0495859068214999,
+      "median": 0.8436973690986633,
+      "p05": 0.24962592422962188,
+      "p95": 2.3509714603424063
+    },
+    "swing_speed_after_mps": {
+      "mean": 1.0659008821157712,
+      "median": 0.854919821023941,
+      "p05": 0.2698854297399521,
+      "p95": 2.3544775366783144
+    },
+    "penetration_depth_before_m": {
+      "mean": 0.004876317173776353,
+      "median": 0.004211744298523966,
+      "p05": 0.001252211536767331,
+      "p95": 0.010114304076721677
+    },
+    "penetration_depth_after_m": {
+      "mean": 0.004863757782816653,
+      "median": 0.004212573427706392,
+      "p05": 0.001267868039604599,
+      "p95": 0.00993986337753507
+    },
+    "max_bone_change_m": {
+      "mean": 0.0054411957506090404,
+      "median": 0.005976781249046326,
+      "p05": 7.395595312118531e-05,
+      "p95": 0.009665051102638246
+    },
+    "correction_velocity_p95_mps": {
+      "mean": 0.11941328816090384,
+      "median": 0.09623359721153973,
+      "p05": 0.0010751647976576344,
+      "p95": 0.356764156743884
+    },
+    "correction_velocity_max_mps": {
+      "mean": 0.6592850824097696,
+      "median": 0.4981675446033478,
+      "p05": 0.0023766666068695485,
+      "p95": 1.7739445388317114
+    },
+    "clip_delta": {
+      "mean": -0.00010017557069659233,
+      "median": 4.088878631591797e-05,
+      "p05": -0.013271519541740417,
+      "p95": 0.013687556982040409
+    },
+    "matching_distance_delta": {
+      "mean": -0.003100065141916275,
+      "median": -0.0007224082946777344,
+      "p05": -0.15830872654914857,
+      "p95": 0.11989160776138308
+    }
+  },
+  "limits": "Per-motion CSV contains all metrics; bootstrap rows resample source motion IDs and average paired seeds within ID. Plan-specific summaries preserve matched output pairs. Feasibility includes alpha=0 no-op points; nonzero corrections are reported separately."
+}

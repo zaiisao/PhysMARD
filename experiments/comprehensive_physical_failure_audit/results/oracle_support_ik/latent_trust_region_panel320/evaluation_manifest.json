@@ -1,0 +1,19 @@
+{
+  "source_archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "corrected_world_joints": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/offline_oracle_support_20261216/latent_trust_region_panel320_world_joints.npz",
+  "corrected_world_joints_sha256": "fd783b1213b277ff68289a041645eaa85eaa907f562d20ebf034df01970260c9",
+  "corrected_world_joints_bytes": 10783978,
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "p0_checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "panel": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/private/experiments/recovery_closeout_20261203/dev_panel_256.json",
+  "archive_sha256": "37c8f2cbaaee41089ae3c85300d9fadc99de8872252f44e0ea40369ead5e709a",
+  "n_outputs": 320,
+  "n_unique_sources": 32,
+  "metrics": "support-point speed/acceleration, free-phase support speed, root travel, airborne swing speed, pose amplitude, support-point penetration and height, bone changes, exact existing CLIP/matching-distance evaluator",
+  "contact_handling": "fixed saved plan g,s; no re-inference or posthoc contact reclassification",
+  "base": "same frozen AE encode/decode of original generated_physical inputs used by the latent trust-region search",
+  "correction": "saved decoded outputs selected by root/noncontact <=5mm and max bone-length change <=10mm",
+  "bootstrap": "10,000 source-ID cluster resamples, pairing the two saved generation seeds and retaining plan strata"
+}
