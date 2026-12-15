@@ -1,0 +1,26 @@
+{
+  "args": {
+    "device": "cuda:0",
+    "out": "experiments/prediction_conditioned_distillation/results/exact_context_fit",
+    "steps": 100,
+    "lr": 1e-05,
+    "train": 4,
+    "holdout": 4,
+    "seed": 2026121621,
+    "weight": 0.291686683340165
+  },
+  "train_ids": [
+    "M002285",
+    "M_000230",
+    "008257",
+    "004928"
+  ],
+  "heldout_ids": [
+    "001002",
+    "M007627",
+    "M006181",
+    "M004974"
+  ],
+  "restored": true,
+  "limitations": "small fixed context diagnostic, exact fit is not generalization; source selection conditional on feasible first replica; val unfiltered; native mixture optimum assumes plain MSE; fixed contact plan; no test split"
+}

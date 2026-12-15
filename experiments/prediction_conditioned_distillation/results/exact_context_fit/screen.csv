@@ -1,0 +1,9 @@
+id,split,accepted,first_alpha,replicas
+M002285,train,1,1.0,4
+M_000230,train,1,1.0,4
+008257,train,1,1.0,4
+004928,train,1,1.0,4
+001002,val,1,1.0,4
+M007627,val,1,1.0,4
+M006181,val,1,1.0,4
+M004974,val,1,1.0,4
