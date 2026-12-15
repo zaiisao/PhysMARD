@@ -7,7 +7,7 @@ import numpy as np
 METRICS=('fixed_stick_speed_mps','fixed_contact_height_abs_m','fixed_air_height_m','fixed_air_speed_mps',
  'interval_left_ball_speed_mps','interval_left_clearance_m','root_path_m','root_vertical_range_m','pose_rms_m',
  'pose_temporal_rms_m','near_floor_speed_mps','near_floor_fraction','joint_penetration_gt1mm',
- 'joint_penetration_max_m','airborne_fraction','clip_alignment','matching_distance')
+ 'joint_penetration_max_m','airborne_fraction','clip_alignment','matching_distance','root_velocity_energy','relative_foot_velocity_energy','world_foot_velocity_energy','root_relative_velocity_cross_term','root_relative_velocity_cosine','root_foot_cancellation_efficiency','fixed_sticking_transitions')
 
 def rows_read(p):
  with open(p,newline='') as f: rr=list(csv.DictReader(f))

@@ -2,7 +2,7 @@
 
 ## Status
 
-Bounded implementation preflight passed on `cuda:0` (NVIDIA RTX A6000). Arms B and C each completed +1000 updates on separate NVIDIA RTX A6000 devices. B took 354 seconds and C took 585 seconds. The +100 raw/EMA screen is running on GPU 3, while +1000 screening is running on GPUs 0 and 2. No generation conclusion is available yet.
+Bounded implementation preflight passed on `cuda:0` (NVIDIA RTX A6000). Arms B and C each completed +1000 updates on separate NVIDIA RTX A6000 devices. B took 354 seconds and C took 585 seconds. The +300 raw/EMA screen is complete. The +100 raw/EMA screen is running on GPU 3, while text-prior screening is running in parallel across GPUs 0, 1, and 2. GPU 1 is shared with an existing workload. No training process remains active.
 
 ## Matched native control
 
@@ -43,7 +43,9 @@ EMA CLIP differences from A were unresolved for B (+0.015, CI [−0.009, +0.040]
 
 On the separate 32-motion held-out fixed-draw denoising screen, correct contact paths beat shifted and contact-disabled inputs in high-noise all-mask contexts for A, B, and C. B/C did not increase this advantage. In ordinary partial-mask contexts, correct-plan MSE was slightly worse than A for both B and C, raw and EMA. High-noise all-mask B/C versus A differences included zero. The machine-readable paired results are in `heldout_reconstruction_summary.json`.
 
-The observed generation reductions are not a basis to continue training. They are associated with lower root travel, swing speed, airborne occupancy, and temporal pose variation. The +300 generation checkpoint screen and text-prior check remain in progress for campaign completeness. No +3000 continuation is planned unless later evaluations overturn this clear movement-suppression pattern.
+A component decomposition computed from the saved generated trajectories also shows lower movement energy throughout, rather than stronger root–foot cancellation. For EMA natural-plan outputs, mean root-velocity energy was 0.302 for A, 0.133 for B, and 0.086 for C. Relative-foot energy was 0.970, 0.492, and 0.362, respectively, while world-foot energy was 1.151, 0.564, and 0.400. Cancellation efficiency was 0.175 for A, 0.144 for B, and 0.156 for C. Relative to A, the B cancellation-efficiency change was −0.031 [−0.077, +0.002], and C was −0.018 [−0.104, +0.070]. These intervals do not support improved cancellation. Component energies and the error identity are included per motion in the CSVs.
+
+The observed generation reductions are not a basis to continue training. They are associated with lower root travel, swing speed, airborne occupancy, and temporal pose variation. The +300 screen independently shows the same suppression pattern. EMA fixed sticking speed changed by B−A = −0.064 m/s [−0.120, −0.024] and C−A = −0.104 [−0.150, −0.065], while root travel changed by −0.320 m [−0.590, −0.119] and −0.441 m [−0.688, −0.225]. Cancellation-efficiency changes were small and unresolved for B (+0.010, [−0.003, +0.024]) and C (+0.009, [−0.006, +0.024]). Thus the intermediate checkpoint also reduces movement without a demonstrated coordination gain. The text-prior check remains in progress for campaign completeness. No +3000 continuation is planned unless later evaluations overturn this clear movement-suppression pattern.
 
 
 ## Training plots and checkpoint provenance
