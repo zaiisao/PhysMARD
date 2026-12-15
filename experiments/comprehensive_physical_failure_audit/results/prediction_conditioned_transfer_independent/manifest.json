@@ -1,0 +1,61 @@
+{
+  "args": {
+    "device": "cuda:0",
+    "seed": 20261219,
+    "train": 8,
+    "holdout": 8,
+    "steps": 8,
+    "radius": 0.1,
+    "cfg": 4.5,
+    "passes": [
+      0,
+      8
+    ],
+    "times": [
+      24
+    ],
+    "individual": 3,
+    "out": "/home/sogang/.codex/worktrees/prediction-conditioned-transfer/MARDM/experiments/comprehensive_physical_failure_audit/results/prediction_conditioned_transfer_independent"
+  },
+  "p0": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "train_indices": [
+    3,
+    122,
+    62,
+    103,
+    141,
+    83,
+    22,
+    41
+  ],
+  "heldout_indices": [
+    82,
+    121,
+    140,
+    80,
+    42,
+    101,
+    142,
+    43
+  ],
+  "category_by_archive_index": {
+    "3": "dancing",
+    "122": "jumping",
+    "62": "running",
+    "103": "walking",
+    "141": "deliberate_foot_lift",
+    "83": "other",
+    "22": "stationary",
+    "41": "dancing",
+    "82": "deliberate_foot_lift",
+    "121": "other",
+    "140": "stationary",
+    "80": "dancing",
+    "42": "jumping",
+    "101": "running",
+    "142": "walking",
+    "43": "deliberate_foot_lift"
+  },
+  "interpretation": "deterministic fixed-input fits; q_archive is forward-noised generated archive, not true training distribution; native/forward states share native outer context and CFG; all fits restored; no checkpoint writes"
+}
