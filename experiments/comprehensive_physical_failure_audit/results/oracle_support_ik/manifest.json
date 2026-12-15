@@ -1,0 +1,12 @@
+{
+  "source_archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "source_archive_sha256": "37c8f2cbaaee41089ae3c85300d9fadc99de8872252f44e0ea40369ead5e709a",
+  "selected": 40,
+  "sampling": "up to per-plan deterministic random subset",
+  "seed": 20261216,
+  "fps": 20,
+  "device": "CPU NumPy/float64 analytical IK",
+  "state_support_mapping": "repository: 1/3->pad(1), 5->toe tip(2); only persistent sticking pairs corrected",
+  "constraints": "root/hip fixed; non-leg and contralateral joints fixed; ankle-to-toe segment translated rigidly; knee solved preserving original hip-knee and knee-ankle lengths; unreachable cases backtracked up to 10 halvings",
+  "limitation": "oracle uses saved plan-derived g,s. No posterior reassignment, decoder, AE, denoiser or sampler involved."
+}

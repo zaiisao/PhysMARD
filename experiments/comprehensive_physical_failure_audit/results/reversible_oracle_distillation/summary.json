@@ -1,0 +1,200 @@
+{
+  "status": "complete",
+  "device": "NVIDIA RTX A6000",
+  "p0_checkpoint": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "p0_step": 5000,
+  "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "initializer_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "posterior_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "source_archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "source_archive_sha256": "37c8f2cbaaee41089ae3c85300d9fadc99de8872252f44e0ea40369ead5e709a",
+  "calibration": [
+    {
+      "archive_index": 38,
+      "motion_id": "001637",
+      "seed": 2026121501,
+      "plan": "air",
+      "alpha": 1.0,
+      "teacher_support_speed": 0.2738309697000375,
+      "teacher_noncontact_rmse": 0.0020061214454472065,
+      "teacher_root_rmse": 0.0020337908063083887,
+      "teacher_max_bone_change": 0.007861912250518799
+    },
+    {
+      "archive_index": 298,
+      "motion_id": "008511",
+      "seed": 2026121502,
+      "plan": "air",
+      "alpha": 0.375,
+      "teacher_support_speed": 1.1782592522473563,
+      "teacher_noncontact_rmse": 0.0013174645137041807,
+      "teacher_root_rmse": 0.0007955934852361679,
+      "teacher_max_bone_change": 0.007762432098388672
+    },
+    {
+      "archive_index": 202,
+      "motion_id": "014030",
+      "seed": 2026121502,
+      "plan": "natural",
+      "alpha": 0.375,
+      "teacher_support_speed": 0.2047865729866069,
+      "teacher_noncontact_rmse": 0.0008822649251669645,
+      "teacher_root_rmse": 0.0007323733298107982,
+      "teacher_max_bone_change": 0.009514391422271729
+    },
+    {
+      "archive_index": 266,
+      "motion_id": "M007189",
+      "seed": 2026121502,
+      "plan": "shifted",
+      "alpha": 0.125,
+      "teacher_support_speed": 0.33240402196578933,
+      "teacher_noncontact_rmse": 0.0006282407557591796,
+      "teacher_root_rmse": 0.0006242578965611756,
+      "teacher_max_bone_change": 0.005691796541213989
+    }
+  ],
+  "heldout": [
+    {
+      "archive_index": 45,
+      "motion_id": "M007635",
+      "seed": 2026121501,
+      "plan": "shifted",
+      "alpha": 0.25,
+      "teacher_support_speed": 1.5265882481451911,
+      "teacher_noncontact_rmse": 0.0016951706493273377,
+      "teacher_root_rmse": 0.0015711091691628098,
+      "teacher_max_bone_change": 0.009772628545761108
+    },
+    {
+      "archive_index": 312,
+      "motion_id": "M012267",
+      "seed": 2026121502,
+      "plan": "slide",
+      "alpha": 0.875,
+      "teacher_support_speed": 0.16076905885282125,
+      "teacher_noncontact_rmse": 0.002573130652308464,
+      "teacher_root_rmse": 0.00253334641456604,
+      "teacher_max_bone_change": 0.009546339511871338
+    },
+    {
+      "archive_index": 189,
+      "motion_id": "M014432",
+      "seed": 2026121502,
+      "plan": "stick",
+      "alpha": 0.0,
+      "teacher_support_speed": 0.5848030450790578,
+      "teacher_noncontact_rmse": 0.0,
+      "teacher_root_rmse": 0.0,
+      "teacher_max_bone_change": 0.0
+    },
+    {
+      "archive_index": 88,
+      "motion_id": "010182",
+      "seed": 2026121501,
+      "plan": "stick",
+      "alpha": 1.0,
+      "teacher_support_speed": 0.0907081308363493,
+      "teacher_noncontact_rmse": 0.0011301581980660558,
+      "teacher_root_rmse": 0.0012597439344972372,
+      "teacher_max_bone_change": 0.0067217350006103516
+    }
+  ],
+  "losses": {
+    "native": 0.07716234773397446,
+    "teacher_aux": 0.07600446045398712
+  },
+  "gradient": {
+    "native_norm": 0.06879307329654694,
+    "aux_norm": 0.06847036629915237,
+    "unweighted_ratio": 0.9953089952468872,
+    "coefficient": 0.05023565449904607,
+    "weighted_ratio": 0.05000000074505806
+  },
+  "updates": {
+    "native_delta_norm": 0.09786932915449142,
+    "combined_delta_norm": 0.09963860362768173,
+    "incremental_candidate_norm": 0.0025074933655560017,
+    "incremental_to_native_ratio": 0.025620829313993454,
+    "incremental_cosine_native_grad": -0.1220177412033081
+  },
+  "heldout_metrics": {
+    "before": {
+      "loss": 0.06952699273824692,
+      "teacher_latent_mse": 0.07658345997333527,
+      "clean_latent_mse": 0.07542440295219421,
+      "fixed_intent_support_speed_mps": 0.42250425425336646,
+      "per_motion_teacher_mse": [
+        0.1432776153087616,
+        0.046419065445661545,
+        0.04943959042429924,
+        0.06719754636287689
+      ],
+      "per_motion_support_speed": [
+        0.7302932403322507,
+        0.2347324579287204,
+        0.47734367502204333,
+        0.24764764373045123
+      ]
+    },
+    "native_update": {
+      "loss": 0.06931649148464203,
+      "teacher_latent_mse": 0.07643947005271912,
+      "clean_latent_mse": 0.07528054714202881,
+      "fixed_intent_support_speed_mps": 0.42396508900881325,
+      "per_motion_teacher_mse": [
+        0.1426754891872406,
+        0.046494051814079285,
+        0.0494069866836071,
+        0.06718135625123978
+      ],
+      "per_motion_support_speed": [
+        0.7337920847234776,
+        0.23447892370987677,
+        0.47840678278937127,
+        0.2491825648125275
+      ]
+    },
+    "candidate_update": {
+      "loss": 0.06931130588054657,
+      "teacher_latent_mse": 0.07643594592809677,
+      "clean_latent_mse": 0.07527706027030945,
+      "fixed_intent_support_speed_mps": 0.42396604975470437,
+      "per_motion_teacher_mse": [
+        0.142660990357399,
+        0.04649496451020241,
+        0.049405425786972046,
+        0.06718239933252335
+      ],
+      "per_motion_support_speed": [
+        0.7337747094862896,
+        0.23445995065540337,
+        0.47842047283155487,
+        0.2492090660455697
+      ]
+    }
+  },
+  "generation": {
+    "mar": 18,
+    "cfg": 4.5,
+    "seeds": [
+      2026121791
+    ],
+    "native_support_speed": [
+      2.066620699008778,
+      0.1517563361032934,
+      0.6256288650643003,
+      0.6676209178792143
+    ],
+    "candidate_support_speed": [
+      2.06770563437487,
+      0.15155945040374186,
+      0.6291188425246899,
+      0.6690372553096604
+    ]
+  },
+  "restoration_verified": true,
+  "optimizer_state_restored": true,
+  "interpretation": "Single reversible update on generated-motion calibration examples, evaluated on disjoint motion IDs and two matched MAR=18 outputs. The model uses raw P0 trainable parameters over the saved EMA backbone; generated calibration inputs originate from P0 EMA outputs. No persistent training/checkpoint write. Truncated to one parameter update; no claim of generalization beyond this small screen."
+}

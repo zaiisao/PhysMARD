@@ -1,0 +1,13 @@
+{
+  "source_archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "line_search": "9 equally spaced alpha values from baseline latent to encoded smooth support teacher",
+  "constraints": {
+    "root_and_noncontact_rmse_max_m": 0.005,
+    "max_per_link_bone_length_delta_m": 0.01
+  },
+  "teacher": "smooth fixed-intent QP rho=20; g,s fixed",
+  "n_samples": 10,
+  "limitations": "discrete trust-region screen; no denoiser update or sampler test. A feasible output-space interpolation is only a prerequisite for downstream transfer."
+}

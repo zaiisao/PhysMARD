@@ -1,0 +1,8 @@
+{
+  "panel_count": 31,
+  "seed": 20261218,
+  "source": "HumanML3D validation; one fixed P3 draw inferred from recorded GT and reused for GT, AE, and local-slip versions",
+  "ae": "frozen latest AE",
+  "p3": "frozen saved P3 with known ancestry caveat",
+  "scope": "direct support-point IK oracle only; no learned model or optimizer"
+}

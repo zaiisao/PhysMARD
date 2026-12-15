@@ -1,0 +1,56 @@
+{
+  "n_rows": 10,
+  "n_source_clusters": 8,
+  "statistics": [
+    {
+      "metric": "alpha",
+      "n_source_clusters": 8,
+      "mean": 0.5390625,
+      "ci95_low": 0.28125,
+      "ci95_high": 0.8046875
+    },
+    {
+      "metric": "support_speed_before_mps",
+      "n_source_clusters": 8,
+      "mean": 0.5855819430195293,
+      "ci95_low": 0.3374707379395711,
+      "ci95_high": 0.9154538288218467
+    },
+    {
+      "metric": "support_speed_after_mps",
+      "n_source_clusters": 8,
+      "mean": 0.4812888462514524,
+      "ci95_low": 0.22945292288356772,
+      "ci95_high": 0.8175101974476354
+    },
+    {
+      "metric": "support_speed_reduction_fraction",
+      "n_source_clusters": 8,
+      "mean": 0.22342168702592524,
+      "ci95_low": 0.08256847566798253,
+      "ci95_high": 0.4245737964810501
+    },
+    {
+      "metric": "root_rmse_m",
+      "n_source_clusters": 8,
+      "mean": 0.0011924892824026756,
+      "ci95_low": 0.000683460003529035,
+      "ci95_high": 0.001688807096797973
+    },
+    {
+      "metric": "noncontact_rmse_m",
+      "n_source_clusters": 8,
+      "mean": 0.0012629005941562355,
+      "ci95_low": 0.0007576401239930419,
+      "ci95_high": 0.001785856089554727
+    },
+    {
+      "metric": "max_bone_change_m",
+      "n_source_clusters": 8,
+      "mean": 0.00719497911632061,
+      "ci95_low": 0.004847946483641863,
+      "ci95_high": 0.00896727666258812
+    }
+  ],
+  "seed": 20261217
+}

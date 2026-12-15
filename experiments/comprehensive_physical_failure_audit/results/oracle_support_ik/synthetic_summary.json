@@ -1,0 +1,12 @@
+{
+  "source_archive": "experiments/comprehensive_physical_failure_audit/results/synthetic_support_pivots/synthetic_motions.npz",
+  "cases": 5,
+  "valid_pivot_support_speed_max": 9.96930681173243e-08,
+  "valid_projection_max_coordinate_change_m": 6.830308581423639e-06,
+  "mean_corrupted_support_speed_mps": 0.008015142877105407,
+  "mean_repaired_support_speed_mps": 2.8636705000252057e-17,
+  "max_bone_length_change_m": 2.220446049250313e-16,
+  "max_root_change_m": 0.0,
+  "max_unrelated_joint_change_m": 5.551115123125783e-17,
+  "interpretation": "known-geometry/state synthetic controls; existing fixtures include flat stance, heel lift, forefoot pivot, toe pivot, and toe transition push-off. Artificial local drift is reversible in the fixture. This is a coordinate-space oracle, not a model intervention."
+}

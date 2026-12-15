@@ -1,0 +1,14 @@
+{
+  "rho": 200.0,
+  "n_samples": 40,
+  "unique_source_motions": 23,
+  "mean_support_speed_before": 0.5669791413700392,
+  "mean_support_speed_after": 0.36277774949531916,
+  "mean_reduction_fraction": 0.4371897805732575,
+  "p95_correction_velocity": 1.41390497142193,
+  "max_correction_velocity": 7.348172848318618,
+  "max_bone_change": 5.244902012702113e-09,
+  "max_root_change": 0.0,
+  "max_unrelated_change": 0.0,
+  "note": "sparse equality constraints hold fixed support velocity on persistent same-landmark sticking transitions; free phases only carry a smooth offset selected by quadratic minimum-change criterion."
+}

@@ -1,0 +1,20 @@
+{
+  "rows": 40,
+  "unique_motion_ids": 23,
+  "source_seed_pairs": 34,
+  "plans": [
+    "air",
+    "natural",
+    "shifted",
+    "slide",
+    "stick"
+  ],
+  "all_source_clusters": 23,
+  "mean_speed_before": 0.5669791413700392,
+  "mean_speed_after": 0.24021440208801037,
+  "mean_relative_reduction": 0.6515728836422504,
+  "max_root_change": 0.0,
+  "max_unrelated_joint_change": 0.0,
+  "max_bone_length_change": 3.8857805861880484e-16,
+  "any_unreachable_after_backtracking": false
+}

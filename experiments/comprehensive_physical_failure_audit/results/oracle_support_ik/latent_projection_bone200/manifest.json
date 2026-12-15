@@ -1,0 +1,16 @@
+{
+  "source_archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "ae_checkpoint": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "selected": 10,
+  "steps_per_variant": 100,
+  "learning_rate": 0.003,
+  "bone_weight": 200.0,
+  "variants": [
+    "from_base",
+    "from_encoded_teacher"
+  ],
+  "objective": "frozen AE latent fit to direct support-IK teacher; leg feature MSE + 5x non-leg preservation + configurable bone-length preservation + .01 latent trust to each starting z",
+  "contact_state_geometry": "saved generated archive g,s are held fixed; only persistent sticking transitions with same support index are evaluated",
+  "limitation": "short per-sample latent optimization, no denoiser update or sampling; candidate weights are diagnostic Pareto settings, not optimized."
+}
