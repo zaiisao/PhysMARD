@@ -1,0 +1,30 @@
+{
+  "updates": 1000,
+  "elapsed_seconds": 585.2431042194366,
+  "weighted_ratio": {
+    "mean": 0.08859751298400394,
+    "median": 0.1,
+    "p95": 0.10000000000000002,
+    "max": 0.10000000000000003,
+    "fraction_over_0_1": 0.0
+  },
+  "alpha": {
+    "median": 0.0003254204321776804,
+    "p95": 0.0009350101593478142
+  },
+  "native_gradient_norm": {
+    "median": 0.024656523019075394,
+    "p95": 0.07921448759734627
+  },
+  "physical_gradient_norm": {
+    "median": 6.988142490386963,
+    "p95": 37.367340850830075
+  },
+  "incremental_adamw_update_norm_at_100_step_checks": {
+    "count": 10,
+    "mean": 0.0005667491830536164,
+    "median": 0.0005568601482082158
+  },
+  "first_batch_sha256": "6ff24c98a8364961242e32a7b93e399c2437e370c557a96a05ee4d6986571d98",
+  "last_batch_sha256": "782185ba2abc71a059e6c9bdbffcf559477ae5f2c89df2261db7cd47e961b0e9"
+}

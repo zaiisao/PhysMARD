@@ -14,7 +14,11 @@
   },
   "physical_likelihood": {
     "implementation": "models/PhysMARD.py::contact_sticking_residual and physics_nll",
-    "components": ["state-dependent support height", "state-dependent pitch", "transition-dependent horizontal velocity"],
+    "components": [
+      "state-dependent support height",
+      "state-dependent pitch",
+      "transition-dependent horizontal velocity"
+    ],
     "contact_geometry": "Frozen P3 geometry and original state-dependent support landmarks",
     "state_semantics": "Existing seven-state posterior paths, same-state transitions 1/3/5 sticking, existing sliding/free classification",
     "reduction": "Per-sequence sum of standardized Eq. 51 residual terms, then batch mean, multiplied by original c_pidm=0.0003890523122530724",
@@ -30,14 +34,39 @@
     "note": "Optimization control, not a change to the physical likelihood"
   },
   "training": {
-    "device_plan": {"B": "cuda:0", "C": "cuda:2"},
+    "device_plan": {
+      "B": "cuda:0",
+      "C": "cuda:2"
+    },
     "batch_size": 4,
     "optimizer": "P0 inherited AdamW states and grouped learning rates, betas=(0.9,0.99), weight_decay=1e-5",
-    "EMA": {"contact_conditioner": 0.99, "conditioning_head": 0.999},
-    "milestones_additional_updates": [100, 300, 1000],
+    "EMA": {
+      "contact_conditioner": 0.99,
+      "conditioning_head": 0.999
+    },
+    "milestones_additional_updates": [
+      100,
+      300,
+      1000
+    ],
     "seed": 2026121601,
     "data": "HumanML3D train.txt; same P0 order/cursor and matched per-update native RNG stream",
-    "output_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215"
+    "output_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215",
+    "status": {
+      "A": "reused matching native control through +1000",
+      "B": "complete through +1000",
+      "C": "complete through +1000"
+    },
+    "checkpoint_sha256": {
+      "A_plus1000": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8",
+      "B_plus1000": "7f0c3931e21980b7f6c39bbd0ba8531a7aaef167983158a8e8114907403436db",
+      "C_plus1000": "0b64d79e696ff62ba7d96598660c29f6ed0cb605116ad9cafe0c5766e96e7a3c"
+    },
+    "elapsed_seconds": {
+      "B_plus1000": 354,
+      "C_plus1000": 585,
+      "C_over_B_fractional_overhead": 0.653
+    }
   },
   "preflight": {
     "status": "passed",

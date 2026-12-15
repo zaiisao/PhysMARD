@@ -2,7 +2,7 @@
 
 ## Status
 
-Bounded implementation preflight passed on `cuda:0` (NVIDIA RTX A6000). Arm B completed +1000 updates in 354 seconds on an NVIDIA RTX A6000. Arm C continues on a separate NVIDIA RTX A6000. The +100 raw/EMA matched generation screen is running on GPU 3. No generation conclusion is available yet.
+Bounded implementation preflight passed on `cuda:0` (NVIDIA RTX A6000). Arms B and C each completed +1000 updates on separate NVIDIA RTX A6000 devices. B took 354 seconds and C took 585 seconds. The +100 raw/EMA screen is running on GPU 3, while +1000 screening is running on GPUs 0 and 2. No generation conclusion is available yet.
 
 ## Matched native control
 
@@ -26,3 +26,8 @@ Training curves, generation comparisons, and final conclusions will be appended 
 ## B training through +1000
 
 The complete per-update record is `training_B.jsonl`; its compact aggregate is `training_B_summary.json`. The median, 95th percentile, and maximum weighted auxiliary/native gradient ratios were 0.10, 0.10, and 0.10. No batch exceeded 0.10. Median raw physical and native gradient norms were 99.20 and 0.0247, illustrating why per-update scaling was needed. Ten actual inherited-AdamW comparisons produced a median incremental update norm of 8.20e-4. The first-batch SHA matches the saved native A run (`6ff24c98…`), and the final-batch SHA also matches (`782185ba…`). The B+1000 raw/EMA checkpoint remains at the external output path in `CONFIG.json`, with SHA-256 `7f0c3931e21980b7f6c39bbd0ba8531a7aaef167983158a8e8114907403436db`.
+
+
+## C training through +1000
+
+The complete per-update record is `training_C.jsonl`; its aggregate is `training_C_summary.json`. The weighted physical/native gradient ratio had median 0.10, maximum 0.10, and no violations. Median unweighted physical and native gradient norms were 6.99 and 0.0247. Ten inherited-AdamW comparisons had median incremental displacement norm 5.57e-4. C used 65% more wall-clock time than B at equal update count (585 s versus 354 s). The full sequence of batch hashes matches B exactly, confirming paired data ordering. The C+1000 checkpoint is stored at the output root in `CONFIG.json`, SHA-256 `0b64d79e696ff62ba7d96598660c29f6ed0cb605116ad9cafe0c5766e96e7a3c`.
