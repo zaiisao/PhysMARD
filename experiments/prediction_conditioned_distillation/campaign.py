@@ -56,14 +56,15 @@ def model_state(p0,init):
  if inc.unexpected_keys:raise RuntimeError(f'P0 contact state mismatch {inc.unexpected_keys[:4]}')
  return m
 def make_details(model,z,caps,tokens,g,s):
- return MARDM.forward_loss(model,z.permute(0,2,1),caps,tokens,return_details=True,geometry=g,contact_states=s,
+ # MARDM.forward_loss accepts AE layout [B, latent_channels, tokens].
+ return MARDM.forward_loss(model,z,caps,tokens,return_details=True,geometry=g,contact_states=s,
      conditioning_demanding_probability=.25)
 @torch.no_grad()
 def corrected_target(details,z,mask,states,geometry,ae,lengths,mean,std):
  base=unpack_prediction(details,z).detach();coherent=torch.where(mask.unsqueeze(-1),base,z)
  corrected=[];infos=[]
  for i in range(z.shape[0]):
-  q,info=project(ae,coherent[i:i+1],mask[i],states[i],geometry[i].detach().cpu().numpy(),int(lengths[i]),mean,std)
+  q,info=project(ae,coherent[i:i+1],mask[i],states[i].detach().cpu().numpy(),geometry[i].detach().cpu().numpy(),int(lengths[i]),mean,std)
   corrected.append(q[0].detach());infos.append(info)
  target=torch.stack(corrected);delta=(target-base)[mask]
  n=int(details['num_selected'])
@@ -82,24 +83,24 @@ def make_records(items,caps,lens,ids,teacher,ae,p3,mean,std,device,seed):
  with torch.no_grad():z=ae.encode(x);cond=teacher.encode_text(caps);g,s=p3.sample(x,lens,cond,mean,std)
  rng=capture_rng(device);teacher.train()
  with torch.no_grad():d=make_details(teacher,z,caps,tokens,g,s)
- base=unpack_prediction(d,z).detach();mask=d['sequence_mask'];coherent=torch.where(mask.unsqueeze(-1),base,z)
+ z_bld=z.permute(0,2,1);base=unpack_prediction(d,z_bld).detach();mask=d['sequence_mask'];coherent=torch.where(mask.unsqueeze(-1),base,z_bld)
  cor=[];infos=[]
  with torch.no_grad():
   for i in range(len(x)):
-   q,info=project(ae,coherent[i:i+1],mask[i],s[i],g[i].cpu().numpy(),int(lens[i]),mean,std);cor.append(q[0]);infos.append(info)
+   q,info=project(ae,coherent[i:i+1],mask[i],s[i].detach().cpu().numpy(),g[i].cpu().numpy(),int(lens[i]),mean,std);cor.append(q[0]);infos.append(info)
  return dict(items=x.detach().cpu(),captions=list(caps),lengths=lens.detach().cpu(),ids=list(ids),z=z.detach().cpu(),geometry=g.detach().cpu(),states=s.detach().cpu(),mask=mask.detach().cpu(),base=base.detach().cpu(),target=torch.stack(cor).detach().cpu(),rng=rng,infos=infos)
 def grad_norm(gs,ps):return math.sqrt(sum(float((torch.zeros_like(p) if g is None else g).detach().float().square().sum().cpu()) for p,g in zip(ps,gs)))
 def evaluate(model,records,ae,mean,std,device,label):
  saved=capture_rng(device);oldmode=model.training;model.train()
  z=records['z'].to(device);g=records['geometry'].to(device);s=records['states'].to(device);lens=records['lengths'].to(device);mask=records['mask'].to(device)
  restore_rng(records['rng'],device)
- d=make_details(model,z,records['captions'],lens//4,g,s);pred=unpack_prediction(d,z).detach()
+ z_bld=z.permute(0,2,1);d=make_details(model,z,records['captions'],lens//4,g,s);pred=unpack_prediction(d,z_bld).detach()
  rows=[]
  with torch.no_grad():
   for i in range(len(records['ids'])):
    mm=mask[i];base=records['base'][i].to(device);target=records['target'][i].to(device);delta=(target-base)[mm];actual=(pred[i]-base)[mm]
    den=float(delta.square().sum());rec=float(1-(delta-actual).square().sum()/den) if den>1e-12 else float('nan')
-   full=torch.where(mm[:,None],pred[i],z[i]);dec=ae.decode(full[None].permute(0,2,1)).float()
+   full=torch.where(mm[:,None],pred[i],z_bld[i]);dec=ae.decode(full[None].permute(0,2,1)).float()
    if dec.shape[-1]!=67 and dec.shape[1]==67:dec=dec.transpose(1,2)
    world=recover_from_ric(dec*std[None,None]+mean[None,None],22)[0].cpu().numpy()
    bdec=ae.decode(base[None].permute(0,2,1)).float()
@@ -153,7 +154,7 @@ def main():
   if a.arm!='C':raise ValueError('calibration is for C')
   ids=order[:a.batch_size];batch=default_collate([trainset[i] for i in ids]);caps,motion,lens=batch;motion=torch.tensor(motion,device=dev,dtype=torch.float32);lens=torch.tensor(lens,device=dev,dtype=torch.long)
   with torch.no_grad():z=ae.encode(motion);cond=model.encode_text(caps);g,s=p3.sample(motion,lens,cond,mn,sd)
-  td,stu,_,_=make_teacher_student(teacher,model,z.permute(0,2,1),caps,lens//4,g,s,dev);at,infos,_,_=corrected_target(td,z.permute(0,2,1),td['sequence_mask'],s,g,ae,lens,mn,sd);aux=(stu['predicted_tokens']-at).square().mean();native=stu['loss']
+  td,stu,_,_=make_teacher_student(teacher,model,z,caps,lens//4,g,s,dev);at,infos,_,_=corrected_target(td,z.permute(0,2,1),td['sequence_mask'],s,g,ae,lens,mn,sd);aux=(stu['predicted_tokens']-at).square().mean();native=stu['loss']
   ng=torch.autograd.grad(native,params,retain_graph=True,allow_unused=True);ag=torch.autograd.grad(aux,params,retain_graph=True,allow_unused=True);nnorm=grad_norm(ng,params);anorm=grad_norm(ag,params);weight=min(1.,.05*nnorm/max(anorm,1e-12))
   res=dict(native_loss=scalar(native),corrected_distill_mse=scalar(aux),native_grad_norm=nnorm,aux_grad_norm=anorm,aux_to_native_ratio=anorm/max(nnorm,1e-12),distill_weight=weight,weighted_ratio=weight*anorm/max(nnorm,1e-12),feasible=sum(int(i.get('alpha',0)>0) for i in infos),no_op=sum(int(i.get('alpha',0)<=0) for i in infos),ids=[str(trainset.name_list[i]) for i in ids],teacher_student_initial_max_abs=float((td['predicted_tokens']-stu['predicted_tokens']).abs().max().detach()))
   (out/'calibration.json').write_text(json.dumps(res,indent=2)+'\n');print(json.dumps(res,indent=2));return
@@ -164,12 +165,12 @@ def main():
   ids=order[cursor:cursor+a.batch_size];cursor+=len(ids);batch=default_collate([trainset[i] for i in ids]);caps,motion,lens=batch;motion=torch.tensor(motion,device=dev,dtype=torch.float32);lens=torch.tensor(lens,device=dev,dtype=torch.long);tok=lens//4
   with torch.no_grad():z=ae.encode(motion);cond=model.encode_text(caps);g,s=p3.sample(motion,lens,cond,mn,sd)
   if a.arm in ('B','C'):
-   td,stu,_,_=make_teacher_student(teacher,model,z.permute(0,2,1),caps,tok,g,s,dev)
+   td,stu,_,_=make_teacher_student(teacher,model,z,caps,tok,g,s,dev)
    if a.arm=='C':target,infos,_,_=corrected_target(td,z.permute(0,2,1),td['sequence_mask'],s,g,ae,lens,mn,sd);feasible=sum(int(q.get('alpha',0)>0) for q in infos);noops=len(infos)-feasible
    else:target=td['predicted_tokens'].detach();feasible=0;noops=0
    native=stu['loss'];aux=(stu['predicted_tokens']-target).square().mean();loss=native+a.distill_weight*aux
   else:
-   stu=make_details(model,z.permute(0,2,1),caps,tok,g,s);native=stu['loss'];aux=native.detach()*0;loss=native;feasible=noops=0
+   stu=make_details(model,z,caps,tok,g,s);native=stu['loss'];aux=native.detach()*0;loss=native;feasible=noops=0
   opt.zero_grad(set_to_none=True);loss.backward();grad=torch.nn.utils.clip_grad_norm_(params,float('inf'))
   if not torch.isfinite(loss) or not torch.isfinite(grad):raise FloatingPointError(f'nonfinite at update {step}')
   lr=1e-5*min(1.,step/50.)
