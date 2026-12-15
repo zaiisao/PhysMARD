@@ -1,0 +1,120 @@
+{
+  "status": "complete",
+  "args": {
+    "repo": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
+    "device": "cuda:0",
+    "output": null,
+    "models": [
+      "P0",
+      "A",
+      "B",
+      "C"
+    ],
+    "variants": [
+      "raw",
+      "ema"
+    ],
+    "matrix_motions": 12,
+    "draws": 2,
+    "cal_batches": 2,
+    "cal_size": 4,
+    "holdout_size": 4,
+    "budget": 0.1,
+    "K": 3,
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": 2026121701,
+    "bootstrap": 2000,
+    "skip_reversible": false,
+    "skip_mar": false
+  },
+  "device": "NVIDIA RTX A6000",
+  "checkpoints": {
+    "P0": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+      "size_bytes": 220342700,
+      "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+    },
+    "A": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus1000.pt",
+      "size_bytes": 219619118,
+      "sha256": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8"
+    },
+    "B": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/B/checkpoint_plus1000.pt",
+      "size_bytes": 219752558,
+      "sha256": "7f0c3931e21980b7f6c39bbd0ba8531a7aaef167983158a8e8114907403436db"
+    },
+    "C": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/C/checkpoint_plus1000.pt",
+      "size_bytes": 219744622,
+      "sha256": "0b64d79e696ff62ba7d96598660c29f6ed0cb605116ad9cafe0c5766e96e7a3c"
+    }
+  },
+  "trainable_names": [
+    "MARTransformer.0.contact_cross_attn.norm.weight",
+    "MARTransformer.0.contact_cross_attn.norm.bias",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+    "MARTransformer.0.contact_cross_attn.output.weight",
+    "MARTransformer.0.contact_cross_attn.output.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_position_side.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias",
+    "contact_adapter.ordered_state_projection.weight",
+    "contact_adapter.ordered_state_projection.bias",
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "matrix_sources": [
+    "008451",
+    "007821",
+    "M002839",
+    "003892",
+    "M011249",
+    "M005809",
+    "007850",
+    "004661",
+    "013358",
+    "M003113",
+    "M003608",
+    "007055"
+  ],
+  "calibration_sources": [
+    [
+      "011574",
+      "001166",
+      "M009240",
+      "010484"
+    ],
+    [
+      "M010971",
+      "M009218",
+      "M001639",
+      "M002478"
+    ]
+  ],
+  "intervention_holdout_sources": [
+    [
+      "014078",
+      "M008895",
+      "M005663",
+      "M006848"
+    ],
+    [
+      "M011384",
+      "002891",
+      "007369",
+      "008761"
+    ]
+  ],
+  "mode": "eval-mode frozen gradient attribution; one temporary raw AdamW step",
+  "weighting": "B inverse posterior variance, C uniform; equal auxiliary gradient cap with max coefficient 10; no smoothed history",
+  "metrics": "valid fixed-plan support velocities, canonical physical units, independent geometric near-floor proxies",
+  "elapsed_seconds": 1584.7505493164062
+}
