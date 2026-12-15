@@ -1,0 +1,35 @@
+Loading MARTransformer...
+Loading CLIP...
+Loading DiffMLPs...
+learn noise = False
+learn noise = False
+captured train 3 records 4
+captured train 122 records 8
+captured train 62 records 12
+captured train 103 records 16
+captured train 141 records 20
+captured train 83 records 24
+captured train 22 records 28
+captured train 41 records 32
+captured holdout 82 records 36
+captured holdout 121 records 40
+captured holdout 140 records 44
+captured holdout 80 records 48
+captured holdout 42 records 52
+captured holdout 101 records 56
+captured holdout 142 records 60
+captured holdout 43 records 64
+fit restricted_reconstruction_q_archive
+fit restricted_archive_q_archive
+fit restricted_archive_delta_q_archive
+fit restricted_target_q_archive
+fit expanded_target_q_archive
+fit restricted_target_native
+fit expanded_target_native
+fit individual_restricted_122
+fit individual_expanded_122
+fit individual_restricted_62
+fit individual_expanded_62
+fit individual_restricted_103
+fit individual_expanded_103
+complete /home/sogang/.codex/worktrees/prediction-conditioned-transfer/MARDM/experiments/comprehensive_physical_failure_audit/results/prediction_conditioned_transfer_independent
