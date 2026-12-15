@@ -1,0 +1,13 @@
+{
+  "workers": [
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_B_s1",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_C_s1",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_B_s2_retry",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/P0_C_s2_retry",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/A_B_s1",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/A_C_s1",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/A_B_s2_retry",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/A_C_s2_retry"
+  ],
+  "contrasts": 2564
+}

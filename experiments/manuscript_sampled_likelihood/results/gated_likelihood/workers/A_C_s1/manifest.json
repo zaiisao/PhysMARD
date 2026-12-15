@@ -1,0 +1,151 @@
+{
+  "status": "complete",
+  "args": {
+    "repo": "/home/sogang/jaehoon/MARDM/manuscript_reconciliation_workspace",
+    "device": "cuda:0",
+    "output": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/gated_likelihood_diagnostics_20261215/A_C_s1",
+    "models": [
+      "A"
+    ],
+    "variants": [
+      "raw",
+      "ema"
+    ],
+    "matrix_motions": 12,
+    "draws": 2,
+    "cal_batches": 2,
+    "cal_size": 4,
+    "holdout_size": 4,
+    "budget": 0.1,
+    "K": 3,
+    "mar": 18,
+    "cfg": 4.5,
+    "seed": 2026121801,
+    "bootstrap": 4000,
+    "skip_reversible": false,
+    "skip_mar": false
+  },
+  "device": "NVIDIA RTX A6000",
+  "checkpoints": {
+    "P0": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+      "size_bytes": 220342700,
+      "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+    },
+    "A": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus1000.pt",
+      "size_bytes": 219619118,
+      "sha256": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8"
+    },
+    "B": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/B/checkpoint_plus1000.pt",
+      "size_bytes": 219752558,
+      "sha256": "7f0c3931e21980b7f6c39bbd0ba8531a7aaef167983158a8e8114907403436db"
+    },
+    "C": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/C/checkpoint_plus1000.pt",
+      "size_bytes": 219744622,
+      "sha256": "0b64d79e696ff62ba7d96598660c29f6ed0cb605116ad9cafe0c5766e96e7a3c"
+    }
+  },
+  "trainable_names": [
+    "MARTransformer.0.contact_cross_attn.norm.weight",
+    "MARTransformer.0.contact_cross_attn.norm.bias",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+    "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+    "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+    "MARTransformer.0.contact_cross_attn.output.weight",
+    "MARTransformer.0.contact_cross_attn.output.bias",
+    "contact_adapter.state_embedding.weight",
+    "contact_adapter.state_position_side.weight",
+    "contact_adapter.state_projection.weight",
+    "contact_adapter.state_projection.bias",
+    "contact_adapter.ordered_state_projection.weight",
+    "contact_adapter.ordered_state_projection.bias",
+    "DiffMLPs.net.cond_embed.weight",
+    "DiffMLPs.net.cond_embed.bias",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+    "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+  ],
+  "matrix_sources": [
+    "M010405",
+    "M014146",
+    "M007429",
+    "014437",
+    "M008199",
+    "014120",
+    "005523",
+    "M004750",
+    "014434",
+    "M005942",
+    "M012969",
+    "013485"
+  ],
+  "calibration_sources": [
+    [
+      "M005568",
+      "006633",
+      "M011725",
+      "011730"
+    ],
+    [
+      "M002279",
+      "001980",
+      "M000051",
+      "003460"
+    ]
+  ],
+  "intervention_holdout_sources": [
+    [
+      "M003649",
+      "M011611",
+      "M006109",
+      "M012696"
+    ],
+    [
+      "002998",
+      "011670",
+      "011270",
+      "011751"
+    ]
+  ],
+  "mode": "eval-mode frozen gradient attribution; one temporary raw AdamW step",
+  "weighting": "B inverse posterior variance, C uniform; equal auxiliary gradient cap with max coefficient 10; no smoothed history",
+  "metrics": "valid fixed-plan support velocities, canonical physical units, independent geometric near-floor proxies",
+  "elapsed_seconds": 327.9862620830536,
+  "observation_arms": {
+    "full_eq51": [
+      "contact_height",
+      "air_height",
+      "flat_pitch",
+      "other_pitch",
+      "stick_velocity",
+      "slide_velocity",
+      "free_velocity"
+    ],
+    "velocity_gated": [
+      "contact_height",
+      "air_height",
+      "flat_pitch",
+      "other_pitch",
+      "stick_velocity"
+    ],
+    "height_gated": [
+      "contact_height",
+      "flat_pitch",
+      "other_pitch",
+      "stick_velocity"
+    ],
+    "constraint_only": [
+      "contact_height",
+      "flat_pitch",
+      "stick_velocity"
+    ]
+  },
+  "estimators": [
+    "C"
+  ],
+  "wrapper": "gated_gaussian_v1",
+  "constraint_only_pitch": "flat only; no positive clearance or sliding-speed constraint"
+}
