@@ -1,0 +1,27 @@
+{
+  "experiment": "E3 cross-arm token-dependency transplantation",
+  "branch": "research/e3-cross-arm-transplant",
+  "base_commit": "c783d2398ec5392406c70f6f539f1b8fefe86956",
+  "script": "physmard_e3_cross_arm_transplant.py",
+  "script_modified": false,
+  "mode": "score then merge",
+  "scoring_repository": "/home/sogang/jaehoon/MARDM/token_dependency_workspace",
+  "scoring_commit": "4ed789ce248e1376a6aa2494ccbe0a4cc4d8c15c",
+  "input_root": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/dependency_bridge_20261220",
+  "workers": [
+    {"gpu": 0, "seed": 2026122001, "mar": 1, "output": "results/workers/s1_mar1"},
+    {"gpu": 1, "seed": 2026122001, "mar": 18, "output": "results/workers/s1_mar18"},
+    {"gpu": 2, "seed": 2026122002, "mar": 1, "output": "results/workers/s2_mar1"},
+    {"gpu": 3, "seed": 2026122002, "mar": 18, "output": "results/workers/s2_mar18"}
+  ],
+  "panel_captions": 16,
+  "samples_per_caption": 32,
+  "blocks": [1, 2],
+  "rows_per_worker": 13312,
+  "bootstrap_replicates": 5000,
+  "movement_match_caliper": 0.5,
+  "movement_match_min_pairs_per_caption_seed": 8,
+  "training": false,
+  "motion_generation": false,
+  "compatibility_corrections": []
+}
