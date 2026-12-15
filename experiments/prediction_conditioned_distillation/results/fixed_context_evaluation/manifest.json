@@ -112,5 +112,10 @@
     }
   ],
   "teacher_target": "frozen P0 EMA x0 prediction; physical target uses same coherent x0 + clean context and smooth fixed-intent support oracle; target fixed across all scored checkpoints",
-  "rng": "fixed per-split replay in MARDM.forward_loss; identical source/validation contexts across checkpoints"
+  "rng": "fixed per-split replay in MARDM.forward_loss; identical source/validation contexts across checkpoints",
+  "train_ids_seen_during_arm_A_fit": [
+    "M014594"
+  ],
+  "train_ids_seen_during_arm_A_fit_count": 1,
+  "panel_role_note": "The eight train-split calibration IDs are not the actual training-source panel: only M014594 occurred in the saved Arm A 1,000-update history, once. Treat these as train-split calibration examples, not source-fit evidence."
 }

@@ -1,0 +1,137 @@
+{
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "artifacts": {
+    "A": {
+      "generated_motions": {
+        "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/generation_arm_A/generated_motions.npz",
+        "bytes": 24302303,
+        "sha256": "aed07718db044ffcbe201c767514fa7b1f3a1b0f612c9c83a064b240c538fe54"
+      },
+      "checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_001000.pt",
+      "checkpoint_sha256": "508966e36dae116ad50c87978bf8d48c4dbb1051a899e3c53f8dddcede874c38"
+    },
+    "B": {
+      "generated_motions": {
+        "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/generation_arm_B/generated_motions.npz",
+        "bytes": 24304007,
+        "sha256": "f863edfc654802688019cf4421a6fd95d0f5bc8a4218265e9458c76fe48b00cc"
+      },
+      "checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_B/checkpoint_001000.pt",
+      "checkpoint_sha256": "c344e6d1e907cb24ddf0e30fe201cba647012810bfa6ca337c5e5b1452aef1b6"
+    },
+    "C": {
+      "generated_motions": {
+        "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/generation_arm_C/generated_motions.npz",
+        "bytes": 24305566,
+        "sha256": "834ff9ccb77b179318476cea1abfa7c657b9775bb5e93a481b6f94c2341906f7"
+      },
+      "checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_C/checkpoint_001000.pt",
+      "checkpoint_sha256": "fa0274fdeaa5261eda796c000ff0162f61746b451c5fbff42a5e531d02fabc1f"
+    }
+  },
+  "reference_checkpoints": {
+    "p0": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+      "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+    },
+    "ae": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+      "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+    },
+    "p3": {
+      "path": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+      "sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7"
+    },
+    "text_motion_evaluator": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match/model/finest.tar",
+      "sha256": "5f6cb80a339be45b6a963e49641e59743e4375e5c6b8b20b1ec1b8614f24aba6"
+    },
+    "clip_evaluator": {
+      "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/text_mot_match_clip/model/finest.tar",
+      "sha256": "c3568681166d7d50510700167fb6fa926081a3789047a3bca34ce4fdb2136a87"
+    },
+    "validation_split": {
+      "path": "/disk4/jaehoon/HumanML3D/val.txt",
+      "sha256": "effa9e866f7c2bd3e5bb518600f95a5fd780a2dcf72c3cdb1e0caf5c93051e17"
+    },
+    "motion_mean": {
+      "path": "/disk4/jaehoon/HumanML3D/Mean.npy",
+      "sha256": "b90becd7146f8e4fbc1ff31b5f42fef01de3242556886bb9a704a7ae922b006c"
+    },
+    "motion_std": {
+      "path": "/disk4/jaehoon/HumanML3D/Std.npy",
+      "sha256": "3a56040b9310af9fc575f6229c8b90be97013216d49ef6491fc3b481e6429704"
+    },
+    "evaluator_mean": {
+      "path": "/home/sogang/.codex/worktrees/prediction-conditioned-transfer/MARDM/utils/eval_mean_std/t2m/eval_mean.npy",
+      "sha256": "1f866545af58e1d603b649fbf47680ffdcbf2856f8a3771c7e8aadb1098d560f"
+    },
+    "evaluator_std": {
+      "path": "/home/sogang/.codex/worktrees/prediction-conditioned-transfer/MARDM/utils/eval_mean_std/t2m/eval_std.npy",
+      "sha256": "7898ab84360e67ef06046df9e39001b02182d3aeae2ae4e3a3f46277bd748045"
+    }
+  },
+  "panel_ids": [
+    "000039",
+    "002047",
+    "003892",
+    "006393",
+    "007587",
+    "010016",
+    "010390",
+    "010901",
+    "011751",
+    "011940",
+    "012707",
+    "012718",
+    "013074",
+    "013710",
+    "E_M004616",
+    "F_005895",
+    "F_007770",
+    "F_008984",
+    "J_008121",
+    "M000731",
+    "M001522",
+    "M002566",
+    "M003898",
+    "M004786",
+    "M005264",
+    "M005597",
+    "M008506",
+    "M009608",
+    "M010360",
+    "M011592",
+    "M011926",
+    "W_M009750"
+  ],
+  "seeds": [
+    2026121611,
+    2026121612
+  ],
+  "conditions": [
+    "posterior_conditioned",
+    "text_only"
+  ],
+  "weight_variants": [
+    "raw",
+    "ema"
+  ],
+  "settings": {
+    "mar": 18,
+    "cfg": 4.5,
+    "temperature": 1.0,
+    "physical_correction": false
+  },
+  "paired_keys_verified": true,
+  "source_cluster_rule": "trailing numeric motion identifier, stripping caption/mirror prefixes",
+  "bootstrap": 4000,
+  "seed": 20261218,
+  "per_motion_alignment": "R-precision and matching distance were emitted in motion-length-sorted order by the evaluator; rows are remapped to the saved validation panel order before per-motion contrasts. Panel means are invariant to this remapping.",
+  "generated_arrays_not_copied_to_git": true,
+  "small_panel_fid": "32-motion FID is exploratory only"
+}

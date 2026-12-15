@@ -8,7 +8,7 @@ def main():
  p=argparse.ArgumentParser();p.add_argument('--input',required=True);p.add_argument('--output',required=True);p.add_argument('--bootstrap',type=int,default=4000);a=p.parse_args()
  with open(a.input) as f: rows=list(csv.DictReader(f))
  out=[];rng=np.random.default_rng(20261217)
- for split in ('train_source','heldout_val'):
+ for split in ('train_split_calibration','heldout_val'):
   for variant in ('raw','ema'):
    for step in (0,100,300,1000):
     for contrast,xarm,yarm in (('B-A','B','A'),('C-A','C','A'),('C-B','C','B')):
@@ -20,5 +20,5 @@ def main():
      out.append(dict(split=split,variant=variant,step=step,contrast=contrast,n_sources=len(v),mean_difference=v.mean(),ci_low=np.quantile(b,.025),ci_high=np.quantile(b,.975)))
  Path(a.output).parent.mkdir(parents=True,exist_ok=True)
  with open(a.output,'w',newline='') as f:
-  w=csv.DictWriter(f,fieldnames=list(out[0]));w.writeheader();w.writerows(out)
+  w=csv.DictWriter(f,fieldnames=list(out[0]),lineterminator='\n');w.writeheader();w.writerows(out)
 if __name__=='__main__':main()

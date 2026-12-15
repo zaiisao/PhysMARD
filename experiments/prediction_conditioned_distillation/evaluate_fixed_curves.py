@@ -43,7 +43,7 @@ def main():
     weights=ck['raw'] if variant=='raw' else ck['ema']
     for n,v in weights.items():state[n]=v.to(device=dev,dtype=state[n].dtype)
     model.load_state_dict(state,strict=True);model.eval()
-    for split,rec in [('train_source',source),('heldout_val',held)]:
+    for split,rec in [('train_split_calibration',source),('heldout_val',held)]:
      rr=evaluate(model,rec,ae,mn,sd,dev,f'{arm}_{variant}_{split}')
      for q in rr:q.update(step=step,checkpoint_sha256=sha(ckpath),split=split,weight_variant=variant)
      rows.extend(rr)
@@ -55,7 +55,7 @@ def main():
  for arm in 'ABC':
   for step in (0,100,300,1000):
    for variant in ('raw','ema'):
-    for split in ('train_source','heldout_val'):
+    for split in ('train_split_calibration','heldout_val'):
      rr=[r for r in rows if r['arm']==f'{arm}_{variant}_{split}' and int(r['step'])==step]
      valx=np.asarray([float(r['prediction_recovery']) for r in rr if np.isfinite(float(r['prediction_recovery']))])
      if len(valx):sums.append(dict(arm=arm,step=step,weight_variant=variant,split=split,n=len(valx),mean_recovery=float(valx.mean()),median_recovery=float(np.median(valx)),positive=int((valx>0).sum()),feasible=sum(int(r['feasible']) for r in rr)))

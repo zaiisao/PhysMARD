@@ -58,7 +58,8 @@ def main():
   if (canonical/'glove'/'our_vab_data.npy').exists():os.chdir(canonical)
  ds=Text2MotionDataset(evalmean,evalstd,str(DATA/'val.txt'),'t2m',str(DATA/'new_joint_vecs'),str(DATA/'texts'),4,196,20,evaluation=True)
  valid=np.arange(len(ds));selected=np.random.default_rng(a.seed+71).choice(valid,size=min(a.count,len(valid)),replace=False).tolist()
- batch=default_collate([ds[i] for i in selected]);word,pos,caps,caplens,evalmotion,lens,toks=batch
+ items=[(i,ds[i]) for i in selected];items.sort(key=lambda x:x[1][3],reverse=True)
+ selected=[i for i,_ in items];batch=default_collate([item for _,item in items]);word,pos,caps,caplens,evalmotion,lens,toks=batch
  ids=[str(ds.name_list[ds.pointer+i]) for i in selected];n=len(ids);lens=torch.as_tensor(lens,dtype=torch.long)
  eval_motion=torch.as_tensor(evalmotion,dtype=torch.float32,device=dev);caplens=torch.as_tensor(caplens,dtype=torch.long,device=dev)
  physical=eval_motion*torch.tensor(evalstd,device=dev)[None,None]+torch.tensor(evalmean,device=dev)[None,None]
@@ -71,7 +72,7 @@ def main():
  p3=P3PosteriorConditioner(P3,ROOT/'configs/physmard_p3_scheme2_adaptation.json',dev)
  with torch.no_grad():text_cond=model.encode_text(list(caps));geometry,states=p3.sample(trainnorm,torch.as_tensor(lens,device=dev),text_cond,mn,sd)
  # Load official HumanML3D evaluator checkpoints from the existing MARDM installation.
- text_enc,motion_enc,movement_enc,clip_model=build_evaluators(67,'t2m',512,512,300,len(POS_enumerator),512,512,512,str(EVAL_CKPTS),dev)
+ text_enc,motion_enc,movement_enc,clip_model=build_evaluators(67,'t2m',512,512,300,len(POS_enumerator),512,512,1024,str(EVAL_CKPTS),dev)
  for q in (text_enc,motion_enc,movement_enc,clip_model):q.to(dev).eval()
  physical_outputs=[];world_outputs=[];rows=[];semantic=[];real_emb=None
  for variant in ('raw','ema'):
@@ -101,9 +102,12 @@ def main():
          torch.as_tensor(word,device=dev),torch.as_tensor(pos,device=dev),caplens,list(caps),eval_motion,torch.as_tensor(lens,device=dev))
     # Paired text/motion measures, small-panel distribution measures are screening only.
     etn=et.detach().cpu().numpy();emn=em.detach().cpu().numpy();dist=euclidean_distance_matrix(etn,emn)
-    rp=calculate_R_precision(etn,emn,top_k=3,sum_all=False)
+    rp_sorted=calculate_R_precision(etn,emn,top_k=3,sum_all=False)
     clip_cos=(torch.nn.functional.normalize(clip_t,dim=-1)*torch.nn.functional.normalize(clip_m,dim=-1)).sum(-1).cpu().numpy()
-    matching=np.diag(dist)
+    matching_sorted=np.diag(dist)
+    motion_order=np.argsort(lens.numpy())[::-1].copy()
+    rp=np.empty_like(rp_sorted);rp[motion_order]=rp_sorted
+    matching=np.empty_like(matching_sorted);matching[motion_order]=matching_sorted
     em_np=em.detach().cpu().numpy();re_np=real_emb.detach().cpu().numpy()
     fid=float('nan')
     try:
@@ -120,11 +124,13 @@ def main():
     print(json.dumps(semantic[-1]),flush=True)
  with (out/'per_motion.csv').open('w',newline='') as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
- (out/'summary.json').write_text(json.dumps(dict(arm=a.arm,device=torch.cuda.get_device_name(dev),checkpoint=str(ckpath),checkpoint_sha256=sha(ckpath),panel_ids=ids,seeds=a.seeds,settings=dict(mar=18,cfg=4.5,temperature=1.,correction_enabled=False),semantic=semantic,limitations='32 validation prompts, two seeds, small-panel FID is exploratory; text-only has no physical plan, posterior-conditioned uses frozen P3 conditions from the same validation references.'),indent=2)+'\n')
- np.savez_compressed(out/'generated_motions.npz',generated_physical=np.stack(physical_outputs),world_joints=np.stack(world_outputs),weight_variants=np.array(['raw','ema']),condition_modes=np.array(['posterior_conditioned','text_only']),motion_ids=np.array(ids),captions=np.array(caps),lengths=lens.numpy(),geometry=geometry.detach().cpu().numpy(),contact_states=states.detach().cpu().numpy(),seeds=np.array(a.seeds),generated_axes=np.array(['variant_condition_seed','motion','frame','feature_or_joint','xyz']),motion_axes=np.array(['motion','frame','feature_or_joint','xyz']))
+ (out/'summary.json').write_text(json.dumps(dict(arm=a.arm,device=torch.cuda.get_device_name(dev),checkpoint=str(ckpath),checkpoint_sha256=sha(ckpath),p0_sha256=sha(P0),initializer_sha256=sha(INIT),ae_sha256=sha(AE_PATH),p3_sha256=sha(P3),evaluator_text_motion_sha256=sha(EVAL_CKPTS/'t2m/text_mot_match/model/finest.tar'),evaluator_clip_sha256=sha(EVAL_CKPTS/'t2m/text_mot_match_clip/model/finest.tar'),panel_ids=ids,seeds=a.seeds,settings=dict(mar=18,cfg=4.5,temperature=1.,correction_enabled=False),semantic=semantic,limitations='32 validation prompts, two seeds, small-panel FID is exploratory; text-only has no physical plan, posterior-conditioned uses frozen P3 conditions from the same validation references.'),indent=2)+'\n')
+ sample_configs=np.array([f'{v}|{m}|{s}' for v in ('raw','ema') for m in ('posterior_conditioned','text_only') for s in a.seeds])
+ np.savez_compressed(out/'generated_motions.npz',generated_physical=np.stack(physical_outputs),world_joints=np.stack(world_outputs),sample_configs=sample_configs,motion_ids=np.array(ids),captions=np.array(caps),lengths=lens.numpy(),geometry=geometry.detach().cpu().numpy(),contact_states=states.detach().cpu().numpy(),seeds=np.array(a.seeds),generated_axes=np.array(['sample_config','motion','frame','feature_or_joint','xyz']),motion_axes=np.array(['motion','frame','feature_or_joint','xyz']))
 
 def build_eval_embeddings(text_enc,motion_enc,movement_enc,clip_model,word,pos,caplens,caps,motions,lens):
  with torch.no_grad():
+  word=word.float();pos=pos.float();motions=motions.float()
   clip_et=clip_model.encode_text(caps);clip_em=clip_model.encode_motion(motions.clone(),lens);clip_em=clip_em/clip_em.norm(dim=1,keepdim=True);clip_et=clip_et/clip_et.norm(dim=1,keepdim=True)
   order=np.argsort(lens.detach().cpu().numpy())[::-1].copy();order_t=torch.as_tensor(order,device=motions.device)
   mot=motions[order_t];lens2=lens[order_t];movements=movement_enc(mot).detach();motion_embedding=motion_enc(movements,lens2//4)

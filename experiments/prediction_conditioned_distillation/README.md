@@ -47,3 +47,29 @@ to B and C through `--distill-weight`.
 Large checkpoints and generated arrays belong on server storage. Compact
 configuration, logs, recovery CSVs, and reports belong in this directory.
 The generator's native MAR sampler must be used for the final generation test.
+
+## Evaluation artifacts
+
+The +1,000 fixed-context evaluation uses disjoint train-split calibration and
+validation panels. Its compact per-motion records and paired source-cluster
+bootstrap results are in `results/fixed_context_evaluation/`. The corresponding
+fixed tensor contexts remain under the server experiment root listed in
+`PROGRESS.md`.
+
+The completed native screen is in `results/native_generation/`. It evaluates
+raw and EMA weights for A/B/C under posterior-conditioned and text-only MAR=18
+sampling with two paired seeds. The 24 MB generated motion archives remain on
+the server. Their exact paths and hashes are in `results/native_generation/manifest.json`.
+
+Re-run the native screen for an arm with:
+
+```bash
+CUDA_VISIBLE_DEVICES=0 python -u experiments/prediction_conditioned_distillation/evaluate_native.py \
+  --arm C --root /disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216 \
+  --out /disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/generation_arm_C \
+  --device cuda:0 --count 32 --seed 2026121610 --seeds 2026121611 2026121612
+```
+
+`summarize_native_generation.py` verifies paired keys, aligns per-motion
+retrieval rows to the saved panel order, and computes source-cluster bootstrap
+contrasts. Small-panel FID is exploratory.
