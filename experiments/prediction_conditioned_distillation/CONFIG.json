@@ -1,0 +1,20 @@
+{
+  "branch": "research/prediction-conditioned-distillation",
+  "initializer": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "initialization": "P0 EMA contact weights over S2-B EMA backbone and raw conditioner base",
+  "optimizer_state": "fresh, identical AdamW states because existing moments do not cover the expanded trainable subset",
+  "trainable_subset": "all DiffMLPs.net parameters plus the previously supported trainable contact pathway and conditioning head",
+  "arms": {
+    "A": "native direct-xstart objective",
+    "B": "native objective plus frozen uncorrected-teacher x0 distillation",
+    "C": "native objective plus prediction-conditioned smooth fixed-intent support-oracle distillation"
+  },
+  "data": "HumanML3D train.txt for fitting; val.txt for held-out evaluation; test.txt is not opened",
+  "physical_target": "existing smooth_field rho=20 correction, fixed P3 geometry and contact state, selected-token-only correction, existing feasibility gates, no-op examples retained",
+  "common_randomness": "same seed, order, data crop, P3 draw, masks, timesteps, noise and matched teacher/student RNG replay",
+  "optimizer": "AdamW, lr 1e-5 with 50-step warmup, betas (0.9, 0.99), weight decay 1e-5",
+  "ema_decay": 0.99,
+  "milestones": [0, 100, 300, 1000],
+  "generation": "to be evaluated with native MAR sampling and all explicit correction code disabled"
+}
