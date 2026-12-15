@@ -1,0 +1,22 @@
+{
+  "branch": "research/e3-dependency-bridge",
+  "generation_commit": "eb59855",
+  "scoring_commit": "4ed789ce248e1376a6aa2494ccbe0a4cc4d8c15c",
+  "script": "physmard_e3_dependency_bridge.py",
+  "script_sha256": "f9e755470ef6039786277511130ae771450868f80485fe783705724fb01039de",
+  "panel_selection": "/home/sogang/jaehoon/MARDM/token_dependency_workspace/experiments/token_dependency_intervention/panel_selection.json",
+  "python": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
+  "torch": "2.2.0",
+  "gpus": "4 NVIDIA RTX A6000, one worker per GPU",
+  "generation": {"samples_per_caption":32,"mar":[1,18],"cfg":1,"panel_caption_indices":[1,2,5,6,16,18,20,24,30,31,40,44,51,56,58,63]},
+  "workers": [
+    {"name":"A_s1","arm":"A","seed":2026122001,"gpu":0,"status":"complete","ensemble":"/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/dependency_bridge_20261220/A_s1/ensembles.npz","bytes":69880471,"sha256":"2adbb77e8119aca52f27696adf2fc8d50c78774990fa98a69d5b4af6765f6eb2"},
+    {"name":"A_s2","arm":"A","seed":2026122002,"gpu":1,"status":"complete","ensemble":"/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/dependency_bridge_20261220/A_s2/ensembles.npz","bytes":69884260,"sha256":"04260848249a1b1428463ed1bcdb888e661ad61bba3d78b17888332c5a67985e"},
+    {"name":"B_s1","arm":"B","seed":2026122001,"gpu":2,"status":"complete","ensemble":"/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/dependency_bridge_20261220/B_s1/ensembles.npz","bytes":69879203,"sha256":"29e054880377580fd7c3eff802f7bfc2dbf636a651a47d66eb701f3dfd3c39f8"},
+    {"name":"B_s2","arm":"B","seed":2026122002,"gpu":3,"status":"complete","ensemble":"/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/dependency_bridge_20261220/B_s2/ensembles.npz","bytes":69884546,"sha256":"21f07f4c9cbf813be3e73e5e1555cb22bec2f4e73a1103c94293db9f898d46e7"}
+  ],
+  "per_motion_rows_per_worker": 9216,
+  "paired_contrast_rows": 782,
+  "training": false,
+  "compatibility_corrections": []
+}

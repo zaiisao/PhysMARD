@@ -1,0 +1,13 @@
+{
+  "checkpoint": "/disk4/jaehoon/MARDM/analysis/e3_contact_independent_temporal_training/restart_from_B/B/update010000.tar",
+  "weight_key": "ema_mardm",
+  "repo": "/home/sogang/.codex/worktrees/e3-dependency-generate",
+  "seed": 2026122001,
+  "samples": 32,
+  "cfg": 1,
+  "mar": [
+    1,
+    18
+  ],
+  "panel": "/disk4/jaehoon/MARDM/temporal_diffusion_head/references/heldout_denoising_inputs.npz"
+}
