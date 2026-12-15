@@ -27,5 +27,6 @@
     "No posterior geometry/state marginalization in this fixed-path gradient experiment.",
     "Saved archive contains no native generated latent, so this does not measure AE-latent or denoiser parameter gradients.",
     "Only stick, slide, and air plan conditions are used, 32 source IDs x 2 saved seeds each."
-  ]
+  ],
+  "archive_sha256": "37c8f2cbaaee41089ae3c85300d9fadc99de8872252f44e0ea40369ead5e709a"
 }

@@ -1,0 +1,37 @@
+{
+  "source_root": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219",
+  "worker_count": 8,
+  "worker_seed": 2026121901,
+  "shards": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "n_case_rows": 30720,
+  "n_unique_sources": 128,
+  "draws_per_source": 2,
+  "routes": [
+    "ae_direct",
+    "gt_direct",
+    "gt_encode_decode"
+  ],
+  "max_velocity_identity_error": 0.0001132488250732,
+  "source_case_file_sha256": {
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_0/cases.csv": "b7e2623461cb3e4fa857698a16d3ba0b9eab1b1651c39135e88b114993de3f41",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_1/cases.csv": "2a26986c437b8636b35c0563f7b48107dfdc28bb514e7c6c6eb84b6373e00d71",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_2/cases.csv": "f1d890c8c8bbb74aff4f78e6b9e905de66c1957304bdaa84b2f9673a5d7e068a",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_3/cases.csv": "e40bcfdbba57d6f3a85b978b642bf4697dcaa50cb094f7d1323e0a1eea6f0b30",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_4/cases.csv": "625825663fefde5db6d1a8be1a195cfb230bec011371e272455f04aa779d08f4",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_5/cases.csv": "855a29b8771b45220e30d56a5bb5de4ba4fc978225aeed36d982c0d19ca92caf",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_6/cases.csv": "2977a54a2d01892aa387ec2bd1b5d020334177329ec1e091c1eb2f52b05e07a1",
+    "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/target_likelihood_feasibility_20261219/worker_7/cases.csv": "2000f69c61edef1b5f0877a28fb73e687c24904870bc40db324ad2e62daf6d35"
+  },
+  "bootstrap": "10,000 source-ID cluster resamples after averaging two posterior draws; paired by source and draw",
+  "reanalysis_only": true,
+  "no_motion_generation_or_training": true
+}
