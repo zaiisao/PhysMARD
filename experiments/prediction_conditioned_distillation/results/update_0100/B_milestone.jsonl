@@ -1,0 +1,1 @@
+{"step": 100, "arm": "B", "elapsed_seconds": 219.56505799293518, "mean_native_loss": 0.01593479899049271, "mean_distill_loss": 4.0776755002193134e-05, "cumulative_parameter_displacement_l2": 1.1834354855087499, "val_raw_recovery": -0.3834039866924286, "train_source_raw_recovery": -0.0929797887802124, "val_feasible": 8, "val_noop": 0}

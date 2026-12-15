@@ -14,6 +14,8 @@
   "physical_target": "existing smooth_field rho=20 correction, fixed P3 geometry and contact state, selected-token-only correction, existing feasibility gates, no-op examples retained",
   "common_randomness": "same seed, order, data crop, P3 draw, masks, timesteps, noise and matched teacher/student RNG replay",
   "optimizer": "AdamW, lr 1e-5 with 50-step warmup, betas (0.9, 0.99), weight decay 1e-5",
+  "distillation_weight": 0.291686683340165,
+  "distillation_weight_calibration": "one training batch; C weighted auxiliary gradient norm was 5.0% of native gradient norm; the same scalar is used for B and C",
   "ema_decay": 0.99,
   "milestones": [0, 100, 300, 1000],
   "generation": "to be evaluated with native MAR sampling and all explicit correction code disabled"

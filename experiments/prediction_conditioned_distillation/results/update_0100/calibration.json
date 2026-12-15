@@ -1,0 +1,16 @@
+{
+  "native_loss": 0.0039047175087034702,
+  "corrected_distill_mse": 0.0002871491597034037,
+  "native_grad_norm": 0.019366796605572504,
+  "aux_grad_norm": 0.0033197944424132224,
+  "aux_to_native_ratio": 0.17141680733395018,
+  "distill_weight": 0.291686683340165,
+  "weighted_ratio": 0.05,
+  "feasible": 2,
+  "no_op": 0,
+  "ids": [
+    "M006184",
+    "N_012771"
+  ],
+  "teacher_student_initial_max_abs": 0.000325620174407959
+}
