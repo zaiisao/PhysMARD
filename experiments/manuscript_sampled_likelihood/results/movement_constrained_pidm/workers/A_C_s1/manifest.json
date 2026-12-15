@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "args": {
+    "repo": "/home/sogang/.codex/worktrees/movement-constrained-pidm",
+    "device": "cuda:0",
+    "output": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/movement_constrained_pidm_20261219/A_C_s1",
+    "checkpoint": "A",
+    "estimator": "C",
+    "seed": 2026121901,
+    "blocks": 2,
+    "cal_size": 4,
+    "holdout_size": 4,
+    "rank": 5,
+    "budget": 0.1,
+    "K": 3,
+    "mar": 18,
+    "cfg": 4.5,
+    "fd": 0.5,
+    "bootstrap": 4000,
+    "skip_allmask": false
+  },
+  "checkpoint": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus1000.pt",
+    "size_bytes": 219619118,
+    "sha256": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8"
+  },
+  "device": "NVIDIA RTX A6000",
+  "method": "surrogate root VJP subspace; actual MAR calibration; direct projected displacement; conditional matched coupling; no persistent training",
+  "elapsed_seconds": 1269.4482336044312
+}

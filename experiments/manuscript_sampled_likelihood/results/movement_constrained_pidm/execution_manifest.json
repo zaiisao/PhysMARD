@@ -1,0 +1,32 @@
+{
+  "branch": "research/movement-constrained-pidm",
+  "base_commit": "2da2a6ab243425bd6a130d2ec4982c87b8a248bb",
+  "script": "experiments/manuscript_sampled_likelihood/physmard_movement_constrained_diagnostic.py",
+  "script_sha256": "b2d297fb08f8880de97dcd19f50ea239bf52207a13a9b1f8af12994ca42ac139",
+  "python": "/home/sogang/jaehoon/MARDM/acmdm_foundation_workspace/.conda_env_acmdm/bin/python",
+  "torch": "2.2.0",
+  "device": "NVIDIA RTX A6000",
+  "worker_gpu_mapping": {
+    "P0_B_s1": 0,
+    "P0_B_s2": 1,
+    "P0_C_s1": 2,
+    "P0_C_s2": 3,
+    "A_B_s1": 0,
+    "A_B_s2": 1,
+    "A_C_s1": 2,
+    "A_C_s2": 3
+  },
+  "workers": [
+    {"name":"P0_B_s1","checkpoint":"P0","estimator":"B","seed":2026121901,"status":"complete"},
+    {"name":"P0_B_s2","checkpoint":"P0","estimator":"B","seed":2026121902,"status":"complete"},
+    {"name":"P0_C_s1","checkpoint":"P0","estimator":"C","seed":2026121901,"status":"complete"},
+    {"name":"P0_C_s2","checkpoint":"P0","estimator":"C","seed":2026121902,"status":"complete"},
+    {"name":"A_B_s1","checkpoint":"A","estimator":"B","seed":2026121901,"status":"complete"},
+    {"name":"A_B_s2","checkpoint":"A","estimator":"B","seed":2026121902,"status":"complete"},
+    {"name":"A_C_s1","checkpoint":"A","estimator":"C","seed":2026121901,"status":"complete"},
+    {"name":"A_C_s2","checkpoint":"A","estimator":"C","seed":2026121902,"status":"complete"}
+  ],
+  "merged_records": {"rows": 77616, "frontier_points": 192, "calibration_matched_comparisons": 25},
+  "persistent_training": false,
+  "compatibility_corrections": []
+}
