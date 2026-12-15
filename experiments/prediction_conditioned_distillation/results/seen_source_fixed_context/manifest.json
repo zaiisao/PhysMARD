@@ -1,0 +1,252 @@
+{
+  "seed": 2026121623,
+  "train_ids": [
+    "M006184",
+    "M010726",
+    "M013813",
+    "M006001",
+    "010062",
+    "M012518",
+    "004716",
+    "M001749",
+    "004226",
+    "M005911",
+    "013520",
+    "M000879",
+    "012156",
+    "M007103",
+    "008914",
+    "M006527"
+  ],
+  "val_ids": [
+    "M012347",
+    "M005597",
+    "M010753",
+    "M002952",
+    "013101",
+    "M000550",
+    "007062",
+    "012263",
+    "M004661",
+    "M009370",
+    "M009113",
+    "M012633",
+    "008817",
+    "M006016",
+    "005487",
+    "009955"
+  ],
+  "train_source_selection": "saved_optimizer_history_spread",
+  "optimizer_history_checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_001000.pt",
+  "optimizer_history_checkpoint_sha256": "508966e36dae116ad50c87978bf8d48c4dbb1051a899e3c53f8dddcede874c38",
+  "optimizer_history_ids": [
+    "M006184",
+    "M010726",
+    "M013813",
+    "M006001",
+    "010062",
+    "M012518",
+    "004716",
+    "M001749",
+    "004226",
+    "M005911",
+    "013520",
+    "M000879",
+    "012156",
+    "M007103",
+    "008914",
+    "M006527"
+  ],
+  "optimizer_history_mapping": [
+    {
+      "optimizer_source_key": "M006184",
+      "canonical_source_id": "M006184",
+      "evaluation_dataset_key": "M006184",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M010726",
+      "canonical_source_id": "M010726",
+      "evaluation_dataset_key": "M010726",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M013813",
+      "canonical_source_id": "M013813",
+      "evaluation_dataset_key": "M013813",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M006001",
+      "canonical_source_id": "M006001",
+      "evaluation_dataset_key": "M006001",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "010062",
+      "canonical_source_id": "010062",
+      "evaluation_dataset_key": "010062",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M012518",
+      "canonical_source_id": "M012518",
+      "evaluation_dataset_key": "M012518",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "004716",
+      "canonical_source_id": "004716",
+      "evaluation_dataset_key": "004716",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M001749",
+      "canonical_source_id": "M001749",
+      "evaluation_dataset_key": "M001749",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "004226",
+      "canonical_source_id": "004226",
+      "evaluation_dataset_key": "004226",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M005911",
+      "canonical_source_id": "M005911",
+      "evaluation_dataset_key": "M005911",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "013520",
+      "canonical_source_id": "013520",
+      "evaluation_dataset_key": "013520",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M000879",
+      "canonical_source_id": "M000879",
+      "evaluation_dataset_key": "M000879",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "012156",
+      "canonical_source_id": "012156",
+      "evaluation_dataset_key": "012156",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M007103",
+      "canonical_source_id": "M007103",
+      "evaluation_dataset_key": "M007103",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "008914",
+      "canonical_source_id": "008914",
+      "evaluation_dataset_key": "008914",
+      "exact_key_match": true
+    },
+    {
+      "optimizer_source_key": "M006527",
+      "canonical_source_id": "M006527",
+      "evaluation_dataset_key": "M006527",
+      "exact_key_match": true
+    }
+  ],
+  "train_source_context_caveat": "These canonical source motions were observed during fitting, but training logs do not preserve exact crop, caption, P3 draw, MAR mask, timestep, or noise for each update. The fixed replay therefore tests same-source cross-context recovery, not exact memorization of the original stochastic records.",
+  "disjoint_by_canonical_source_id": true,
+  "test_accessed": false,
+  "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "p3_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "checkpoints": [
+    {
+      "arm": "A",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_000000.pt",
+      "sha256": "c2c6ea821cd28470a03be24ee44deeb1983514c09bfb4c7b5c186fd24be85449",
+      "bytes": 1105448195
+    },
+    {
+      "arm": "A",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_000100.pt",
+      "sha256": "cd1cba9a2d19044a48c03e29c34dc242e21579ef70b06590e2332ef00643d99a",
+      "bytes": 3316121437
+    },
+    {
+      "arm": "A",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_000300.pt",
+      "sha256": "7f0009581b060b64ed7a7c6239a0a63843daf7f10e8cd89fc6f758e1557d482c",
+      "bytes": 3316165981
+    },
+    {
+      "arm": "A",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_001000.pt",
+      "sha256": "508966e36dae116ad50c87978bf8d48c4dbb1051a899e3c53f8dddcede874c38",
+      "bytes": 3316319005
+    },
+    {
+      "arm": "B",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_B/checkpoint_000000.pt",
+      "sha256": "734b292c4c9374bc0e50b245d4197fc65288535bd0013f4174225663ef3d8879",
+      "bytes": 1105448195
+    },
+    {
+      "arm": "B",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_B/checkpoint_000100.pt",
+      "sha256": "06ffe5dc02a5ed16f48d48276cffed23f8058cb142ef0cc867e6e9a31924afb8",
+      "bytes": 3316121437
+    },
+    {
+      "arm": "B",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_B/checkpoint_000300.pt",
+      "sha256": "ebc0c71c57bfd66dcac751d4e8d33da06ce6a9ed666c184fb48747bc28b7ce5b",
+      "bytes": 3316165981
+    },
+    {
+      "arm": "B",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_B/checkpoint_001000.pt",
+      "sha256": "c344e6d1e907cb24ddf0e30fe201cba647012810bfa6ca337c5e5b1452aef1b6",
+      "bytes": 3316319005
+    },
+    {
+      "arm": "C",
+      "step": 0,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_C/checkpoint_000000.pt",
+      "sha256": "9efbc329a0ff51597c170a2421651be21563e9112744779410d8390d8e4962f3",
+      "bytes": 1105448259
+    },
+    {
+      "arm": "C",
+      "step": 100,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_C/checkpoint_000100.pt",
+      "sha256": "ee284bf53e7e08456dac94e8ec9ab0a86a70b318f71aab72da137e3f283968c9",
+      "bytes": 3316121501
+    },
+    {
+      "arm": "C",
+      "step": 300,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_C/checkpoint_000300.pt",
+      "sha256": "ef66332c8602dc274bc0c81668607dd020bfc43b858e5ae6e187754956608221",
+      "bytes": 3316166045
+    },
+    {
+      "arm": "C",
+      "step": 1000,
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_C/checkpoint_001000.pt",
+      "sha256": "fa0274fdeaa5261eda796c000ff0162f61746b451c5fbff42a5e531d02fabc1f",
+      "bytes": 3316319069
+    }
+  ],
+  "teacher_target": "frozen P0 EMA x0 prediction; physical target uses same coherent x0 + clean context and smooth fixed-intent support oracle; target fixed across all scored checkpoints",
+  "rng": "fixed per-split replay in MARDM.forward_loss; identical source/validation contexts across checkpoints"
+}

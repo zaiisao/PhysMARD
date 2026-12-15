@@ -2,71 +2,50 @@
 
 ## Current status
 
-Arms A, B, and C reached +1,000 matched optimizer updates. Raw and EMA
+Arms A, B, and C completed +1,000 matched optimizer updates. Raw/EMA
 checkpoints, optimizer states, logs, and RNG state remain on the experiment
 server under `/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/`.
-Training used the MARDM environment and GPUs 0, 1, and 2 at different times;
-no unrelated process was terminated. A and C completed on GPU 0, while B was
-resumed on GPU 2 after initial slow progress on GPU 1.
-
 The fixed-context reconstruction and 32-motion native-generation screens are
-complete. Native generation used correction-disabled MAR=18, CFG=4.5,
-temperature 1, two matched seeds, raw and EMA weights, and both frozen
-posterior-conditioned and text-only conditions. Checkpoints and generated
-arrays are kept off Git.
+complete. Generation used correction-disabled MAR=18, CFG=4.5, temperature 1,
+two matched seeds, raw/EMA weights, posterior-conditioned and text-only
+conditions. Checkpoints and generated arrays are kept off Git.
 
-## Preliminary held-out target-recovery result
+## Source-history fixed-context replay
 
-The current held-out panel contains eight validation source IDs. At every
-available +100, +300, and +1,000 checkpoint, all scored predictions remain
-farther from the fixed corrected target than the frozen initialization. Thus
-the absolute recovery statistic is negative for every reported arm/checkpoint
-so far. This does not establish successful learning of the physical correction.
+The original eight-source training calibration panel barely overlapped the
+optimizer stream. A follow-up evaluates 16 unique source IDs selected from
+Arm A's saved optimizer history and 16 validation IDs disjoint by canonical
+source ID. All arms, milestones, and variants use the same fixed contexts and
+targets. The selected training IDs exactly match history keys.
 
-At +300, paired source-bootstrap differences in recovery were B−A `+0.140`
-(`[+0.048,+0.298]`), C−A `+0.143` (`[+0.055,+0.294]`), and C−B `+0.003`
-(`[-0.006,+0.012]`). C has not separated from the uncorrected teacher control
-at this checkpoint. At +1,000, B−A is `+0.258` (`[+0.103,+0.523]`), C−A is
-`+0.262` (`[+0.115,+0.513]`), and C−B is `+0.004` (`[-0.014,+0.019]`).
-These are exploratory intervals from only eight source IDs.
+This is same-source/new-context evaluation. The history preserves source IDs,
+but not the exact crop, caption, P3 draw, mask, timestep, or noise for each
+training update. It therefore cannot establish exact batch memorization.
 
-The fixed-context replay used eight disjoint train-split calibration IDs and
-eight validation IDs with identical contexts across milestones. The saved Arm
-A history shows only one calibration ID appeared in optimization, and then
-only once. These are therefore not a true source-fit panel. At +1,000, the
-mean recovery is negative for every arm, split, and raw/EMA variant. For raw
-weights, train-source means are A `−0.911`, B `−0.753`, C `−0.754`; held-out
-means are A `−1.549`, B `−1.363`, C `−1.336`. For EMA, train-source means are
-A `−0.674`, B `−0.536`, C `−0.540`; held-out means are A `−1.042`, B `−0.803`,
-C `−0.780`. Thus none of the arms fits the fixed correction target in this
-protocol. C has a small held-out EMA advantage over B at +1,000 (`+0.023`,
-95% paired bootstrap interval `[+0.003,+0.048]`), but both remain substantially
-negative and the result does not establish useful target recovery.
+At +1,000, absolute recovery remains negative for every arm and split. Raw
+seen-source means are A `−0.731`, B `−0.599`, C `−0.585`; raw validation means
+are A `−0.681`, B `−0.555`, C `−0.546`. EMA seen-source means are A `−0.409`,
+B `−0.326`, C `−0.314`; EMA validation means are A `−0.480`, B `−0.386`, C
+`−0.378`. EMA C−B is `+0.0117` `[+0.0065,+0.0175]` on seen source IDs and
+`+0.0078` `[+0.0017,+0.0153]` on validation IDs. C−A is `+0.0947` and
+`+0.1021`, respectively. These are consistent relative advantages, but all
+arms remain farther from the correction target than at initialization.
 
-The earlier per-milestone train-split values used a different sampled context
-at each milestone and should not be interpreted longitudinally. The fixed
-replay records are under `results/fixed_context_evaluation/`; its input
-contexts and full checkpoints remain on server storage.
+The per-motion results, contexts, manifest, and paired source-bootstrap
+contrasts are in `results/seen_source_fixed_context/`. The bootstrap resamples
+the 16 unique motion IDs with 10,000 replicates and seed `2026121624`.
 
-## Execution note
-
-At one point, a stochastic mask draw selected no valid tokens. The campaign
-now retries only that native mask draw once, records retry counts, and raises
-for zero-length contexts or any other error. All arms were resumed from their
-saved matched +100 states. This is a runtime robustness correction, not an
-objective or data change.
-
-## Decision
-
-No native-generation benefit or learned correction is claimed. The fixed
-context result indicates failure to learn the target on both source and held-
-out cases, so the current native-generation evaluation is primarily a
-downstream guardrail and not evidence of successful distillation.
+## Native-generation decision
 
 The native screen found no reliable C-over-A reduction in posterior-conditioned
-fixed-plan sticking speed. For raw text-only generation, C−A reductions in
-near-ground speed (`−0.015 m/s`), root travel (`−0.128 m`), and swing-foot
-speed (`−0.020 m/s`) were observed, but B showed similar changes and C−B
-intervals included zero. The pattern is consistent with movement suppression,
-not a selective physical correction. EMA physical metrics were mostly
-unresolved. Small-panel FID remains exploratory.
+fixed-plan sticking speed. Raw text-only C samples had lower near-ground
+speed (`−0.015 m/s`), root travel (`−0.128 m`), and swing-foot speed
+(`−0.020 m/s`), while B showed similar movement reductions. This is consistent
+with movement suppression rather than selective correction. EMA physical
+metrics were mostly unresolved and the 32-sample FID is exploratory.
+
+No native-generation benefit or positive absolute target recovery is claimed.
+The seen-source panel strengthens the conclusion that the current recipe
+does not recover its target under new contexts, but exact training-batch fit
+remains unknown. Do not extend this recipe or proceed to on-policy rollout
+distillation on the current evidence.

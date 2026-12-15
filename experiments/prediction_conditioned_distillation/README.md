@@ -1,5 +1,29 @@
 # Prediction-conditioned physical distillation
 
+## Source-history replay extension
+
+The original fixed-context evaluation used an arbitrary train-split panel.
+`evaluate_fixed_curves.py --seen-history <arm-checkpoint>` now selects a
+spread panel from the checkpoint's optimizer source history, with a
+canonical-source-disjoint validation panel. It evaluates newly sampled
+contexts for those source IDs, not the exact original training batches.
+`summarize_seen_source.py` produces paired source-bootstrap comparisons.
+
+Reproduction on GPU 0:
+
+```sh
+python experiments/prediction_conditioned_distillation/evaluate_fixed_curves.py \
+  --root /disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216 \
+  --out experiments/prediction_conditioned_distillation/results/seen_source_fixed_context \
+  --device cuda:0 --count 16 \
+  --seen-history /disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_001000.pt \
+  --seed 2026121623
+python experiments/prediction_conditioned_distillation/summarize_seen_source.py \
+  --input experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/fixed_curve_per_motion.csv \
+  --output experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/paired_contrasts.csv \
+  --bootstrap 10000 --seed 2026121624
+```
+
 This campaign asks whether a smooth, fixed-intent support-point correction can
 be learned from diverse native training contexts and retained by the native
 MARDM generator. Inference uses no oracle, projection, IK, or separate corrector.

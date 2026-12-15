@@ -86,6 +86,58 @@ cross-context recovery, while exact memorized-source fitting remains
 unmeasured. This is an important limit on distinguishing optimization failure
 from target generalization failure.
 
+## Optimizer-history source replay
+
+The original eight-motion training calibration panel had poor overlap with
+the actual optimizer stream. To test source exposure without repeating
+training, a fixed-context replay was added using 16 unique canonical motion
+IDs selected at evenly spaced positions from Arm A's saved optimizer history.
+All 16 selected IDs exactly matched source keys recorded in that history.
+Sixteen validation IDs were selected disjointly by canonical source ID. The
+same frozen targets, contexts, masks, geometry, states and noise were scored
+for all arms and milestones. The replay uses a fixed seed (`2026121623`).
+
+This is a **same-source, new-context** test. The training history records
+source IDs but does not retain the exact caption choice, crop, P3 draw, mask,
+timestep, noise, or model input for each update. The current evaluation
+dataset may therefore select a different caption segment and crop. It tests
+whether changes learned from exposed motions transfer to newly sampled
+contexts of those source motions. It does not measure exact training-batch
+memorization.
+
+At +1,000, target recovery remained negative for all arms and both splits.
+Means were:
+
+| Weights | Split | A | B | C |
+|---|---|---:|---:|---:|
+| Raw | Seen source IDs | −0.731 | −0.599 | −0.585 |
+| Raw | Disjoint validation | −0.681 | −0.555 | −0.546 |
+| EMA | Seen source IDs | −0.409 | −0.326 | −0.314 |
+| EMA | Disjoint validation | −0.480 | −0.386 | −0.378 |
+
+Paired source-bootstrap contrasts show a consistent ordering. For EMA at
++1,000, C−B was `+0.0117` `[+0.0065,+0.0175]` on seen source IDs and `+0.0078`
+`[+0.0017,+0.0153]` on held-out IDs. C−A was `+0.0947` `[+0.0646,+0.1303]`
+and `+0.1021` `[+0.0720,+0.1416]`, respectively. C−B was positive on 14/16
+seen sources and 11/16 held-out sources. Raw C−B was `+0.0145`
+`[+0.0096,+0.0196]` on seen sources and `+0.0089` `[+0.0020,+0.0164]` on
+held-out sources. These relative advantages appear at +100 and +300 as well.
+They show that corrected-target distillation changes the model in a direction
+that is modestly more target-aligned than the matched controls, including on
+source IDs it encountered during optimization. The prediction still moves
+away from the oracle target in absolute terms, so this is not successful
+correction recovery.
+
+The source replay updates the earlier conclusion as follows. Source-ID
+coverage is no longer wholly untested. However, the exact source-batch fit is
+still unknown because training examples were not saved. The evidence does not
+justify more updates or on-policy rollout distillation: absolute recovery
+remains negative and the completed native-generation screen found no
+corresponding physical benefit.
+
+Per-motion records, source selection, checkpoint hashes, fixed contexts and
+paired contrasts are in `results/seen_source_fixed_context/`.
+
 ## Native generation
 
 The held-out screen used 32 validation captions and durations, two matched

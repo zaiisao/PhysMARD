@@ -1,6 +1,6 @@
 # PhysMARD — Negative Results Registry
 
-**Snapshot:** 2026-12-15; comprehensive audit through `2021e1e382e18ff30fb7af05bb25c467fcd2fb58`.
+**Snapshot:** 2026-12-16; comprehensive audit through `2021e1e382e18ff30fb7af05bb25c467fcd2fb58`, with prediction-conditioned distillation follow-up N25.
 **Purpose:** Prevent duplicated experimental work. This is a decision register, not a claim that every conceivable variant of an unsuccessful approach is impossible. Original reports, configurations and raw paired results remain authoritative.
 
 ## Rules for autonomous research agents
@@ -197,6 +197,13 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Native MAR=18, CFG=4.5 generation on 32 validation captions × two matched seeds, raw/EMA, posterior-conditioned and text-only, found no reliable C-over-A physical improvement under posterior conditions. Raw text-only C−A near-ground speed was `−0.015 m/s`, root travel `−0.128 m`, and swing speed `−0.020 m/s`, all with intervals excluding zero; B showed similar movement reductions and C−B included zero. This is consistent with common distillation-related movement suppression, not a localized physical correction. EMA physical changes were mostly unresolved. Small-panel FID is exploratory.
 - Decision: stop at +1,000 and do not proceed to on-policy rollout distillation. Before any follow-up, measure recovery on exact saved training contexts, because the present fixed train-split panel was not source-matched. Full per-motion records and manifests are under `experiments/prediction_conditioned_distillation/results/`; generated arrays and checkpoints remain server-side.
 - Source: `experiments/prediction_conditioned_distillation/PROGRESS.md`, `results/current_progress/`, and checkpoint/log manifest under `/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/`.
+
+### N25 — Seen-source, new-context replay gives a modest relative advantage but no absolute correction recovery — NEGATIVE TRANSFER RESULT
+- Closest prior: N24's arbitrary eight-source train calibration panel overlapped with only one source in the optimization history. This follow-up samples 16 unique source IDs from the saved Arm A optimizer history, checks exact ID matches, and compares with 16 validation IDs disjoint by canonical source ID. It reuses the trained checkpoints and fixed target-evaluation pipeline, without more training or generation.
+- This is **same-source/new-context**, not exact training-batch replay. Per-update crop, caption selection, P3 draw, mask, timestep, and noise were not saved. The test asks whether training on these source motions transfers to newly sampled contexts of the same motions.
+- At +1,000, target recovery is still negative in all arms. EMA C−B is `+0.0117` `[+0.0065,+0.0175]` on the 16 seen-source IDs and `+0.0078` `[+0.0017,+0.0153]` on the 16 disjoint validation IDs. EMA C−A is `+0.0947` `[+0.0646,+0.1303]` and `+0.1021` `[+0.0720,+0.1416]`. C−B is positive on 14/16 source IDs and 11/16 validation IDs. Raw comparisons show the same ordering. The relative advantage is small against B and does not mean that C moves predictions toward the teacher correction in absolute terms.
+- Interpretation: the earlier statement that source exposure was wholly untested is superseded at the motion-ID level. C is modestly more target-aligned than the controls on new contexts from exposed source motions, yet the score remains negative, and native generation still has no demonstrated physical gain. Exact original-batch fit remains unmeasured. Do not continue the current training recipe or infer that on-policy distillation is warranted.
+- Source: `experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/`, `EXPERIMENT_REPORT.md`, and `PROGRESS.md`.
 
 For each proposed candidate record before execution:
 
