@@ -1,0 +1,254 @@
+{
+  "all": {
+    "n": 320,
+    "n_sources": 32,
+    "nonzero": 237,
+    "gain_over_5pct": 216,
+    "mean_reduction_fraction": 0.2732377135943983,
+    "mean_speed_delta_mps": -0.09512367042100092,
+    "mean_alpha": 0.568359375,
+    "mean_root_rmse_m": 0.0011403188903102545,
+    "mean_noncontact_rmse_m": 0.0011756340413512588
+  },
+  "calibration": {
+    "n": 4,
+    "n_sources": 4,
+    "nonzero": 4,
+    "gain_over_5pct": 4,
+    "mean_reduction_fraction": 0.11772948888359225,
+    "mean_speed_delta_mps": -0.049515455203060665,
+    "mean_alpha": 0.46875,
+    "mean_root_rmse_m": 0.0010641789995133877,
+    "mean_noncontact_rmse_m": 0.001223821222083643
+  },
+  "heldout": {
+    "n": 4,
+    "n_sources": 4,
+    "nonzero": 3,
+    "gain_over_5pct": 2,
+    "mean_reduction_fraction": 0.23688210252345046,
+    "mean_speed_delta_mps": -0.12390213725062996,
+    "mean_alpha": 0.53125,
+    "mean_root_rmse_m": 0.0013893328832637053,
+    "mean_noncontact_rmse_m": 0.0014023737403476844
+  },
+  "nonzero": {
+    "n": 237,
+    "n_sources": 30,
+    "nonzero": 237,
+    "gain_over_5pct": 216,
+    "mean_reduction_fraction": 0.36893386677084833,
+    "mean_speed_delta_mps": -0.12844212884969977,
+    "mean_alpha": 0.7674050632911392,
+    "mean_root_rmse_m": 0.0014898398790271748,
+    "mean_noncontact_rmse_m": 0.0015359859632864546
+  },
+  "noop": {
+    "n": 83,
+    "n_sources": 18,
+    "nonzero": 0,
+    "gain_over_5pct": 0,
+    "mean_reduction_fraction": -1.5157523898656632e-05,
+    "mean_speed_delta_mps": 1.4578345283768476e-05,
+    "mean_alpha": 0.0,
+    "mean_root_rmse_m": 0.00014228907915471117,
+    "mean_noncontact_rmse_m": 0.0001466773485965432
+  },
+  "calibration_rows": [
+    {
+      "archive_index": "38",
+      "motion_id": "001637",
+      "category": "stationary",
+      "plan": "air",
+      "alpha": "1.0",
+      "support_speed_reduction_fraction": "0.1552309359019396"
+    },
+    {
+      "archive_index": "298",
+      "motion_id": "008511",
+      "category": "jumping",
+      "plan": "air",
+      "alpha": "0.375",
+      "support_speed_reduction_fraction": "0.05486503522072361"
+    },
+    {
+      "archive_index": "202",
+      "motion_id": "014030",
+      "category": "jumping",
+      "plan": "natural",
+      "alpha": "0.375",
+      "support_speed_reduction_fraction": "0.13788428852419277"
+    },
+    {
+      "archive_index": "266",
+      "motion_id": "M007189",
+      "category": "jumping",
+      "plan": "shifted",
+      "alpha": "0.125",
+      "support_speed_reduction_fraction": "0.12293769588751302"
+    }
+  ],
+  "by_category": {
+    "dancing": {
+      "n": 50,
+      "n_sources": 5,
+      "nonzero": 24,
+      "gain_over_5pct": 16,
+      "mean_reduction_fraction": 0.10614134973039854,
+      "mean_speed_delta_mps": -0.063618325259946,
+      "mean_alpha": 0.2375,
+      "mean_root_rmse_m": 0.0007709450581023702,
+      "mean_noncontact_rmse_m": 0.0007919245839002543
+    },
+    "deliberate_foot_lift": {
+      "n": 40,
+      "n_sources": 4,
+      "nonzero": 14,
+      "gain_over_5pct": 12,
+      "mean_reduction_fraction": 0.12394900271734151,
+      "mean_speed_delta_mps": -0.04764254135000523,
+      "mean_alpha": 0.225,
+      "mean_root_rmse_m": 0.0005595984851879621,
+      "mean_noncontact_rmse_m": 0.0005789884761725261
+    },
+    "jumping": {
+      "n": 50,
+      "n_sources": 5,
+      "nonzero": 47,
+      "gain_over_5pct": 46,
+      "mean_reduction_fraction": 0.3654666877119521,
+      "mean_speed_delta_mps": -0.15710690367293537,
+      "mean_alpha": 0.6025,
+      "mean_root_rmse_m": 0.0011861973404302263,
+      "mean_noncontact_rmse_m": 0.0012943776854081079
+    },
+    "other": {
+      "n": 40,
+      "n_sources": 4,
+      "nonzero": 37,
+      "gain_over_5pct": 37,
+      "mean_reduction_fraction": 0.5925100875657248,
+      "mean_speed_delta_mps": -0.08738279418591896,
+      "mean_alpha": 0.909375,
+      "mean_root_rmse_m": 0.0013412691754638218,
+      "mean_noncontact_rmse_m": 0.001372809269287245
+    },
+    "running": {
+      "n": 50,
+      "n_sources": 5,
+      "nonzero": 49,
+      "gain_over_5pct": 47,
+      "mean_reduction_fraction": 0.49230886040460325,
+      "mean_speed_delta_mps": -0.1860441338810367,
+      "mean_alpha": 0.8425,
+      "mean_root_rmse_m": 0.0011089056698256172,
+      "mean_noncontact_rmse_m": 0.0011457168900233228
+    },
+    "stationary": {
+      "n": 30,
+      "n_sources": 3,
+      "nonzero": 30,
+      "gain_over_5pct": 26,
+      "mean_reduction_fraction": 0.13804215687148874,
+      "mean_speed_delta_mps": -0.040626303633651634,
+      "mean_alpha": 0.9541666666666667,
+      "mean_root_rmse_m": 0.002180086247002085,
+      "mean_noncontact_rmse_m": 0.002191860054153949
+    },
+    "walking": {
+      "n": 60,
+      "n_sources": 6,
+      "nonzero": 36,
+      "gain_over_5pct": 32,
+      "mean_reduction_fraction": 0.10734325233987431,
+      "mean_speed_delta_mps": -0.058021731059631265,
+      "mean_alpha": 0.3958333333333333,
+      "mean_root_rmse_m": 0.001169372460753948,
+      "mean_noncontact_rmse_m": 0.0011795703970468214
+    }
+  },
+  "by_plan": {
+    "air": {
+      "n": 64,
+      "n_sources": 32,
+      "nonzero": 50,
+      "gain_over_5pct": 48,
+      "mean_reduction_fraction": 0.294409190531532,
+      "mean_speed_delta_mps": -0.09873819199348785,
+      "mean_alpha": 0.603515625,
+      "mean_root_rmse_m": 0.0012395377246434691,
+      "mean_noncontact_rmse_m": 0.001272226439368751
+    },
+    "natural": {
+      "n": 64,
+      "n_sources": 32,
+      "nonzero": 48,
+      "gain_over_5pct": 43,
+      "mean_reduction_fraction": 0.2825264214187176,
+      "mean_speed_delta_mps": -0.09443991133714823,
+      "mean_alpha": 0.56640625,
+      "mean_root_rmse_m": 0.0011025248311966607,
+      "mean_noncontact_rmse_m": 0.0011379230684269714
+    },
+    "shifted": {
+      "n": 64,
+      "n_sources": 32,
+      "nonzero": 42,
+      "gain_over_5pct": 37,
+      "mean_reduction_fraction": 0.23240667887181324,
+      "mean_speed_delta_mps": -0.09058036618266893,
+      "mean_alpha": 0.529296875,
+      "mean_root_rmse_m": 0.0010542271299414097,
+      "mean_noncontact_rmse_m": 0.00108704543163185
+    },
+    "slide": {
+      "n": 64,
+      "n_sources": 32,
+      "nonzero": 50,
+      "gain_over_5pct": 46,
+      "mean_reduction_fraction": 0.2974014000937459,
+      "mean_speed_delta_mps": -0.1023735407901585,
+      "mean_alpha": 0.5703125,
+      "mean_root_rmse_m": 0.001162145373569956,
+      "mean_noncontact_rmse_m": 0.0011947197407948806
+    },
+    "stick": {
+      "n": 64,
+      "n_sources": 32,
+      "nonzero": 47,
+      "gain_over_5pct": 42,
+      "mean_reduction_fraction": 0.25944487705618297,
+      "mean_speed_delta_mps": -0.0894863418015411,
+      "mean_alpha": 0.572265625,
+      "mean_root_rmse_m": 0.0011431593921997774,
+      "mean_noncontact_rmse_m": 0.0011862555265338415
+    }
+  },
+  "worsening": 55,
+  "worsening_nonzero": 0,
+  "worsening_over_1mmps": 0,
+  "bone_limit_exceedances": [
+    {
+      "ix": 278,
+      "delta_m": 0.01015123724937439
+    },
+    {
+      "ix": 121,
+      "delta_m": 0.010002553462982178
+    },
+    {
+      "ix": 262,
+      "delta_m": 0.01015123724937439
+    },
+    {
+      "ix": 265,
+      "delta_m": 0.010029003024101257
+    },
+    {
+      "ix": 129,
+      "delta_m": 0.010002553462982178
+    }
+  ],
+  "max_bone_change_m": 0.01015123724937439,
+  "limits": "Descriptive saved development outputs; repeated plans/seeds per source. Conditional nonzero subset is selected on improvement; not a generalization estimate. Earlier calibration strength is evaluated with expanded panel rescoring, not actual denoiser predictions."
+}
