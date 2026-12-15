@@ -1,0 +1,67 @@
+{
+  "initializer_P0": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "size_bytes": 220342700,
+    "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5"
+  },
+  "A_plus0000": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus0000.pt",
+    "size_bytes": 219349934,
+    "sha256": "c257475deb5e79755538b7e6f59f3ba15b6c4ee3ab4abad52e2d64b32202fcd4"
+  },
+  "A_plus0100": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus0100.pt",
+    "size_bytes": 219377198,
+    "sha256": "90f82b8fd325fa1008c0489f3f303106dabe6d5f29bd8249cd03da7cb0aa4f21"
+  },
+  "A_plus0300": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus0300.pt",
+    "size_bytes": 219430830,
+    "sha256": "175b6fbbd5166f30636530e1bf055d0f19ff33aebd53b01f07d335450fda1df4"
+  },
+  "A_plus1000": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/coordination_sample_based_supervision_20261215/A/checkpoint_plus1000.pt",
+    "size_bytes": 219619118,
+    "sha256": "7b61d64a7b4d3563d7153025c295db746927f70d47099a8814ee0cce426975f8"
+  },
+  "B_plus0000": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/B/checkpoint_plus0000.pt",
+    "size_bytes": 219349998,
+    "sha256": "b43f2530fb23e3334536f3b9f790666f4becfe2eac68accc9879a5bb28472a48"
+  },
+  "B_plus0100": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/B/checkpoint_plus0100.pt",
+    "size_bytes": 219390766,
+    "sha256": "c84af360f657a8f7d7fd96867d4f2b9215f0aa22ef34f8785c873967637b8209"
+  },
+  "B_plus0300": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/B/checkpoint_plus0300.pt",
+    "size_bytes": 219471022,
+    "sha256": "b1cb15369e0069104d398fc4cd63299f08e90327a2868b5e8fb4c9e12fcaf55d"
+  },
+  "B_plus1000": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/B/checkpoint_plus1000.pt",
+    "size_bytes": 219752558,
+    "sha256": "7f0c3931e21980b7f6c39bbd0ba8531a7aaef167983158a8e8114907403436db"
+  },
+  "C_plus0000": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/C/checkpoint_plus0000.pt",
+    "size_bytes": 219349998,
+    "sha256": "5c32bfa9535bca85cd2ef12a012cdef868026afa0ba8442b8073656414247b25"
+  },
+  "C_plus0100": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/C/checkpoint_plus0100.pt",
+    "size_bytes": 219389998,
+    "sha256": "4220d9c704058b8fe082b8b0f0b2fbfad986c848dcc826b4d998191fdb0d590c"
+  },
+  "C_plus0300": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/C/checkpoint_plus0300.pt",
+    "size_bytes": 219468654,
+    "sha256": "af5e494bb0e49e5af76b4c9d13808ea19ed9d76cc063374a84757b95f9c4adff"
+  },
+  "C_plus1000": {
+    "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/manuscript_sampled_likelihood_20261215/C/checkpoint_plus1000.pt",
+    "size_bytes": 219744622,
+    "sha256": "0b64d79e696ff62ba7d96598660c29f6ed0cb605116ad9cafe0c5766e96e7a3c"
+  }
+}

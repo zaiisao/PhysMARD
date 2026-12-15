@@ -76,5 +76,7 @@
     "sampler_forward_parity_max_abs": 0.0,
     "reversible_state_and_rng_restoration": true,
     "weighted_physics_native_gradient_cap": 0.1
-  }
+  },
+  "checkpoint_manifest": "checkpoint_manifest.json",
+  "training_curve": "training_curves.png"
 }

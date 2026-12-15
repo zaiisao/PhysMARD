@@ -14,3 +14,5 @@
 python experiments/manuscript_sampled_likelihood/test_regressions.py
 python experiments/coordination_sampled_based_supervision/test_campaign_regressions.py
 ```
+
+- `checkpoint_manifest.json` records SHA-256 and size for P0 and A/B/C +0/+100/+300/+1000 checkpoint files. Large checkpoints remain in the documented disk4 storage root. `training_curves.png` visualizes native loss, raw Eq. 51 value, weighted gradient ratio, and alpha from the full B/C JSONL logs.
