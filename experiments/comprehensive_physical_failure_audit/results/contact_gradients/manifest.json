@@ -1,0 +1,31 @@
+{
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "archive": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/generated/posterior_conditioned/P0_ema_step5000_generated.npz",
+  "source_commit": "d73fa6f8a5e02d381a1ba758a462132763aace31",
+  "b6_source_commit": "b87b2bdf6af961ac8eec5ed476af36d4842dc161",
+  "input_samples": 192,
+  "unique_source_motion_ids": 32,
+  "plans": [
+    "stick",
+    "slide",
+    "air"
+  ],
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "valid_frame_feature_to_world_joint_max_abs": 1.6689300537109375e-06,
+  "normalization": "generated_physical is already denormalized physical HumanML3D feature space; verified against saved world_joints on valid frames only",
+  "geometry": "per-sample prescribed geometry from generation archive",
+  "states": "per-sample prescribed contact path in generation archive, not inferred posterior labels or ground truth",
+  "B6_sha256": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb",
+  "P3_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "method": "fixed-path conditional component gradients through canonical recover_from_ric; no model parameter updates; Gaussian measurement NLL for B6/P3, Eq.51 squared standardized residual sums reported separately",
+  "limitations": [
+    "Prescribed contact paths are analysis conditions, not known true contacts for unpaired generated motions.",
+    "No posterior geometry/state marginalization in this fixed-path gradient experiment.",
+    "Saved archive contains no native generated latent, so this does not measure AE-latent or denoiser parameter gradients.",
+    "Only stick, slide, and air plan conditions are used, 32 source IDs x 2 saved seeds each."
+  ]
+}
