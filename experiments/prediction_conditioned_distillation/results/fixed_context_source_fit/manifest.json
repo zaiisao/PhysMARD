@@ -1,0 +1,87 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "seed": 2026121701,
+  "updates": 300,
+  "milestones": [
+    0,
+    10,
+    50,
+    100,
+    300
+  ],
+  "training_panel": "8 HumanML3D train source IDs sampled from the saved optimizer history, two repeated fixed minibatches of 4",
+  "validation_panel": "8 distinct HumanML3D validation source IDs, canonical-source-disjoint from training panel",
+  "history_source_mapping": [
+    {
+      "history_source_key": "M006184",
+      "canonical_source_id": "M006184",
+      "dataset_key": "M006184",
+      "exact_key_match": true
+    },
+    {
+      "history_source_key": "M010316",
+      "canonical_source_id": "M010316",
+      "dataset_key": "M010316",
+      "exact_key_match": true
+    },
+    {
+      "history_source_key": "009811",
+      "canonical_source_id": "009811",
+      "dataset_key": "009811",
+      "exact_key_match": true
+    },
+    {
+      "history_source_key": "011065",
+      "canonical_source_id": "011065",
+      "dataset_key": "011065",
+      "exact_key_match": true
+    },
+    {
+      "history_source_key": "001530",
+      "canonical_source_id": "001530",
+      "dataset_key": "001530",
+      "exact_key_match": true
+    },
+    {
+      "history_source_key": "E_M006048",
+      "canonical_source_id": "M006048",
+      "dataset_key": "W_M006048",
+      "exact_key_match": false
+    },
+    {
+      "history_source_key": "M014063",
+      "canonical_source_id": "M014063",
+      "dataset_key": "M014063",
+      "exact_key_match": true
+    },
+    {
+      "history_source_key": "M006527",
+      "canonical_source_id": "M006527",
+      "dataset_key": "N_M006527",
+      "exact_key_match": false
+    }
+  ],
+  "source_context": "new deterministic captions/crops/P3 draw/mask/timestep/noise generated once from historical source IDs and retained as immutable contexts; not the original historical stochastic training batches",
+  "arms": {
+    "A": "native-only fixed-context fit control",
+    "C": "native objective plus fixed prediction-conditioned smooth support correction target"
+  },
+  "initializer": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "P3_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+  "AE_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "history_checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_distillation_20261216/arm_A/checkpoint_001000.pt",
+  "history_checkpoint_sha256": "508966e36dae116ad50c87978bf8d48c4dbb1051a899e3c53f8dddcede874c38",
+  "distill_weight": 0.291686683340165,
+  "lr": "AdamW 1e-5; 50-update warmup; betas .9,.99; wd 1e-5",
+  "ema_decay": 0.99,
+  "trainable_subset": "all DiffMLPs.net.*, existing trainable contact pathway, conditioning head",
+  "fixed_context_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "feasible_train_examples": 8,
+  "noop_train_examples": 0,
+  "test_partition_accessed": false,
+  "interpretation_scope": "source-context optimization/parameter-accessibility diagnostic; not a generalization or native-generation test"
+}

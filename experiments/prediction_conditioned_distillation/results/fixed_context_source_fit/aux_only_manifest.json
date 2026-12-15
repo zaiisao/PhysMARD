@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "mode": "auxiliary-only diagnostic; not a candidate training arm",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "updates": 100,
+  "optimizer": "AdamW lr 1e-5 with 50-step warmup, beta .9,.99, wd 1e-5",
+  "ema_decay": 0.99,
+  "source_contexts": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/fixed_contexts.pt",
+  "source_context_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "test_partition_accessed": false,
+  "physical_target": "same frozen prediction-conditioned smooth support correction targets as the paired A/C fixed-context fit; native loss omitted only to test target accessibility",
+  "initializer": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+  "initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "caveat": "Any target fit can occur at the cost of native reconstruction and does not establish generalization or generation quality."
+}

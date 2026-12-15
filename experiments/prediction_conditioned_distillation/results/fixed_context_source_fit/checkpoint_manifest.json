@@ -1,0 +1,63 @@
+{
+  "checkpoints": [
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_A_000010.pt",
+      "bytes": 3316004726,
+      "sha256": "20290e7a96ad93b2bd7bc37458e51ee0e49b3d7e2cb302a2edebf1427027a20d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_A_000050.pt",
+      "bytes": 3316004726,
+      "sha256": "062b9c97e55860bf7a25cb0f59049a4789dfdb6cbe5ebccd1511db41ab0dd4e9"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_A_000100.pt",
+      "bytes": 3316004726,
+      "sha256": "9d4abbcb2c5f7ff7bd7417d773986f8437dcdc87fb9da6dcf5e4525a2daa52cc"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_A_000300.pt",
+      "bytes": 3316004726,
+      "sha256": "fa51d3f13da8c394024a82c6ccb82f294bd437a0c6975e7183e2947ab7539a38"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000010.pt",
+      "bytes": 3316004726,
+      "sha256": "fb505fadf456f54d4b58b4bfb71169c9467b3286ebec86ddd2f52f7c11c8dcd1"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000050.pt",
+      "bytes": 3316004726,
+      "sha256": "6781906235283cb6d0b4c0d20fc21612e1b1249805570c39cafb67e087ca9e3a"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000100.pt",
+      "bytes": 3316004726,
+      "sha256": "dd6de1c56a8cc45bc62dcec3375aa9b98c25204634d599f19ed2deab4afb1b01"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000300.pt",
+      "bytes": 3316004726,
+      "sha256": "99fe9515489f99f77dd5f6b5709f034539fd447c70df0df4694a1b3eba77311d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/aux_only_access/weights_0010.pt",
+      "bytes": 1105351010,
+      "sha256": "588ae698f3a8711ef167148cd7b232705fd231ac3c777c42ddfdb5d4412e27b1"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/aux_only_access/weights_0050.pt",
+      "bytes": 1105351010,
+      "sha256": "2cc955b2c41cca9e4a5abe72060320da8d8a19734afc1468d5a017712d417403"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/aux_only_access/weights_0100.pt",
+      "bytes": 1105351010,
+      "sha256": "5fe9189d591d8684b991f5868e2b2e3f7cef721ce8103ec1d0129281fbbd48e1"
+    }
+  ],
+  "context_archive_path": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/fixed_contexts.pt",
+  "context_archive_bytes": 5775698,
+  "context_archive_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "large_checkpoints_retained_on_server": true
+}

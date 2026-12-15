@@ -38,19 +38,32 @@ student.
   reductions, consistent with suppression rather than a localized correction.
 - EMA physical differences were small or unresolved. Semantic metrics were
   mixed. FID is exploratory with only 32 motions and is not benchmark evidence.
+- A bounded fixed-context fit repeated two newly generated contexts from eight
+  history-exposed source IDs for 300 updates. Native-plus-target EMA recovery
+  remained negative (`−3.997` mean at +100; `−24.338` at +300). By +300 the
+  native and auxiliary gradients were nearly antiparallel (cosines `−0.9997`
+  and `−0.9993` on the two contexts), and target MSE rose while native loss
+  fell. A 100-update auxiliary-only access control reached small, unresolved
+  seen-context EMA recovery (`+0.130`, CI for change from step zero
+  `[−0.096,+0.349]`) but remained negative on disjoint validation (`−0.249`).
+  This suggests some local target accessibility and a strong native/physical
+  objective conflict, without held-out transfer.
 
 ## Recommendation
 
-Stop this distillation recipe at +1,000. Do not claim a native physical
-benefit. The source-history replay resolves the prior source-coverage gap at
-the motion-ID level, but training contexts were not saved, so exact batch fit
-versus context generalization remains unresolved. Since target recovery is
-still negative on seen-source motions and no native physical gain was found,
-do not start on-policy rollout distillation or extend training. Keep the
-inference-time oracle separate from any native-student claim.
+Stop this distillation recipe. Do not claim a native physical benefit. The
+source-history replay resolves the source-coverage gap at the motion-ID level,
+and the fixed-context follow-up shows objective conflict on newly created
+contexts, but neither recovers the original historical stochastic training
+batches. The auxiliary-only control does not transfer to held-out examples.
+Since absolute held-out recovery and native physical gains are absent, do not
+start on-policy rollout distillation or extend training. Keep the inference-
+time oracle separate from any native-student claim.
 
 Compact numerical results are in `results/`. The optimizer-history source
 replay, manifests, per-motion records, and 10,000-replicate paired bootstrap
 contrasts are under `results/seen_source_fixed_context/`. Checkpoints and full
 generated-motion archives remain on server storage and are identified by
-hashes in the manifests.
+hashes in the manifests. The source-fit gate, gradient interactions, and
+20,000-replicate paired source-cluster contrasts are under
+`results/fixed_context_source_fit/` and described in `SOURCE_FIT_DIAGNOSTIC.md`.

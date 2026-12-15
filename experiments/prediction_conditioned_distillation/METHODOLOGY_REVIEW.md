@@ -30,6 +30,10 @@ The +1,000 campaign shows a modest relative ordering in favor of Arm C over A/B,
 
 Do not continue to on-policy rollout, CFG-branch distillation, or another persistent training arm on the present evidence. A future test should first preserve exact training contexts and measure target recovery on those contexts and on held-out sources with fixed motion-preservation diagnostics. Proceed to rollout-based distillation only if source target fitting is demonstrably positive and held-out prediction recovery indicates the correction is compatible across examples. This is a stop decision for this campaign, not proof that rollout-based physical distillation cannot work.
 
+### Follow-up source-fit gate completed
+
+The subsequent `SOURCE_FIT_DIAGNOSTIC.md` repeats two newly generated, immutable training contexts from eight optimizer-history source IDs for 300 updates, with a matched native-only control. This still does not reconstruct the original historical stochastic batches. The native-plus-correction arm's target recovery remains negative and its native and correction gradients become nearly antiparallel. A 100-update auxiliary-only access control shows a small, statistically unresolved positive EMA source-context recovery, but held-out recovery remains negative. This suggests that the target is locally reachable for some seen contexts when native reconstruction is removed, while transfer and objective compatibility remain unsolved. The result strengthens the decision against immediate rollout training because the fixed correction has not demonstrated held-out prediction recovery.
+
 ## References
 
 - Ahn et al., [Correction Training for Diffusion Models](https://arxiv.org/abs/2610.14136).
