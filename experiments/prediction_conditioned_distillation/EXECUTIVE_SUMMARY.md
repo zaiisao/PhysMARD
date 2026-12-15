@@ -73,6 +73,12 @@ student.
   stochastic-context or minibatch dependence. It justifies one reversible
   train-only conflict-gated AdamW comparison, but does not yet establish a
   useful training rule.
+- The gated AdamW comparison retained 6/8 train gradients. On eight held-out
+  sources, target-recovery change was `+0.010` for the gate versus `+0.042`
+  unfiltered. Fixed-path support-speed changes were only `−0.000050` and
+  `−0.000070 m/s`, respectively. Gating reduced the incremental auxiliary
+  update by about 80% without a measurable physical benefit. No continuation
+  or rollout is justified.
 
 ## Recommendation
 
@@ -99,3 +105,5 @@ The context-repeatability and leave-one-context-out test is in
 `TARGET_CONTEXT_CONSISTENCY.md` and `results/target_context_consistency/`.
 The per-motion gradient screen is in `PER_EXAMPLE_GRADIENT_CONFLICT.md` and
 `results/per_example_gradient_conflict/`.
+The reversible gated update is in `REVERSIBLE_PER_EXAMPLE_GATE.md` and
+`results/reversible_per_example_gate/`.

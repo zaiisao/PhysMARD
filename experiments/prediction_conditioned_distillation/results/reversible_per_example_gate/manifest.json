@@ -1,0 +1,20 @@
+{
+  "status": "complete",
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "torch": "2.2.0",
+  "checkpoint": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/checkpoint_C_000300.pt",
+  "checkpoint_sha256": "99fe9515489f99f77dd5f6b5709f034539fd447c70df0df4694a1b3eba77311d",
+  "context_archive": "/disk4/jaehoon/physmard_prediction_conditioned_source_fit_20261216/fixed_contexts.pt",
+  "context_sha256": "1e4ab9863ac1046041d26b0babc1062482142c9ab62aca18c522e6830d386ed0",
+  "train_only_gate": "include correction gradients only from train examples with positive native/aux cosine; use full train example and token-count denominators, no validation-based gate",
+  "variants": [
+    "native-only AdamW",
+    "native plus unfiltered correction AdamW",
+    "native plus positive-cosine-gated correction AdamW"
+  ],
+  "optimizer": "same inherited C +300 AdamW moments and LR for every reversible branch",
+  "persistent_updates": false,
+  "max_parameter_restoration_error": 0.0,
+  "test_partition_accessed": false
+}
