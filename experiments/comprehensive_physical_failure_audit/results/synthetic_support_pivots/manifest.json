@@ -1,0 +1,107 @@
+{
+  "device": "cuda:0",
+  "gpu": "NVIDIA RTX A6000",
+  "frames": 64,
+  "fps": 20.0,
+  "joint_shape": [
+    5,
+    64,
+    22,
+    3
+  ],
+  "latent_shape": [
+    5,
+    512,
+    16
+  ],
+  "normalization": "AE input normalized by Mean.npy and Std.npy; AE output denormalized once before recover_from_ric",
+  "b6_source_commit": "b87b2bdf6af961ac8eec5ed476af36d4842dc161",
+  "checkpoints": {
+    "AE": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "B6": "/disk4/jaehoon/MARDM/analysis/joint_contact_physics/checkpoints/best.pt",
+    "P3": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt"
+  },
+  "checkpoint_sha256": {
+    "AE": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "B6": "0665bd3b676d34336d91ed237661c7da9cbe570a087a80e9051c2294034b2ebb",
+    "P3": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7"
+  },
+  "state_order": [
+    "airborne",
+    "flat_sticking",
+    "flat_sliding",
+    "forefoot_sticking",
+    "forefoot_sliding",
+    "toe_tip_sticking",
+    "toe_tip_sliding"
+  ],
+  "support_selection": "states 0-4 select pad index 1; states 5-6 select toe-tip index 2",
+  "known_geometry": [
+    [
+      -0.05739966034889221,
+      -0.555487334728241,
+      0.87420254945755,
+      -0.177665576338768,
+      1.402480959892273,
+      0.05602075532078743
+    ],
+    [
+      -0.1140456348657608,
+      -0.4964978098869324,
+      0.8587828874588013,
+      -0.19065766036510468,
+      1.4080958366394043,
+      0.0038720518350601196
+    ]
+  ],
+  "p3_calibration": {
+    "air_height_mean": 0.1011781319975853,
+    "air_height_sd": 0.05969356745481491,
+    "contact_height_sd": 0.029524577781558037,
+    "flat_pitch_sd": 0.12564320862293243,
+    "other_pitch_mean": -0.31079715490341187,
+    "other_pitch_sd": 0.26590344309806824,
+    "stick_speed_sd": 0.04821629077196121,
+    "slide_speed_sd": 0.17668209969997406,
+    "free_speed_sd": 0.49328503012657166
+  },
+  "stationarity_checks": {
+    "flat_stance": {
+      "sticking_edges": 63,
+      "max_selected_support_horizontal_step_m": 0.0,
+      "max_selected_support_horizontal_speed_m_s": 0.0,
+      "ankle_excursion_from_start_m": 0.0,
+      "toe_joint_excursion_from_start_m": 0.0
+    },
+    "heel_lift": {
+      "sticking_edges": 62,
+      "max_selected_support_horizontal_step_m": 2.9802322387695312e-08,
+      "max_selected_support_horizontal_speed_m_s": 5.960464477539062e-07,
+      "ankle_excursion_from_start_m": 0.05695708841085434,
+      "toe_joint_excursion_from_start_m": 0.013899239711463451
+    },
+    "forefoot_pivot": {
+      "sticking_edges": 63,
+      "max_selected_support_horizontal_step_m": 3.725290298461914e-08,
+      "max_selected_support_horizontal_speed_m_s": 7.450580596923828e-07,
+      "ankle_excursion_from_start_m": 0.04995010048151016,
+      "toe_joint_excursion_from_start_m": 0.012189318425953388
+    },
+    "toe_pivot": {
+      "sticking_edges": 63,
+      "max_selected_support_horizontal_step_m": 2.9802322387695312e-08,
+      "max_selected_support_horizontal_speed_m_s": 5.960464477539062e-07,
+      "ankle_excursion_from_start_m": 0.09327451139688492,
+      "toe_joint_excursion_from_start_m": 0.02700422890484333
+    },
+    "toe_transition_push_off": {
+      "sticking_edges": 46,
+      "max_selected_support_horizontal_step_m": 1.4901161193847656e-08,
+      "max_selected_support_horizontal_speed_m_s": 2.980232238769531e-07,
+      "ankle_excursion_from_start_m": 0.08411400020122528,
+      "toe_joint_excursion_from_start_m": 0.09569104760885239
+    }
+  },
+  "limitation": "Synthetic two-link IK trajectories test support-point/loss semantics, not full human realism; AE effects use fixed known geometry/states and do not re-infer contact.",
+  "interpretation": "The fixed support velocity factor is tested separately from state-dependent pitch. A stationary anatomical support point can coexist with ankle/toe motion during pivots; pitch penalties therefore must be interpreted separately."
+}
