@@ -136,7 +136,9 @@ remains negative and the completed native-generation screen found no
 corresponding physical benefit.
 
 Per-motion records, source selection, checkpoint hashes, fixed contexts and
-paired contrasts are in `results/seen_source_fixed_context/`.
+paired contrasts are in `results/seen_source_fixed_context/`. The accompanying
+`recovery_curves.png` plots raw and EMA curves with motion-bootstrap
+intervals. `plot_seen_source_curves.py` reproduces it.
 
 ## Native generation
 

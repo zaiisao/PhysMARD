@@ -22,6 +22,10 @@ python experiments/prediction_conditioned_distillation/summarize_seen_source.py 
   --input experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/fixed_curve_per_motion.csv \
   --output experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/paired_contrasts.csv \
   --bootstrap 10000 --seed 2026121624
+python experiments/prediction_conditioned_distillation/plot_seen_source_curves.py \
+  --input experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/fixed_curve_per_motion.csv \
+  --output experiments/prediction_conditioned_distillation/results/seen_source_fixed_context/recovery_curves.png \
+  --bootstrap 5000 --seed 2026121625
 ```
 
 This campaign asks whether a smooth, fixed-intent support-point correction can
