@@ -42,7 +42,7 @@ def stratified_indices(panel,n):
     return sorted(chosen)
 
 def main():
-    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('L','S','P0','P1','H2'),required=True)
+    ap=argparse.ArgumentParser(); ap.add_argument('--arm',choices=('A','B','C','L','S','P0','P1','H2'),required=True)
     ap.add_argument('--checkpoint'); ap.add_argument('--device',default='cuda:1')
     ap.add_argument('--output',required=True); ap.add_argument('--variant',choices=('raw','ema','h2'),default='ema')
     ap.add_argument('--n-motions',type=int,default=8)

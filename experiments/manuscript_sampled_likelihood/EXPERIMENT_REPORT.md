@@ -2,7 +2,7 @@
 
 ## Status
 
-Bounded implementation preflight passed on `cuda:0` (NVIDIA RTX A6000). Persistent B/C training is the next authorized stage. No performance conclusion is available yet.
+Bounded implementation preflight passed on `cuda:0` (NVIDIA RTX A6000). Arm B completed +1000 updates in 354 seconds on an NVIDIA RTX A6000. Arm C continues on a separate NVIDIA RTX A6000. The +100 raw/EMA matched generation screen is running on GPU 3. No generation conclusion is available yet.
 
 ## Matched native control
 
@@ -21,3 +21,8 @@ At this calibration draw, velocity was the largest Eq. 51 component by loss and 
 This small reversible preflight only detects implementation failures and extreme conflicts. It is not an efficacy test. C differentiates only through the final three reverse transitions, and therefore approximates rather than equals a full sampled-trajectory gradient. The B/C estimator contrast also intentionally differs in timestep weighting: B follows the one-step inverse-variance convention, while C does not transfer that posterior-variance factor to a completed sample. Gradient-budget normalization is the matched optimization control.
 
 Training curves, generation comparisons, and final conclusions will be appended at the authorized milestones.
+
+
+## B training through +1000
+
+The complete per-update record is `training_B.jsonl`; its compact aggregate is `training_B_summary.json`. The median, 95th percentile, and maximum weighted auxiliary/native gradient ratios were 0.10, 0.10, and 0.10. No batch exceeded 0.10. Median raw physical and native gradient norms were 99.20 and 0.0247, illustrating why per-update scaling was needed. Ten actual inherited-AdamW comparisons produced a median incremental update norm of 8.20e-4. The first-batch SHA matches the saved native A run (`6ff24c98…`), and the final-batch SHA also matches (`782185ba…`). The B+1000 raw/EMA checkpoint remains at the external output path in `CONFIG.json`, with SHA-256 `7f0c3931e21980b7f6c39bbd0ba8531a7aaef167983158a8e8114907403436db`.
