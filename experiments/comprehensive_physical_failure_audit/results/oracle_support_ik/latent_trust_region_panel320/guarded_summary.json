@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "n_outputs": 320,
+  "n_source_motions": 32,
+  "n_plan_seed_cases": 320,
+  "acceptance_threshold": 0.05,
+  "input": "/home/sogang/.codex/worktrees/comprehensive-physical-failure-audit/MARDM/experiments/comprehensive_physical_failure_audit/results/oracle_support_ik/latent_trust_region_panel320/per_motion_metrics.csv",
+  "threshold_provenance": "5% was already reported as a practical improvement count in the existing saved-panel report; this is a post-hoc accept-or-fallback replay, not an independently chosen threshold.",
+  "accepted_count": 216,
+  "fallback_count": 104,
+  "accepted_fraction": 0.675,
+  "accepted_by_plan": {
+    "air": 48,
+    "natural": 43,
+    "shifted": 37,
+    "slide": 46,
+    "stick": 42
+  },
+  "interpretation": "Support-speed gain is the operational selection measure and is not an independent validation metric. Other listed changes are paired guardrails. This is a saved-panel policy replay, not a second-panel confirmation.",
+  "bootstrap": {
+    "unit": "source motion ID",
+    "paired": "all plans and both seeds stay together within source",
+    "replicates": 10000,
+    "seed": 2026121617
+  }
+}

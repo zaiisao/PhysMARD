@@ -1,6 +1,6 @@
 # PhysMARD — Negative Results Registry
 
-**Snapshot:** 2026-12-15; comprehensive audit through `2021e1e382e18ff30fb7af05bb25c467fcd2fb58`.
+**Snapshot:** 2026-12-16; includes the saved-panel correction/fallback results documented in `research/comprehensive-physical-failure-audit` and N24 below. Earlier source-branch audit remains pinned at `2021e1e382e18ff30fb7af05bb25c467fcd2fb58`.
 **Purpose:** Prevent duplicated experimental work. This is a decision register, not a claim that every conceivable variant of an unsuccessful approach is impossible. Original reports, configurations and raw paired results remain authoritative.
 
 ## Rules for autonomous research agents
@@ -189,6 +189,12 @@ Source: [bug audit](https://github.com/zaiisao/PhysMARD/blob/2021e1e382e18ff30fb
 - Guardrails: root-travel delta `+0.57 mm` `[+0.14,+1.01]`; airborne swing-speed delta `+0.0169 m/s` `[+0.0087,+0.0255]`; free-phase support-speed delta `+0.0209 m/s` `[+0.0115,+0.0319]`; pose amplitude `−0.00066 m` from `0.0849 m` baseline; leg-link max-delta mean `5.44 mm` `[4.59,6.24]`; penetration-depth change `−0.013 mm` `[-0.032,+0.006]`. Paired source-cluster CLIP delta `−0.00010` `[-0.00214,+0.00222]`; matching-distance delta `−0.0031` `[-0.0176,+0.0129]`. Semantic differences are unresolved. The correction reduces support acceleration but is not isolated to sticking because smoothness carries across phases.
 - Interpretation: this is the strongest current remedy candidate for inference-time correction of posterior-conditioned outputs. It does not show that native generation learned contact coordination or that the full probabilistic likelihood is repaired. Keep no-op/worse cases visible and do not start training from the failed one-step teachers. Next gate is a second panel/seed set plus an explicit fallback rule, if deployment is considered.
 - Source: `experiments/comprehensive_physical_failure_audit/ORACLE_CORRECTION_TRANSFER_REPORT.md`; per-motion and paired bootstrap tables under `results/oracle_support_ik/latent_trust_region_panel320/`. The corrected joint array is server-side at the path and SHA in `evaluation_manifest.json`.
+
+### N24 — Fail-closed accept-or-fallback replay for AE-latent support correction — PROMISING, POST-HOC
+- Closest prior: N23, which reports 83 no-op selections and 55 unchanged/worse support-speed cases. The new operation is a conservative deployment rule over the already computed trust-region output: accept only a feasible nonzero correction with at least 5% fixed-path support-speed reduction; otherwise return the original motion. No model outputs were regenerated and no new correction candidates were evaluated.
+- On the 320 saved cases, the rule accepts 216 and falls back on 104. The paired source-cluster policy speed delta is `−0.0938 m/s` (95% CI `[−0.1236,−0.0666]`), with a 27.1% mean reduction fraction `[18.6%,36.1%]`. Root travel and swing speed increase slightly, pose amplitude declines about `0.00063 m`, and penetration, CLIP, and matching-distance changes remain unresolved/small. Full records are under `results/oracle_support_ik/latent_trust_region_panel320/guarded_*`.
+- Important qualification: support speed is both the acceptance measure and reported operational outcome. This same-panel policy replay is not independent validation and the 5% threshold is post hoc, using the practical marker already reported in N23. Guardrails are paired but also evaluated on the selected subset. No claim of learned coordination follows.
+- Decision: use fallback as a required safety behavior for further validation of the inference candidate, not as evidence to start training. Validate the frozen rule on an independent motion/seed panel before deployment.
 
 For each proposed candidate record before execution:
 

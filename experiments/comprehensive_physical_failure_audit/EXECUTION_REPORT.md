@@ -56,6 +56,41 @@ The first output-aggregation attempts exposed indexing and output-axis mistakes 
 
 P3's source posterior fit descends from a run that used a confirmed cross-batch `path_log_prob` indexing defect with weak-path weight 10 for 64 updates. The P3 continuation itself used weak-path weight zero. The accepted robustness results describe the saved P3 checkpoint, with that ancestry disclosed, and do not establish a causal effect on generator behavior.
 
-## Still in progress
+## Completed evidence and remaining gaps
 
-The final synthesis and required reports remain incomplete. Pending high-priority work includes matched GT-versus-corrupted direct gradient/loss response, reversible native-versus-physics parameter updates, and correction propagation localization. No complete causal attribution should be inferred from the interim summary.
+The campaign includes accepted source-gradient landscapes, a reversible P0 AdamW response, P3 corruption/reassignment and corrected-indexing fit comparisons, support-pivot semantics, fixed-intent coordinate/AE oracle correction, and a full saved-panel latent trust-region evaluation with paired semantic and physical metrics. Companion synthesis files now cover gradient interaction, propagation localization, oracle feasibility, posterior robustness, the hypothesis matrix, history reconciliation, and next steps.
+
+A CPU-only post-hoc policy replay was run with:
+
+```bash
+/home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python \
+  experiments/comprehensive_physical_failure_audit/guarded_latent_correction.py \
+  --input experiments/comprehensive_physical_failure_audit/results/oracle_support_ik/latent_trust_region_panel320 \
+  --output /tmp/guarded_latent_correction
+```
+
+It reuses all 320 saved per-motion metrics and performs no model inference. Acceptance required a nonzero selected correction, recorded feasibility, and at least 5% fixed-path support-speed reduction. It retained 216/320 cases and fell back on 104. The bootstrap resampled source IDs 10,000 times, preserving paired seeds and plans. Outputs are `guarded_per_motion.csv`, `guarded_source_bootstrap.csv`, and `guarded_summary.json` under the panel320 results. Since support speed determines acceptance, its reduction is an operational selection measure, not independent validation. The threshold is a replay of the already reported 5% practical marker, not an independently tuned optimum.
+
+The focused P3 HMM correctness regression was rerun without writing into the read-only worktree:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 /home/sogang/mnt/db_2/anaconda3/envs/MARDM/bin/python -m pytest \
+  -q -p no:cacheprovider --basetemp=/tmp/physmard-audit-pytest \
+  experiments/comprehensive_physical_failure_audit/tests/test_contact_chain_enumeration.py
+```
+
+Result: **2 passed** in 1.61 seconds.
+
+### Explicitly incomplete
+
+- No second independent generation panel was available for external validation of the guarded policy.
+- No valid correction injection into an incomplete native sampler trajectory was performed; sampler erasure or amplification remains unresolved.
+- The corrected posterior fit is only 64 updates, has compressed uncertainty, and does not establish a production replacement or downstream generator effect.
+- The reversible parameter studies are one-step and small-panel. They do not establish that a multi-update learning rule is impossible.
+- No persistent training was launched because the actual-AdamW teacher gate failed.
+- Direct gradient variance over posterior draws and split-half reliability were not estimated as a dedicated study; fixed-path gradients and common-random-number comparisons are available instead.
+- The GT perturbation suite covers root drift/jitter, heading, vertical alignment, selected local corruption, and pivot semantics, but not every proposed phase, geometry, or anatomically constrained limb perturbation.
+- A complete module-by-module denoiser parameter-gradient decomposition and a valid corrected-motion injection partway through native reverse sampling were not completed. Thus the exact point among gradient aggregation, AdamW preconditioning, shared parameterization, and sampler dynamics is not fully isolated.
+- Oracle conditions cover known-state synthetic cases and inferred/conditioned paths on GT and generated motions, but no independent verified human contact annotations were available to establish state accuracy on the generated panel.
+
+No result here supports a claim that the learned generator has solved physical coordination. The best current remedy is an inference-time candidate whose generalization remains to be verified.

@@ -24,3 +24,25 @@ The current evidence supports the view that AE reconstruction contributes some e
 ## Still to do
 
 The posterior bug relevance check, support-pivot suite, synthetic/GT/generated coordinate oracle, 320-output AE-latent trust-region screen, and two reversible update tests are complete. The earliest observed failure of the current correction teacher is at shared denoiser parameter updates. Do not start persistent training from the current targets. Preserve the support-point latent operator as a guarded inference candidate and require a fallback for unchanged/worse cases before deployment. A learned pilot remains gated on a stronger multi-example reversible response. Posterior robustness remains limited by corrected-fit duration and ancestry.
+
+## Solution-oriented synthesis
+
+The strongest justified direction is a **fixed-intent support-point correction after decoding, with AE-latent trust limits and fail-closed fallback**. A post-hoc replay of existing metrics accepted only feasible nonzero corrections with at least 5% measured fixed-path support-speed reduction. It retained 216/320 saved cases and fell back to baseline on 104. The paired source-cluster support-speed delta was `−0.0938 m/s` (95% CI `[−0.1236, −0.0666]`). Support speed is the acceptance objective, so this is operational selection, not independent confirmation. Independent guardrails were small on this saved panel; CLIP and matching changes were unresolved. This is an inference candidate, not learned behavior.
+
+### Explicit answers
+
+1. **Is the standalone contact model itself a significant bottleneck?** It contributes and has a confirmed training-indexing provenance defect, but corrected short-fit results do not remove qualitative reassignment. It is not established as the dominant cause.
+2. **Does its measurement compatibility provide useful correction gradients?** Yes, fixed-geometry/state gradients are finite and informative. Root/heading coupling and state reassignment can make them unsuitable as an unqualified intent-preserving target.
+3. **Are physical likelihood gradients fundamentally misguided?** No. They include useful support-velocity signals entangled with amplitude, pitch, root, and state-reassignment incentives. Effects depend on motion and corruption direction.
+4. **Along what directions is GT not locally optimal?** Selected rigid drift, jitter, pitch/pivot, and other measured perturbations. Clean-GT derivatives differ by perturbation. This is not a global generator optimum analysis.
+5. **Why does native diffusion fail to prevent suppression or inflation?** One bounded physical increment modestly improves source-batch Eq.51 response, but remains worse than initialization. AdamW preconditioning makes its actual incremental displacement small. Whether native loss is insensitive or conflicts on held-out motion is unresolved.
+6. **Where is correction lost?** The first measured loss is the tested shared-denoiser parameter update. AE-latent corrections are feasible, but two one-step AdamW teachers did not improve held-out/generation outcomes. Mid-sampler correction survival was not tested.
+7. **Is the frozen AE a significant practical limit?** It adds error and limits some corrections, but is not an absolute barrier. Bounded corrections were feasible for a majority, not all, saved outputs.
+8. **Is explicit contact-aware reconstruction feasible?** Locally, yes, using fixed support intent, smooth carry, exact IK, and root/noncontact/bone limits. Generalization and correctness of generated prescribed paths remain open.
+9. **Do bugs materially affect understanding?** The posterior indexing defect affects calibration and weak-path comparisons, but downstream impact is unestablished. Previously identified normalization and reverse-depth bugs invalidate only their affected historical outputs; corrected measurements supersede them.
+10. **What should remain?** Preserve continuous geometry `g`, discrete states `s`, state-dependent support points, the native generator objective, and frozen-model evaluation.
+11. **What should change?** Fix contact intent during correction tests, separate physical feasibility from measurement compatibility, permit support pivots, and enforce root/noncontact/anatomical limits.
+12. **Single most justified next direction?** Independently validate the guarded fixed-intent latent support correction on a new motion/seed panel before attempting a learned teacher.
+13. **What should stop?** Repeating broad likelihood sweeps, movement-suppressing Eq.51 training, root detachment, normalized cancellation objectives, and the unchanged failed one-step teachers.
+
+This campaign has consolidated available evidence but does not provide a complete causal account. Independent-panel correction validation, valid mid-sampler injection, and a longer matched corrected posterior remain open. See `NEXT_STEPS.md`.
