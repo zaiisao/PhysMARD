@@ -1,0 +1,8 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "batch_size": 4,
+  "draws_per_batch": 2,
+  "batches_per_split": 2,
+  "conditions": "checkpoint posterior sampled via original joint_terms",
+  "scope": "exact batch reduction; B C D computed for all arms for comparison and included in total only when trained. Batch means are descriptive; no independent frame or draw inference."
+}

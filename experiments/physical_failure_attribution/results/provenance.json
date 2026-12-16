@@ -1,0 +1,155 @@
+{
+  "base_commit": "81f79751c82727d753ac532c9cec7a2c4c0ce9f9",
+  "checkpoint_files": [
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_000000.pt",
+      "bytes": 245872610,
+      "sha256": "f2447f334e772559df5cc706754b0e24a97f385fd5423f630039986363c719f2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_000100.pt",
+      "bytes": 355558546,
+      "sha256": "f06301738e6c723a93165dde921fabdef9855352d82e0920dff643609eec5daf"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_000300.pt",
+      "bytes": 355670802,
+      "sha256": "545da7fca3707afc570967489b37f4551ff7506bb561a5f51e083632e03c1f44"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_001000.pt",
+      "bytes": 356064210,
+      "sha256": "5cd7c83ef58b2ad58da77ff2359eab407a97bac7aa7cdc58bc1f439ac96adab4"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_000000.pt",
+      "bytes": 245872610,
+      "sha256": "f2447f334e772559df5cc706754b0e24a97f385fd5423f630039986363c719f2"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_000100.pt",
+      "bytes": 355576914,
+      "sha256": "a720741dddbc0710784335e479f2d22ee681f40478be7fbdc18221b66e363038"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_000300.pt",
+      "bytes": 355725778,
+      "sha256": "5db16adfd963f2fb8862391d36cba2ce9367d3e842244133454dd5025d09ec53"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J1/checkpoint_001000.pt",
+      "bytes": 356247314,
+      "sha256": "b33cfa9328c0913477c23e5b95ca66acdadb5cbd2f81b4e5cbd0a5bd27db86d8"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_000000.pt",
+      "bytes": 245873506,
+      "sha256": "1acfdd24e3af53c4797aaeeb564d400ca2260e8509175c97cc8ed44c027f8135"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_000100.pt",
+      "bytes": 408724298,
+      "sha256": "05a7c93d98458a30e0fafd98d4fcd577d47187842b41002255c5ec63276d6640"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_000300.pt",
+      "bytes": 408986378,
+      "sha256": "d7fe815105fe1038720dc2c329012d4558fa6f6a2f5e6a5ea372af7405c8c772"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_001000.pt",
+      "bytes": 409904074,
+      "sha256": "1c740855ef3cdee5447b631c3153d719179201754faae8fea706be19a58a762d"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_000000.pt",
+      "bytes": 245873506,
+      "sha256": "1acfdd24e3af53c4797aaeeb564d400ca2260e8509175c97cc8ed44c027f8135"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_000100.pt",
+      "bytes": 408742666,
+      "sha256": "2bdaf5e13e5664bbaab170936b5a49aee23c4faa953dfb02c96398c4ad6efbfe"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_000300.pt",
+      "bytes": 409041354,
+      "sha256": "15af8dc580029e597671ebaf8f09906e73854134020f8e3c2603273698bd44ae"
+    },
+    {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+      "bytes": 410087114,
+      "sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8"
+    }
+  ],
+  "training_manifest": {
+    "arm": "J3",
+    "objective": "A+B-C+D",
+    "generator_initializer": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+    "generator_initializer_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+    "generator_base_checkpoint": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/runs/t2m/S2-B/model/it003000.tar",
+    "generator_base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+    "posterior_initializer": "/disk3/jaehoon/physmard_scheme2_20261204/eq86_factorial_20261204/arms_remaining/P3/posterior_update_64.pt",
+    "posterior_sha256": "25d8a73120d5f2ddde2803337bc1755ac56d3a2d0418b63b2b8e550288cd81b7",
+    "autoencoder": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "autoencoder_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+    "data_split": "HumanML3D train only",
+    "test_partition_accessed": false,
+    "device": "NVIDIA RTX A6000",
+    "seed": 2026121601,
+    "batch_size": 4,
+    "updates": 1000,
+    "trainable_generator_parameters": [
+      "MARTransformer.0.contact_cross_attn.norm.weight",
+      "MARTransformer.0.contact_cross_attn.norm.bias",
+      "MARTransformer.0.contact_cross_attn.attention.in_proj_weight",
+      "MARTransformer.0.contact_cross_attn.attention.in_proj_bias",
+      "MARTransformer.0.contact_cross_attn.attention.out_proj.weight",
+      "MARTransformer.0.contact_cross_attn.attention.out_proj.bias",
+      "MARTransformer.0.contact_cross_attn.output.weight",
+      "MARTransformer.0.contact_cross_attn.output.bias",
+      "contact_adapter.state_embedding.weight",
+      "contact_adapter.state_position_side.weight",
+      "contact_adapter.state_projection.weight",
+      "contact_adapter.state_projection.bias",
+      "contact_adapter.ordered_state_projection.weight",
+      "contact_adapter.ordered_state_projection.bias",
+      "DiffMLPs.net.cond_embed.weight",
+      "DiffMLPs.net.cond_embed.bias",
+      "DiffMLPs.net.final_layer.adaLN_modulation.1.weight",
+      "DiffMLPs.net.final_layer.adaLN_modulation.1.bias"
+    ],
+    "posterior_trainable": true,
+    "learning_rates": {
+      "generator": 0.0001,
+      "geometry_posterior": 1e-05,
+      "geometry_population": 1e-05,
+      "contact_prior": 1e-05,
+      "physical_tolerances": 1e-06
+    },
+    "optimizer": "AdamW betas=(0.9,0.99), weight_decay=1e-5",
+    "physics_estimator": "all-valid-token all-masked Eq.108 clean estimate, Eq.51 residual, inverse posterior-variance weight c_PIDM/(2 Sigma_k)",
+    "c_PIDM": 2.6145e-09,
+    "geometry_sampling": "full-covariance pathwise reparameterization",
+    "contact_sampling": "exact FFBS; no pathwise gradient through discrete states",
+    "measurement": "exact log-space forward recursion, one geometry draw per foot and clip",
+    "kl_floor_nats_per_foot": 0.1,
+    "kl_floor_note": "Manuscript requires a non-annealed floor but does not numerically specify it; 0.1 nat per foot is this campaign choice.",
+    "optimizer_state": "fresh identical AdamW initialization across arms; P0 artifact stores EMA deltas and raw-parameter moments, so moments were not paired with EMA weights.",
+    "status": "complete",
+    "elapsed_seconds": 658.5275838375092
+  },
+  "fixed_artifacts": [
+    {
+      "path": "results/training_matched/fixed_conditions.npz",
+      "sha256": "9f1723bd6d3d849e97f0e2ef4a833370c05c6c6a224640536def839b90976553"
+    },
+    {
+      "path": "results/training_matched/panel.json",
+      "sha256": "9694ea70c215d969e3928ff14029847f647a31ba65dbef37af7a709ea72dab81"
+    }
+  ],
+  "screen_archive": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_ema_step1000_generated.npz",
+  "generated_storage": "/disk4/jaehoon/physmard_physical_failure_attribution_20261216/",
+  "notes": "Checkpoint hashes are computed from existing files. No checkpoint contents are included."
+}

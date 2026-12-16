@@ -1,0 +1,16 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "weights": "EMA +1000",
+  "panel": "8 validation source motions, 2 seeds, natural fixed P3 conditions",
+  "scales": [
+    1,
+    2,
+    3,
+    4.5
+  ],
+  "MAR": 18,
+  "sampler": "native DDPM",
+  "seed_rule": "same seed per batch of eight, matched across arms and scales; guided DDPM uses one innovation per token per step for all scales",
+  "generated_arrays": "/disk4/jaehoon/physmard_physical_failure_attribution_20261216/cfg",
+  "compatibility": "CFG=1 single batch reshape fixed; guided xstart combines conditional and null text predictions on a shared noisy state and uses one innovation per token, matching native guidance law"
+}

@@ -20,7 +20,7 @@ SEED=2026121617; T_GRID=(5,25,45)
 def writecsv(path,rows):
     if not rows:return
     keys=list(dict.fromkeys(k for r in rows for k in r))
-    with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=keys);w.writeheader();w.writerows(rows)
+    with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');w.writeheader();w.writerows(rows)
 def motion(mid):return np.load(Path(DATA)/'new_joint_vecs'/f'{mid}.npy').astype('f')[:,:67]
 def caption(mid):
     for line in (Path(DATA)/'texts'/f'{mid}.txt').read_text().splitlines():

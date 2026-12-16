@@ -1,0 +1,20 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "initialization": "J2 EMA +1000",
+  "fit_sources": [
+    "000353",
+    "M007266",
+    "002464",
+    "M013100"
+  ],
+  "validation_sources": [
+    "M013022",
+    "M014432",
+    "009058",
+    "M007960"
+  ],
+  "steps": 20,
+  "optimizer": "fresh AdamW lr=1e-4 betas=.9,.99 decay=1e-5, constant rate",
+  "objective": "native A, exact Scheme1 B at t=25, or A+B; fixed source context/noise, frozen posterior; no persistent weights",
+  "limits": "Small local fits with a fixed timestep and fresh optimizer. Validation averages repeat each validation motion across four fitted models."
+}

@@ -1,0 +1,21 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "comparison": "native doubled CFG token chain vs coupled single batch chain; identical initial state and innovations",
+  "results": [
+    {
+      "scale": 1.0,
+      "max_abs": 1.1827796697616577e-07,
+      "rms": 2.6084512327884113e-08
+    },
+    {
+      "scale": 2.0,
+      "max_abs": 0.0,
+      "rms": 0.0
+    },
+    {
+      "scale": 4.5,
+      "max_abs": 0.0,
+      "rms": 0.0
+    }
+  ]
+}

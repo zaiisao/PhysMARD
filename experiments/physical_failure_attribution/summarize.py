@@ -11,13 +11,13 @@ def finite(x):
         y=float(x);return y if np.isfinite(y) else None
     except (ValueError,TypeError):return None
 def stats(v):
-    a=np.asarray(v,float);a=a[np.isfinite(a)]
+    a=np.sort(np.asarray(v,float));a=a[np.isfinite(a)]
     if not len(a):return (0,None,None,None)
     rng=np.random.default_rng(417);b=a[rng.integers(0,len(a),(4000,len(a)))].mean(axis=1)
     return len(a),float(a.mean()),float(np.quantile(b,.025)),float(np.quantile(b,.975))
 def write(path,rr):
     if not rr:return
-    with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rr[0]));w.writeheader();w.writerows(rr)
+    with path.open('w',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rr[0]),lineterminator='\n');w.writeheader();w.writerows(rr)
 def main():
     p=argparse.ArgumentParser();p.add_argument('--input',type=Path,default=ROOT/'results/training_matched/per_case.csv');p.add_argument('--out',type=Path,default=ROOT/'results/training_matched');a=p.parse_args()
     rows=list(csv.DictReader(a.input.open()));d=defaultdict(dict)

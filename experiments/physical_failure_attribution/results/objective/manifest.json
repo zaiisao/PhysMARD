@@ -1,0 +1,7 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "draws_per_source": 2,
+  "weights": "raw and EMA +1000",
+  "estimator": "exact joint_terms and native A, uniform sequence timestep and Scheme1 B; per motion batch size one, fresh posterior and noise draws",
+  "signs": "C_negative is already negated, total A+B+C_negative+D for J3; absent terms omitted for other arms"
+}
