@@ -1,0 +1,14 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "panel": "8 validation motions, same training-matched panel",
+  "weights": "EMA +1000",
+  "reverse": "native DDPM inner token sampler, CFG=1; all mask or alternating half reference tokens visible; q-reference or Gaussian initialization, same noise streams. Metrics cover full sequence; visible tokens held at reference.",
+  "decoder": "direct xstart errors from all-mask predictions; valid tokens only; controls match sequence Frobenius norm. Covariance control samples from empirical centered token errors plus mean, then rescales. Temporal shuffle preserves token error vectors.",
+  "timesteps": [
+    5,
+    25,
+    45
+  ],
+  "arrays": "/disk4/jaehoon/physmard_physical_failure_attribution_20261216/decoder",
+  "limitations": "Reference context and partial masks are controlled probes, not complete native MAR generation. Error distributions vary by checkpoint; compare at matched alpha and inspect latent_rms."
+}
