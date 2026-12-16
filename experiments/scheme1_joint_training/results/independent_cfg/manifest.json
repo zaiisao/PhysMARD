@@ -1,0 +1,124 @@
+{
+  "repo_ref_inspected": "81f79751c82727d753ac532c9cec7a2c4c0ce9f9",
+  "models": [
+    "P0:ema",
+    "J3:raw",
+    "J3:ema"
+  ],
+  "scales": [
+    [
+      4.5,
+      1.0
+    ],
+    [
+      1.0,
+      1.0
+    ],
+    [
+      2.0,
+      1.0
+    ],
+    [
+      4.5,
+      2.0
+    ],
+    [
+      4.5,
+      3.0
+    ],
+    [
+      2.0,
+      2.0
+    ],
+    [
+      1.0,
+      2.0
+    ],
+    [
+      1.0,
+      0.0
+    ]
+  ],
+  "plans": [
+    "natural",
+    "stick",
+    "slide",
+    "air"
+  ],
+  "indices": [
+    179,
+    10,
+    222,
+    20,
+    92,
+    238,
+    7,
+    72
+  ],
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "batch_size": 4,
+  "outer_steps": 18,
+  "temperature": 1.0,
+  "inner": "native stochastic DDPM",
+  "data_split": "validation",
+  "condition_source": "/disk3/jaehoon/physmard_scheme2_20261204/generator_pilot_20261204/evaluation_teacher_conditioned_dev256_v3/p3_conditions.npz",
+  "condition_sha256": "b7b9a179ca84d35ba2a70d84cff2969a4f258152d9d538de888445d8bb91fc49",
+  "base_sha256": "20b37a9a4d83f5bc252bcf6a2bab37b85baf2490254d3ec100afbf6027949b57",
+  "p0_sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+  "ae_sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79",
+  "formula": "U+w_text*(F-U)+(w_contact-1)*(F-S0)",
+  "note": "S0 bypasses contact attention only; geometry held fixed. Not contact-null-trained. All cells use two-copy native DDPM noise layout; native masked cfg=1 shape bug avoided.",
+  "checkpoint_info": {
+    "P0:ema": {
+      "path": "/disk4/jaehoon/physmard_contact_conditioning_recovery_20261215/checkpoints/P0_checkpoint_005000.pt",
+      "sha256": "7e8ea535cfe99a590c067ef38d442152690488ccd620bf1063040967a3aedfa5",
+      "step": 5000,
+      "inner_steps": 50
+    },
+    "J3:raw": {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+      "sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+      "step": 1000,
+      "inner_steps": 50
+    },
+    "J3:ema": {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+      "sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+      "step": 1000,
+      "inner_steps": 50
+    }
+  },
+  "status": "complete",
+  "semantic_scoring": "complete",
+  "n_cases": 1536,
+  "n_fixed_xt_probes": 432,
+  "full_parity": [
+    {
+      "model": "P0:ema",
+      "native_cfg": 4.5,
+      "contact_scale": 1.0,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "allclose": true
+    },
+    {
+      "model": "J3:raw",
+      "native_cfg": 4.5,
+      "contact_scale": 1.0,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "allclose": true
+    },
+    {
+      "model": "J3:ema",
+      "native_cfg": 4.5,
+      "contact_scale": 1.0,
+      "max_abs": 0.0,
+      "rms": 0.0,
+      "allclose": true
+    }
+  ]
+}

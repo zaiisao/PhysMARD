@@ -1,0 +1,4 @@
+model,native_cfg,contact_scale,max_abs,rms,allclose
+P0:ema,4.5,1.0,0.0,0.0,True
+J3:raw,4.5,1.0,0.0,0.0,True
+J3:ema,4.5,1.0,0.0,0.0,True
