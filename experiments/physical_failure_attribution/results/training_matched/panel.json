@@ -1,0 +1,130 @@
+[
+  {
+    "id": "000353",
+    "caption": "the person quickly moves his left leg to the left and brings his right leg quickly to the left also.",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 40,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "M007266",
+    "caption": "raising each leg one at a time.",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 76,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "002464",
+    "caption": "a person walks forward in an curved line",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 100,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "M013100",
+    "caption": "a person slides to their right, dances for a bit, and then does a michael jackson move.",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 132,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "M008259",
+    "caption": "person appears to flex his muscles as if they are a body builder.",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 176,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "005695",
+    "caption": "person walked upstairs and then downstairs.",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 196,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "M002880",
+    "caption": "a man walks forward and mimes throwing a ball twice.",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 196,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "M014614",
+    "caption": "the person is happy while dancing with the baby",
+    "category": "unlabelled",
+    "split": "train",
+    "n": 196,
+    "condition_source": "P3_sampled_on_GT"
+  },
+  {
+    "id": "M012187",
+    "caption": "the person is doing the salsa dance.",
+    "category": "dancing",
+    "split": "validation",
+    "n": 196,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "M007821",
+    "caption": "this person side steps to the left as if to dance.",
+    "category": "dancing",
+    "split": "validation",
+    "n": 196,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "M014432",
+    "caption": "person holds arms out then put them down then kicks each leg backward one at a time.",
+    "category": "deliberate_foot_lift",
+    "split": "validation",
+    "n": 196,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "M014280",
+    "caption": "a person jumping up with both knees high to their chest",
+    "category": "jumping",
+    "split": "validation",
+    "n": 68,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "M011821",
+    "caption": "a person  picks something up with their left hand and then their right, then wipes something down as if they are cleaning, before returning the objects back to their original position.",
+    "category": "other",
+    "split": "validation",
+    "n": 196,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "M005441",
+    "caption": "the man is jogging on the spot",
+    "category": "running",
+    "split": "validation",
+    "n": 108,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "001637",
+    "caption": "person is standing and both arms start to spasm back and forth and the person begins to stumble around back and forth.",
+    "category": "stationary",
+    "split": "validation",
+    "n": 196,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "M009433",
+    "caption": "a person walks casually forward.",
+    "category": "walking",
+    "split": "validation",
+    "n": 96,
+    "condition_source": "fixed_P3_archive"
+  }
+]

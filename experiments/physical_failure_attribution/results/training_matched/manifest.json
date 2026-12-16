@@ -1,0 +1,149 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "seed": 2026121617,
+  "timesteps": [
+    5,
+    25,
+    45
+  ],
+  "jobs": [
+    [
+      "J0",
+      0,
+      "raw"
+    ],
+    [
+      "J0",
+      0,
+      "ema"
+    ],
+    [
+      "J0",
+      100,
+      "raw"
+    ],
+    [
+      "J0",
+      100,
+      "ema"
+    ],
+    [
+      "J0",
+      300,
+      "raw"
+    ],
+    [
+      "J0",
+      300,
+      "ema"
+    ],
+    [
+      "J0",
+      1000,
+      "raw"
+    ],
+    [
+      "J0",
+      1000,
+      "ema"
+    ],
+    [
+      "J1",
+      100,
+      "raw"
+    ],
+    [
+      "J1",
+      100,
+      "ema"
+    ],
+    [
+      "J1",
+      300,
+      "raw"
+    ],
+    [
+      "J1",
+      300,
+      "ema"
+    ],
+    [
+      "J1",
+      1000,
+      "raw"
+    ],
+    [
+      "J1",
+      1000,
+      "ema"
+    ],
+    [
+      "J2",
+      100,
+      "raw"
+    ],
+    [
+      "J2",
+      100,
+      "ema"
+    ],
+    [
+      "J2",
+      300,
+      "raw"
+    ],
+    [
+      "J2",
+      300,
+      "ema"
+    ],
+    [
+      "J2",
+      1000,
+      "raw"
+    ],
+    [
+      "J2",
+      1000,
+      "ema"
+    ],
+    [
+      "J3",
+      100,
+      "raw"
+    ],
+    [
+      "J3",
+      100,
+      "ema"
+    ],
+    [
+      "J3",
+      300,
+      "raw"
+    ],
+    [
+      "J3",
+      300,
+      "ema"
+    ],
+    [
+      "J3",
+      1000,
+      "raw"
+    ],
+    [
+      "J3",
+      1000,
+      "ema"
+    ]
+  ],
+  "train_n": 8,
+  "validation_n": 8,
+  "checkpoint_root": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216",
+  "native_estimator": "MARDM.forward_loss with native cosine mask, random replacement and token-wise t/noise, K=4, training-mode dropout",
+  "physical_estimator": "Scheme 1 full_mask_probe followed by DDPM.ddim_x0(reduced_steps=0), all-valid-token Eq.108 context and x_t -> x_1 -> x_0; stratified sequence t; Eq.51 measured with checkpoint posterior scales",
+  "conditions": "fixed P3 g,s per source; validation from existing P3 archive and training inferred once from GT then frozen",
+  "limits": "P3 contacts are inferred, not force-verified; small panel and one seed per source; timestep grid is deliberately stratified rather than empirical; no test split",
+  "status": "complete"
+}
