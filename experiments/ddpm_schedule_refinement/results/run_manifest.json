@@ -1,0 +1,104 @@
+{
+  "branch": "research/ddpm-schedule-refinement",
+  "base_commit": "521be4a2514680824110d607422d6c81810382e1",
+  "commands": [
+    "CUDA_VISIBLE_DEVICES=0 python -u physmard_refined_ddpm.py --device cuda:0 --arms J0 J2 J3 --steps 50 100 250 500 1000 --nearest-control --out /disk4/jaehoon/physmard_ddpm_refinement",
+    "CUDA_VISIBLE_DEVICES=2 python -u physmard_refined_ddpm_original.py --device cuda:0 --arms MARDM_EPS --steps 50 100 250 500 1000 --nearest-control --official-checkpoint /disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar --out /disk4/jaehoon/physmard_ddpm_refinement/original_mardm"
+  ],
+  "device": "NVIDIA RTX A6000 physical GPU 0 for J0/J2/J3; physical GPU 2 for original epsilon MARDM, concurrent",
+  "environment": "/home/sogang/mnt/db_2/anaconda3/envs/MARDM; PyTorch 2.2.0",
+  "scope": {
+    "motions": 8,
+    "seeds": [
+      2026121501,
+      2026121502
+    ],
+    "outer_mar_iterations": 18,
+    "cfg": 1,
+    "temperatures": 1,
+    "models": [
+      "J0 EMA +1000",
+      "J2 EMA +1000",
+      "J3 EMA +1000",
+      "official MARDM-DDPM-XL EMA"
+    ],
+    "reverse_step_counts": [
+      50,
+      100,
+      250,
+      500,
+      1000
+    ],
+    "nearest_timestep_control": 250,
+    "primary_generated_sequences": 384
+  },
+  "scheme1_checkpoints": {
+    "J0": {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J0/checkpoint_001000.pt",
+      "sha256": "5cd7c83ef58b2ad58da77ff2359eab407a97bac7aa7cdc58bc1f439ac96adab4",
+      "size_bytes": 356064210,
+      "state_entry": "EMA contact-conditioned model state selected by evaluate_training_matched.model_for"
+    },
+    "J2": {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J2/checkpoint_001000.pt",
+      "sha256": "1c740855ef3cdee5447b631c3153d719179201754faae8fea706be19a58a762d",
+      "size_bytes": 409904074,
+      "state_entry": "EMA contact-conditioned model state selected by evaluate_training_matched.model_for"
+    },
+    "J3": {
+      "path": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216/J3/checkpoint_001000.pt",
+      "sha256": "ce046cbc71fde0fdff42ec75d70351298617e8ee23aaaedfdf192926cfdfbbf8",
+      "size_bytes": 410087114,
+      "state_entry": "EMA contact-conditioned model state selected by evaluate_training_matched.model_for"
+    }
+  },
+  "original_epsilon_checkpoint": {
+    "path": "/disk1/jaehoon/MARDM/official_repro_assets/MARDM_DDPM_XL/model/latest.tar",
+    "sha256": "142d99be16d04761f648101b9b627a7749332442902863163444e4021d116526",
+    "weights": "ema_mardm",
+    "prediction": "epsilon"
+  },
+  "autoencoder": {
+    "path": "/disk1/jaehoon/MARDM/checkpoints/t2m/AE/model/latest.tar",
+    "sha256": "a2a11568045df6ae3daa5b68a4f0ecaa138f349c0fe355dd7f13d6e87931be79"
+  },
+  "schedule": "50-step trained cosine cumulative alpha; piecewise-linear interpolation in log(alpha_bar), mapped to fractional original timesteps; nearest-control rounds denoiser timestep at 250 sampler transitions",
+  "sampler": "posterior mean coefficients from interpolated cumulative alpha; fixed-small posterior variance; independent deterministic Gaussian innovations per reverse step; initial noise matched per MAR stage across resolutions",
+  "native_parity": [
+    {
+      "arm": "J0",
+      "max_abs": 9.5367431640625e-07
+    },
+    {
+      "arm": "J2",
+      "max_abs": 3.5762786865234375e-07
+    },
+    {
+      "arm": "J3",
+      "max_abs": 7.152557373046875e-07
+    },
+    {
+      "arm": "MARDM_EPS",
+      "max_abs": 4.172325134277344e-07
+    }
+  ],
+  "limitations": [
+    "This is inference-time interpolation, not a model trained with a finer diffusion schedule.",
+    "Stochastic innovations are not Brownian-coupled across reverse resolutions; matched seeds and initial MAR-stage noises do not make trajectories fully paired.",
+    "Validation sample includes only eight source motions and two seeds.",
+    "Generated trajectories use CFG=1; the official MARDM receives text only. Fixed P3 contact and geometry are used to score every model, not as inputs for vanilla MARDM.",
+    "Model-specific absolute differences are descriptive; primary inference is within-model paired change from native 50 transitions.",
+    "Framewise pose-to-reference RMSE is included by supplied evaluator but generated samples are unpaired; it is not interpreted as reconstruction accuracy."
+  ],
+  "large_arrays": {
+    "path": "/disk4/jaehoon/physmard_ddpm_refinement",
+    "size": "19 MB",
+    "count": 60,
+    "git_policy": "kept on server, not copied into repository"
+  },
+  "analysis": {
+    "bootstrap": "5000 source-cluster bootstrap replicates; seeds averaged within each motion source",
+    "seed": 20261216,
+    "panel_sources": 8
+  }
+}

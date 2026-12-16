@@ -1,0 +1,385 @@
+arm,steps,mode,seed,id,caption,clip_alignment,matching_distance
+J0,1000,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.28154027462005615,2.7546181678771973
+J0,1000,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.041772447526454926,4.277862071990967
+J0,1000,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8355138897895813,4.92086124420166
+J0,1000,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.770395040512085,6.261844158172607
+J0,1000,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5249922275543213,2.784636974334717
+J0,1000,fractional,2026121501,005144,a person walked i left and right direction,0.8203037977218628,2.3421566486358643
+J0,1000,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5242652893066406,9.198541641235352
+J0,1000,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.07433702051639557,5.365022659301758
+J0,1000,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.2214948832988739,7.358309268951416
+J0,1000,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5694001913070679,2.270411252975464
+J0,1000,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.6217803955078125,3.7459557056427
+J0,1000,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.8332709670066833,9.3880615234375
+J0,1000,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.29360273480415344,4.887972354888916
+J0,1000,fractional,2026121502,005144,a person walked i left and right direction,0.5888534784317017,1.6100783348083496
+J0,1000,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.022431541234254837,7.444613456726074
+J0,1000,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.13639049232006073,7.014543056488037
+J0,100,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.8037831783294678,6.221103191375732
+J0,100,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5557922124862671,3.0241622924804688
+J0,100,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6877334117889404,1.9148921966552734
+J0,100,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.6698448657989502,6.234560012817383
+J0,100,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5431156158447266,4.840289115905762
+J0,100,fractional,2026121501,005144,a person walked i left and right direction,0.8268470764160156,1.0929208993911743
+J0,100,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7417308688163757,2.236222982406616
+J0,100,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.1827554702758789,1.9633502960205078
+J0,100,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.6949270963668823,9.64887809753418
+J0,100,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.6174572706222534,2.744502067565918
+J0,100,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8447909355163574,2.9022016525268555
+J0,100,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.67253178358078,10.412610054016113
+J0,100,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5664201974868774,9.775242805480957
+J0,100,fractional,2026121502,005144,a person walked i left and right direction,0.7851378917694092,1.2751696109771729
+J0,100,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5664864778518677,8.339654922485352
+J0,100,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.20415933430194855,4.770561695098877
+J0,250,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.6993697881698608,5.637950897216797
+J0,250,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5069975852966309,3.720292568206787
+J0,250,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6398611068725586,2.5445356369018555
+J0,250,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.831667423248291,1.834209680557251
+J0,250,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.6150588989257812,5.2177534103393555
+J0,250,fractional,2026121501,005144,a person walked i left and right direction,0.5091772079467773,1.34019935131073
+J0,250,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6388145089149475,8.176852226257324
+J0,250,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7599184513092041,8.02710247039795
+J0,250,fractional,2026121502,M013022,a man is executing salsa dance steps.,-0.02593410387635231,7.558570861816406
+J0,250,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.3496522903442383,2.979672431945801
+J0,250,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8371301293373108,2.89896559715271
+J0,250,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.42644524574279785,1.6395338773727417
+J0,250,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5295406579971313,5.777735233306885
+J0,250,fractional,2026121502,005144,a person walked i left and right direction,0.6844463348388672,2.6037039756774902
+J0,250,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.4674876928329468,7.1497392654418945
+J0,250,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8014565110206604,4.077546119689941
+J0,250,nearest,2026121501,M013022,a man is executing salsa dance steps.,0.698395311832428,5.590439796447754
+J0,250,nearest,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5046076774597168,3.7641561031341553
+J0,250,nearest,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6385486125946045,2.575763463973999
+J0,250,nearest,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8318389654159546,1.8354641199111938
+J0,250,nearest,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.610724151134491,4.919898986816406
+J0,250,nearest,2026121501,005144,a person walked i left and right direction,0.509367048740387,1.3377258777618408
+J0,250,nearest,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6388091444969177,8.139876365661621
+J0,250,nearest,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7597594261169434,8.02221965789795
+J0,250,nearest,2026121502,M013022,a man is executing salsa dance steps.,-0.024471450597047806,7.539459228515625
+J0,250,nearest,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.4179449677467346,2.9816489219665527
+J0,250,nearest,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8374359607696533,2.894594430923462
+J0,250,nearest,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.5035009384155273,1.6443344354629517
+J0,250,nearest,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5302332639694214,5.7803473472595215
+J0,250,nearest,2026121502,005144,a person walked i left and right direction,0.6902728080749512,2.6076128482818604
+J0,250,nearest,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.46753793954849243,7.143795967102051
+J0,250,nearest,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8016642928123474,4.0540690422058105
+J0,500,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.5917447209358215,5.3185133934021
+J0,500,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5482319593429565,6.409073829650879
+J0,500,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.7041394710540771,3.3549482822418213
+J0,500,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.4700191617012024,1.9798182249069214
+J0,500,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.4726349115371704,4.687438488006592
+J0,500,fractional,2026121501,005144,a person walked i left and right direction,0.8217973709106445,14.338728904724121
+J0,500,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7908305525779724,5.599778652191162
+J0,500,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7842859625816345,5.515151023864746
+J0,500,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.032784201204776764,10.170010566711426
+J0,500,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.3935432434082031,2.7060546875
+J0,500,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,-0.24926123023033142,3.9716546535491943
+J0,500,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.6985996961593628,2.5671613216400146
+J0,500,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.32696080207824707,8.026619911193848
+J0,500,fractional,2026121502,005144,a person walked i left and right direction,0.4514153003692627,2.084536552429199
+J0,500,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.49936074018478394,7.457568168640137
+J0,500,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.7787430286407471,3.1026196479797363
+J0,50,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.7156432271003723,5.9404377937316895
+J0,50,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5510067939758301,3.3480260372161865
+J0,50,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8134849667549133,1.9148486852645874
+J0,50,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.5980240702629089,2.045269012451172
+J0,50,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.8451114296913147,2.7781546115875244
+J0,50,fractional,2026121501,005144,a person walked i left and right direction,0.2525048553943634,2.7557551860809326
+J0,50,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5582159161567688,4.58374547958374
+J0,50,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7955573797225952,2.9898369312286377
+J0,50,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.7323921322822571,9.532118797302246
+J0,50,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.64171302318573,4.047146320343018
+J0,50,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.6043399572372437,3.6079249382019043
+J0,50,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.6291974782943726,1.7656611204147339
+J0,50,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.6055063605308533,8.183015823364258
+J0,50,fractional,2026121502,005144,a person walked i left and right direction,0.7344239950180054,1.1159716844558716
+J0,50,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7443566918373108,4.464570045471191
+J0,50,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.7981053590774536,3.0775740146636963
+J2,1000,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.2630387842655182,2.4185798168182373
+J2,1000,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.04424737021327019,4.207252502441406
+J2,1000,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8180068135261536,4.907079219818115
+J2,1000,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.775222897529602,6.338459014892578
+J2,1000,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5262407660484314,2.7605321407318115
+J2,1000,fractional,2026121501,005144,a person walked i left and right direction,0.826387882232666,2.2847695350646973
+J2,1000,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5173391699790955,9.319634437561035
+J2,1000,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.11358453333377838,5.4356818199157715
+J2,1000,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.22017475962638855,7.198429107666016
+J2,1000,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5717225074768066,2.3731417655944824
+J2,1000,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.6230494976043701,3.7277169227600098
+J2,1000,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.8367019891738892,9.218968391418457
+J2,1000,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.28809475898742676,4.90394926071167
+J2,1000,fractional,2026121502,005144,a person walked i left and right direction,0.5758531093597412,1.549433708190918
+J2,1000,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.01884814165532589,7.450091361999512
+J2,1000,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.12821272015571594,6.720094203948975
+J2,100,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.8077080249786377,4.490546226501465
+J2,100,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5465911626815796,2.9826974868774414
+J2,100,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6810083389282227,1.9273271560668945
+J2,100,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.6758497357368469,6.157067775726318
+J2,100,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5424896478652954,4.793187141418457
+J2,100,fractional,2026121501,005144,a person walked i left and right direction,0.8294514417648315,1.0123637914657593
+J2,100,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7403721213340759,2.3726630210876465
+J2,100,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.17803725600242615,2.0498082637786865
+J2,100,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.6961863040924072,9.647130966186523
+J2,100,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.6247249245643616,2.7489278316497803
+J2,100,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8425188064575195,2.8862416744232178
+J2,100,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.715648889541626,10.380716323852539
+J2,100,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5655568242073059,9.776602745056152
+J2,100,fractional,2026121502,005144,a person walked i left and right direction,0.7771739959716797,1.319757342338562
+J2,100,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5644134283065796,8.383708953857422
+J2,100,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.22229653596878052,4.765702247619629
+J2,250,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.7228363752365112,5.873511791229248
+J2,250,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.583184003829956,4.166551113128662
+J2,250,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6368646025657654,2.4449758529663086
+J2,250,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8371195793151855,1.8162078857421875
+J2,250,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.6026619672775269,5.0608415603637695
+J2,250,fractional,2026121501,005144,a person walked i left and right direction,0.5200825929641724,1.335610270500183
+J2,250,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6383113265037537,8.068218231201172
+J2,250,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7594846487045288,8.021821022033691
+J2,250,fractional,2026121502,M013022,a man is executing salsa dance steps.,-0.023632999509572983,7.345342636108398
+J2,250,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.3971130847930908,2.9715416431427
+J2,250,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8384803533554077,2.922982931137085
+J2,250,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.42902281880378723,1.6309348344802856
+J2,250,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5226896405220032,5.822846412658691
+J2,250,fractional,2026121502,005144,a person walked i left and right direction,0.6508257389068604,2.6080410480499268
+J2,250,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.4666411280632019,7.139235496520996
+J2,250,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8036930561065674,3.9557251930236816
+J2,250,nearest,2026121501,M013022,a man is executing salsa dance steps.,0.7224130630493164,5.865275859832764
+J2,250,nearest,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5805464386940002,4.080467700958252
+J2,250,nearest,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6354901790618896,2.4724225997924805
+J2,250,nearest,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8371800184249878,1.817457675933838
+J2,250,nearest,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5999031662940979,4.867356777191162
+J2,250,nearest,2026121501,005144,a person walked i left and right direction,0.5206790566444397,1.3329412937164307
+J2,250,nearest,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6381886005401611,8.074172019958496
+J2,250,nearest,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7593442797660828,8.017218589782715
+J2,250,nearest,2026121502,M013022,a man is executing salsa dance steps.,-0.022157421335577965,7.335989952087402
+J2,250,nearest,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.4365460276603699,2.9722306728363037
+J2,250,nearest,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8388110399246216,2.943220615386963
+J2,250,nearest,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.42773276567459106,1.6349323987960815
+J2,250,nearest,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5251948833465576,5.827469825744629
+J2,250,nearest,2026121502,005144,a person walked i left and right direction,0.6570895910263062,2.611281394958496
+J2,250,nearest,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.4666230380535126,7.134244441986084
+J2,250,nearest,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.803969144821167,3.956181287765503
+J2,500,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.5980230569839478,5.31072473526001
+J2,500,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5477098226547241,6.418970584869385
+J2,500,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6508748531341553,3.2586612701416016
+J2,500,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.48658648133277893,1.960204839706421
+J2,500,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.47443336248397827,4.705636024475098
+J2,500,fractional,2026121501,005144,a person walked i left and right direction,0.8206953406333923,14.384329795837402
+J2,500,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7917963266372681,5.654637336730957
+J2,500,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7795565724372864,5.499573230743408
+J2,500,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.050036393105983734,10.055168151855469
+J2,500,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.39725953340530396,2.734055280685425
+J2,500,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,-0.24943895637989044,4.131130218505859
+J2,500,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.7019203305244446,1.8208184242248535
+J2,500,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.30077916383743286,8.064372062683105
+J2,500,fractional,2026121502,005144,a person walked i left and right direction,0.46113115549087524,2.6847803592681885
+J2,500,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5005723237991333,7.494192600250244
+J2,500,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.7795665860176086,3.1886110305786133
+J2,50,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.7022863626480103,6.531808853149414
+J2,50,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5348021984100342,3.3846800327301025
+J2,50,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.813464879989624,1.9181190729141235
+J2,50,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.5029797554016113,2.025336742401123
+J2,50,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.8436275720596313,2.732558488845825
+J2,50,fractional,2026121501,005144,a person walked i left and right direction,0.2358916997909546,2.756772518157959
+J2,50,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.548363208770752,4.875107765197754
+J2,50,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7958168387413025,3.1171722412109375
+J2,50,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.7134671807289124,9.638792037963867
+J2,50,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.6405881643295288,3.9472930431365967
+J2,50,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.6061549186706543,3.600825548171997
+J2,50,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.595933198928833,1.762987494468689
+J2,50,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.608169436454773,7.795577526092529
+J2,50,fractional,2026121502,005144,a person walked i left and right direction,0.7373490333557129,1.1155856847763062
+J2,50,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7418582439422607,4.5094757080078125
+J2,50,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8002055883407593,3.219458818435669
+J3,1000,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.3462218940258026,10.345843315124512
+J3,1000,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.015812858939170837,7.438249588012695
+J3,1000,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8394168615341187,3.0923140048980713
+J3,1000,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.5892153978347778,8.508670806884766
+J3,1000,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.47871941328048706,9.882048606872559
+J3,1000,fractional,2026121501,005144,a person walked i left and right direction,0.21337608993053436,13.994820594787598
+J3,1000,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.2918015420436859,7.818996906280518
+J3,1000,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.010379903018474579,8.567669868469238
+J3,1000,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.25386732816696167,4.803248882293701
+J3,1000,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.24448992311954498,6.121328353881836
+J3,1000,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,-0.0702599436044693,2.1331071853637695
+J3,1000,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.44871556758880615,10.174975395202637
+J3,1000,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.20564484596252441,2.737060785293579
+J3,1000,fractional,2026121502,005144,a person walked i left and right direction,0.2026972770690918,2.058490753173828
+J3,1000,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.4902794659137726,8.449722290039062
+J3,1000,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.19359320402145386,8.699061393737793
+J3,100,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.33204054832458496,10.150118827819824
+J3,100,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.09684933722019196,13.442447662353516
+J3,100,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.638148844242096,2.996699094772339
+J3,100,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.462802529335022,9.168288230895996
+J3,100,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.49404382705688477,8.595693588256836
+J3,100,fractional,2026121501,005144,a person walked i left and right direction,0.38019198179244995,3.670898199081421
+J3,100,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5839096903800964,8.67808723449707
+J3,100,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.07523701339960098,6.383159637451172
+J3,100,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.33046096563339233,8.470234870910645
+J3,100,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.19705408811569214,9.64948558807373
+J3,100,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.30698162317276,0.9089643955230713
+J3,100,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.42695412039756775,12.020709991455078
+J3,100,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.4107874631881714,7.541869163513184
+J3,100,fractional,2026121502,005144,a person walked i left and right direction,-0.20550189912319183,2.7390918731689453
+J3,100,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7732645869255066,9.676021575927734
+J3,100,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,-0.06307628750801086,10.575902938842773
+J3,250,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.4593204855918884,16.227962493896484
+J3,250,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.11760789155960083,4.621081352233887
+J3,250,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6279242038726807,3.375659942626953
+J3,250,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.45195549726486206,1.9558542966842651
+J3,250,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5354124307632446,8.910500526428223
+J3,250,fractional,2026121501,005144,a person walked i left and right direction,0.2801467776298523,2.4026613235473633
+J3,250,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.4974614679813385,6.78750467300415
+J3,250,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7257424592971802,8.882989883422852
+J3,250,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.3031857907772064,8.707958221435547
+J3,250,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.045505259186029434,10.951322555541992
+J3,250,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.5132887363433838,3.110013961791992
+J3,250,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.36435285210609436,2.9258220195770264
+J3,250,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.25885844230651855,8.15303897857666
+J3,250,fractional,2026121502,005144,a person walked i left and right direction,0.21541547775268555,2.8660645484924316
+J3,250,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7120356559753418,9.615708351135254
+J3,250,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.7548013925552368,7.480452060699463
+J3,250,nearest,2026121501,M013022,a man is executing salsa dance steps.,0.45803341269493103,16.21769142150879
+J3,250,nearest,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.11743830144405365,4.982483386993408
+J3,250,nearest,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6279569268226624,3.3728203773498535
+J3,250,nearest,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.45131415128707886,1.954918622970581
+J3,250,nearest,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5348142981529236,8.909353256225586
+J3,250,nearest,2026121501,005144,a person walked i left and right direction,0.27537858486175537,2.4061977863311768
+J3,250,nearest,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.49846360087394714,6.786429405212402
+J3,250,nearest,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7248113751411438,8.863524436950684
+J3,250,nearest,2026121502,M013022,a man is executing salsa dance steps.,0.3040798306465149,8.69389820098877
+J3,250,nearest,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.04434921219944954,10.762657165527344
+J3,250,nearest,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.5144557952880859,3.068753719329834
+J3,250,nearest,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.3649735450744629,2.945444107055664
+J3,250,nearest,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.25902286171913147,8.147120475769043
+J3,250,nearest,2026121502,005144,a person walked i left and right direction,0.21070924401283264,2.8641600608825684
+J3,250,nearest,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7129285335540771,9.615254402160645
+J3,250,nearest,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.7557549476623535,7.486327648162842
+J3,500,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.4894695281982422,11.7358980178833
+J3,500,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.00017904490232467651,10.267047882080078
+J3,500,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.6482642889022827,2.016420841217041
+J3,500,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.41310492157936096,12.414806365966797
+J3,500,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.4235386550426483,7.817707061767578
+J3,500,fractional,2026121501,005144,a person walked i left and right direction,-0.029412055388092995,15.907042503356934
+J3,500,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.3103334605693817,9.899340629577637
+J3,500,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.12733156979084015,7.2310991287231445
+J3,500,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.34461963176727295,11.831798553466797
+J3,500,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.008589508011937141,10.459698677062988
+J3,500,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,-0.23833349347114563,1.8413691520690918
+J3,500,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.43624478578567505,9.071764945983887
+J3,500,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.2633398473262787,7.382569789886475
+J3,500,fractional,2026121502,005144,a person walked i left and right direction,-0.034243591129779816,2.020890712738037
+J3,500,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5509171485900879,9.251967430114746
+J3,500,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.046695053577423096,8.396897315979004
+J3,50,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.39880216121673584,17.013731002807617
+J3,50,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.059893898665905,9.578944206237793
+J3,50,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.7177876234054565,2.9953465461730957
+J3,50,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8577504754066467,7.245894432067871
+J3,50,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5480921864509583,9.401307106018066
+J3,50,fractional,2026121501,005144,a person walked i left and right direction,0.04402313381433487,2.879625082015991
+J3,50,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6331127285957336,8.650470733642578
+J3,50,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.6220646500587463,5.0808329582214355
+J3,50,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.4686952531337738,2.1741414070129395
+J3,50,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.06337733566761017,7.840755939483643
+J3,50,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.4797119200229645,3.450119972229004
+J3,50,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.41045379638671875,6.694787502288818
+J3,50,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.7053186893463135,9.89046573638916
+J3,50,fractional,2026121502,005144,a person walked i left and right direction,0.2129199206829071,1.7284460067749023
+J3,50,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6072540283203125,9.899331092834473
+J3,50,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.2626544237136841,8.748805046081543
+MARDM_EPS,1000,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.4331348240375519,4.874980926513672
+MARDM_EPS,1000,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.3706244230270386,4.2409772872924805
+MARDM_EPS,1000,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8187726140022278,2.060250997543335
+MARDM_EPS,1000,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8199669122695923,9.665877342224121
+MARDM_EPS,1000,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5005531311035156,9.29560661315918
+MARDM_EPS,1000,fractional,2026121501,005144,a person walked i left and right direction,0.6744551062583923,1.7878855466842651
+MARDM_EPS,1000,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.487255334854126,8.429482460021973
+MARDM_EPS,1000,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.24524512887001038,5.4786763191223145
+MARDM_EPS,1000,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.34412795305252075,3.496004581451416
+MARDM_EPS,1000,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.19289439916610718,4.853590488433838
+MARDM_EPS,1000,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8414726853370667,4.843270301818848
+MARDM_EPS,1000,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.6651104092597961,7.8477463722229
+MARDM_EPS,1000,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.0404842235147953,3.597991466522217
+MARDM_EPS,1000,fractional,2026121502,005144,a person walked i left and right direction,0.3872608542442322,2.531126022338867
+MARDM_EPS,1000,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.17739829421043396,7.820687770843506
+MARDM_EPS,1000,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.2774427533149719,1.6789958477020264
+MARDM_EPS,100,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.0687619149684906,3.5237677097320557
+MARDM_EPS,100,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.6680610775947571,2.635032892227173
+MARDM_EPS,100,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.18482913076877594,2.553649425506592
+MARDM_EPS,100,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8081865310668945,2.3709278106689453
+MARDM_EPS,100,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.8528674840927124,5.359975814819336
+MARDM_EPS,100,fractional,2026121501,005144,a person walked i left and right direction,0.7346155047416687,1.2441656589508057
+MARDM_EPS,100,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6965378522872925,2.305577516555786
+MARDM_EPS,100,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.6966037750244141,5.223898887634277
+MARDM_EPS,100,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.6211376786231995,7.263321399688721
+MARDM_EPS,100,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5896239280700684,3.270859718322754
+MARDM_EPS,100,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.7995398044586182,2.262646198272705
+MARDM_EPS,100,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.766793966293335,2.870979070663452
+MARDM_EPS,100,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5670206546783447,9.865711212158203
+MARDM_EPS,100,fractional,2026121502,005144,a person walked i left and right direction,0.35738077759742737,6.863032341003418
+MARDM_EPS,100,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.4634009897708893,8.288578033447266
+MARDM_EPS,100,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.7188453078269958,9.698116302490234
+MARDM_EPS,250,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.8344293236732483,13.518019676208496
+MARDM_EPS,250,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5730327367782593,3.38993501663208
+MARDM_EPS,250,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8093381524085999,4.524104595184326
+MARDM_EPS,250,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.5415307283401489,2.161776542663574
+MARDM_EPS,250,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.6161326169967651,8.021624565124512
+MARDM_EPS,250,fractional,2026121501,005144,a person walked i left and right direction,0.6362683176994324,1.46613609790802
+MARDM_EPS,250,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.731411337852478,8.176887512207031
+MARDM_EPS,250,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7658228874206543,7.508127212524414
+MARDM_EPS,250,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.1491069793701172,4.138619899749756
+MARDM_EPS,250,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.14572742581367493,3.077568292617798
+MARDM_EPS,250,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8434771299362183,3.689901113510132
+MARDM_EPS,250,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.3527832627296448,2.957146167755127
+MARDM_EPS,250,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5232035517692566,6.742074012756348
+MARDM_EPS,250,fractional,2026121502,005144,a person walked i left and right direction,0.6082935333251953,1.4536336660385132
+MARDM_EPS,250,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.3050233721733093,7.320004463195801
+MARDM_EPS,250,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8328230381011963,2.051835536956787
+MARDM_EPS,250,nearest,2026121501,M013022,a man is executing salsa dance steps.,0.8344641923904419,13.47944164276123
+MARDM_EPS,250,nearest,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.5750637054443359,3.4087119102478027
+MARDM_EPS,250,nearest,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.809398889541626,4.501399993896484
+MARDM_EPS,250,nearest,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.544957160949707,2.1636719703674316
+MARDM_EPS,250,nearest,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.6167664527893066,7.986892223358154
+MARDM_EPS,250,nearest,2026121501,005144,a person walked i left and right direction,0.6403089165687561,1.5766488313674927
+MARDM_EPS,250,nearest,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7309887409210205,8.084875106811523
+MARDM_EPS,250,nearest,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7652795314788818,7.473354816436768
+MARDM_EPS,250,nearest,2026121502,M013022,a man is executing salsa dance steps.,0.15233242511749268,4.134841442108154
+MARDM_EPS,250,nearest,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,-0.14489689469337463,3.0411479473114014
+MARDM_EPS,250,nearest,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8436664342880249,3.6864190101623535
+MARDM_EPS,250,nearest,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.3584041893482208,2.973663806915283
+MARDM_EPS,250,nearest,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5226380825042725,6.708158016204834
+MARDM_EPS,250,nearest,2026121502,005144,a person walked i left and right direction,0.612571120262146,1.4480723142623901
+MARDM_EPS,250,nearest,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.30812159180641174,7.312560081481934
+MARDM_EPS,250,nearest,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8327447175979614,2.0459392070770264
+MARDM_EPS,500,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.3846684694290161,10.325956344604492
+MARDM_EPS,500,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.6620765924453735,6.99173641204834
+MARDM_EPS,500,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8256288766860962,3.24165678024292
+MARDM_EPS,500,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.8475651144981384,2.6761324405670166
+MARDM_EPS,500,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.5298710465431213,1.873801589012146
+MARDM_EPS,500,fractional,2026121501,005144,a person walked i left and right direction,0.7574894428253174,1.3250746726989746
+MARDM_EPS,500,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.7231318354606628,4.700751781463623
+MARDM_EPS,500,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.75602126121521,5.765412330627441
+MARDM_EPS,500,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.29220014810562134,4.879480838775635
+MARDM_EPS,500,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.6711070537567139,2.7748048305511475
+MARDM_EPS,500,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.7159737348556519,5.006437301635742
+MARDM_EPS,500,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.5340811014175415,2.087442636489868
+MARDM_EPS,500,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.2420770525932312,6.642041206359863
+MARDM_EPS,500,fractional,2026121502,005144,a person walked i left and right direction,0.11212974041700363,1.5417439937591553
+MARDM_EPS,500,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6330227851867676,7.258539199829102
+MARDM_EPS,500,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8157268762588501,3.5947377681732178
+MARDM_EPS,50,fractional,2026121501,M013022,a man is executing salsa dance steps.,0.4023243188858032,2.945075273513794
+MARDM_EPS,50,fractional,2026121501,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.607334554195404,5.862688064575195
+MARDM_EPS,50,fractional,2026121501,009058,someone jumps into the air and does spinning twist in the air.,0.8054032325744629,2.56440806388855
+MARDM_EPS,50,fractional,2026121501,M007960,"a man runs forward several steps, stopping in a standing position.",0.7193810939788818,1.8842051029205322
+MARDM_EPS,50,fractional,2026121501,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.6471579670906067,3.8036394119262695
+MARDM_EPS,50,fractional,2026121501,005144,a person walked i left and right direction,0.5710060596466064,1.6072397232055664
+MARDM_EPS,50,fractional,2026121501,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.6515007019042969,3.1681621074676514
+MARDM_EPS,50,fractional,2026121501,010753,a person turns to the right and does a low side kick with their left leg.,0.7480231523513794,6.853691101074219
+MARDM_EPS,50,fractional,2026121502,M013022,a man is executing salsa dance steps.,0.377353310585022,8.830342292785645
+MARDM_EPS,50,fractional,2026121502,M014432,person holds arms out then put them down then kicks each leg backward one at a time.,0.7224252820014954,3.1145901679992676
+MARDM_EPS,50,fractional,2026121502,009058,someone jumps into the air and does spinning twist in the air.,0.8219373226165771,3.4559848308563232
+MARDM_EPS,50,fractional,2026121502,M007960,"a man runs forward several steps, stopping in a standing position.",0.7940438985824585,2.8123669624328613
+MARDM_EPS,50,fractional,2026121502,M009606,a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.,0.609653890132904,9.187003135681152
+MARDM_EPS,50,fractional,2026121502,005144,a person walked i left and right direction,0.27487319707870483,1.219347596168518
+MARDM_EPS,50,fractional,2026121502,007821,"a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",0.5840822458267212,6.425543308258057
+MARDM_EPS,50,fractional,2026121502,010753,a person turns to the right and does a low side kick with their left leg.,0.8004739284515381,5.3369669914245605

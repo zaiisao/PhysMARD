@@ -1,0 +1,17 @@
+{
+  "steps": [
+    50,
+    100,
+    250,
+    500,
+    1000
+  ],
+  "arms": [
+    "MARDM_EPS"
+  ],
+  "cfg": 1,
+  "MAR": 18,
+  "interpolation": "piecewise log cumulative alpha; fractional original timestep; clamp below t=0",
+  "rng": "matched initial noise per MAR stage; innovations not fully coupled across resolutions",
+  "panel": "existing eight validation sources, two seeds, fixed P3"
+}

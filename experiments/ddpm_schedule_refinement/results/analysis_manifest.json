@@ -1,0 +1,39 @@
+{
+  "primary_input": "/disk4/jaehoon/physmard_ddpm_refinement",
+  "original_input": "/disk4/jaehoon/physmard_ddpm_refinement/original_mardm",
+  "n_motion_sources": 8,
+  "seeds": [
+    2026121501,
+    2026121502
+  ],
+  "arms": [
+    "J0",
+    "J2",
+    "J3",
+    "MARDM_EPS"
+  ],
+  "paired_unit": "motion identifier; both seeds averaged within source before source-cluster bootstrap",
+  "bootstrap_replicates": 5000,
+  "bootstrap_seed": 20261216,
+  "metrics": [
+    "fixed_stick_support_speed_mps",
+    "contact_episode_displacement_m",
+    "contact_episode_displacement_max_m",
+    "root_speed_mps",
+    "root_travel_m",
+    "relative_support_speed_mps",
+    "root_foot_cancellation_ratio",
+    "support_height_abs_m",
+    "support_ground_penetration_fraction",
+    "support_ground_penetration_max_m",
+    "foot_jitter_accel_mps2",
+    "swing_support_speed_mps",
+    "swing_clearance_m",
+    "whole_body_speed_mps",
+    "pose_rms_to_reference_m",
+    "root_rmse_to_reference_m",
+    "foot_rmse_to_reference_m"
+  ],
+  "generated_arrays": "retained separately on server; not copied here",
+  "runtime": "archive mtime gaps are approximate and include post-generation scoring and writes"
+}

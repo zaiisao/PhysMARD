@@ -1,0 +1,25 @@
+arm,steps,mode,seed_archive_gap_seconds_approx,n_archives,note
+J0,50,fractional,7.180136203765869,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J0,100,fractional,14.620277166366577,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J0,250,fractional,37.22870635986328,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J0,250,nearest,37.32870054244995,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J0,500,fractional,74.55741429328918,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J0,1000,fractional,148.82679343223572,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J2,50,fractional,7.504140853881836,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J2,100,fractional,14.95628046989441,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J2,250,fractional,37.36070132255554,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J2,250,nearest,37.39270806312561,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J2,500,fractional,74.55339908599854,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J2,1000,fractional,148.9548144340515,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J3,50,fractional,7.508141994476318,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J3,100,fractional,14.960283279418945,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J3,250,fractional,37.34070682525635,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J3,250,nearest,37.408708572387695,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J3,500,fractional,74.55741143226624,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+J3,1000,fractional,149.0788218975067,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+MARDM_EPS,50,fractional,7.212136507034302,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+MARDM_EPS,100,fractional,14.660277605056763,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+MARDM_EPS,250,fractional,37.320706367492676,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+MARDM_EPS,250,nearest,36.78869700431824,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+MARDM_EPS,500,fractional,73.53339195251465,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
+MARDM_EPS,1000,fractional,147.47879242897034,2,mtime gap between two seed archives; includes scoring/I/O and is approximate sampler wall time
