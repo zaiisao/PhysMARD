@@ -1,0 +1,8 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "panel": "8 common validation motions",
+  "weights": "EMA +1000",
+  "mask": "nested random valid token subsets; visible tokens are reference; no native random replacement",
+  "noise": "shared full-mask q noise across mask ratios and arms",
+  "state_metrics": "fixed P3 states, transitions with both frames in masked tokens and same support landmark; units m/s and m"
+}

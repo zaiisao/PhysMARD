@@ -1,0 +1,8 @@
+{
+  "panel": "8 shared validation motions",
+  "weights": "EMA +1000",
+  "timestep": 25,
+  "edit": "left foot middle third, flat sticking vs flat sliding or airborne; same noisy latent and geometry",
+  "units": "meters and m/s",
+  "device": "NVIDIA RTX A6000"
+}

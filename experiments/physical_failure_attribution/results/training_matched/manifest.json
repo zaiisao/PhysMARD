@@ -143,7 +143,7 @@
   "checkpoint_root": "/disk4/jaehoon/physmard_scheme1_joint_training_20261216",
   "native_estimator": "MARDM.forward_loss with native cosine mask, random replacement and token-wise t/noise, K=4, training-mode dropout",
   "physical_estimator": "Scheme 1 full_mask_probe followed by DDPM.ddim_x0(reduced_steps=0), all-valid-token Eq.108 context and x_t -> x_1 -> x_0; stratified sequence t; Eq.51 measured with checkpoint posterior scales",
-  "conditions": "fixed P3 g,s per source; validation from existing P3 archive and training inferred once from GT then frozen",
+  "conditions": "fixed P3 g,s per source; validation from the Scheme 1 generation screen P3 archive and training inferred once from GT then frozen",
   "limits": "P3 contacts are inferred, not force-verified; small panel and one seed per source; timestep grid is deliberately stratified rather than empirical; no test split",
   "status": "complete"
 }

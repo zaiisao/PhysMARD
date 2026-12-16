@@ -64,19 +64,11 @@
     "condition_source": "P3_sampled_on_GT"
   },
   {
-    "id": "M012187",
-    "caption": "the person is doing the salsa dance.",
+    "id": "M013022",
+    "caption": "a man is executing salsa dance steps.",
     "category": "dancing",
     "split": "validation",
-    "n": 196,
-    "condition_source": "fixed_P3_archive"
-  },
-  {
-    "id": "M007821",
-    "caption": "this person side steps to the left as if to dance.",
-    "category": "dancing",
-    "split": "validation",
-    "n": 196,
+    "n": 140,
     "condition_source": "fixed_P3_archive"
   },
   {
@@ -88,43 +80,51 @@
     "condition_source": "fixed_P3_archive"
   },
   {
-    "id": "M014280",
-    "caption": "a person jumping up with both knees high to their chest",
+    "id": "009058",
+    "caption": "someone jumps into the air and does spinning twist in the air.",
     "category": "jumping",
     "split": "validation",
-    "n": 68,
+    "n": 80,
     "condition_source": "fixed_P3_archive"
   },
   {
-    "id": "M011821",
-    "caption": "a person  picks something up with their left hand and then their right, then wipes something down as if they are cleaning, before returning the objects back to their original position.",
-    "category": "other",
-    "split": "validation",
-    "n": 196,
-    "condition_source": "fixed_P3_archive"
-  },
-  {
-    "id": "M005441",
-    "caption": "the man is jogging on the spot",
+    "id": "M007960",
+    "caption": "a man runs forward several steps, stopping in a standing position.",
     "category": "running",
     "split": "validation",
-    "n": 108,
+    "n": 48,
     "condition_source": "fixed_P3_archive"
   },
   {
-    "id": "001637",
-    "caption": "person is standing and both arms start to spasm back and forth and the person begins to stumble around back and forth.",
+    "id": "M009606",
+    "caption": "a person standing straight does a short hammer bicep curl three times with left hand before leaning down and releasing the hand.",
     "category": "stationary",
+    "split": "validation",
+    "n": 136,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "005144",
+    "caption": "a person walked i left and right direction",
+    "category": "walking",
+    "split": "validation",
+    "n": 168,
+    "condition_source": "fixed_P3_archive"
+  },
+  {
+    "id": "007821",
+    "caption": "a person starts moving by swaying their shoulders to the left, then stepping left. they then look down at their outstretched hands, steps to the left, then looks at their hands again. finally the person rhythmically steps to the left as if it was dancing.",
+    "category": "dancing",
     "split": "validation",
     "n": 196,
     "condition_source": "fixed_P3_archive"
   },
   {
-    "id": "M009433",
-    "caption": "a person walks casually forward.",
-    "category": "walking",
+    "id": "010753",
+    "caption": "a person turns to the right and does a low side kick with their left leg.",
+    "category": "deliberate_foot_lift",
     "split": "validation",
-    "n": 96,
+    "n": 108,
     "condition_source": "fixed_P3_archive"
   }
 ]

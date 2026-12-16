@@ -36,16 +36,12 @@ def prep(mid,cap,cat,split,x,start,n,mean,std,g=None,s=None):
     else:r['condition_source']='P3_sampled_on_GT'
     return r
 def panels(mean,std):
-    items=json.loads(PANEL.read_text())['items'];by={}
-    for x in items:by.setdefault(x['category'],[]).append(x)
-    cats=sorted(by);alloc={c:8//len(cats) for c in cats}
-    for c in cats[:8%len(cats)]:alloc[c]+=1
-    vals=[];cond=np.load(COND,allow_pickle=False);ci={str(mid):i for i,mid in enumerate(cond['motion_ids'].astype(str))}
-    for c in cats:
-        q=alloc[c]
-        for i in np.linspace(0,len(by[c])-1,q,dtype=int) if q else []:
-            x=by[c][i];mid=str(x['motion_id']);r=prep(mid,x['caption'],c,'validation',motion(mid),int(x['reference_crop_start']),int(x['frames']),mean,std,cond['geometry'][ci[mid]],cond['contact_states'][ci[mid]])
-            if r:vals.append(r)
+    items=json.loads(PANEL.read_text())['items'];vals=[]
+    screen=np.load('/disk4/jaehoon/physmard_scheme1_joint_training_20261216/generation/J0/J0_ema_step1000_generated.npz',allow_pickle=False)
+    for i in np.flatnonzero((screen['plan']=='natural') & (screen['seed']==2026121501)):
+        x=items[int(screen['panel_index'][i])];mid=str(screen['motion_ids'][i])
+        r=prep(mid,x['caption'],x['category'],'validation',motion(mid),int(x['reference_crop_start']),int(screen['lengths'][i]),mean,std,screen['geometry'][i],screen['contact_states'][i])
+        if r:vals.append(r)
     ids=(Path(DATA)/'train.txt').read_text().splitlines();pool=[]
     for mid in ids:
         fp=Path(DATA)/'new_joint_vecs'/f'{mid}.npy';tp=Path(DATA)/'texts'/f'{mid}.txt'
@@ -90,7 +86,8 @@ def evaluate(m,p3,ae,r,mn,sd,dev,arm,step,var):
         z=ae.encode(x);refj=recover_from_ric(x*sd[None,None]+mn[None,None],22)[0].cpu().numpy();base=dict(arm=arm,step=step,variant=var,id=r['id'],split=r['split'],category=r['category'],length=n,condition_source=r['condition_source'])
         rows=[]
         ad=ae.decode(z).float();ad=ad.transpose(1,2) if ad.shape[1]==67 else ad;aj=recover_from_ric(ad*sd[None,None]+mn[None,None],22)[0].cpu().numpy()
-        rows.append({**base,'estimator':'AE_reconstruction',**metric(aj,refj,r['s'],r['g'],n)})
+        rows.append({**base,'estimator':'GT',**metric(refj,refj,r.get('eval_s',r['s']),r.get('eval_g',r['g']),n)})
+        rows.append({**base,'estimator':'AE_reconstruction',**metric(aj,refj,r.get('eval_s',r['s']),r.get('eval_g',r['g']),n)})
         seed=SEED+sum(map(ord,r['id']));torch.manual_seed(seed);torch.cuda.manual_seed_all(seed)
         diff=m.DiffMLPs.train_diffusion;original_losses=diff.training_losses;captured={};
         def wrapped_losses(model,target,t,model_kwargs,**kwargs):
@@ -102,7 +99,7 @@ def evaluate(m,p3,ae,r,mn,sd,dev,arm,step,var):
         clean=z.transpose(1,2).clone();clean[0,mask]=pred
         dec=ae.decode(clean.transpose(1,2)).float();dec=dec.transpose(1,2) if dec.shape[1]==67 else dec;nj=recover_from_ric(dec*sd[None,None]+mn[None,None],22)[0].cpu().numpy()
         ts=captured['t'][:count].detach().cpu().numpy()
-        rows.append({**base,'estimator':'A_native_masked_reconstruction','native_loss':float(d['loss']),'mask_fraction':float(mask[:n//4].float().mean()),'timestep_mean':float(ts.mean()),'timestep_min':int(ts.min()),'timestep_max':int(ts.max()),**metric(nj,refj,r['s'],r['g'],n)})
+        rows.append({**base,'estimator':'A_native_masked_reconstruction','native_loss':float(d['loss']),'mask_fraction':float(mask[:n//4].float().mean()),'timestep_mean':float(ts.mean()),'timestep_min':int(ts.min()),'timestep_max':int(ts.max()),**metric(nj,refj,r.get('eval_s',r['s']),r.get('eval_g',r['g']),n)})
         for t in T_GRID:
             torch.manual_seed(seed+t);torch.cuda.manual_seed_all(seed+t);tt=torch.tensor([t],device=dev)
             ix,noisy,token_t,cond=m.full_mask_probe(z.transpose(1,2),[r['caption']],tl,tt,g,s)
@@ -112,7 +109,7 @@ def evaluate(m,p3,ae,r,mn,sd,dev,arm,step,var):
                 dec=ae.decode(full.transpose(1,2)).float();dec=dec.transpose(1,2) if dec.shape[1]==67 else dec;jj=recover_from_ric(dec*sd[None,None]+mn[None,None],22)[0].cpu().numpy()
                 motion=PhysMARD.decoder_time_major(ae.decode(full.transpose(1,2))).float()
                 bval,bm=m.physics_nll(motion,None,torch.tensor([n],device=dev),mn,sd,sequence_t=tt,geometry=g,contact_states=s,contact_calibration=p3.calibration)
-                row={**base,'estimator':label,'physical_timestep':t,'mask_fraction':1.,'B_scheme1_nll':float(bval),'calibration_source':'checkpoint_posterior_scales',**metric(jj,refj,r['s'],r['g'],n)}
+                row={**base,'estimator':label,'physical_timestep':t,'mask_fraction':1.,'B_scheme1_nll':float(bval),'calibration_source':'checkpoint_posterior_scales',**metric(jj,refj,r.get('eval_s',r['s']),r.get('eval_g',r['g']),n)}
                 row.update({k:float(v.detach()) for k,v in bm.items() if torch.is_tensor(v) and v.numel()==1});rows.append(row)
     return rows
 
@@ -123,14 +120,16 @@ def main():
     tr,va=panels(mn_np,sd_np);tr=tr[:a.train_motions];va=va[:a.val_motions]
     p3base=P3PosteriorConditioner(P3,ROOT/P3CFG,dev);ae=AE_models['AE_Model'](input_width=67);ae.load_state_dict(torch.load(AE,map_location='cpu',weights_only=False)['ae'],strict=True);ae.to(dev).eval().requires_grad_(False)
     base=physmard_manuscript(ae_dim=512,cond_mode='text',prediction='xstart',use_kl=False,contact_conditioning=True,contact_attention_mode='aligned_local',physics_weighting='inverse_variance',physics_mask='full',physics_ddim_steps=0,c_pidm=2.6145e-9,use_penetration=False).to(dev);model_state_from_p0(base);base.eval()
+    torch.manual_seed(SEED);torch.cuda.manual_seed_all(SEED)
     for r in tr:
         x=torch.tensor(r['x'][None],device=dev);ll=torch.tensor([r['n']],device=dev)
         with torch.no_grad():g,s=p3base.sample(x,ll,base.encode_text([r['caption']]),mn,sd)
         r['g']=g[0].cpu().numpy();r['s']=s[0,:,:r['n']].cpu().numpy().astype('int64')
     records=tr+va
+    np.savez_compressed(a.out/'fixed_conditions.npz',ids=np.array([r['id'] for r in records]),geometry=np.stack([r['g'] for r in records]),states=np.stack([np.pad(r['s'],((0,0),(0,196-r['n']))) for r in records]))
     (a.out/'panel.json').write_text(json.dumps([{k:r[k] for k in ('id','caption','category','split','n','condition_source')} for r in records],indent=2)+chr(10))
     jobs=[('J0',0,v) for v in ('raw','ema')]+[(arm,step,v) for arm in ('J0','J1','J2','J3') for step in a.steps if step>0 for v in ('raw','ema')]
-    manifest={'device':torch.cuda.get_device_name(dev),'seed':SEED,'timesteps':T_GRID,'jobs':jobs,'train_n':len(tr),'validation_n':len(va),'checkpoint_root':str(RUNS),'native_estimator':'MARDM.forward_loss with native cosine mask, random replacement and token-wise t/noise, K=4, training-mode dropout','physical_estimator':'Scheme 1 full_mask_probe followed by DDPM.ddim_x0(reduced_steps=0), all-valid-token Eq.108 context and x_t -> x_1 -> x_0; stratified sequence t; Eq.51 measured with checkpoint posterior scales','conditions':'fixed P3 g,s per source; validation from existing P3 archive and training inferred once from GT then frozen','limits':'P3 contacts are inferred, not force-verified; small panel and one seed per source; timestep grid is deliberately stratified rather than empirical; no test split'}
+    manifest={'device':torch.cuda.get_device_name(dev),'seed':SEED,'timesteps':T_GRID,'jobs':jobs,'train_n':len(tr),'validation_n':len(va),'checkpoint_root':str(RUNS),'native_estimator':'MARDM.forward_loss with native cosine mask, random replacement and token-wise t/noise, K=4, training-mode dropout','physical_estimator':'Scheme 1 full_mask_probe followed by DDPM.ddim_x0(reduced_steps=0), all-valid-token Eq.108 context and x_t -> x_1 -> x_0; stratified sequence t; Eq.51 measured with checkpoint posterior scales','conditions':'fixed P3 g,s per source; validation from the Scheme 1 generation screen P3 archive and training inferred once from GT then frozen','limits':'P3 contacts are inferred, not force-verified; small panel and one seed per source; timestep grid is deliberately stratified rather than empirical; no test split'}
     (a.out/'manifest.json').write_text(json.dumps(manifest,indent=2)+chr(10));rows=[]
     for arm,step,var in jobs:
         m,p3,ck=model_for(arm,step,var,dev)

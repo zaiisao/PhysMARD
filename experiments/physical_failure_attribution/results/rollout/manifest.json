@@ -1,0 +1,12 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "panel": "8 validation motions, 2 seeds",
+  "weights": "EMA +1000",
+  "cfg": 1,
+  "conditions": "fixed P3 or each checkpoint text geometry population and contact prior; prior conditions shared RNG",
+  "samplers": "native DDPM vs deterministic DDIM eta=0, 50 inner steps, 10 vs 18 outer passes",
+  "outputs": "clean sampled token latents assembled after selected MAR passes; not noisy intermediate diffusion states",
+  "prior_arrays": "/disk4/jaehoon/physmard_physical_failure_attribution_20261216/rollout",
+  "scoring": "fixed external P3 geometry and contact states for all conditions",
+  "limits": "MAR schedule depends on total passes; comparisons are factorial, but sampler and outer changes can interact."
+}

@@ -1,0 +1,7 @@
+{
+  "device": "NVIDIA RTX A6000",
+  "panel": "same 8 training and 8 validation motions",
+  "conditions": "each checkpoint posterior sampled on reference motion with matched RNG; external P3 conditions retained for independent physical scoring",
+  "weights": "raw and EMA generator; checkpoint posterior has one stored version",
+  "estimators": "same as training_matched"
+}
